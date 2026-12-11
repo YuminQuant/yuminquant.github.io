@@ -50,17 +50,27 @@ main [id] { scroll-margin-top: 6rem; }
 .button:hover { background: var(--accent-hover); transform: translateY(-2px); }
 .text-link:hover { text-decoration-thickness: .13em; }
 
-.home-page { min-height: 100vh; display: flex; flex-direction: column; }
-.home-page main { flex: 1; display: grid; }
-.home-hero { display: grid; background: linear-gradient(120deg, var(--bg) 40%, #ece8f2); }
-.home-hero::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 0 calc(50% + min(13vw, 9.5rem));
-  background: #010116;
-  clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%);
-  content: "";
+.home-page {
+  color-scheme: dark;
+  --bg: #010116;
+  --surface: #101023;
+  --text: #f7f2eb;
+  --muted: #c5bed4;
+  --line: #343047;
+  --accent: #efd29f;
+  --accent-hover: #ffe3b4;
+  --focus: #edc88d;
+  --paper: #19162c;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
+.home-page main { flex: 1; display: grid; }
+.home-page .button { color: var(--bg); }
+.home-page .text-link { color: #d4c2ff; }
+.home-page .cv-placeholder { background: var(--surface); border-color: #514961; }
+.home-page .footer { background: var(--surface); }
+.home-hero { display: grid; }
 .home-hero .hero-grid { grid-template-columns: minmax(0, 1.28fr) minmax(0, .72fr); }
 .home-hero h1 { font-size: clamp(3.55rem, 8.25vw, 7.65rem); }
 .home-hero .credential { font-size: .41em; letter-spacing: -.035em; white-space: nowrap; }
@@ -95,6 +105,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 .school-image { width: min(100%, 25rem); }
 .school-suibe .school-image { justify-self: end; }
 .school-image img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: .6rem; background: var(--paper-line); }
+.school-uw .school-image img { aspect-ratio: auto; }
 .school-image figcaption { margin-top: .42rem; color: var(--paper-muted); font-size: .74rem; }
 .school-body { display: flex; flex-direction: column; align-items: flex-start; gap: .56rem; }
 .school-body .kicker { color: var(--school-color); }
@@ -258,15 +269,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
   .paper .workflow li { border-top-color: var(--paper-line); border-left-color: var(--accent); }
   .workflow li:not(:last-child)::after { content: "↓"; top: auto; bottom: -.79rem; left: .75rem; line-height: 1; }
   .home-hero .hero-grid { gap: 2rem; }
-  .home-hero::before { display: none; }
-  .personal-mark { position: relative; isolation: isolate; width: min(100%, 18rem); }
-  .personal-mark::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0 -100vw -4rem;
-    background: #010116;
-    content: "";
-  }
+  .personal-mark { width: min(100%, 18rem); }
   .interest-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
