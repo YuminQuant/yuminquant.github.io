@@ -7,6 +7,18 @@
 | Projects | A project card on the index and a case study when there is enough material to show how it works. |
 | Education | Add relevant public awards or credentials alongside the corresponding school or training. |
 
+## Replacing a visible placeholder
+
+Find the relevant `content-placeholder` block in the page HTML. Replace the prompts with the finished material and remove the status label. Add links only once their destinations exist.
+
+- `index.html` holds the CV slot.
+- `research.html` holds the research agenda, future writing, and talks.
+- `experience.html` holds career milestones and public work examples.
+- `education.html` holds academic work samples.
+- `projects/index.html` holds the next case study slot.
+- `projects/yuminquant.html` holds the factor results figure and its context.
+- `projects/monte-carlo.html` holds future convergence and profiling experiments.
+
 ## Project case study
 
 1. State the question or problem and what you built.
