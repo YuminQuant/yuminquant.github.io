@@ -115,12 +115,14 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 .project-thumbnail { width: 100%; height: auto; aspect-ratio: 2.75; border-radius: .28rem; }
 .thumbnail-workflow { object-fit: cover; background: #171328; }
 .thumbnail-benchmark { object-fit: contain; background: #f8fafc; }
-.workflow-visual { margin: 0; border-radius: .4rem; overflow: hidden; background: #171328; color: var(--text); }
-.workflow-visual img { width: 100%; height: auto; aspect-ratio: 3.48; object-fit: cover; }
-.workflow-visual figcaption { padding: .1rem clamp(.5rem, 2vw, 1.1rem) .85rem; }
-.workflow-labels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0; list-style: none; text-align: center; gap: .3rem; }
-.workflow-labels li { padding: .4rem .14rem; color: var(--text); font-size: clamp(.7rem, 1.3vw, .88rem); font-weight: 650; line-height: 1.25; }
-.workflow-visual small { display: block; margin-top: .4rem; color: var(--muted); font-size: .72rem; text-align: center; }
+.architecture-figure { margin: 0; }
+.architecture-scroll { overflow-x: auto; border: 1px solid var(--paper-line); border-radius: .48rem; background: #faf7f2; }
+.architecture-scroll img { width: 100%; height: auto; min-width: 920px; }
+.architecture-mobile-hint { display: none; margin-bottom: .5rem; color: var(--paper-muted); font-size: .8rem; }
+.architecture-figure figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1rem; padding-top: .55rem; color: var(--paper-muted); font-size: .81rem; }
+@media (max-width: 1000px) {
+  .architecture-mobile-hint { display: block; }
+}
 .benchmark-visual { overflow: hidden; border: 1px solid var(--paper-line); border-radius: .45rem; background: #fcf9f4; }
 .benchmark-visual img { width: 100%; height: auto; }
 .benchmark-data { margin-top: .55rem; font-size: .88rem; }

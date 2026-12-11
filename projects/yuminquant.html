@@ -6,7 +6,7 @@
   <meta name="description" content="A Rust and Python workspace for data, factor research, machine learning, and backtesting.">
   <meta name="theme-color" content="#131123">
   <title>YuminQuant — Yumin Wu</title>
-  <link rel="stylesheet" href="../assets/site.css?v=project-visuals">
+  <link rel="stylesheet" href="../assets/site.css?v=research-architecture">
   <script src="../assets/site.js" defer></script>
 </head>
 <body>
@@ -33,16 +33,17 @@
         </div>
       </div>
     </section>
-    <section class="band paper" aria-labelledby="workflow">
+    <section class="band paper" id="architecture" aria-labelledby="workflow">
       <div class="wrap" data-reveal>
-        <div class="section-head"><h2 id="workflow">Research workflow</h2></div>
-        <figure class="workflow-visual">
-          <img src="../assets/yuminquant-research-workflow.png" alt="Five connected panels depicting market data, a factor heatmap, model training, strategy simulation, and a research report." width="1536" height="1024" decoding="async">
+        <div class="section-head"><h2 id="workflow">Research architecture</h2></div>
+        <figure class="architecture-figure">
+          <p class="architecture-mobile-hint" id="architecture-scroll-hint">Swipe across to see all five stages.</p>
+          <div class="architecture-scroll" tabindex="0" role="region" aria-label="Scrollable YuminQuant architecture diagram">
+            <img src="../assets/yuminquant-research-architecture.svg" alt="A layered architecture diagram mapping the five research stages to Python and Rust modules and their local outputs. Factor tests can bypass machine learning." width="1220" height="526" decoding="async">
+          </div>
           <figcaption>
-            <ol class="workflow-labels">
-              <li>Collect data</li><li>Build factors</li><li>Train models</li><li>Backtest</li><li>Evaluate</li>
-            </ol>
-            <small>Research workflow illustration</small>
+            <span>Research flow, implementation, and stored outputs</span>
+            <a href="../assets/yuminquant-research-architecture.svg">Open full-size diagram <span aria-hidden="true">↗</span></a>
           </figcaption>
         </figure>
         <p class="architecture-note">Python handles data access, modeling, and reporting. Rust handles factor, risk, and simulation workloads. Parquet connects the stages.</p>
