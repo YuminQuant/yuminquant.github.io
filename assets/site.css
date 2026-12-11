@@ -59,22 +59,13 @@ main [id] { scroll-margin-top: 6rem; }
 .personal-mark {
   justify-self: center;
   align-self: center;
-  width: min(100%, 19rem);
-  padding: .65rem;
-  border: 1px solid var(--paper-line);
-  border-radius: 1.45rem;
-  background: var(--surface);
-  box-shadow: var(--shadow);
+  width: min(100%, 21rem);
   animation: enter .72s cubic-bezier(.2,.65,.25,1) .12s both;
 }
-.personal-mark svg {
-  display: block;
+.personal-mark img {
   width: 100%;
   height: auto;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: .95rem;
-  background: #010116;
+  filter: drop-shadow(0 12px 20px #56422028);
 }
 
 .band { border-bottom: 1px solid var(--line); padding-block: clamp(3rem, 6vw, 5.5rem); }
@@ -259,7 +250,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
   .paper .workflow li { border-top-color: var(--paper-line); border-left-color: var(--accent); }
   .workflow li:not(:last-child)::after { content: "↓"; top: auto; bottom: -.79rem; left: .75rem; line-height: 1; }
   .home-hero .hero-grid { gap: 2rem; }
-  .personal-mark { justify-self: start; width: min(100%, 14rem); }
+  .personal-mark { width: min(100%, 14rem); }
   .interest-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
