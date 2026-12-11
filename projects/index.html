@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Selected open-source quantitative research and numerical computing projects by Yumin Wu.">
-  <meta name="theme-color" content="#131123">
+  <meta name="theme-color" content="#f8f7f3">
   <title>Projects — Yumin Wu</title>
-  <link rel="stylesheet" href="../assets/site.css?v=project-visuals">
+  <link rel="stylesheet" href="../assets/site.css?v=light-editorial">
   <script src="../assets/site.js" defer></script>
 </head>
 <body>
@@ -16,6 +16,7 @@
       <a class="brand" href="../index.html">Yumin Wu</a>
       <nav class="site-nav" aria-label="Main navigation">
         <a href="../index.html">Home</a>
+        <a href="../research.html">Research</a>
         <a href="../education.html">Education</a>
         <a href="../projects/index.html" aria-current="page">Projects</a>
       </nav>
@@ -28,27 +29,31 @@
         <p>Open-source tools for systematic research and numerical pricing.</p>
       </div>
     </section>
-    <section class="band project-catalog" aria-label="Projects">
+    <section class="project-catalog" aria-label="Projects">
       <div class="wrap catalog">
         <a class="project-card" href="yuminquant.html">
-          <img class="project-thumbnail thumbnail-workflow" src="../assets/yuminquant-research-workflow.png" width="1536" height="1024" alt="" decoding="async">
+          <div class="project-media project-media-brand">
+            <img src="../assets/yuminquant-logo.png" width="2172" height="724" alt="" decoding="async">
+          </div>
           <p class="kicker">Rust / Python</p>
           <h2>YuminQuant</h2>
           <p class="quiet">A local workspace for equity and futures research.</p>
           <ul class="project-tags">
             <li>Market data</li><li>Factor research</li><li>ML signals</li><li>Strategy backtests</li>
           </ul>
-          <span class="card-link">Explore the research workflow <span aria-hidden="true">→</span></span>
+          <span class="card-link">View the research platform <span aria-hidden="true">→</span></span>
         </a>
         <a class="project-card" href="monte-carlo.html">
-          <img class="project-thumbnail thumbnail-benchmark" src="../assets/monte-carlo-worker-scaling.svg" width="730" height="325" alt="" decoding="async">
+          <div class="project-media project-media-chart">
+            <img src="../assets/monte-carlo-worker-scaling.svg" width="730" height="325" alt="" decoding="async">
+          </div>
           <p class="kicker">C++11 / C++14</p>
           <h2>Monte Carlo Option Pricing</h2>
           <p class="quiet">A configurable pricing engine for vanilla and path-dependent options.</p>
           <ul class="project-tags">
             <li>Option pricing</li><li>Parallel simulation</li><li>Numerical validation</li>
           </ul>
-          <span class="card-link">Explore the engine and benchmarks <span aria-hidden="true">→</span></span>
+          <span class="card-link">View the engine and benchmarks <span aria-hidden="true">→</span></span>
         </a>
       </div>
     </section>
