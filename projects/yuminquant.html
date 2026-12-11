@@ -6,7 +6,7 @@
   <meta name="description" content="A Rust and Python workspace for data, factor research, machine learning, and backtesting.">
   <meta name="theme-color" content="#131123">
   <title>YuminQuant — Yumin Wu</title>
-  <link rel="stylesheet" href="../assets/site.css?v=cqf">
+  <link rel="stylesheet" href="../assets/site.css?v=project-details">
   <script src="../assets/site.js" defer></script>
 </head>
 <body>
@@ -24,9 +24,9 @@
   <main id="main">
     <section class="wrap page-hero" aria-labelledby="title">
       <div class="hero-copy">
-        <p class="kicker">Rust / Python · Open source</p>
+        <p class="kicker">Rust / Python · Apache 2.0</p>
         <h1 id="title">YuminQuant</h1>
-        <p>A local research workspace that brings data, factor computation, machine learning, and strategy backtesting into one workflow.</p>
+        <p>Research equity and futures strategies in one local workspace, from market data to backtest reports.</p>
         <div class="actions">
           <a class="button" href="https://github.com/YuminQuant/YuminQuant2026">View source <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="index.html">All projects</a>
@@ -34,16 +34,51 @@
       </div>
     </section>
     <section class="band paper" aria-labelledby="workflow">
+      <div class="wrap" data-reveal>
+        <div class="section-head"><h2 id="workflow">Research workflow</h2></div>
+        <ol class="workflow">
+          <li><strong>Collect data</strong><span>Refresh market and reference datasets.</span></li>
+          <li><strong>Build factors</strong><span>Compute features, labels, and risk exposures.</span></li>
+          <li><strong>Train models</strong><span>Turn selected features into signals.</span></li>
+          <li><strong>Backtest</strong><span>Run cross-sectional or event-driven simulations.</span></li>
+          <li><strong>Evaluate</strong><span>Review performance and information coefficients.</span></li>
+        </ol>
+        <p class="architecture-note">Python handles data access, modeling, and reporting. Rust handles factor, risk, and simulation workloads. Parquet connects the stages.</p>
+      </div>
+    </section>
+    <section class="band" aria-labelledby="capabilities">
+      <div class="wrap" data-reveal>
+        <div class="section-head"><h2 id="capabilities">What it handles</h2></div>
+        <div class="capability-grid">
+          <article class="capability">
+            <h3>Data preparation</h3>
+            <ul><li>Load historical data and run incremental updates.</li><li>Work with prices, fundamentals, analyst data, and fund holdings.</li></ul>
+          </article>
+          <article class="capability">
+            <h3>Factor and risk research</h3>
+            <ul><li>Compute stock and futures factors and return labels.</li><li>Generate risk exposures, including Barra CNE6 outputs.</li></ul>
+          </article>
+          <article class="capability">
+            <h3>Machine learning</h3>
+            <ul><li>Build feature datasets for training and inference.</li><li>Generate model signals for downstream strategy research.</li></ul>
+          </article>
+          <article class="capability">
+            <h3>Strategy testing</h3>
+            <ul><li>Configure equity or futures strategies in TOML.</li><li>Review backtest performance and factor IC in reports and charts.</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="band paper" aria-labelledby="factor-example">
       <div class="wrap detail-grid" data-reveal>
         <div>
-          <h2 id="workflow">Research workflow</h2>
-          <p class="quiet">The initial framework grew out of my machine learning for finance coursework in the UW CFRM program.</p>
+          <h2 id="factor-example">Example research task</h2>
+          <p class="quiet">Use the built-in <code>ret20</code> factor to test a short date range before scaling up.</p>
         </div>
-        <ol class="pipeline">
-          <li><strong>Data</strong><span class="quiet">Python interfaces ingest data and organize derived datasets in Parquet.</span></li>
-          <li><strong>Factors and labels</strong><span class="quiet">Rust computes factors, labels, and risk exposures for equities and futures.</span></li>
-          <li><strong>Modeling and analysis</strong><span class="quiet">Python supports model workflows, signal analysis, and reporting.</span></li>
-          <li><strong>Strategy simulation</strong><span class="quiet">Backtest cross-sectional and event-driven strategies with configurable inputs.</span></li>
+        <ol class="example-list">
+          <li>Load the trading calendar and the stock data.</li>
+          <li>Preview the factor’s inputs and date range, then run the factor engine.</li>
+          <li>Use the generated factor in an IC report or a strategy backtest.</li>
         </ol>
       </div>
     </section>

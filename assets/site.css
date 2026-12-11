@@ -24,7 +24,7 @@ h1, h2, h3, p, figure, ol { margin: 0; }
 img { display: block; max-width: 100%; }
 a { color: var(--violet); text-underline-offset: .22em; }
 a:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
-section[id] { scroll-margin-top: 6rem; }
+main [id] { scroll-margin-top: 6rem; }
 .wrap { width: min(1140px, calc(100% - 80px)); margin-inline: auto; }
 .skip { position: fixed; z-index: 10; inset: .8rem auto auto .8rem; padding: .5rem 1rem; background: var(--paper); color: var(--paper-ink); transform: translateY(-150%); }
 .skip:focus { transform: none; }
@@ -97,6 +97,9 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 .school-body .text-link { color: var(--school-color); }
 .school-ranking { font-size: .86rem; line-height: 1.45; }
 .school-ranking a { color: var(--school-color); }
+.school-rankings { display: grid; gap: .38rem; margin: .12rem 0; padding: .08rem 0 .08rem .7rem; border-left: 2px solid var(--paper-line); list-style: none; font-size: .83rem; line-height: 1.4; }
+.school-rankings strong, .school-rankings a { display: block; }
+.school-rankings a { color: var(--school-color); }
 .school-cqf { scroll-margin-top: 6rem; }
 .school-image.certificate-image img { aspect-ratio: auto; object-fit: contain; background: var(--paper); }
 .degree-name { font-weight: 675; line-height: 1.4; }
@@ -112,17 +115,38 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 .project-card .card-link { margin-top: auto; padding-top: .5rem; color: var(--gold); font-weight: 670; }
 .detail-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 1.6rem 4rem; }
 .detail-grid p { margin-top: .55rem; }
-.pipeline { list-style: none; padding: 0; margin: .25rem 0 0; }
-.pipeline li { padding: .85rem 0 .85rem 1rem; border-left: 2px solid var(--paper-line); }
-.pipeline li + li { border-top: 1px solid var(--paper-line); }
-.pipeline strong { display: block; }
-.metric { font: 400 clamp(3.7rem, 8vw, 7.1rem)/1 var(--serif); color: var(--gold); letter-spacing: -.068em; }
+.project-catalog { border-top: 1px solid var(--line); }
+.project-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .1rem 0 .4rem; padding: 0; list-style: none; }
+.project-tags li { padding: .2rem .48rem; border: 1px solid var(--line); border-radius: .28rem; color: var(--muted); font-size: .79rem; }
+.workflow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
+.workflow-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.workflow li { position: relative; min-width: 0; padding: .9rem .78rem; border: 1px solid var(--line); border-top: 2px solid var(--violet); border-radius: .28rem; background: var(--surface); }
+.workflow li:not(:last-child)::after { content: "→"; position: absolute; top: .82rem; left: calc(100% + .17rem); color: var(--violet); font-size: .85rem; }
+.workflow strong, .workflow span { display: block; }
+.workflow strong { line-height: 1.35; }
+.workflow span { color: var(--muted); font-size: .87rem; line-height: 1.45; margin-top: .32rem; }
+.paper .workflow li { background: #fffaf3; border-color: var(--paper-line); border-top-color: #6b4997; }
+.paper .workflow li:not(:last-child)::after { color: #60438b; }
+.paper .workflow span, .paper .architecture-note { color: var(--paper-muted); }
+.architecture-note { max-width: 68ch; margin-top: .85rem; color: var(--muted); font-size: .9rem; }
+.capability-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.capability { padding: 1.05rem 1.1rem; border: 1px solid var(--line); border-radius: .38rem; }
+.capability ul { display: grid; gap: .26rem; margin: .65rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+.paper .capability { border-color: var(--paper-line); }
+.paper .capability ul { color: var(--paper-muted); }
+.example-list { display: grid; gap: .48rem; margin: 0; padding-left: 1.5rem; }
+.example-list li { padding-left: .18rem; }
+.evidence-grid { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); align-items: center; gap: 1.25rem 3rem; }
+.metric { margin-bottom: .35rem; font: 400 clamp(3.6rem, 7vw, 5.8rem)/.95 var(--serif); color: #593c84; letter-spacing: -.068em; }
+.benchmark-note { margin-top: .42rem; font-size: .88rem; }
 .data-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; text-align: left; }
 .data-table th, .data-table td { padding: .7rem .35rem; border-bottom: 1px solid var(--line); }
 .paper .data-table th, .paper .data-table td { border-color: var(--paper-line); }
 .data-table td { font-family: var(--mono); font-size: .83rem; }
-.bar { display: block; min-width: 1px; height: .27rem; margin-top: .35rem; border-radius: .15rem; background: var(--violet); }
-.bar.alt { background: var(--gold); }
+.benchmark-table { table-layout: fixed; }
+.benchmark-table th:first-child { width: 23%; }
+.bar { display: block; min-width: 1px; height: .29rem; margin-top: .35rem; border-radius: .15rem; background: #694aa2; }
+.bar.alt { background: #236b74; }
 
 .footer { padding-block: 1.2rem; }
 .footer-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.25rem; flex-wrap: wrap; }
@@ -138,7 +162,11 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 
 @media (max-width: 860px) {
   .wrap { width: min(660px, calc(100% - 48px)); }
-  .home-hero .hero-grid, .detail-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-hero .hero-grid, .detail-grid, .evidence-grid { grid-template-columns: minmax(0, 1fr); }
+  .workflow, .workflow-four { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  .workflow li { border-top-width: 1px; border-left: 2px solid var(--violet); }
+  .paper .workflow li { border-top-color: var(--paper-line); border-left-color: #6b4997; }
+  .workflow li:not(:last-child)::after { content: "↓"; top: auto; bottom: -.79rem; left: .75rem; line-height: 1; }
   .home-hero .hero-grid { gap: 2rem; }
   .personal-mark { width: min(80%, 17rem); }
 }
@@ -155,7 +183,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
   .hero-grid { grid-template-columns: 1fr; min-height: 0; padding-block: 3.3rem; }
   .hero h1 { font-size: clamp(3.6rem, 14vw, 5.5rem); }
   .hero .lead { font-size: 1rem; }
-  .catalog { grid-template-columns: 1fr; }
+  .catalog, .capability-grid { grid-template-columns: 1fr; }
   .data-table th { font-size: .82rem; }
   .project-card { min-height: 0; }
 }
