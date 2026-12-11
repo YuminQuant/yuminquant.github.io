@@ -51,15 +51,20 @@ section[id] { scroll-margin-top: 6rem; }
 
 .home-hero .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
 .personal-mark {
+  justify-self: center;
   align-self: center;
-  width: 100%;
-  padding: clamp(.5rem, 1vw, .8rem);
-  border: 1px solid var(--line);
-  border-radius: .78rem;
-  background: #1b172d;
+  width: min(100%, 21rem);
   animation: enter .72s cubic-bezier(.2,.65,.25,1) .12s both;
 }
-.personal-mark img { width: 100%; height: auto; border-radius: .36rem; }
+.personal-mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 1rem;
+  mask-image: radial-gradient(circle closest-side, #000 88%, transparent 100%);
+}
 
 .band { border-bottom: 1px solid var(--line); padding-block: clamp(3rem, 6vw, 5.5rem); }
 .paper { color-scheme: light; background: var(--paper); color: var(--paper-ink); border-color: var(--paper-line); }
@@ -128,7 +133,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
   .wrap { width: min(660px, calc(100% - 48px)); }
   .home-hero .hero-grid, .detail-grid { grid-template-columns: minmax(0, 1fr); }
   .home-hero .hero-grid { gap: 2rem; }
-  .personal-mark { max-width: 28rem; }
+  .personal-mark { width: min(80%, 17rem); }
 }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 36px); }
