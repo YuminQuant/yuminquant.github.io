@@ -62,10 +62,11 @@ main [id] { scroll-margin-top: 6rem; }
   width: min(100%, 21rem);
   animation: enter .72s cubic-bezier(.2,.65,.25,1) .12s both;
 }
-.personal-mark img {
+.personal-mark svg {
+  display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 12px 20px #56422028);
+  filter: drop-shadow(0 8px 15px #34214b29);
 }
 
 .band { border-bottom: 1px solid var(--line); padding-block: clamp(3rem, 6vw, 5.5rem); }
