@@ -50,6 +50,8 @@ section[id] { scroll-margin-top: 6rem; }
 .text-link:hover { text-decoration-thickness: .13em; }
 
 .home-hero .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+.home-hero h1 { font-size: clamp(3.55rem, 8.25vw, 7.65rem); }
+.home-hero .credential { font-size: .41em; letter-spacing: -.035em; white-space: nowrap; }
 .personal-mark {
   justify-self: center;
   align-self: center;
@@ -78,22 +80,33 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 .paper .quiet { color: var(--paper-muted); }
 .section-head { margin-bottom: clamp(1.5rem, 3.2vw, 2.6rem); }
 .section-head p { margin-top: .75rem; max-width: 42rem; }
-.school-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: clamp(1.4rem, 4.4vw, 3rem); }
-.school-card { --school-color: #6b4997; display: flex; flex-direction: column; min-width: 0; border-top: 3px solid var(--school-color); }
+.education-page { border-bottom: 1px solid var(--paper-line); }
+.education-overview { padding-block: clamp(2.4rem, 5vw, 4.3rem); }
+.education-overview-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); align-items: center; gap: 1.5rem clamp(2rem, 6vw, 6rem); }
+.education-overview h1 { font: 400 clamp(3.8rem, 8vw, 6.6rem)/.97 var(--serif); letter-spacing: -.065em; }
+.education-overview .hero-copy p { margin-top: .75rem; max-width: 32rem; }
+.training-panel { border-radius: .55rem; border: 1px solid #d9cde7; border-left: 3px solid #6b4997; padding: 1.1rem clamp(1rem, 3vw, 1.65rem); background: #eee6f4; }
+.training-panel h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); }
+.training-list { margin: .7rem 0 0; }
+.training-list > div { padding-block: .48rem; }
+.training-list > div + div { border-top: 1px solid #d9cde7; }
+.training-list dt { font-weight: 680; }
+.training-list dt span { color: var(--paper-muted); font-size: .84em; font-weight: 500; }
+.training-list dd { margin: 0; color: var(--paper-muted); font-size: .91rem; }
+
+.education-schools { padding-bottom: clamp(2.6rem, 5vw, 4.25rem); }
+.school-grid { display: grid; gap: 0; }
+.school-card { --school-color: #6b4997; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: .8rem clamp(1.8rem, 5vw, 4rem); padding-block: clamp(1.6rem, 4vw, 2.5rem); border-top: 1px solid var(--paper-line); }
 .school-suibe { --school-color: #156a78; }
-.school-image { margin: 1rem 0 .75rem; }
-.school-image img { width: 100%; height: auto; aspect-ratio: 1.9; object-fit: cover; border-radius: .45rem; background: #d9cedd; }
-.school-image figcaption { margin-top: .45rem; color: var(--paper-muted); font-size: .76rem; }
-.school-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: .64rem; }
+.school-image { width: min(100%, 25rem); }
+.school-suibe .school-image { justify-self: end; }
+.school-image img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: .42rem; background: #d9cedd; }
+.school-image figcaption { margin-top: .42rem; color: var(--paper-muted); font-size: .74rem; }
+.school-body { display: flex; flex-direction: column; align-items: flex-start; gap: .56rem; }
 .school-body .kicker { color: var(--school-color); }
-.school-body h2 { font-size: clamp(1.9rem, 3.4vw, 3.1rem); }
-.school-body .text-link { margin-top: auto; color: var(--school-color); }
+.school-body h2 { font-size: clamp(1.95rem, 3.6vw, 3.12rem); }
+.school-body .text-link { color: var(--school-color); }
 .degree-name { font-weight: 675; line-height: 1.4; }
-.tags { display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; margin: .35rem 0 .2rem; list-style: none; }
-.tags li { padding: .25rem .54rem; border: 1px solid var(--paper-line); border-radius: .25rem; color: var(--paper-muted); font-size: .81rem; }
-.education-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.4rem, 4vw, 3.4rem); }
-.education-more article { border-top: 1px solid var(--line); padding-top: 1rem; }
-.education-more h3 { margin-block: .38rem; }
 
 .page-hero { padding-block: clamp(3.4rem, 7vw, 6rem); }
 .page-hero h1 { font: 400 clamp(3.35rem, 7.3vw, 6.5rem)/.98 var(--serif); letter-spacing: -.065em; max-width: 52rem; }
@@ -120,7 +133,8 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 
 .footer { padding-block: 1.2rem; }
 .footer-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.25rem; flex-wrap: wrap; }
-.footer-links { display: flex; gap: 1.2rem; }
+.copyright { color: var(--muted); font-size: .84rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: .28rem 1.2rem; }
 .footer-links a { color: var(--muted); font-size: .87rem; }
 
 .hero-copy { animation: enter .66s cubic-bezier(.2,.65,.25,1) both; }
@@ -135,6 +149,11 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
   .home-hero .hero-grid { gap: 2rem; }
   .personal-mark { width: min(80%, 17rem); }
 }
+@media (max-width: 680px) {
+  .education-overview-grid, .school-card { grid-template-columns: minmax(0, 1fr); }
+  .school-image, .school-suibe .school-image { width: min(100%, 20rem); justify-self: start; }
+  .school-uw .school-image { grid-row: 2; }
+}
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 36px); }
   .header-row { min-height: 64px; gap: .35rem .85rem; }
@@ -143,7 +162,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
   .hero-grid { grid-template-columns: 1fr; min-height: 0; padding-block: 3.3rem; }
   .hero h1 { font-size: clamp(3.6rem, 14vw, 5.5rem); }
   .hero .lead { font-size: 1rem; }
-  .catalog, .school-grid, .education-more { grid-template-columns: 1fr; }
+  .catalog { grid-template-columns: 1fr; }
   .data-table th { font-size: .82rem; }
   .project-card { min-height: 0; }
 }
