@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A parallel C++ Monte Carlo pricing engine with numerical benchmarks and reproducible results.">
+  <meta name="theme-color" content="#131123">
+  <title>Monte Carlo Option Pricing — Yumin Wu</title>
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../index.html">Yumin Wu</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#education">Education</a>
+        <a href="../projects/index.html" aria-current="page">Projects</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap page-hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="kicker">C++11 / C++14 · QuantNet / Baruch Pre-MFE</p>
+        <h1 id="title">Monte Carlo Option Pricing</h1>
+        <p>A C++ engine for European, geometric Asian, and discretely monitored barrier options, with a CLI for pricing and benchmarking.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/YuminQuant/Advanced-CPP-and-Modern-Designs#readme">View source and UML <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="index.html">All projects</a>
+        </div>
+      </div>
+    </section>
+    <section class="band" aria-labelledby="scaling">
+      <div class="wrap detail-grid" data-reveal>
+        <div>
+          <h2 id="scaling">Parallel scaling</h2>
+          <p class="metric">3.81×</p>
+          <p class="quiet">Speedup with four workers. Median of three runs per case using 100,000 paths and 500 Euler steps under GBM.</p>
+        </div>
+        <table class="data-table" aria-label="Median valuation time by worker count">
+          <thead><tr><th scope="col">Workers</th><th scope="col">European call</th><th scope="col">Asian put</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>2.058 s<span class="bar" style="width:82.32%" aria-hidden="true"></span></td><td>2.329 s<span class="bar alt" style="width:93.16%" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row">2</th><td>1.045 s<span class="bar" style="width:41.8%" aria-hidden="true"></span></td><td>1.185 s<span class="bar alt" style="width:47.4%" aria-hidden="true"></span></td></tr>
+            <tr><th scope="row">4</th><td>0.540 s<span class="bar" style="width:21.6%" aria-hidden="true"></span></td><td>0.611 s<span class="bar alt" style="width:24.44%" aria-hidden="true"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="band paper" aria-labelledby="validation">
+      <div class="wrap detail-grid" data-reveal>
+        <div>
+          <h2 id="validation">Pricing check</h2>
+          <p class="quiet">Spot and strike 100, one-year maturity, 5% rate, and 20% volatility. The standard error describes Monte Carlo sampling uncertainty.</p>
+        </div>
+        <table class="data-table" aria-label="Discounted estimates and standard errors">
+          <thead><tr><th scope="col">Contract</th><th scope="col">Estimate</th><th scope="col">Std. error</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">European call</th><td>10.47086</td><td>0.04663</td></tr>
+            <tr><th scope="row">Geometric Asian put</th><td>3.47842</td><td>0.01715</td></tr>
+          </tbody>
+        </table>
+        <p class="quiet">The Black–Scholes reference for the European call is 10.45058.</p>
+      </div>
+    </section>
+    <section class="band" aria-labelledby="reproducibility">
+      <div class="wrap detail-grid" data-reveal>
+        <h2 id="reproducibility">Reproducibility</h2>
+        <p class="quiet">Each batch owns its random number generator and stepper. Fixed seeds and a stable merge order give identical estimates and standard errors across worker counts for the same build. Terminal-only payoffs skip full path storage, while path-dependent contracts reuse buffers per batch.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <span class="brand">Yumin Wu</span>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/yumin-wu-a37198247/">LinkedIn</a>
+        <a href="https://github.com/YuminQuant">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
