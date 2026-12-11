@@ -82,17 +82,15 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 .section-head p { margin-top: .75rem; max-width: 42rem; }
 .education-page { border-bottom: 1px solid var(--paper-line); }
 .education-overview { padding-block: clamp(2.4rem, 5vw, 4.3rem); }
-.education-overview-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); align-items: center; gap: 1.5rem clamp(2rem, 6vw, 6rem); }
 .education-overview h1 { font: 400 clamp(3.8rem, 8vw, 6.6rem)/.97 var(--serif); letter-spacing: -.065em; }
 .education-overview .hero-copy p { margin-top: .75rem; max-width: 32rem; }
-.training-panel { border-radius: .55rem; border: 1px solid #d9cde7; border-left: 3px solid #6b4997; padding: 1.1rem clamp(1rem, 3vw, 1.65rem); background: #eee6f4; }
-.training-panel h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); }
-.training-list { margin: .7rem 0 0; }
-.training-list > div { padding-block: .48rem; }
-.training-list > div + div { border-top: 1px solid #d9cde7; }
-.training-list dt { font-weight: 680; }
-.training-list dt span { color: var(--paper-muted); font-size: .84em; font-weight: 500; }
-.training-list dd { margin: 0; color: var(--paper-muted); font-size: .91rem; }
+.professional-training { padding-bottom: clamp(2.6rem, 5vw, 4.25rem); }
+.certificate-panel { padding: clamp(1rem, 3.5vw, 2.35rem); border: 1px solid #d9cde7; border-left: 3px solid #6b4997; border-radius: .55rem; background: #eee6f4; }
+.certificate-panel h2 { font-size: clamp(1.95rem, 4vw, 3rem); }
+.certificate-image { width: min(100%, 34rem); margin: 1rem 0 1.25rem; }
+.certificate-image img { width: 100%; height: auto; border-radius: .25rem; background: var(--paper); }
+.certificate-image figcaption { margin-top: .4rem; color: var(--paper-muted); font-size: .78rem; }
+.certificate-panel p { max-width: 62ch; margin-top: .45rem; }
 
 .education-schools { padding-bottom: clamp(2.6rem, 5vw, 4.25rem); }
 .school-grid { display: grid; gap: 0; }
@@ -150,7 +148,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
   .personal-mark { width: min(80%, 17rem); }
 }
 @media (max-width: 680px) {
-  .education-overview-grid, .school-card { grid-template-columns: minmax(0, 1fr); }
+  .school-card { grid-template-columns: minmax(0, 1fr); }
   .school-image, .school-suibe .school-image { width: min(100%, 20rem); justify-self: start; }
   .school-uw .school-image { grid-row: 2; }
 }
