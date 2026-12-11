@@ -83,15 +83,6 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 .education-page { border-bottom: 1px solid var(--paper-line); }
 .education-overview { padding-block: clamp(2.4rem, 5vw, 4.3rem); }
 .education-overview h1 { font: 400 clamp(3.8rem, 8vw, 6.6rem)/.97 var(--serif); letter-spacing: -.065em; }
-.education-overview .hero-copy p { margin-top: .75rem; max-width: 32rem; }
-.professional-training { padding-bottom: clamp(2.6rem, 5vw, 4.25rem); }
-.certificate-panel { padding: clamp(1rem, 3.5vw, 2.35rem); border: 1px solid #d9cde7; border-left: 3px solid #6b4997; border-radius: .55rem; background: #eee6f4; }
-.certificate-panel h2 { font-size: clamp(1.95rem, 4vw, 3rem); }
-.certificate-image { width: min(100%, 34rem); margin: 1rem 0 1.25rem; }
-.certificate-image img { width: 100%; height: auto; border-radius: .25rem; background: var(--paper); }
-.certificate-image figcaption { margin-top: .4rem; color: var(--paper-muted); font-size: .78rem; }
-.certificate-panel p { max-width: 62ch; margin-top: .45rem; }
-
 .education-schools { padding-bottom: clamp(2.6rem, 5vw, 4.25rem); }
 .school-grid { display: grid; gap: 0; }
 .school-card { --school-color: #6b4997; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: .8rem clamp(1.8rem, 5vw, 4rem); padding-block: clamp(1.6rem, 4vw, 2.5rem); border-top: 1px solid var(--paper-line); }
@@ -104,6 +95,10 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 .school-body .kicker { color: var(--school-color); }
 .school-body h2 { font-size: clamp(1.95rem, 3.6vw, 3.12rem); }
 .school-body .text-link { color: var(--school-color); }
+.school-ranking { font-size: .86rem; line-height: 1.45; }
+.school-ranking a { color: var(--school-color); }
+.school-cqf { scroll-margin-top: 6rem; }
+.school-image.certificate-image img { aspect-ratio: auto; object-fit: contain; background: var(--paper); }
 .degree-name { font-weight: 675; line-height: 1.4; }
 
 .page-hero { padding-block: clamp(3.4rem, 7vw, 6rem); }
@@ -150,7 +145,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 @media (max-width: 680px) {
   .school-card { grid-template-columns: minmax(0, 1fr); }
   .school-image, .school-suibe .school-image { width: min(100%, 20rem); justify-self: start; }
-  .school-uw .school-image { grid-row: 2; }
+  .school-uw .school-image, .school-cqf .school-image { grid-row: 2; }
 }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 36px); }
