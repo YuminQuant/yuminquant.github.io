@@ -6,7 +6,7 @@
   <meta name="description" content="A parallel C++ Monte Carlo pricing engine with numerical benchmarks and reproducible results.">
   <meta name="theme-color" content="#131123">
   <title>Monte Carlo Option Pricing — Yumin Wu</title>
-  <link rel="stylesheet" href="../assets/site.css?v=project-details">
+  <link rel="stylesheet" href="../assets/site.css?v=project-visuals">
   <script src="../assets/site.js" defer></script>
 </head>
 <body>
@@ -33,7 +33,36 @@
         </div>
       </div>
     </section>
-    <section class="band paper" aria-labelledby="capabilities">
+    <section class="band paper" aria-labelledby="scaling">
+      <div class="wrap" data-reveal>
+        <div class="section-head"><h2 id="scaling">Measured performance</h2></div>
+        <div class="evidence-grid">
+          <div>
+            <p class="metric">3.81×</p>
+            <h3>Speedup with four workers</h3>
+            <p class="quiet benchmark-note">Median of three runs per contract and worker count.</p>
+            <p class="quiet benchmark-note">xz336 · C++11 Release · GBM + Euler · 100,000 paths × 500 steps.</p>
+          </div>
+          <div class="evidence-chart">
+            <figure class="benchmark-visual">
+              <img src="../assets/monte-carlo-worker-scaling.svg" alt="Measured pricing times for 1, 2 and 4 workers. European call: 2.058, 1.045 and 0.540 seconds. Geometric Asian put: 2.329, 1.185 and 0.611 seconds." width="730" height="325" decoding="async">
+            </figure>
+            <details class="benchmark-data">
+              <summary>View exact timings</summary>
+              <table class="data-table benchmark-table" aria-label="Median valuation time by worker count">
+                <thead><tr><th scope="col">Workers</th><th scope="col">European call</th><th scope="col">Asian put</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">1</th><td>2.058 s</td><td>2.329 s</td></tr>
+                  <tr><th scope="row">2</th><td>1.045 s</td><td>1.185 s</td></tr>
+                  <tr><th scope="row">4</th><td>0.540 s</td><td>0.611 s</td></tr>
+                </tbody>
+              </table>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="band" aria-labelledby="capabilities">
       <div class="wrap" data-reveal>
         <div class="section-head"><h2 id="capabilities">What it handles</h2></div>
         <div class="capability-grid">
@@ -56,7 +85,7 @@
         </div>
       </div>
     </section>
-    <section class="band" aria-labelledby="simulation">
+    <section class="band paper" aria-labelledby="simulation">
       <div class="wrap" data-reveal>
         <div class="section-head"><h2 id="simulation">How pricing works</h2></div>
         <ol class="workflow workflow-four">
@@ -66,27 +95,6 @@
           <li><strong>Aggregate</strong><span>Merge batch estimates in a fixed order and apply discounting.</span></li>
         </ol>
         <p class="architecture-note">With the same build, seed, and batch size, estimates and standard errors match across worker counts. Path-dependent payoffs reuse buffers within each batch.</p>
-      </div>
-    </section>
-    <section class="band paper" aria-labelledby="scaling">
-      <div class="wrap" data-reveal>
-        <div class="section-head"><h2 id="scaling">Measured performance</h2></div>
-        <div class="evidence-grid">
-          <div>
-            <p class="metric">3.81×</p>
-            <h3>Speedup with four workers</h3>
-            <p class="quiet benchmark-note">Median of three runs per contract and worker count.</p>
-            <p class="quiet benchmark-note">xz336 · C++11 Release · GBM + Euler · 100,000 paths × 500 steps.</p>
-          </div>
-          <table class="data-table benchmark-table" aria-label="Median valuation time by worker count">
-            <thead><tr><th scope="col">Workers</th><th scope="col">European call</th><th scope="col">Asian put</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">1</th><td>2.058 s<span class="bar" style="width:82.32%" aria-hidden="true"></span></td><td>2.329 s<span class="bar alt" style="width:93.16%" aria-hidden="true"></span></td></tr>
-              <tr><th scope="row">2</th><td>1.045 s<span class="bar" style="width:41.8%" aria-hidden="true"></span></td><td>1.185 s<span class="bar alt" style="width:47.4%" aria-hidden="true"></span></td></tr>
-              <tr><th scope="row">4</th><td>0.540 s<span class="bar" style="width:21.6%" aria-hidden="true"></span></td><td>0.611 s<span class="bar alt" style="width:24.44%" aria-hidden="true"></span></td></tr>
-            </tbody>
-          </table>
-        </div>
       </div>
     </section>
     <section class="band" aria-labelledby="validation">

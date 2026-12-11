@@ -112,6 +112,21 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 .project-card { display: flex; flex-direction: column; gap: .7rem; min-height: 230px; border: 1px solid var(--line); border-radius: .55rem; padding: clamp(1.1rem, 3vw, 2rem); color: var(--text); background: var(--surface); text-decoration: none; transition: background .26s, border-color .26s, transform .26s; }
 .project-card:hover { transform: translateY(-4px); border-color: var(--violet); background: #251e3c; }
 .project-card h2 { font-size: clamp(2rem, 3.7vw, 3.2rem); }
+.project-thumbnail { width: 100%; height: auto; aspect-ratio: 2.75; border-radius: .28rem; }
+.thumbnail-workflow { object-fit: cover; background: #171328; }
+.thumbnail-benchmark { object-fit: contain; background: #f8fafc; }
+.workflow-visual { margin: 0; border-radius: .4rem; overflow: hidden; background: #171328; color: var(--text); }
+.workflow-visual img { width: 100%; height: auto; aspect-ratio: 3.48; object-fit: cover; }
+.workflow-visual figcaption { padding: .1rem clamp(.5rem, 2vw, 1.1rem) .85rem; }
+.workflow-labels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0; list-style: none; text-align: center; gap: .3rem; }
+.workflow-labels li { padding: .4rem .14rem; color: var(--text); font-size: clamp(.7rem, 1.3vw, .88rem); font-weight: 650; line-height: 1.25; }
+.workflow-visual small { display: block; margin-top: .4rem; color: var(--muted); font-size: .72rem; text-align: center; }
+.benchmark-visual { overflow: hidden; border: 1px solid var(--paper-line); border-radius: .45rem; background: #fcf9f4; }
+.benchmark-visual img { width: 100%; height: auto; }
+.benchmark-data { margin-top: .55rem; font-size: .88rem; }
+.benchmark-data summary { width: fit-content; color: #553981; cursor: pointer; text-underline-offset: .22em; }
+.benchmark-data summary:hover { text-decoration: underline; }
+
 .project-card .card-link { margin-top: auto; padding-top: .5rem; color: var(--gold); font-weight: 670; }
 .detail-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 1.6rem 4rem; }
 .detail-grid p { margin-top: .55rem; }
@@ -145,8 +160,6 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 .data-table td { font-family: var(--mono); font-size: .83rem; }
 .benchmark-table { table-layout: fixed; }
 .benchmark-table th:first-child { width: 23%; }
-.bar { display: block; min-width: 1px; height: .29rem; margin-top: .35rem; border-radius: .15rem; background: #694aa2; }
-.bar.alt { background: #236b74; }
 
 .footer { padding-block: 1.2rem; }
 .footer-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.25rem; flex-wrap: wrap; }
