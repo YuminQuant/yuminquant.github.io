@@ -53,21 +53,27 @@ main [id] { scroll-margin-top: 6rem; }
 .home-page { min-height: 100vh; display: flex; flex-direction: column; }
 .home-page main { flex: 1; display: grid; }
 .home-hero { display: grid; background: linear-gradient(120deg, var(--bg) 40%, #ece8f2); }
+.home-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 calc(50% + min(13vw, 9.5rem));
+  background: #010116;
+  clip-path: polygon(9% 0, 100% 0, 100% 100%, 0 100%);
+  content: "";
+}
 .home-hero .hero-grid { grid-template-columns: minmax(0, 1.28fr) minmax(0, .72fr); }
 .home-hero h1 { font-size: clamp(3.55rem, 8.25vw, 7.65rem); }
 .home-hero .credential { font-size: .41em; letter-spacing: -.035em; white-space: nowrap; }
 .personal-mark {
   justify-self: center;
   align-self: center;
-  width: min(100%, 21rem);
+  width: min(100%, 26rem);
   animation: enter .72s cubic-bezier(.2,.65,.25,1) .12s both;
 }
 .personal-mark svg {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 0 5px #6026d854)
-          drop-shadow(0 8px 13px #32175924);
 }
 
 .band { border-bottom: 1px solid var(--line); padding-block: clamp(3rem, 6vw, 5.5rem); }
@@ -252,7 +258,15 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
   .paper .workflow li { border-top-color: var(--paper-line); border-left-color: var(--accent); }
   .workflow li:not(:last-child)::after { content: "↓"; top: auto; bottom: -.79rem; left: .75rem; line-height: 1; }
   .home-hero .hero-grid { gap: 2rem; }
-  .personal-mark { width: min(100%, 14rem); }
+  .home-hero::before { display: none; }
+  .personal-mark { position: relative; isolation: isolate; width: min(100%, 18rem); }
+  .personal-mark::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 -100vw -4rem;
+    background: #010116;
+    content: "";
+  }
   .interest-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {

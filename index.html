@@ -6,7 +6,7 @@
   <meta name="description" content="Yumin Wu, CQF. Full-stack quant developing mid- and high-frequency equity and futures strategies.">
   <meta name="theme-color" content="#f8f7f3">
   <title>Yumin Wu, CQF</title>
-  <link rel="stylesheet" href="assets/site.css?v=purple-emblem-glow">
+  <link rel="stylesheet" href="assets/site.css?v=original-badge">
   <script src="assets/site.js" defer></script>
 </head>
 <body class="home-page">
@@ -41,15 +41,19 @@
           </div>
         </div>
         <figure class="personal-mark">
-          <svg viewBox="0 0 525 525" width="525" height="525" role="img" aria-labelledby="badge-title">
-            <title id="badge-title">YuminQuant purple and gold emblem</title>
+          <svg viewBox="130 0 630 690" width="630" height="690" role="img" aria-labelledby="badge-title">
+            <title id="badge-title">Original YuminQuant purple and gold emblem</title>
             <defs>
-              <clipPath id="badge-outline">
-                <path d="M79.9 163.7 L270.4 49.0 L454.5 161.3 L454.5 367.9 L318.5 449.9 L318.5 313.3 L345.5 296.9 L345.5 399.1 L427.8 350.2 L427.8 176.7 L270.4 81.6 L114.4 176.7 L114.4 351.1 L191.3 399.1 L191.3 297.0 L218.5 314.3 L218.5 449.5 L79.9 366.9 Z
-                         M143.4 193.4 L171.2 176.0 L270.0 252.8 L370.6 176.0 L398.4 193.1 L292.4 282.4 L292.4 463.6 L269.7 477.1 L245.8 463.6 L245.8 282.4 Z"/>
-              </clipPath>
+              <radialGradient id="badge-background-fade" cx="54%" cy="50%" r="46%">
+                <stop offset="72%" stop-color="white"/>
+                <stop offset="88%" stop-color="white" stop-opacity=".48"/>
+                <stop offset="100%" stop-color="white" stop-opacity="0"/>
+              </radialGradient>
+              <mask id="badge-crop" maskUnits="userSpaceOnUse" x="130" y="0" width="630" height="690">
+                <rect x="130" y="0" width="630" height="690" fill="url(#badge-background-fade)"/>
+              </mask>
             </defs>
-            <image href="assets/yuminquant-logo.png" x="-205" y="-82" width="2172" height="724" clip-path="url(#badge-outline)"/>
+            <image href="assets/yuminquant-logo.png" width="2172" height="724" mask="url(#badge-crop)"/>
           </svg>
         </figure>
       </div>
