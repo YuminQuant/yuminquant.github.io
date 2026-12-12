@@ -285,7 +285,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 
 /* Navigation */
 .brand { display: inline-flex; align-items: center; gap: .7rem; font: 400 1.48rem var(--serif); }
-.brand::before { content: ""; width: 30px; height: 30px; background: url(yuminquant-favicon-32.png) center / contain no-repeat; }
+.brand::before { content: ""; width: 30px; height: 30px; background: url(yuminquant-brand-32.png) center / contain no-repeat; }
 .site-nav .nav-cv { border: 1px solid #72604f; min-height: 34px; padding: 0 1rem; border-radius: .35rem; color: var(--accent); }
 .nav-cv::after { display: none; }
 .nav-cv:hover { background: #362b31; }
@@ -294,27 +294,14 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 /* Cover and featured work */
 .home-page { --slot-line: #665a80; --slot-bg: #121128; }
 .home-hero { background: radial-gradient(ellipse 40% 86% at 76% 50%, #28154d80, transparent); }
-.home-hero::before, .personal-mark::before, .personal-mark::after {
+.home-hero::before {
   position: absolute;
   content: "";
   pointer-events: none;
-}
-.home-hero::before {
   inset: 0;
   background: linear-gradient(#ac9afa10 1px, transparent 1px), linear-gradient(90deg,#ac9afa10 1px, transparent 1px);
   background-size: 46px 46px;
   mask-image: radial-gradient(ellipse 39% 70% at 76% 50%, black, transparent);
-}
-.personal-mark::before, .personal-mark::after {
-  inset: 7% 3%;
-  border: 1px solid #b698ff30;
-  border-radius: 50%;
-  z-index: -1;
-}
-.personal-mark::after {
-  inset: 3% -2%;
-  background: repeating-conic-gradient(#b497ed80 0 .35deg,transparent .35deg 5deg);
-  mask-image: radial-gradient(closest-side,transparent 97%,black 97%);
 }
 .home-hero .hero-grid { padding-block: clamp(2.75rem, 5vw, 5rem); }
 .eyebrow { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.6rem; font: 500 clamp(.66rem, 1vw, .8rem)/1.5 var(--mono); letter-spacing: .105em; text-transform: uppercase; color: var(--accent); }
