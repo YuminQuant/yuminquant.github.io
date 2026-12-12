@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 302 104" fill="none" font-family="Consolas, monospace" font-size="11">
+<rect x="6" y="6" width="42" height="20.18" rx="1.5" fill="#f4d494"/>
+<rect x="6" y="26.18" width="42" height="53.98" rx="1.5" fill="#b79af6"/>
+<rect x="6" y="80.16" width="42" height="0.83" rx="1.5" fill="#80d5ce"/>
+<text x="27" y="99" text-anchor="middle" fill="#a8a1ca">4 wk</text>
+<rect x="67" y="6" width="42" height="17.58" rx="1.5" fill="#f4d494"/>
+<rect x="67" y="23.58" width="42" height="50.47" rx="1.5" fill="#b79af6"/>
+<rect x="67" y="74.05" width="42" height="6.95" rx="1.5" fill="#80d5ce"/>
+<text x="88" y="99" text-anchor="middle" fill="#a8a1ca">3 wk</text>
+<rect x="128" y="6" width="42" height="14.14" rx="1.5" fill="#f4d494"/>
+<rect x="128" y="20.14" width="42" height="46.68" rx="1.5" fill="#b79af6"/>
+<rect x="128" y="66.82" width="42" height="14.19" rx="1.5" fill="#80d5ce"/>
+<text x="149" y="99" text-anchor="middle" fill="#a8a1ca">2 wk</text>
+<rect x="189" y="6" width="42" height="9.06" rx="1.5" fill="#f4d494"/>
+<rect x="189" y="15.06" width="42" height="40.97" rx="1.5" fill="#b79af6"/>
+<rect x="189" y="56.03" width="42" height="24.98" rx="1.5" fill="#80d5ce"/>
+<text x="210" y="99" text-anchor="middle" fill="#a8a1ca">1 wk</text>
+<rect x="250" y="6" width="42" height="2.28" rx="1.5" fill="#f4d494"/>
+<rect x="250" y="8.28" width="42" height="34.3" rx="1.5" fill="#b79af6"/>
+<rect x="250" y="42.58" width="42" height="38.42" rx="1.5" fill="#80d5ce"/>
+<text x="271" y="99" text-anchor="middle" fill="#a8a1ca">Switch</text>
+
+</svg>

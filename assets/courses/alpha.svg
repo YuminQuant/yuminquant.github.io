@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 302 104" fill="none" font-family="Consolas, monospace" font-size="11">
+<text x="1" y="13" text-anchor="start" fill="#a8a1ca">5-day forecast</text>
+<text x="301" y="13" text-anchor="end" fill="#a8a1ca">Mean IC</text>
+<text x="1" y="37" text-anchor="start" fill="#ddd9f6">15 min</text>
+<rect x="73" y="26" width="167" height="13" rx="1.5" fill="#3c3754"/>
+<rect x="73" y="26" width="152.97" height="13" rx="1.5" fill="#f4d494"/>
+<text x="301" y="37" text-anchor="end" fill="#f4d494">0.0458</text>
+<text x="1" y="64" text-anchor="start" fill="#ddd9f6">Joint</text>
+<rect x="73" y="53" width="167" height="13" rx="1.5" fill="#3c3754"/>
+<rect x="73" y="53" width="146.29" height="13" rx="1.5" fill="#b79af6"/>
+<text x="301" y="64" text-anchor="end" fill="#b79af6">0.0438</text>
+<text x="1" y="91" text-anchor="start" fill="#ddd9f6">Two-stage</text>
+<rect x="73" y="80" width="167" height="13" rx="1.5" fill="#3c3754"/>
+<rect x="73" y="80" width="149.97" height="13" rx="1.5" fill="#80d5ce"/>
+<text x="301" y="91" text-anchor="end" fill="#80d5ce">0.0449</text>
+
+</svg>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Four weeks before a switch, an index fund has to decide what to sell, what to keep and when to start buying the new constituents. I modeled that transition with five constrained portfolios.">
+  <meta name="theme-color" content="#010116">
+  <title>REIT index reconstitution · CFRM 503 — Yumin Wu</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png?v=transparent-1">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/yuminquant-favicon-16.png?v=transparent-1">
+  <link rel="stylesheet" href="../assets/site.css?v=honors-1">
+  <link rel="stylesheet" href="../assets/courses/courses.css">
+  <script src="../assets/site.js?v=portfolio-2" defer></script>
+  <script src="../assets/courses/transition.js" defer></script>
+</head>
+<body class="course-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../index.html">YuminQuant</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" class="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../experience.html">Experience</a>
+        <a href="../education.html">Education</a>
+        <a href="../achievements.html">Achievements</a>
+        <a href="../projects/index.html" aria-current="page">Projects</a>
+        <a href="../writing/index.html">Research</a>
+        <a class="nav-cv" href="../index.html#cv">CV</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <header class="study-head">
+      <div class="wrap">
+        <a class="study-back" href="index.html#courses">← UW course projects</a>
+        <p class="kicker">CFRM 503 · Winter 2026 · Individual project</p>
+        <h1>REIT index reconstitution</h1>
+        <p class="study-deck">Four weeks before a switch, an index fund has to decide what to sell, what to keep and when to start buying the new constituents. I modeled that transition with five constrained portfolios.</p>
+      </div>
+    </header>
+    <article class="wrap study-body" aria-label="REIT index reconstitution">
+      <h2>Does a deleted stock have to leave the portfolio?</h2>
+      <p>I built five portfolios around a simulated change to a real estate investment trust (REIT) index. The course exercise used a deliberately simple rule. Companies whose names began with M, N, O or P formed the old index. The new one kept P and added R and S. That left 22 deletions, 13 continuing names and 30 additions.</p>
+
+      <figure class="lab" id="transition">
+        <figcaption>Portfolio weights through the change</figcaption>
+        <div data-transition-chart hidden>
+          <p class="note">Select a column to compare the portfolio with its risk benchmark. Each column totals 100%. The labels count down to the switch.</p>
+          <div class="tr-stages" role="group" aria-label="Weeks before the index change"></div>
+        </div>
+        <table aria-label="Portfolio and risk benchmark allocations">
+          <thead>
+            <tr><th scope="col" data-transition-stage>At the switch</th><th scope="col">Portfolio</th><th scope="col">Benchmark</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><span class="tr-swatch tr-out"></span>Exiting</th><td>3.0%</td><td>0.0%</td></tr>
+            <tr><th scope="row"><span class="tr-swatch tr-stay"></span>Retained</th><td>45.7%</td><td>45.3%</td></tr>
+            <tr><th scope="row"><span class="tr-swatch tr-in"></span>Entering</th><td>51.2%</td><td>54.7%</td></tr>
+          </tbody>
+        </table>
+        <p class="finding" aria-live="polite">At the switch, the benchmark is entirely the new index. The portfolio still holds 3.0% in deleted names. Its estimated weekly tracking error is 3.14 bp.</p>
+        <p class="note">The chart uses the 65-name model. I grouped the saved holdings by company name and rescaled the rounded weights to sum to one. Displayed percentages may differ from 100% by a tenth of a point.</p>
+      </figure>
+
+      <h2>Two benchmarks for two decisions</h2>
+      <p>I weighted each index by market capitalization. The share of the new index in the risk benchmark rose from 0% to 20%, 40%, 70% and finally 100%. This gave me a way to start buying additions before the switch. The return hurdle followed the index in force, which stayed on the old basket until the final stage.</p>
+      <p>At each stage I solved a separate quadratic program in CVXPY. I minimized the estimated variance of portfolio returns relative to the blended benchmark. Its square root is tracking error. I required full investment, long-only weights and an expected weekly return at least two basis points above the index in force.</p>
+      <p>For the risk estimate, I used weekly returns through early December 2025. Five REITs had incomplete histories. I extracted principal components from the other 60 and used regressions on those components to fill gaps for the covariance estimate. I estimated mean returns from available observations only.</p>
+
+      <h2>What the optimizer kept</h2>
+      <p>The 13 continuing companies fell from 72.0% to 45.7% of the portfolio. Even though they stayed in both indexes, their market values became a smaller share of the larger basket. Much of the capital for new positions came from trimming these continuing holdings.</p>
+      <p>The final 3.0% in deleted names reflected a choice in my model. All 65 securities remained eligible. To enforce a clean exit, I would set the final weights of deletions to zero and check whether the return hurdle was still feasible. I would also add trading costs before using these target weights to schedule orders. The risk figures are forecasts, and a five-week evaluation window offers little evidence about their long-run accuracy.</p>
+    </article>
+    <nav class="wrap study-nav" aria-label="More course projects">
+      <a href="index.html#courses">← All course projects</a>
+      <a href="ml-alpha.html"><span>Next project</span>Machine learning for alpha discovery →</a>
+    </nav>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <small class="copyright">© 2026 Yumin Wu · YuminQuant</small>
+      <nav class="footer-links" aria-label="Contact and profiles">
+        <a href="mailto:devinwym1022@outlook.com">Email</a>
+        <a href="https://www.linkedin.com/in/yumin-wu-a37198247/">LinkedIn</a>
+        <a href="https://github.com/YuminQuant">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

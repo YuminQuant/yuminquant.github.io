@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Selected projects by Yumin Wu, including YuminQuant and a C++ Monte Carlo option pricer.">
+  <meta name="description" content="Yumin Wu’s research and engineering projects, including YuminQuant, Monte Carlo pricing and five interactive University of Washington finance studies.">
   <meta name="theme-color" content="#010116">
   <title>Projects — Yumin Wu</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png?v=transparent-1">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/yuminquant-favicon-16.png?v=transparent-1">
   <link rel="stylesheet" href="../assets/site.css?v=honors-1">
+  <link rel="stylesheet" href="../assets/courses/courses.css">
+  <script src="../assets/courses/catalog.js" defer></script>
   <script src="../assets/site.js?v=portfolio-2" defer></script>
 </head>
 <body class="projects-page">
@@ -31,7 +33,10 @@
   <main id="main">
     <section class="band featured" id="project-cases" aria-labelledby="title">
       <div class="wrap">
-        <h1 id="title">Selected work</h1>
+        <div class="catalog-heading">
+          <h1 id="title">Selected work</h1>
+          <a class="text-link" href="#courses">UW course projects ↓</a>
+        </div>
         <div class="catalog">
           <a class="project-card" href="yuminquant.html">
             <img src="../assets/layers.svg" width="144" height="136" alt="">
@@ -46,6 +51,58 @@
             <h2>Monte Carlo pricing</h2>
             <p class="quiet">A C++ pricer for European, Asian and barrier options. Sixteen workers cut call pricing time from 2.026&nbsp;s to 0.175&nbsp;s.</p>
             <span class="card-link">Explore the study <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="band course-band" id="courses" aria-labelledby="courses-title">
+      <div class="wrap">
+        <div class="catalog-heading">
+          <div>
+            <p class="kicker">University of Washington · MS CFRM</p>
+            <h2 id="courses-title">Course projects</h2>
+          </div>
+          <div role="group" aria-label="Filter course projects" class="course-filters" hidden>
+            <button type="button" data-show="all" aria-pressed="true">All</button>
+            <button type="button" data-show="individual" aria-pressed="false">Individual</button>
+            <button type="button" data-show="team" aria-pressed="false">Team</button>
+          </div>
+        </div>
+        <div class="course-grid">
+          <a class="project-card course-card" href="ml-alpha.html" data-type="team">
+            <p class="kicker">CFRM 521 <span>Team · Spring 2026</span></p>
+            <img width="302" height="104" src="../assets/courses/alpha.svg" alt="">
+            <h3>Machine learning for alpha discovery</h3>
+            <p class="quiet">Does a model trained on 15-minute bars rank A-shares more accurately when it also gets daily data?</p>
+            <span class="card-link">Compare forecasts <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="project-card course-card" href="multi-period-optimization.html" data-type="team">
+            <p class="kicker">CFRM 590 <span>Team · Autumn 2025</span></p>
+            <img width="302" height="104" src="../assets/courses/horizons.svg" alt="">
+            <h3>Multi-period portfolio optimization</h3>
+            <p class="quiet">When short-term and long-term forecasts disagree, how much should a portfolio trade today?</p>
+            <span class="card-link">Plan the trades <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="project-card course-card" href="dynamic-allocation.html" data-type="individual">
+            <p class="kicker">CFRM 507 <span>Individual · Autumn 2025</span></p>
+            <img width="302" height="104" src="../assets/courses/allocation.svg" alt="">
+            <h3>Dynamic asset allocation</h3>
+            <p class="quiet">A foundation has $40 million and ten years to reach $100 million. How much would an $8 million gift change its odds?</p>
+            <span class="card-link">Explore the simulations <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="project-card course-card" href="pension-liability-matching.html" data-type="individual">
+            <p class="kicker">CFRM 507 <span>Individual · Autumn 2025</span></p>
+            <img width="302" height="104" src="../assets/courses/pension.svg" alt="">
+            <h3>Pension fund liability matching</h3>
+            <p class="quiet">A pension fund owes 80 quarterly payments. How much more would it cost to fund them entirely with Treasuries?</p>
+            <span class="card-link">Test the credit limit <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="project-card course-card" href="index-reconstitution.html" data-type="individual">
+            <p class="kicker">CFRM 503 <span>Individual · Winter 2026</span></p>
+            <img width="302" height="104" src="../assets/courses/transition.svg" alt="">
+            <h3>REIT index reconstitution</h3>
+            <p class="quiet">An index drops 22 companies. Why does a portfolio designed to track it still hold some of those stocks?</p>
+            <span class="card-link">Follow the transition <span aria-hidden="true">→</span></span>
           </a>
         </div>
       </div>

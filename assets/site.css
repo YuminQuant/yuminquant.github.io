@@ -111,6 +111,8 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 .school-body .kicker { color: var(--school-color); }
 .school-body h2 { font-size: clamp(1.95rem, 3.6vw, 3.12rem); }
 .school-body .text-link { color: var(--school-color); }
+.school-links, .profile-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.35rem; }
+.profile-links { margin-top: auto; }
 .school-rankings { display: grid; gap: .55rem; margin: .12rem 0; padding: .08rem 0 .08rem .7rem; border-left: 2px solid var(--paper-line); list-style: none; font-size: .9rem; line-height: 1.45; }
 .school-rankings strong, .school-rankings a { display: block; }
 .school-rankings a { color: var(--school-color); }

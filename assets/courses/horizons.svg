@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 302 104" fill="none" font-family="Consolas, monospace" font-size="11">
+<text x="1" y="13" text-anchor="start" fill="#a8a1ca">Equity on day 1</text>
+<text x="179" y="13" text-anchor="middle" fill="#b79af6">1 day</text>
+<text x="269" y="13" text-anchor="middle" fill="#f4d494">20 days</text>
+<text x="1" y="37" text-anchor="start" fill="#ddd9f6">Reversal</text>
+<path d="M94 33H302" stroke="#3c3754" stroke-width="1"/>
+<path d="M214 33H286" stroke="#80d5ce" stroke-width="2"/>
+<circle cx="286" cy="33" r="4" fill="#b79af6"/>
+<circle cx="214" cy="33" r="4" fill="#f4d494"/>
+<text x="1" y="63" text-anchor="start" fill="#ddd9f6">Slow build</text>
+<path d="M94 59H302" stroke="#3c3754" stroke-width="1"/>
+<path d="M136 59H124" stroke="#80d5ce" stroke-width="2"/>
+<circle cx="124" cy="59" r="4" fill="#b79af6"/>
+<circle cx="136" cy="59" r="4" fill="#f4d494"/>
+<text x="1" y="89" text-anchor="start" fill="#ddd9f6">Surge</text>
+<path d="M94 85H302" stroke="#3c3754" stroke-width="1"/>
+<path d="M124 85H166" stroke="#80d5ce" stroke-width="2"/>
+<circle cx="166" cy="85" r="4" fill="#b79af6"/>
+<circle cx="124" cy="85" r="4" fill="#f4d494"/>
+<circle cx="152" cy="9" r="3" fill="#b79af6"/>
+<circle cx="233" cy="9" r="3" fill="#f4d494"/>
+<text x="124" y="102" text-anchor="middle" fill="#a8a1ca">50%</text>
+<text x="301" y="102" text-anchor="end" fill="#a8a1ca">80%</text>
+
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 302 104" fill="none" font-family="Consolas, monospace" font-size="11">
+<path d="M8 80H294 M8 45H294 M8 11H294" stroke="#3c3754" stroke-width="1"/>
+<path d="M8 11.4L36 29.2L64 43.6L92 56.5L120 66.8L148 74.2L176 78.1L204 79.9L232 80.0L260 80.0L288 80.0" stroke="#b79af6" stroke-width="2"/>
+<circle cx="8" cy="11.4" r="3" fill="#f4d494"/>
+<circle cx="36" cy="29.2" r="3" fill="#b79af6"/>
+<circle cx="64" cy="43.6" r="3" fill="#b79af6"/>
+<circle cx="92" cy="56.5" r="3" fill="#b79af6"/>
+<circle cx="120" cy="66.8" r="3" fill="#b79af6"/>
+<circle cx="148" cy="74.2" r="3" fill="#b79af6"/>
+<circle cx="176" cy="78.1" r="3" fill="#b79af6"/>
+<circle cx="204" cy="79.9" r="3" fill="#b79af6"/>
+<circle cx="232" cy="80.0" r="3" fill="#b79af6"/>
+<circle cx="260" cy="80.0" r="3" fill="#b79af6"/>
+<circle cx="288" cy="80.0" r="3" fill="#b79af6"/>
+<text x="54" y="25" text-anchor="start" fill="#f4d494">+$159M</text>
+<text x="295" y="69" text-anchor="end" fill="#80d5ce">+$0</text>
+<text x="4" y="100" text-anchor="start" fill="#a8a1ca">0.000</text>
+<text x="151" y="100" text-anchor="middle" fill="#a8a1ca">Credit cap</text>
+<text x="298" y="100" text-anchor="end" fill="#a8a1ca">0.050</text>
+
+</svg>
