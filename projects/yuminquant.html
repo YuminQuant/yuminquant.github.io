@@ -118,7 +118,7 @@
             <p class="kicker">03 / Historical simulation <span>3 Jan 2019 – 8 Dec 2026</span></p>
             <h2 id="index-enhancement">CSI 1000 index enhancement</h2>
           </div>
-          <p>The three-model portfolio beat its reconstructed benchmark each year from 2019 through 2025. In 2026 through 8 December, it lost 17.62% while the benchmark lost 16.93%.</p>
+          <p>The strategy earned a 12.35% annualized relative return after trading costs in the backtest. It beat the reconstructed CSI 1000 benchmark every year from 2019 through 2025. In 2026 through 8 December, it lost 17.62% against a 16.93% benchmark decline.</p>
         </div>
         <dl class="yq-kpis">
           <div><dt>Annualized net return</dt><dd>19.00%</dd></div>
@@ -136,14 +136,15 @@
             </ul>
             <p class="yq-note">All three series start at 1 before the first session. Relative NAV divides the strategy NAV by the benchmark NAV. A rise indicates outperformance.</p>
           </figcaption>
-          <img src="../assets/yq-csi1000.svg" width="632" height="306" loading="lazy" alt="From January 2019 through 8 December 2026, the three-model portfolio grew to 3.77, the CSI 1000 proxy to 1.55 and relative NAV to 2.43.">
+          <img src="../assets/yq-csi1000.svg?v=2" width="632" height="306" loading="lazy" alt="From January 2019 through 8 December 2026, strategy NAV grew to 3.77, the CSI 1000 proxy to 1.55 and relative NAV to 2.43.">
         </figure>
         <div class="yq-bottom">
           <div class="yq-copy">
-            <h3>Three rankings, one portfolio</h3>
-            <p>Three XGBoost models predict returns over ten or twenty sessions. Each uses a rolling 36-month training window, three months of validation and quarterly refits. For stocks scored by all three, the strategy averages their cross-sectional ranks with one-third weight per model.</p>
-            <p>Every 20 sessions, the optimizer uses the previous session’s scores, index weights and risk exposures to set positions subject to turnover, industry and style limits. It found feasible targets on 95 of 97 scheduled dates. The 7% tracking error limit applies to target weights. Realized tracking error was 7.31%.</p>
-            <p>Orders face price limits and fill at the next minute’s open when eligible. Returns include commissions of 2.1 bp per side with a ¥5 minimum and 5 bp stamp duty on sales. <strong>Assumed slippage is zero.</strong></p>
+            <h3>Stock selection under risk constraints</h3>
+            <p>Our predictive models combine the price and volume factors published in YuminQuant with company fundamentals, alternative data and factors learned end to end by deep neural networks. Analyst forecast revisions and links between companies help the models identify stocks likely to outperform.</p>
+            <p>Every 20 trading days, the optimizer uses these forecasts to tilt holdings toward promising stocks. It allocates at least 80% of portfolio value to CSI 1000 constituents and caps each stock at 2%. After the initial investment, one-way turnover is limited to 20% per rebalance.</p>
+            <p>Industry weights must stay within 5 percentage points of the benchmark, and each style exposure within 0.30 standard deviations. The optimizer caps predicted tracking error at 7%. Realized tracking error was 7.31%.</p>
+            <p class="yq-note">Eligible orders fill at the next minute’s open subject to price limits. Costs include 2.1 bp commission per side (¥5 minimum) and 5 bp stamp duty on sales. The simulation assumes zero slippage.</p>
             <p class="yq-note">The simulation spans 1,923 sessions. The benchmark uses monthly CSI 1000 constituent weights, letting them drift with adjusted closes between resets. This proxy can differ from the official index.</p>
           </div>
           <div>
