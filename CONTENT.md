@@ -37,7 +37,7 @@
 
 ## 简历
 
-各页面导航中的 CV 都指向首页 `index.html#cv`。替换 `assets/Yumin-Wu-CV-EN.pdf` 和 `assets/Yumin-Wu-CV-ZH.pdf` 后，同步修改首页的 `time` 日期。两份公开版均使用 `yuminquant.github.io` 代替手机号。更新后检查 PDF 文本和链接，避免把含手机号的原稿提交到公开仓库。
+各页面导航中的 CV 都指向首页 `index.html#cv`。目前暂停提供下载，保留禁用按钮。中英文简历留在网站仓库之外。恢复前检查正文、链接和元数据，避免披露现任雇主及个人联系方式。
 
 ## 新增文章或项目
 

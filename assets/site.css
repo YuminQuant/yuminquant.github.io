@@ -46,7 +46,8 @@ main [id] { scroll-margin-top: 6rem; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.45rem; margin-top: 1.5rem; }
 .button, .text-link { display: inline-flex; align-items: center; min-height: 44px; gap: .45rem; font-size: .92rem; font-weight: 680; }
 .button { padding: .54rem .98rem; border-radius: .35rem; background: var(--accent); color: #fff; text-decoration: none; transition: background .2s, transform .2s; }
-.button:hover { background: var(--accent-hover); transform: translateY(-2px); }
+.button:hover:where(:not(:disabled)) { background: var(--accent-hover); transform: translateY(-2px); }
+.button:disabled { font-family: inherit; border: 0; background: #c6c1d5; cursor: not-allowed; }
 .text-link:hover { text-decoration-thickness: .13em; }
 
 .home-page, .projects-page {
@@ -195,7 +196,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 .notes-list article:last-child { border-bottom: 1px solid var(--line); }
 .notes-list article p { color: var(--muted); }
 
-.role-title { margin-top: .65rem; font-size: clamp(2.2rem, 3.9vw, 3.4rem); }
+.role-title { margin-top: .65rem; font-size: clamp(min(10vw, 2.2rem), 3.9vw, 3.4rem); }
 .role { font-weight: 620; margin-top: .45rem; }
 .paper .notes-list article { border-color: var(--paper-line); }
 .footer { padding-block: 1.2rem; background: #f1f0ed; }
