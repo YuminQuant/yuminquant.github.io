@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Calculating speedup and parallel efficiency from two Monte Carlo option pricing benchmarks.">
+  <meta name="description" content="How round-robin batches affect measured Monte Carlo pricing times on one to sixteen workers.">
   <meta name="theme-color" content="#010116">
   <title>Monte Carlo worker scaling — Yumin Wu</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png?v=transparent-1">
@@ -33,26 +33,39 @@
       <a href="index.html">← All writing</a>
       <header class="page-hero">
         <p class="kicker">Engineering · C++</p>
-        <h1>How close to linear scaling is a four-worker option pricer?</h1>
-        <p>Four workers cut the time to price a European call from 2.058 seconds to 0.540 seconds. Is that close to the best we could expect from splitting the work four ways?</p>
+        <h1>Why 16 workers deliver an 11.57× speedup</h1>
+        <p>Pricing a European call took 2.026 seconds on one worker. A perfectly even split across 16 workers would take 127 milliseconds. The measured median was 175 milliseconds. How much of the gap can the batch assignment explain?</p>
       </header>
-      <h2>Hold the workload fixed</h2>
-      <p>Each run used 100,000 paths and 500 Euler steps per path under geometric Brownian motion. The engine split independent batches across workers. The table shows the median of three runs per configuration in the same C++11 release build.</p>
+      <h2>Count paths on the busiest worker</h2>
+      <p>The engine divides 100,000 paths into batches of 4,096. That produces 24 full batches and a final batch of 1,696 paths. Worker 1 takes the first batch, worker 2 takes the next, and the assignment wraps around after worker 16.</p>
+      <figure>
+        <img src="../assets/mc/assignment.svg" width="660" height="270" style="width:100%;height:auto" alt="Eight workers take two full batches each. One takes a full batch and the remainder. Seven take one full batch each.">
+        <figcaption class="quiet">Each bar shows the work assigned to one member of the group. All workers start with 4,096 paths, but only nine receive a second batch.</figcaption>
+      </figure>
+      <p>The mean load is 6,250 paths. Eight workers each have 8,192. The pricing routine must wait until the last of them finishes, even if every other worker is free.</p>
+      <p>Suppose every path costs the same, all workers run at the same rate and scheduling is free. In that model, speedup is total paths divided by the largest worker load. The 16-worker schedule gives 100,000 / 8,192 ≈ <strong>12.21×</strong>. That implies 166 milliseconds, already close to the observed 175.</p>
+      <h2>Check the same model at smaller scales</h2>
       <table class="data-table">
-        <caption>Median pricing time in seconds</caption>
-        <thead><tr><th scope="col">Workers</th><th scope="col">European call</th><th scope="col">Geometric Asian put</th></tr></thead>
+        <caption>European call, 500 Euler steps per path. Speedup is relative to one worker.</caption>
+        <thead><tr><th scope="col">Workers</th><th scope="col">Max paths</th><th scope="col">Model</th><th scope="col">Measured</th></tr></thead>
         <tbody>
-          <tr><th scope="row">1</th><td>2.058</td><td>2.329</td></tr>
-          <tr><th scope="row">2</th><td>1.045</td><td>1.185</td></tr>
-          <tr><th scope="row">4</th><td>0.540</td><td>0.611</td></tr>
+          <tr><th scope="row">1</th><td>100,000</td><td>1.00×</td><td>1.00×</td></tr>
+          <tr><th scope="row">2</th><td>50,848</td><td>1.97×</td><td>1.96×</td></tr>
+          <tr><th scope="row">4</th><td>26,272</td><td>3.81×</td><td>3.80×</td></tr>
+          <tr><th scope="row">8</th><td>13,984</td><td>7.15×</td><td>7.08×</td></tr>
+          <tr><th scope="row">16</th><td>8,192</td><td>12.21×</td><td>11.57×</td></tr>
         </tbody>
       </table>
-      <h2>Compare with an even split</h2>
-      <p>Divide the one-worker time by the four-worker time to get speedup. Divide again by four to get parallel efficiency. For the call, that gives 2.058 ÷ 0.540 ≈ 3.81×, or about 95% efficiency. The Asian put takes longer at every worker count, yet its speedup also rounds to 3.81×.</p>
-      <p>With perfectly linear scaling, the call would take 514.5 milliseconds. The measured median is 25.5 milliseconds above that reference. Timing alone cannot tell us how much of that gap came from scheduling, memory access or the final reduction.</p>
-      <h2>What to measure next</h2>
-      <p>Three runs give little information about variability. I would repeat the test across batch sizes, time each stage separately and check that the price and standard error agree across worker counts before comparing runtimes.</p>
-      <a class="text-link" href="../projects/monte-carlo.html#scaling">Benchmark, implementation and pricing checks →</a>
+      <p>The same assignment also applies to the geometric Asian put. That contract requires a log average of 501 prices along each path, so it takes longer. Its 16-worker speedup of 11.73× is close to the call’s 11.57×.</p>
+      <p>Each configuration ran seven times in randomized rounds on a shared dual-socket AMD EPYC 7763 machine. The 16-worker call ranged from 171 to 200 milliseconds. The model cannot separate the effects of thread creation, changing CPU frequency, memory traffic or contention.</p>
+      <h2>Would smaller batches help?</h2>
+      <p>At eight workers, cutting the batch size from 4,096 to 512 lowered the median from 286 to 264 milliseconds. Reducing it again to 128 raised the median to 270 milliseconds. Smaller batches distribute the work more evenly but require more random generator initializations and more batch statistics to merge.</p>
+      <figure>
+        <img src="../assets/mc/batch.svg" width="540" height="330" style="width:100%;height:auto" alt="Eight-worker times range from 264 ms for batches of 512 to 343 ms for batches of 8,192 or 16,384.">
+        <figcaption class="quiet">European call time in milliseconds. Whiskers show the full range of the seven observations for each batch size.</figcaption>
+      </figure>
+      <p>Batch size also determines which random stream supplies each path. For reproducibility, hold it fixed while comparing worker counts. With a fixed seed, build and batch size, both price and standard error matched exactly across worker counts in the test.</p>
+      <a class="text-link" href="../projects/monte-carlo.html#scaling">Full benchmarks and raw timings →</a>
     </article>
   </main>
   <footer class="footer">

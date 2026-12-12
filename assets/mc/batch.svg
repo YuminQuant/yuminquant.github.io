@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" role="img" aria-labelledby="title"><title id="title">Eight-worker European call runtime in milliseconds</title><g font-family="system-ui, sans-serif">
+<path d="M65.0 254.1L510.0 254.1" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="259.1" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">250</text>
+<path d="M65.0 189.7L510.0 189.7" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="194.7" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">300</text>
+<path d="M65.0 125.3L510.0 125.3" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="130.3" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">350</text>
+<path d="M65.0 60.9L510.0 60.9" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="65.9" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">400</text>
+<path d="M65.0 267.0L65.0 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="65.0" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">128</text>
+<path d="M192.1 267.0L192.1 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="192.1" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">512</text>
+<path d="M319.3 267.0L319.3 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="319.3" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">2,048</text>
+<path d="M446.4 267.0L446.4 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="446.4" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">8,192</text>
+<path d="M510.0 267.0L510.0 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="510.0" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">16,384</text>
+<text x="288.0" y="320.0" font-size="16" font-weight="550" fill="#24263b" text-anchor="middle">Paths per batch · log scale</text>
+<path d="M60.0 20.0L84.0 20.0" stroke="#60418c" stroke-width="3" stroke-dasharray="none"/>
+<text x="91.0" y="25.0" font-size="15" font-weight="550" fill="#24263b" text-anchor="start">Median</text>
+<path d="M218.0 20.0L242.0 20.0" stroke="#595b70" stroke-width="3" stroke-dasharray="none"/>
+<text x="249.0" y="25.0" font-size="15" font-weight="550" fill="#24263b" text-anchor="start">Min to max · 7 runs</text>
+<path d="M65.0 237.0L65.0 218.7" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M60.0 237.0L70.0 237.0" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M60.0 218.7L70.0 218.7" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M192.1 238.5L192.1 221.8" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M187.1 238.5L197.1 238.5" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M187.1 221.8L197.1 221.8" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M255.7 230.1L255.7 208.0" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M250.7 230.1L260.7 230.1" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M250.7 208.0L260.7 208.0" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M319.3 212.1L319.3 199.5" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M314.3 212.1L324.3 212.1" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M314.3 199.5L324.3 199.5" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M382.9 213.2L382.9 175.5" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M377.9 213.2L387.9 213.2" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M377.9 175.5L387.9 175.5" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M446.4 144.3L446.4 98.7" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M441.4 144.3L451.4 144.3" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M441.4 98.7L451.4 98.7" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M510.0 141.7L510.0 116.3" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M505.0 141.7L515.0 141.7" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M505.0 116.3L515.0 116.3" stroke="#595b70" stroke-width="1.6" stroke-dasharray="none"/>
+<polyline points="65.00,228.89 192.14,236.51 255.71,223.68 319.29,205.94 382.86,207.60 446.43,134.18 510.00,134.26" fill="none" stroke="#60418c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="65.0" cy="228.9" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="192.1" cy="236.5" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="255.7" cy="223.7" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="319.3" cy="205.9" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="382.9" cy="207.6" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="446.4" cy="134.2" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="510.0" cy="134.3" r="4" fill="white" stroke="#60418c" stroke-width="2"/></g></svg>

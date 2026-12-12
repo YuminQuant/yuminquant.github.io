@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" role="img" aria-labelledby="title"><title id="title">Speedup relative to a single worker</title><g font-family="system-ui, sans-serif">
+<path d="M65.0 267.0L510.0 267.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="272.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">0</text>
+<path d="M65.0 212.2L510.0 212.2" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="217.2" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">4</text>
+<path d="M65.0 157.5L510.0 157.5" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="162.5" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">8</text>
+<path d="M65.0 102.8L510.0 102.8" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="107.8" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">12</text>
+<path d="M65.0 48.0L510.0 48.0" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="53.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">16</text>
+<path d="M65.0 267.0L65.0 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="65.0" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">1</text>
+<path d="M94.7 267.0L94.7 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="94.7" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">2</text>
+<path d="M154.0 267.0L154.0 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="154.0" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">4</text>
+<path d="M272.7 267.0L272.7 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="272.7" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">8</text>
+<path d="M510.0 267.0L510.0 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="510.0" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">16</text>
+<text x="288.0" y="320.0" font-size="16" font-weight="550" fill="#24263b" text-anchor="middle">Workers</text>
+<path d="M58.0 20.0L82.0 20.0" stroke="#60418c" stroke-width="3" stroke-dasharray="none"/>
+<text x="89.0" y="25.0" font-size="15" font-weight="550" fill="#24263b" text-anchor="start">European call</text>
+<path d="M243.0 20.0L267.0 20.0" stroke="#12776f" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="274.0" y="25.0" font-size="15" font-weight="550" fill="#24263b" text-anchor="start">Asian put</text>
+<path d="M414.0 20.0L438.0 20.0" stroke="#ae6520" stroke-width="3" stroke-dasharray="3 5"/>
+<text x="445.0" y="25.0" font-size="15" font-weight="550" fill="#24263b" text-anchor="start">Ideal</text>
+<path d="M65.0 253.3L510.0 48.0" stroke="#ae6520" stroke-width="2" stroke-dasharray="3 5"/>
+<polyline points="65.00,253.31 94.67,240.18 154.00,215.01 272.67,170.07 510.00,108.61" fill="none" stroke="#60418c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="65.0" cy="253.3" r="6" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="94.7" cy="240.2" r="6" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="154.0" cy="215.0" r="6" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="272.7" cy="170.1" r="6" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="510.0" cy="108.6" r="6" fill="white" stroke="#60418c" stroke-width="2"/>
+<polyline points="65.00,253.31 94.67,240.21 154.00,215.05 272.67,169.97 510.00,106.39" fill="none" stroke="#12776f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<circle cx="65.0" cy="253.3" r="2" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="94.7" cy="240.2" r="2" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="154.0" cy="215.1" r="2" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="272.7" cy="170.0" r="2" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="510.0" cy="106.4" r="2" fill="white" stroke="#12776f" stroke-width="2"/></g></svg>

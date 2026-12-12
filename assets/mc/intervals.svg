@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" role="img" aria-labelledby="title"><title id="title">European call estimates and pointwise 95% intervals</title><g font-family="system-ui, sans-serif">
+<path d="M65.0 245.6L510.0 245.6" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="250.6" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">9.5</text>
+<path d="M65.0 192.2L510.0 192.2" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="197.2" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">10</text>
+<path d="M65.0 138.8L510.0 138.8" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="143.8" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">10.5</text>
+<path d="M65.0 85.4L510.0 85.4" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="90.4" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">11</text>
+<path d="M65.0 267.0L65.0 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="65.0" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">1k</text>
+<path d="M213.3 267.0L213.3 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="213.3" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">10k</text>
+<path d="M361.7 267.0L361.7 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="361.7" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">100k</text>
+<path d="M510.0 267.0L510.0 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="510.0" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">1m</text>
+<text x="288.0" y="320.0" font-size="16" font-weight="550" fill="#24263b" text-anchor="middle">Paths · log scale</text>
+<path d="M63.0 20.0L87.0 20.0" stroke="#60418c" stroke-width="3" stroke-dasharray="none"/>
+<text x="94.0" y="25.0" font-size="15" font-weight="550" fill="#24263b" text-anchor="start">Estimate ± 1.96 SE</text>
+<path d="M308.0 20.0L332.0 20.0" stroke="#ae6520" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="339.0" y="25.0" font-size="15" font-weight="550" fill="#24263b" text-anchor="start">Black–Scholes</text>
+<polyline points="65.00,57.16 168.68,94.39 213.33,104.26 317.01,120.09 361.67,131.77 465.35,137.27 510.00,140.53 510.00,146.69 465.35,146.02 361.67,151.32 317.01,147.73 213.33,165.20 168.68,181.23 65.00,256.22" fill="#e9e2f5" stroke="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M65.0 256.2L65.0 57.2" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M60.0 256.2L70.0 256.2" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M60.0 57.2L70.0 57.2" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M168.7 181.2L168.7 94.4" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M163.7 181.2L173.7 181.2" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M163.7 94.4L173.7 94.4" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M213.3 165.2L213.3 104.3" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M208.3 165.2L218.3 165.2" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M208.3 104.3L218.3 104.3" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M317.0 147.7L317.0 120.1" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M312.0 147.7L322.0 147.7" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M312.0 120.1L322.0 120.1" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M361.7 151.3L361.7 131.8" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M356.7 151.3L366.7 151.3" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M356.7 131.8L366.7 131.8" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M465.3 146.0L465.3 137.3" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M460.3 146.0L470.3 146.0" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M460.3 137.3L470.3 137.3" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M510.0 146.7L510.0 140.5" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M505.0 146.7L515.0 146.7" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M505.0 140.5L515.0 140.5" stroke="#60418c" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M65.0 144.1L510.0 144.1" stroke="#ae6520" stroke-width="2" stroke-dasharray="6 4"/>
+<polyline points="65.00,156.69 168.68,137.81 213.33,134.73 317.01,133.91 361.67,141.54 465.35,141.64 510.00,143.61" fill="none" stroke="#60418c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="65.0" cy="156.7" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="168.7" cy="137.8" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="213.3" cy="134.7" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="317.0" cy="133.9" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="361.7" cy="141.5" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="465.3" cy="141.6" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="510.0" cy="143.6" r="4" fill="white" stroke="#60418c" stroke-width="2"/></g></svg>

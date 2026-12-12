@@ -25,12 +25,18 @@
 | 研究 | `research.html` | 实证研究、演讲、论文 |
 | 经历 | `experience.html` | 现任岗位、过往经历与技术栈，正文和页面摘要均不披露现任公司名称 |
 | 教育 | `education.html` | 课程、学位与日期、CQF 论文，待补 UW 和 SUIBE 作品 |
-| 项目 | `projects/index.html` | 开源项目、CQF 对冲研究、待补项目和演示 |
+| 项目 | `projects/index.html` | 开源项目、CQF 对冲研究、交互定价器和待补项目 |
 | YuminQuant | `projects/yuminquant.html` | 因子结果图、样本与分组、设计取舍、性能和复现步骤 |
-| 定价引擎 | `projects/monte-carlo.html` | 收敛性、耗时分解 |
+| 定价引擎 | `projects/monte-carlo.html` | 收敛性、离散误差、障碍监控、方差缩减、并行性能和交互演示 |
 | 写作目录 | `writing/index.html` | 研究、数学、论文阅读、工程、观点和个人随笔 |
 | 研究提纲 | `writing/signal-evaluation.html` | 摘要、数据、公式与代码、图表、局限、引用 |
 | 工程短文 | `writing/worker-scaling.html` | 根据定价项目的计时数据写成。更新实验时同步修改文章、首页和项目页 |
+
+## Monte Carlo 实验维护
+
+定价案例的样式在 `assets/mc-study.css`，浏览器定价器独立使用 `assets/mc-demo.css` 和 `assets/mc-demo.js`。初始示例是预计算结果，只有访客提交表单才重新模拟。更改默认参数或算法后需重新生成示例并验证重置功能。
+
+实验代码、原始数据和复现步骤在 `assets/mc/study/`。在服务器的独立副本运行 `repeat.sh`，保留旧数据。仅重绘图表时运行 `python3 figures.py`，将生成的 `cover.svg` 用于 `assets/monte-carlo-worker-scaling.svg`，其余放入 `assets/mc/`。更新后同步正文、表格、图表说明、工程短文和首页，重新打包 `assets/mc/study.zip`，只包含研究源码、说明和 CSV。不要包含构建目录、可执行文件或内部路径。
 
 ## 简历
 

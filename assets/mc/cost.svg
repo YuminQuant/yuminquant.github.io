@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" role="img" aria-labelledby="title"><title id="title">Single-worker European call error versus runtime, log scales</title><g font-family="system-ui, sans-serif">
+<path d="M65.0 267.0L510.0 267.0" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="272.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">0.01</text>
+<path d="M65.0 229.9L510.0 229.9" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="234.9" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">0.02</text>
+<path d="M65.0 180.9L510.0 180.9" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="185.9" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">0.05</text>
+<path d="M65.0 143.8L510.0 143.8" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="148.8" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">0.1</text>
+<path d="M65.0 106.8L510.0 106.8" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="111.8" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">0.2</text>
+<path d="M65.0 57.8L510.0 57.8" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="62.8" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">0.5</text>
+<path d="M71.9 267.0L71.9 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="71.9" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">0.1</text>
+<path d="M222.8 267.0L222.8 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="222.8" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">1</text>
+<path d="M373.7 267.0L373.7 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="373.7" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">10</text>
+<path d="M491.1 267.0L491.1 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="491.1" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">60</text>
+<text x="288.0" y="320.0" font-size="16" font-weight="550" fill="#24263b" text-anchor="middle">Median runtime (ms) · log scale</text>
+<path d="M64.0 20.0L88.0 20.0" stroke="#12776f" stroke-width="3" stroke-dasharray="none"/>
+<text x="95.0" y="25.0" font-size="15" font-weight="550" fill="#24263b" text-anchor="start">RMSE</text>
+<polyline points="80.05,67.29 165.58,106.07 205.51,129.19 306.97,169.70 351.58,186.22 446.92,228.41 491.53,247.14" fill="none" stroke="#12776f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="80.1" cy="67.3" r="4" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="165.6" cy="106.1" r="4" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="205.5" cy="129.2" r="4" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="307.0" cy="169.7" r="4" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="351.6" cy="186.2" r="4" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="446.9" cy="228.4" r="4" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="491.5" cy="247.1" r="4" fill="white" stroke="#12776f" stroke-width="2"/>
+<text x="93.1" y="72.3" font-size="15" font-weight="450" fill="#24263b" text-anchor="start">1k paths</text>
+<text x="336.6" y="191.2" font-size="15" font-weight="450" fill="#24263b" text-anchor="end">100k</text>
+<text x="476.5" y="252.1" font-size="15" font-weight="450" fill="#24263b" text-anchor="end">1m</text></g></svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 544 422" role="img" aria-labelledby="title desc">
+  <title id="title">Two interfaces share one path kernel</title>
+  <desc id="desc">The builder and mediator configure a solver. The command line calls simulate to divide the paths into batches. Both use samplePayoffs. The parallel interface combines batch moments in order before discounting.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path fill="#88799c" d="M0 0 10 5 0 10Z"/></marker>
+  </defs>
+  <g fill="none" stroke="#88799c" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M135 83v28"/><path d="M409 83v28"/>
+    <path d="M135 158v39"/><path d="M409 158v39"/>
+    <path d="M272 273v31"/><path d="M272 350v25"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="16" text-anchor="middle" fill="#353244">
+    <g font-size="14" font-weight="650" fill="#644b82" letter-spacing="1">
+      <text x="135" y="19">COURSE INTERFACE</text><text x="409" y="19">PARALLEL CLI</text>
+    </g>
+    <g rx="5" fill="#fffefa" stroke="#cfc9d8">
+      <rect x="15" y="35" width="240" height="48" rx="5"/><rect x="289" y="35" width="240" height="48" rx="5"/>
+      <rect x="15" y="112" width="240" height="46" rx="5"/><rect x="289" y="112" width="240" height="46" rx="5"/>
+      <rect x="71" y="305" width="402" height="45" rx="5"/><rect x="71" y="376" width="402" height="45" rx="5"/>
+    </g>
+    <text x="135" y="65">Builder + mediator</text><text x="409" y="65">mc::simulate</text>
+    <text x="135" y="141">MCSolver</text><text x="409" y="141">Independent batches</text>
+    <rect x="15" y="198" width="514" height="75" rx="6" fill="#523a74"/>
+    <text x="272" y="227" fill="#fff" font-weight="650" font-size="18">samplePayoffs</text>
+    <text x="272" y="254" fill="#ffe2ad">RNG → time step → payoff → moments</text>
+    <text x="272" y="333">Parallel CLI · merge by batch index</text>
+    <text x="272" y="404">Discounted price and standard error</text>
+  </g>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" role="img" aria-labelledby="title"><title id="title">Mean discounted call payoff difference from exact GBM</title><g font-family="system-ui, sans-serif">
+<path d="M65.0 267.0L510.0 267.0" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="272.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">-0.12</text>
+<path d="M65.0 213.9L510.0 213.9" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="218.9" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">-0.08</text>
+<path d="M65.0 160.8L510.0 160.8" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="165.8" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">-0.04</text>
+<path d="M65.0 107.7L510.0 107.7" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="112.7" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">0</text>
+<path d="M65.0 54.6L510.0 54.6" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="59.6" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">0.04</text>
+<path d="M65.0 267.0L65.0 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="65.0" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">4</text>
+<path d="M176.2 267.0L176.2 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="176.2" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">16</text>
+<path d="M287.5 267.0L287.5 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="287.5" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">64</text>
+<path d="M398.8 267.0L398.8 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="398.8" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">256</text>
+<path d="M510.0 267.0L510.0 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="510.0" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">1,024</text>
+<text x="288.0" y="320.0" font-size="16" font-weight="550" fill="#24263b" text-anchor="middle">Time steps · log scale</text>
+<path d="M54.0 20.0L78.0 20.0" stroke="#60418c" stroke-width="3" stroke-dasharray="none"/>
+<text x="85.0" y="25.0" font-size="15" font-weight="550" fill="#24263b" text-anchor="start">Euler</text>
+<path d="M172.0 20.0L196.0 20.0" stroke="#ae6520" stroke-width="3" stroke-dasharray="none"/>
+<text x="203.0" y="25.0" font-size="15" font-weight="550" fill="#24263b" text-anchor="start">Milstein</text>
+<path d="M310.0 20.0L334.0 20.0" stroke="#12776f" stroke-width="3" stroke-dasharray="5 4"/>
+<text x="341.0" y="25.0" font-size="15" font-weight="550" fill="#24263b" text-anchor="start">Predictor–corrector</text>
+<polyline points="65.00,151.96 120.62,128.40 176.25,118.42 231.88,113.95 287.50,110.84 343.12,109.24 398.75,108.40 454.38,108.05 510.00,108.06" fill="none" stroke="#60418c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="65.0" cy="152.0" r="3" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="120.6" cy="128.4" r="3" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="176.2" cy="118.4" r="3" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="231.9" cy="114.0" r="3" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="287.5" cy="110.8" r="3" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="343.1" cy="109.2" r="3" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="398.8" cy="108.4" r="3" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="454.4" cy="108.0" r="3" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="510.0" cy="108.1" r="3" fill="white" stroke="#60418c" stroke-width="2"/>
+<polyline points="65.00,253.51 120.62,181.88 176.25,145.11 231.88,126.53 287.50,117.13 343.12,112.43 398.75,110.08 454.38,108.90 510.00,108.32" fill="none" stroke="#ae6520" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="65.0" cy="253.5" r="3" fill="white" stroke="#ae6520" stroke-width="2"/>
+<circle cx="120.6" cy="181.9" r="3" fill="white" stroke="#ae6520" stroke-width="2"/>
+<circle cx="176.2" cy="145.1" r="3" fill="white" stroke="#ae6520" stroke-width="2"/>
+<circle cx="231.9" cy="126.5" r="3" fill="white" stroke="#ae6520" stroke-width="2"/>
+<circle cx="287.5" cy="117.1" r="3" fill="white" stroke="#ae6520" stroke-width="2"/>
+<circle cx="343.1" cy="112.4" r="3" fill="white" stroke="#ae6520" stroke-width="2"/>
+<circle cx="398.8" cy="110.1" r="3" fill="white" stroke="#ae6520" stroke-width="2"/>
+<circle cx="454.4" cy="108.9" r="3" fill="white" stroke="#ae6520" stroke-width="2"/>
+<circle cx="510.0" cy="108.3" r="3" fill="white" stroke="#ae6520" stroke-width="2"/>
+<polyline points="65.00,63.81 120.62,84.23 176.25,96.32 231.88,102.90 287.50,105.32 343.12,106.47 398.75,107.02 454.38,107.36 510.00,107.72" fill="none" stroke="#12776f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 4"/>
+<circle cx="65.0" cy="63.8" r="3" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="120.6" cy="84.2" r="3" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="176.2" cy="96.3" r="3" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="231.9" cy="102.9" r="3" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="287.5" cy="105.3" r="3" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="343.1" cy="106.5" r="3" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="398.8" cy="107.0" r="3" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="454.4" cy="107.4" r="3" fill="white" stroke="#12776f" stroke-width="2"/>
+<circle cx="510.0" cy="107.7" r="3" fill="white" stroke="#12776f" stroke-width="2"/></g></svg>

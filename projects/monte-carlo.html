@@ -3,12 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A parallel C++ Monte Carlo pricing engine with numerical benchmarks and reproducible results.">
+  <meta name="description" content="Explore a C++ option pricer with analytic checks, convergence studies, barrier monitoring, 16-worker benchmarks and an interactive pricing demo.">
   <meta name="theme-color" content="#010116">
   <title>Monte Carlo Option Pricing — Yumin Wu</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png?v=transparent-1">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/yuminquant-favicon-16.png?v=transparent-1">
   <link rel="stylesheet" href="../assets/site.css?v=portfolio-4">
+  <link rel="stylesheet" href="../assets/mc-study.css">
+  <link rel="stylesheet" href="../assets/mc-demo.css">
+  <script src="../assets/mc-demo.js" defer></script>
   <script src="../assets/site.js?v=portfolio-2" defer></script>
 </head>
 <body>
@@ -28,122 +31,411 @@
       </nav>
     </div>
   </header>
-  <main id="main">
-    <section class="wrap page-hero" aria-labelledby="title">
-      <div class="hero-copy">
-        <p class="kicker">C++11 / C++14 · QuantNet / Baruch Pre-MFE</p>
-        <h1 id="title">Monte Carlo Option Pricing</h1>
-        <p>Estimate option values from simulated paths. Compare numerical schemes and measure how pricing time scales across CPU workers.</p>
+  <main id="main" class="mc-study">
+    <section class="wrap mc-lead" aria-labelledby="title">
+      <div>
+        <p class="kicker">QuantNet / Baruch Pre-MFE · Advanced C++</p>
+        <h1 id="title">Monte Carlo<br>Option Pricing</h1>
+        <p class="mc-intro">A parallel C++ engine for European, geometric Asian and barrier options. How do path count and time stepping affect accuracy? How much faster can the same simulation run on 16 workers?</p>
         <div class="actions">
-          <a class="button" href="https://github.com/YuminQuant/Advanced-CPP-and-Modern-Designs#readme">View source and UML <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="index.html">All projects</a>
+          <a class="button" href="#demo">Try the pricer ↓</a>
+          <a class="text-link" href="https://github.com/YuminQuant/Advanced-CPP-and-Modern-Designs/tree/5d012b7a21cc266cb0b4c63c71aeadc4953e22ed">View C++ source ↗</a>
         </div>
-        <nav class="case-nav" aria-label="On this page">
-          <ul>
-            <li><a href="#scaling">Benchmarks</a></li>
-            <li><a href="#capabilities">Capabilities</a></li>
-            <li><a href="#simulation">Simulation</a></li>
-            <li><a href="#validation">Pricing check</a></li>
-            <li><a href="#further-experiments">Further experiments</a></li>
-          </ul>
-        </nav>
+      </div>
+      <figure class="mc-hero-chart">
+        <p class="kicker">One path · Two monitoring schedules</p>
+        <img src="../assets/mc/crossing.svg" width="560" height="320" alt="A simulated price crosses 120 between Q1 and Q2. Every quarterly observation stays below the barrier.">
+        <figcaption>Quarterly checks miss the crossing. The up-and-out call pays <strong>8.66</strong> at maturity under quarterly monitoring and <strong>zero</strong> on the 500-step grid. <a href="#barriers">See why ↓</a></figcaption>
+      </figure>
+    </section>
+    <section class="wrap mc-highlights" aria-label="Key results">
+      <a href="#convergence"><strong>−0.487</strong>Log–log slope of pricing RMSE across 64 seeds</a>
+      <a href="#schemes"><strong>20.7×</strong>Euler to Milstein terminal RMSE ratio at 64 steps</a>
+      <a href="#scaling"><strong>11.57×</strong>European call speedup with 16 workers</a>
+    </section>
+    <nav class="wrap case-nav mc-nav" aria-label="On this page">
+      <ul>
+        <li><a href="#simulation">Engine</a></li><li><a href="#validation">Pricing checks</a></li>
+        <li><a href="#convergence">Convergence</a></li><li><a href="#schemes">Time stepping</a></li>
+        <li><a href="#barriers">Barrier options</a></li><li><a href="#variance">Variance reduction</a></li>
+        <li><a href="#scaling">Performance</a></li><li><a href="#demo">Demo</a></li><li><a href="#reproduce">Reproduce</a></li>
+      </ul>
+    </nav>
+    <section class="band paper" aria-labelledby="simulation">
+      <div class="wrap mc-pair mc-center">
+        <div class="mc-story">
+          <p class="kicker">01 / System architecture</p>
+          <h2 id="simulation">One kernel, two interfaces</h2>
+          <p>The original course project used a builder to assemble the model, time stepper, random number generator and payoff. A mediator passes the configuration to the solver. Replacing the stepper leaves the payoff code intact.</p>
+          <p>The parallel command-line interface calls <code>mc::simulate</code> directly. Each batch owns a stepper and a Mersenne Twister seeded by the global seed and batch index. The solver and the parallel driver share the same path loop.</p>
+          <p>The loop updates the mean and sum of squared deviations online. Workers can finish out of order because the driver merges these statistics in batch order. With a fixed build, seed and batch size, changing the worker count preserves the result.</p>
+          <details class="mc-detail" id="capabilities">
+            <summary>Models, schemes and memory use</summary>
+            <p>The library implements geometric Brownian motion (GBM), constant elasticity of variance (CEV) and Cox–Ingersoll–Ross (CIR). Euler, Milstein and a drift-adjusted predictor–corrector are interchangeable. The exact transition applies only to GBM.</p>
+            <p>A European payoff reads the terminal price. Each active batch for an Asian or barrier option reuses one path buffer. With 500 steps that buffer holds 501 doubles, or 4,008 bytes on the test build.</p>
+          </details>
+          <a class="text-link" href="https://github.com/YuminQuant/Advanced-CPP-and-Modern-Designs/blob/5d012b7a21cc266cb0b4c63c71aeadc4953e22ed/MC%20Final%20Project.pdf">Original report and UML diagrams ↗</a>
+        </div>
+        <figure class="mc-architecture">
+          <img loading="lazy" src="../assets/mc/architecture.svg" alt="The course solver and parallel CLI share samplePayoffs. The CLI merges statistics from independent batches before discounting." width="544" height="422">
+        </figure>
       </div>
     </section>
-    <section class="band paper" aria-labelledby="scaling">
+    <section class="band" aria-labelledby="validation">
       <div class="wrap">
-        <div class="section-head"><h2 id="scaling">Measured performance</h2></div>
-        <div class="evidence-grid">
-          <div>
-            <p class="metric">3.81×</p>
-            <h3>Speedup with four workers</h3>
-            <p class="quiet benchmark-note">Median of three runs per contract and worker count.</p>
-            <p class="quiet benchmark-note">xz336 · C++11 Release · GBM + Euler · 100,000 paths × 500 steps.</p>
-            <a class="text-link" href="../writing/worker-scaling.html">Read the scaling analysis →</a>
+        <div class="mc-heading">
+          <p class="kicker">02 / Pricing checks</p>
+          <h2 id="validation">How close is the estimate?</h2>
+          <p>Start with a one-year option on a non-dividend-paying asset. Spot and strike are both 100, the continuously compounded rate is 5% and volatility is 20%. These inputs stay fixed throughout the C++ study.</p>
+        </div>
+        <div class="mc-pair">
+          <div class="mc-story">
+            <h3>From paths to prices</h3>
+            <p>Under the risk-neutral measure, GBM evolves with drift <i>r</i> and volatility <i>σ</i>. For payoff <i>H</i> on a simulated path, discount the average of <i>N</i> independent payoffs to today.</p>
+            <div class="mc-math">
+              <div>dS<sub>t</sub> = rS<sub>t</sub> dt + σS<sub>t</sub> dW<sub>t</sub></div>
+              <div>V̂<sub>N</sub> = e<sup>−rT</sup> (H₁ + ⋯ + H<sub>N</sub>) / N</div>
+              <div>SE(V̂<sub>N</sub>) = e<sup>−rT</sup> s<sub>H</sub> / √N</div>
+            </div>
+            <p>Here <i>s</i><sub>H</sub> is the sample standard deviation of the undiscounted payoffs. The standard error quantifies sampling noise. A biased time step can still shift the center of the estimate.</p>
           </div>
-          <div class="evidence-chart">
-            <figure class="benchmark-visual">
-              <img src="../assets/monte-carlo-worker-scaling.svg" alt="Measured pricing times for 1, 2 and 4 workers. European call: 2.058, 1.045 and 0.540 seconds. Geometric Asian put: 2.329, 1.185 and 0.611 seconds." width="730" height="325" decoding="async">
-            </figure>
-            <details class="benchmark-data">
-              <summary>View exact timings</summary>
-              <table class="data-table benchmark-table" aria-label="Median valuation time by worker count">
-                <thead><tr><th scope="col">Workers</th><th scope="col">European call</th><th scope="col">Asian put</th></tr></thead>
+          <div class="mc-story">
+            <h3>Two analytic benchmarks</h3>
+            <p>With 100,000 paths, 500 Euler steps and seed 12345, both estimates land within one standard error of their GBM references.</p>
+            <div class="mc-table" role="region" tabindex="0" aria-label="Discounted price comparison">
+              <table class="data-table">
+                <thead><tr><th>Contract</th><th>Estimate</th><th>SE</th><th>Analytic</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">1</th><td>2.058 s</td><td>2.329 s</td></tr>
-                  <tr><th scope="row">2</th><td>1.045 s</td><td>1.185 s</td></tr>
-                  <tr><th scope="row">4</th><td>0.540 s</td><td>0.611 s</td></tr>
+                  <tr><th scope="row">European call</th><td>10.47086</td><td>0.04663</td><td>10.45058</td></tr>
+                  <tr><th scope="row">Geometric Asian put</th><td>3.47842</td><td>0.01715</td><td>3.46142</td></tr>
                 </tbody>
               </table>
+            </div>
+            <p>Black–Scholes gives the call price. The Asian put uses the geometric mean of <strong>501 observations</strong>, including the starting spot. With exact GBM steps the same Asian test gives 3.47814 (SE 0.01714).</p>
+            <details class="mc-detail">
+              <summary>Derive the discrete Asian put reference</summary>
+              <p>With <i>m</i> equal intervals, log <i>G</i> averages the log prices at dates 0 through <i>m</i>. It is normal with mean <i>a</i> and variance <i>v</i>. Summing the Brownian covariances min(<i>tᵢ</i>, <i>tⱼ</i>) gives</p>
+              <div class="mc-math">
+                <div>a = ln S₀ + (r − σ²/2) T/2</div>
+                <div>v = σ²T (2m + 1) / [6(m + 1)]</div>
+                <div>d₂ = (a − ln K) / √v</div>
+                <div>d₁ = d₂ + √v</div>
+                <div>P = e<sup>−rT</sup> [KΦ(−d₂) − e<sup>a+v/2</sup> Φ(−d₁)]</div>
+              </div>
+              <p>Φ is the standard normal CDF. Integrating the payoff max(<i>K</i> − <i>G</i>, 0) over this distribution gives the quoted reference at <i>m</i> = 500.</p>
             </details>
           </div>
         </div>
       </div>
     </section>
-    <section class="band" aria-labelledby="capabilities">
+    <section class="band paper" aria-labelledby="convergence">
       <div class="wrap">
-        <div class="section-head"><h2 id="capabilities">What it handles</h2></div>
-        <div class="capability-grid">
-          <article class="capability">
-            <h3>Price contracts</h3>
-            <ul><li>European calls and puts.</li><li>Geometric Asian and discretely monitored barrier options.</li></ul>
-          </article>
-          <article class="capability">
-            <h3>Choose a model and scheme</h3>
-            <ul><li>GBM, CEV, and CIR models.</li><li>Euler, Milstein, predictor–corrector, and exact GBM stepping.</li></ul>
-          </article>
-          <article class="capability">
-            <h3>Quantify sampling error</h3>
-            <ul><li>Report a discounted price and Monte Carlo standard error.</li><li>Use Black–Scholes as a reference for European pricing.</li></ul>
-          </article>
-          <article class="capability">
-            <h3>Reproduce and benchmark</h3>
-            <ul><li>Set the seed, path count, steps, and workers in the CLI.</li><li>Compare median elapsed time across worker counts.</li></ul>
-          </article>
+        <div class="mc-heading">
+          <p class="kicker">03 / Sampling error</p>
+          <h2 id="convergence">What do more paths buy?</h2>
+          <p>A European call only needs the terminal spot. One exact GBM transition removes time-stepping bias and isolates sampling error. Each of seven path counts uses the same 64 seeds, from 12345 to 12408.</p>
+        </div>
+        <div class="mc-pair">
+          <figure class="mc-chart">
+            <h3>Price and 95% interval</h3>
+            <img loading="lazy" src="../assets/mc/intervals.svg" width="540" height="330" alt="For seed 12345 the interval narrows from 9.401–11.264 at 1,000 paths to 10.426–10.484 at one million paths.">
+            <figcaption>One run per size, seed 12345. The bars span the estimate ± 1.96 SE. A single estimate can move further from the analytic price even as the interval narrows.</figcaption>
+          </figure>
+          <figure class="mc-chart">
+            <h3>Pricing RMSE across seeds</h3>
+            <img loading="lazy" src="../assets/mc/rmse.svg" width="540" height="330" alt="Log-log RMSE declines from 0.41834 to 0.01450 with slope minus 0.487, close to minus one half.">
+            <figcaption>Both axes are logarithmic. The dashed reference starts at the mean standard error for 1,000 paths and falls in proportion to 1/√N.</figcaption>
+          </figure>
+        </div>
+        <div class="mc-pair mc-center mc-follow">
+          <div class="mc-story">
+            <h3>Halving the error takes about four times the work</h3>
+            <p>For each sample size, take the root mean square of the 64 pricing errors relative to Black–Scholes. Regressing log RMSE on log path count gives a slope of <strong>−0.487</strong>, close to the theoretical −0.5.</p>
+            <p>At 100,000 paths, RMSE was 0.04528 in a median 7.13 ms. One million paths brought it to 0.01450 in 60.35 ms. At that size, 60 of 64 pointwise intervals contained the analytic price.</p>
+            <a class="text-link" download href="../assets/mc/study/convergence/runs.csv">All 448 estimates and intervals ↓</a>
+          </div>
+          <figure class="mc-chart">
+            <h3>Pricing RMSE versus runtime</h3>
+            <img loading="lazy" src="../assets/mc/cost.svg" width="540" height="330" alt="Pricing RMSE falls as the single-worker median grows from 0.11 to 60.35 milliseconds.">
+            <figcaption>Log scales. The timer covers pricing on one worker and excludes launching the executable. The performance study below uses a separate 500-step workload.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
-    <section class="band paper" aria-labelledby="simulation">
+    <section class="band" aria-labelledby="schemes">
       <div class="wrap">
-        <div class="section-head"><h2 id="simulation">How pricing works</h2></div>
-        <ol class="workflow workflow-four">
-          <li><strong>Configure</strong><span>Select the model, payoff, and simulation settings.</span></li>
-          <li><strong>Simulate</strong><span>Run independent batches with their own RNG and stepper.</span></li>
-          <li><strong>Evaluate</strong><span>Apply the terminal or path-dependent payoff.</span></li>
-          <li><strong>Aggregate</strong><span>Merge batch estimates in a fixed order and apply discounting.</span></li>
-        </ol>
-        <p class="architecture-note">With the same build, seed, and batch size, estimates and standard errors match across worker counts. Path-dependent payoffs reuse buffers within each batch.</p>
-      </div>
-    </section>
-    <section class="band" aria-labelledby="validation">
-      <div class="wrap detail-grid">
-        <div>
-          <h2 id="validation">Pricing check</h2>
-          <p class="quiet">The European call’s Black–Scholes reference is <strong>10.45058</strong>.</p>
-          <p class="quiet">Spot and strike 100, maturity 1 year, rate 5%, volatility 20%. Standard errors measure sampling uncertainty.</p>
+        <div class="mc-heading">
+          <p class="kicker">04 / Time discretization</p>
+          <h2 id="schemes">Better paths, better prices?</h2>
+          <p>At 64 steps, Milstein cuts terminal spot RMSE by a factor of <strong>20.7</strong> relative to Euler. Yet the magnitude of its estimated call bias is about <strong>three times larger</strong>. The two tests reward different things.</p>
         </div>
-        <table class="data-table" aria-label="Discounted estimates and standard errors">
-          <thead><tr><th scope="col">Contract</th><th scope="col">Estimate</th><th scope="col">Std. error</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">European call</th><td>10.47086</td><td>0.04663</td></tr>
-            <tr><th scope="row">Geometric Asian put</th><td>3.47842</td><td>0.01715</td></tr>
-          </tbody>
-        </table>
+        <div class="mc-pair">
+          <figure class="mc-chart">
+            <h3>Strong error · terminal spot RMSE</h3>
+            <img loading="lazy" src="../assets/mc/strong.svg" width="540" height="330" alt="Log-log fitted orders are 0.502 for Euler, 0.997 for Milstein and 0.500 for predictor–corrector.">
+            <figcaption>Each terminal spot is compared with the exact solution on the same Brownian path. The fitted orders are 0.502 for Euler, 0.997 for Milstein and 0.500 for predictor–corrector. The two half-order curves nearly coincide.</figcaption>
+          </figure>
+          <figure class="mc-chart">
+            <h3>Weak error · estimated call bias</h3>
+            <img loading="lazy" src="../assets/mc/bias.svg" width="540" height="330" alt="At four steps the mean paired differences are minus 0.0333, minus 0.1098 and plus 0.0331 respectively. All approach zero on finer grids.">
+            <figcaption>The signed difference between discounted payoffs can cancel across paths. Below the strike, two different terminal spots can even produce identical payoffs.</figcaption>
+          </figure>
+        </div>
+        <div class="mc-pair mc-follow">
+          <div class="mc-story">
+            <h3>Keep the randomness fixed</h3>
+            <p>Each of 262,144 paths starts with 1,024 Brownian increments. Summing adjacent increments gives nested grids down to four steps. All four methods use the same shocks on each grid.</p>
+            <p>The exact transition supplies a paired reference. Its sample call price, 10.43347, still has sampling error. From 256 steps onward, the Euler and predictor–corrector bias intervals include zero, so the fine grids do not resolve their weak orders.</p>
+            <details class="mc-detail">
+              <summary>Four step updates under GBM</summary>
+              <p>Let <i>h</i> = T / m and ΔW = √h Z for a standard normal draw Z. Write S for the current spot and E for the Euler prediction.</p>
+              <div class="mc-math">
+                <div>E = S + rS h + σS ΔW</div>
+                <div>S<sub>Milstein</sub> = E + ½σ²S [(ΔW)² − h]</div>
+                <div>S<sub>PC</sub> = E + ½r (E − S) h</div>
+                <div>S<sub>exact</sub> = S exp[(r − ½σ²) h + σ ΔW]</div>
+              </div>
+              <p>The predictor–corrector averages the initial and predicted drift. It leaves the diffusion term at the initial spot.</p>
+            </details>
+          </div>
+          <div class="mc-story">
+            <h3>Matched comparison at 64 steps</h3>
+            <div class="mc-table" role="region" tabindex="0" aria-label="64-step comparison">
+              <table class="data-table">
+                <thead><tr><th>Method</th><th>Spot RMSE</th><th>Call bias</th><th>Time (ms)</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Euler</th><td>0.38017</td><td>−0.00235</td><td>127</td></tr>
+                  <tr><th scope="row">Milstein</th><td>0.01841</td><td>−0.00708</td><td>162</td></tr>
+                  <tr><th scope="row">Predictor–corrector</th><td>0.37984</td><td>+0.00182</td><td>208</td></tr>
+                  <tr><th scope="row">Exact GBM</th><td>0</td><td>0</td><td>128</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mc-note">Single-worker stepping time for precomputed increments, excluding random generation and payoff evaluation. Each entry is one observation. The exact row has zero error by construction.</p>
+            <p>Approximate paired 95% intervals for call bias are [−0.00351, −0.00118] for Euler and [−0.00713, −0.00703] for Milstein.</p>
+            <a class="text-link" download href="../assets/mc/study/schemes/schemes.csv">All nine grids and paired errors ↓</a>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="band paper" aria-labelledby="further-experiments">
+    <section class="band paper" aria-labelledby="barriers">
       <div class="wrap">
-        <div class="section-head"><h2 id="further-experiments">Further experiments</h2></div>
-        <div class="placeholder-grid">
-          <article id="add-convergence-check" class="content-placeholder">
-            <p class="placeholder-label">To add</p>
-            <h3>Convergence check</h3>
-            <p>Plot price estimates and their uncertainty as the path count grows.</p>
-          </article>
-          <article id="add-runtime-breakdown" class="content-placeholder">
-            <p class="placeholder-label">To add</p>
-            <h3>Runtime breakdown</h3>
-            <p>Show how much time goes into simulation, payoff evaluation, and aggregation.</p>
-          </article>
+        <div class="mc-heading">
+          <p class="kicker">05 / Path dependence</p>
+          <h2 id="barriers">When a crossing goes unseen</h2>
+          <p>On the <a href="#title">opening path</a>, the first observed hit of 120 occurs at year 0.438. The highest quarterly observation is just 113.36. The asset finishes at 108.66, so a quarterly up-and-out call with strike 100 survives and pays 8.66. On the finer grid it has already knocked out.</p>
+        </div>
+        <div class="mc-pair">
+          <figure class="mc-chart">
+            <h3>Call price by barrier level</h3>
+            <img loading="lazy" src="../assets/mc/levels.svg" width="540" height="330" alt="Raising the barrier transfers price from the knock-in to the knock-out call. The two always sum to the vanilla price.">
+            <figcaption>500 monitoring intervals. A touch counts as a hit, including at inception. With a barrier at spot, the knock-in immediately becomes a vanilla call.</figcaption>
+          </figure>
+          <figure class="mc-chart">
+            <h3>Call price by monitoring frequency</h3>
+            <img loading="lazy" src="../assets/mc/monitoring.svg" width="540" height="330" alt="With a barrier of 120 the up-and-out call falls from 2.278 at four intervals to 1.285 at 500.">
+            <figcaption>200,000 exact GBM paths, sampled on six nested schedules. Changing the observation dates changes the contract. Even the finest grid is discretely monitored.</figcaption>
+          </figure>
+        </div>
+        <div class="mc-pair mc-follow">
+          <div class="mc-story">
+            <h3>What does the extra monitoring cost?</h3>
+            <p>At a barrier of 120, moving from quarterly checks to 500 intervals raises the hit rate from 28.95% to 39.87%. The up-and-out call loses <strong>0.99340</strong> in value (paired SE 0.00794).</p>
+            <p class="mc-note">Path 13 was selected to illustrate a missed crossing. The estimates use the full sample.</p>
+          </div>
+          <div class="mc-story">
+            <h3>Check every payoff</h3>
+            <p>Exactly one of the two no-rebate contracts pays the vanilla payoff whenever it is positive. The identity held in all 15.6 million path, barrier and schedule combinations.</p>
+            <div class="mc-math"><div>V<sub>in</sub> + V<sub>out</sub> = V<sub>vanilla</sub></div><div>9.15316 + 1.28492 = 10.43808</div></div>
+            <a class="text-link" download href="../assets/mc/study/path/barrier.csv">All 78 barrier tests ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="band" aria-labelledby="variance">
+      <div class="wrap mc-pair mc-center">
+        <div class="mc-story">
+          <p class="kicker">06 / Independent C++ experiment</p>
+          <h2 id="variance">Less noise at a fixed budget</h2>
+          <p>A separate research driver builds on the engine’s exact GBM step. It pairs shocks <i>Z</i> and <i>−Z</i> and uses the discounted stock as a control for the discounted European call payoff <i>Y</i>.</p>
+          <div class="mc-math"><div>Y* = Y − β (e<sup>−rT</sup> S<sub>T</sub> − S₀)</div></div>
+          <p>The control has zero expectation under the model. An independent pilot estimates β using 8,192 of the 100,000 transitions. In the combined method, both the payoff and control are pair averages.</p>
+          <p class="mc-note">These methods are implemented in the downloadable study, outside the original pricing CLI.</p>
+        </div>
+        <div class="mc-story">
+          <h3>96 seeds per method</h3>
+          <div class="mc-table" tabindex="0" role="region" aria-label="Variance reduction at equal transition count">
+            <table class="data-table">
+              <thead><tr><th>Estimator</th><th>RMSE</th><th>Variance ratio</th><th>Median (ms)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Plain</th><td>0.04468</td><td>1.00×</td><td>5.57</td></tr>
+                <tr><th scope="row">Antithetic</th><td>0.03370</td><td>1.76×</td><td>3.10</td></tr>
+                <tr><th scope="row">Control</th><td>0.01662</td><td>7.24×</td><td>5.55</td></tr>
+                <tr><th scope="row">Combined</th><td>0.00945</td><td>22.42×</td><td>3.10</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The plain estimator had <strong>22.42 times</strong> the sample variance of the combined estimator across seeds. That ratio measures precision. The timing column separately shows the cost of each run, including the pilot.</p>
+          <a class="text-link" download href="../assets/mc/study/variance/runs.csv">All 384 estimator runs ↓</a>
+        </div>
+      </div>
+    </section>
+    <section class="band paper" aria-labelledby="scaling">
+      <div class="wrap">
+        <div class="mc-heading">
+          <p class="kicker">07 / Parallel performance</p>
+          <h2 id="scaling">Where scaling slows</h2>
+          <p>For 100,000 paths and 500 Euler steps, the median European call time falls from 2.026 seconds on one worker to 0.175 seconds on 16. The price and standard error match exactly across all five worker counts for both contracts.</p>
+        </div>
+        <div class="mc-pair">
+          <figure class="mc-chart">
+            <h3>Speedup relative to one worker</h3>
+            <img loading="lazy" src="../assets/mc/speedup.svg" width="540" height="330" alt="At 16 workers speedup reaches 11.57 times for the call and 11.73 times for the Asian put, below the ideal of 16.">
+            <figcaption>S(p) = T₁ / T<sub>p</sub>. The curves nearly coincide. Four workers deliver about 3.80× speedup on both contracts.</figcaption>
+          </figure>
+          <figure class="mc-chart">
+            <h3>Parallel efficiency</h3>
+            <img loading="lazy" src="../assets/mc/efficiency.svg" width="540" height="330" alt="Call efficiency drops from 95.0% at four workers to 72.3% at 16. The Asian put follows closely.">
+            <figcaption>E(p) = S(p) / p. From eight workers to 16, call efficiency falls from 88.5% to 72.3% even as throughput rises.</figcaption>
+          </figure>
+          <figure class="mc-chart">
+            <h3>Throughput · thousands of paths/s</h3>
+            <img loading="lazy" src="../assets/mc/throughput.svg" width="540" height="330" alt="At 16 workers throughput reaches 571,139 paths per second for calls and 501,732 for Asian puts.">
+            <figcaption>The geometric Asian put reads all 501 prices to compute a log average. Its throughput trails the terminal-only call at every worker count.</figcaption>
+          </figure>
+          <figure class="mc-chart">
+            <h3>Batch sensitivity · milliseconds</h3>
+            <img loading="lazy" src="../assets/mc/batch.svg" width="540" height="330" alt="At eight workers the 512-path batch had the lowest median time of 264 ms across seven tested sizes.">
+            <figcaption>European call, eight workers. A 512-path batch gave the lowest median here. Changing batch size also changes the random streams, so price equality is checked only within a fixed batch size.</figcaption>
+          </figure>
+        </div>
+        <div class="mc-pair mc-follow">
+          <div class="mc-story">
+            <h3>25 batches for 16 workers</h3>
+            <p>With the default 4,096 paths per batch, the engine assigns 24 full batches and a final 1,696-path batch in round-robin order. Some workers process two full batches while others process just one. Those finishing early cannot take part of a remaining batch.</p>
+            <p>On a shared dual-socket AMD EPYC 7763 host, each configuration ran seven times in randomized rounds after warm-up. The range of 16-worker call times was 171–200 ms. These observations also reflect system load and thread scheduling.</p>
+            <a class="text-link" href="../writing/worker-scaling.html">Read the scaling analysis →</a>
+          </div>
+          <div class="mc-story">
+            <h3>Where one worker spends time</h3>
+            <div class="mc-table" tabindex="0" role="region" aria-label="Profiled stage times in milliseconds">
+              <table class="data-table">
+                <thead><tr><th>Stage (ms)</th><th>Call</th><th>Asian put</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Simulate</th><td>2,125.0</td><td>2,163.7</td></tr>
+                  <tr><th scope="row">Evaluate payoff</th><td>3.1</td><td>275.1</td></tr>
+                  <tr><th scope="row">Other</th><td>3.3</td><td>3.3</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mc-note">Separate instrumented runs, selected by median total time over five repeats. Other time includes setup, statistics, merging and clock overhead. Reading the clock affects the short call payoff disproportionately.</p>
+            <details class="mc-detail">
+              <summary>Memory and measurement limits</summary>
+              <p>In separate CLI tests, the median observed peak resident set across three runs rose from 1,948 to 2,316 KiB for the call and from 1,928 to 2,536 KiB for the Asian put between one and 16 workers. Sampling Linux VmHWM every 10 ms includes the whole process and can miss late peaks.</p>
+              <a href="../assets/mc/study/perf/memory.csv" download>Memory observations ↓</a>
+            </details>
+          </div>
+        </div>
+        <details class="mc-detail mc-timings">
+          <summary>Median pricing times and speedups</summary>
+          <div class="mc-table" role="region" tabindex="0" aria-label="Worker scaling medians">
+            <table class="data-table">
+              <thead><tr><th>Workers</th><th>Call (s)</th><th>Call speedup</th><th>Asian put (s)</th><th>Asian speedup</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">1</th><td>2.026</td><td>1.00×</td><td>2.339</td><td>1.00×</td></tr>
+                <tr><th scope="row">2</th><td>1.034</td><td>1.96×</td><td>1.195</td><td>1.96×</td></tr>
+                <tr><th scope="row">4</th><td>0.533</td><td>3.80×</td><td>0.616</td><td>3.80×</td></tr>
+                <tr><th scope="row">8</th><td>0.286</td><td>7.08×</td><td>0.330</td><td>7.09×</td></tr>
+                <tr><th scope="row">16</th><td>0.175</td><td>11.57×</td><td>0.199</td><td>11.73×</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <a class="text-link" href="../assets/mc/study/perf/runs.csv" download>All 112 timing runs ↓</a>
+        </details>
+      </div>
+    </section>
+    <section class="band" aria-labelledby="demo">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">08 / Browser simulation</p>
+          <h2 id="demo">Interactive pricing demo</h2>
+          <p class="quiet">Change the contract to see how the same simulated paths produce different payoffs. This JavaScript example runs in the browser, independently of the C++ experiments.</p>
+        </div>
+        <noscript>Enable JavaScript to use the pricing demo.</noscript>
+        <div class="mc-demo" hidden>
+          <form class="demo-inputs" autocomplete="off" aria-label="Pricing parameters">
+            <label class="demo-wide">Contract
+              <select name="contract">
+                <option value="call">European call</option>
+                <option value="asian">Geometric Asian put</option>
+                <option value="in">Up-and-in call</option>
+                <option value="out">Up-and-out call</option>
+              </select>
+            </label>
+            <label>Spot<input name="spot" type="number" min="1" max="1000" step="any" value="100" required></label>
+            <label>Strike<input name="strike" type="number" min="1" max="1000" step="any" value="100" required></label>
+            <label>Rate (%)<input name="rate" type="number" min="-10" max="20" step="any" value="5" required></label>
+            <label>Volatility (%)<input name="vol" type="number" min="1" max="80" step="any" value="20" required></label>
+            <label>Term (years)<input name="term" type="number" min="0.05" max="5" step="any" value="1" required></label>
+            <label>Paths
+              <select name="count">
+                <option value="1000">1,000</option>
+                <option value="5000">5,000</option>
+                <option value="10000" selected>10,000</option>
+                <option value="20000">20,000</option>
+              </select>
+            </label>
+            <label class="demo-wide" hidden>Upper barrier<input name="barrier" type="number" min="1" max="2000" step="any" value="110" required disabled></label>
+            <div class="demo-buttons demo-wide">
+              <button class="button" type="submit">Run simulation</button>
+              <button type="reset">Reset</button>
+            </div>
+          </form>
+          <div class="demo-output">
+            <dl class="demo-metrics" aria-live="polite" aria-atomic="true">
+              <div><dt>Price</dt><dd></dd></div>
+              <div><dt>Std. error</dt><dd></dd></div>
+              <div><dt>Analytic price</dt><dd></dd></div>
+            </dl>
+            <div class="demo-switch" role="group" aria-label="Choose chart">
+              <button type="button" aria-pressed="true">Sample paths</button>
+              <button type="button" aria-pressed="false">Convergence</button>
+            </div>
+            <figure>
+              <svg role="img" aria-label="Option pricing simulation"></svg>
+              <figcaption></figcaption>
+            </figure>
+            <p class="demo-status" role="status"></p>
+          </div>
+        </div>
+        <p class="demo-note quiet">Each run starts from seed 12345 and uses 64 exact GBM steps, a continuously compounded rate and no dividends. Asian averaging and barrier monitoring include the initial spot and all 64 subsequent observations. A touch counts as a hit.</p>
+      </div>
+    </section>
+    <section class="band paper" aria-labelledby="reproduce">
+      <div class="wrap mc-pair">
+        <div class="mc-story">
+          <p class="kicker">09 / Reproducibility</p>
+          <h2 id="reproduce">Run the study</h2>
+          <p>The archive includes the experiment drivers, raw observations, summaries, figure generator and instructions. The scripts link to revision <a href="https://github.com/YuminQuant/Advanced-CPP-and-Modern-Designs/tree/5d012b7a21cc266cb0b4c63c71aeadc4953e22ed">5d012b7</a> of the original engine.</p>
+          <div class="actions">
+            <a class="button" href="../assets/mc/study.zip" download>Download study (.zip) ↓</a>
+            <a class="text-link" href="../assets/mc/study/README.md">Study notes</a>
+          </div>
+        </div>
+        <div class="mc-story">
+          <h3>From a fresh copy of the archive</h3>
+          <p>Run on Linux with CMake 3.16+, GCC and Python 3.10+. The script replaces the extracted CSVs and uses up to 16 workers.</p>
+          <pre tabindex="0"><code>git clone https://github.com/YuminQuant/Advanced-CPP-and-Modern-Designs.git engine
+git -C engine checkout --detach 5d012b7
+sh repeat.sh engine</code></pre>
+          <p class="mc-note">Tested with GCC 11.4.0, libstdc++, C++11 Release (−O3 −DNDEBUG) and Python 3.10.12. Normal draws can differ by standard library. Run <code>python3 figures.py</code> to redraw the data charts from the supplied CSVs alone.</p>
+          <details class="mc-detail">
+            <summary>Price one contract with the engine CLI</summary>
+            <pre tabindex="0"><code>cmake -S engine -B engine/build -DCMAKE_BUILD_TYPE=Release
+cmake --build engine/build -j2
+./engine/build/mc price --option european-call --paths 100000 --steps 500 --seed 12345 --workers 4</code></pre>
+            <p>The price command discounts both the payoff and its standard error. The built-in benchmark prints undiscounted statistics. The study’s performance adapter applies discounting before recording results.</p>
+          </details>
         </div>
       </div>
     </section>

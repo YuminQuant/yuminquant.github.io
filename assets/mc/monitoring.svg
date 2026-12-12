@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 330" role="img" aria-labelledby="title"><title id="title">Discrete up-and-out call prices by observation schedule</title><g font-family="system-ui, sans-serif">
+<path d="M65.0 267.0L510.0 267.0" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="272.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">1</text>
+<path d="M65.0 217.2L510.0 217.2" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="222.2" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">1.5</text>
+<path d="M65.0 167.5L510.0 167.5" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="172.5" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">2</text>
+<path d="M65.0 117.7L510.0 117.7" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="122.7" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">2.5</text>
+<path d="M65.0 67.9L510.0 67.9" stroke="#dedce5" stroke-width="1" stroke-dasharray="none"/>
+<text x="55.0" y="72.9" font-size="15" font-weight="450" fill="#595b70" text-anchor="end">3</text>
+<path d="M65.0 267.0L65.0 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="65.0" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">1</text>
+<path d="M114.6 267.0L114.6 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="114.6" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">2</text>
+<path d="M164.3 267.0L164.3 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="164.3" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">4</text>
+<path d="M279.5 267.0L279.5 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="279.5" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">20</text>
+<path d="M394.8 267.0L394.8 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="394.8" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">100</text>
+<path d="M510.0 267.0L510.0 272.0" stroke="#595b70" stroke-width="1" stroke-dasharray="none"/>
+<text x="510.0" y="291.0" font-size="15" font-weight="450" fill="#595b70" text-anchor="middle">500</text>
+<text x="288.0" y="320.0" font-size="16" font-weight="550" fill="#24263b" text-anchor="middle">Monitoring intervals · log scale</text>
+<path d="M63.0 20.0L87.0 20.0" stroke="#60418c" stroke-width="3" stroke-dasharray="none"/>
+<text x="94.0" y="25.0" font-size="15" font-weight="550" fill="#24263b" text-anchor="start">Knock-out call at a barrier of 120</text>
+<polyline points="65.00,72.26 114.63,106.16 164.27,139.75 279.51,196.98 394.76,225.00 510.00,238.64" fill="none" stroke="#60418c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="65.0" cy="72.3" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="114.6" cy="106.2" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="164.3" cy="139.7" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="279.5" cy="197.0" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="394.8" cy="225.0" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<circle cx="510.0" cy="238.6" r="4" fill="white" stroke="#60418c" stroke-width="2"/>
+<text x="159.3" y="125.7" font-size="16" font-weight="650" fill="#60418c" text-anchor="end">2.278</text>
+<text x="505.0" y="224.6" font-size="16" font-weight="650" fill="#60418c" text-anchor="end">1.285</text></g></svg>
