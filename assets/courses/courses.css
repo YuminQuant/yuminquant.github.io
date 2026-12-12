@@ -1,4 +1,4 @@
-/* Selected work and UW coursework share the dark project catalog. */
+/* Featured projects and UW coursework share the dark project catalog. */
 .catalog-heading {
   display: flex;
   justify-content: space-between;
@@ -7,7 +7,6 @@
   gap: .65rem 1.5rem;
   margin-bottom: 1.65rem;
 }
-.catalog-heading h1 { margin: 0; }
 .course-band { padding-block: clamp(2.5rem, 4vw, 4rem) clamp(3rem, 6vw, 5rem); }
 .course-band .catalog-heading { align-items: flex-end; }
 .course-band h2 { font-size: clamp(2.35rem, 4vw, 3.6rem); margin-top: .6rem; }
