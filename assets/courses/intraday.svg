@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 302 104" fill="none" font-family="Consolas, monospace" font-size="11">
+<polygon fill="#9872ec" opacity=".28" points="6,40.6 294,32.5 294,59.5 6,51.4"/>
+<path d="M6 40.6L294 32.5M6 51.4L294 59.5" stroke="#b79af6" stroke-width="1.1"/>
+<path d="M6 46H294" stroke="#a8a1ca" stroke-width="1" stroke-dasharray="4 4"/>
+<polyline points="6.0,46.0 37.5,51.4 71.3,54.6 114.9,67.1 148.8,75.2 185.1,80.3 202.0,75.7 219.0,63.6 235.9,49.8 250.4,36.6 269.8,24.9 294.0,18.5" stroke="#f4d494" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="5" y="14" text-anchor="start" fill="#b79af6">Noise band</text>
+<text x="125" y="14" text-anchor="start" fill="#f4d494">Simulated price</text>
+<circle cx="148.79" cy="75.16" r="3.4" fill="#f4d494"/>
+<circle cx="211.71" cy="68.76" r="3.4" fill="#80d5ce"/>
+<text x="5" y="100" text-anchor="start" fill="#a8a1ca">09:30</text>
+<text x="148" y="100" text-anchor="middle" fill="#a8a1ca">10:30</text>
+<text x="297" y="100" text-anchor="end" fill="#a8a1ca">11:30</text>
+
+</svg>

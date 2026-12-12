@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I compared two ways of selling a large order over a trading day. Across 319 simulated sessions, the price averages hid a striking difference in how long each agent held on to the shares.">
+  <meta name="theme-color" content="#010116">
+  <title>Reinforcement learning for order execution · CFRM 522 — Yumin Wu</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png?v=transparent-1">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/yuminquant-favicon-16.png?v=transparent-1">
+  <link rel="stylesheet" href="../assets/site.css?v=honors-1">
+  <link rel="stylesheet" href="../assets/courses/courses.css?v=uw-2">
+  <script src="../assets/site.js?v=portfolio-2" defer></script>
+  <script src="../assets/courses/execution.js" defer></script>
+</head>
+<body class="course-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="../index.html">YuminQuant</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" class="site-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../experience.html">Experience</a>
+        <a href="../education.html">Education</a>
+        <a href="../achievements.html">Achievements</a>
+        <a href="../projects/index.html" aria-current="page">Projects</a>
+        <a href="../writing/index.html">Research</a>
+        <a class="nav-cv" href="../index.html#cv">CV</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <header class="study-head">
+      <div class="wrap">
+        <a class="study-back" href="index.html#courses">← UW course projects</a>
+        <p class="kicker">CFRM 522 · Winter 2026 · Individual project</p>
+        <h1>Reinforcement learning for order execution</h1>
+        <p class="study-deck">I compared two ways of selling a large order over a trading day. Across 319 simulated sessions, the price averages hid a striking difference in how long each agent held on to the shares.</p>
+      </div>
+    </header>
+    <article class="wrap study-body" aria-label="Reinforcement learning for order execution">
+      <h2>How quickly would a trading agent sell?</h2>
+      <p>I asked both agents to sell a fixed quantity of Ping An Bank shares by the end of a simulated trading session. A time-weighted average price (TWAP) strategy would sell equal slices throughout the day. I let each agent decide when to trade ahead of that schedule and when to wait.</p>
+
+      <figure class="lab" id="execution">
+        <figcaption>One sell order, three schedules</figcaption>
+        <p>On January 4, 2023, the actor–critic model finished in five decisions. The deep Q-network (DQN) waited through the first two checkpoints before selling anything.</p>
+        <div id="execution-controls" hidden>
+          <div class="choices" role="group" aria-label="Execution measure">
+            <button type="button" data-exec-view="sold" aria-pressed="true">Order sold</button>
+            <button type="button" data-exec-view="gap" aria-pressed="false">Gap to TWAP</button>
+          </div>
+          <div class="execution-key"><span>Actor–critic</span><span>DQN</span><span>TWAP</span></div>
+          <div class="plot" aria-hidden="true"></div>
+          <label for="checkpoint">Checkpoint <output for="checkpoint" id="checkpoint-value">2 of 10</output></label>
+          <input type="range" id="checkpoint" min="1" max="10" step="1" value="2">
+        </div>
+        <p class="finding" aria-live="polite">At checkpoint 2, TWAP had sold 20% of the order, the actor–critic 100% and the DQN 0%. By checkpoint 5, the DQN had sold 64%, overtaking TWAP.</p>
+        <p class="note">I grouped the saved actions into ten blocks of 24 decisions and counted completed orders as fully sold thereafter. The lines connect checkpoints. The final block includes the forced sale of any remaining shares.</p>
+      </figure>
+
+      <h2>How close is “close to TWAP”?</h2>
+      <p>I measured the gap at each checkpoint by subtracting the scheduled fraction sold from the actual fraction sold. Positive values mean the agent is ahead. My course report added those ten signed gaps. Dividing the sum by ten and converting to percentage points makes its scale easier to interpret.</p>
+
+      <table>
+        <caption>January 4 · gaps from the TWAP schedule in percentage points</caption>
+        <thead><tr><th scope="col">Agent</th><th scope="col">Mean signed gap</th><th scope="col">Mean absolute gap</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Actor–critic</th><td>+45.0</td><td>45.0</td></tr>
+          <tr><th scope="row">DQN</th><td>−1.4</td><td>8.6</td></tr>
+        </tbody>
+      </table>
+
+      <p>The DQN fell 20 points behind at the second checkpoint and ran 14 points ahead at the fifth. Those errors partly cancel in the signed average. The absolute gap preserves both. For a desk with tight limits on how much inventory can remain, I would also track the largest delay.</p>
+
+      <h2>What each agent could see and do</h2>
+      <p>I adapted the actor–critic setup from a <a href="https://arxiv.org/abs/2601.04896">withdrawn preprint by Zakaria and colleagues</a> to Chinese equities and added a DQN comparison. All results here come from my own experiment. I trained on minute observations from 2019 through 2022. Both agents saw ten observations of market history, remaining inventory and elapsed time.</p>
+      <p>The actor proposed a continuous sale size using prices for the target stock and four other stocks. Its critic estimated the value of the current state. The DQN saw only the target stock’s price. Two recurrent networks separately encoded price history and the order’s progress, then a shared network scored nine sale sizes from 0% to 20%. Both agents could sell up to 20% per decision before the final forced sale.</p>
+
+      <h2>What the price comparison can tell us</h2>
+      <p>Across 319 test sessions from January 2023 through March 2024, the actor–critic averaged 45 percentage points ahead of schedule. The DQN averaged 1.2 points behind. Their mean gross sale prices were respectively 0.006 and 0.043 basis points above their own reference prices, using the saved notebook outputs.</p>
+      <p>These tiny differences deserve caution. The reference averages included nine observations from the previous session and used different rounding. The price comparison excluded the training penalties. In particular, the actor paid for deviating from an equal <em>slice</em>, while the DQN paid for deviating from the <em>cumulative schedule</em>. The two runs also used different impact penalties.</p>
+      <p>To isolate the effect of discrete actions, I would hold inputs and penalties fixed, use one benchmark over the tradable window and compare paired results across multiple stocks and training seeds. The clearest finding here is how differently the two agents handled the same inventory.</p>
+    </article>
+    <nav class="wrap study-nav" aria-label="More course projects">
+      <a href="index.html#courses">← All course projects</a>
+      <a href="intraday-momentum.html"><span>Next project</span>Intraday momentum on Chinese ETFs →</a>
+    </nav>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <small class="copyright">© 2026 Yumin Wu · YuminQuant</small>
+      <nav class="footer-links" aria-label="Contact and profiles">
+        <a href="mailto:devinwym1022@outlook.com">Email</a>
+        <a href="https://www.linkedin.com/in/yumin-wu-a37198247/">LinkedIn</a>
+        <a href="https://github.com/YuminQuant">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

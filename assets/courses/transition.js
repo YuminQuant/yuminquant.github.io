@@ -87,3 +87,32 @@
   select(4);
   lab.querySelector('[data-transition-chart]').hidden = false;
 })();
+
+(() => {
+  const panel = document.getElementById('realized-study');
+  if (!panel) return;
+  // Notebook output for weeks ending 12 Dec 2025 through 9 Jan 2026.
+  // Daily portfolio return less the index in force or the blended risk benchmark, in bp.
+  const spreads = {
+    current: [-2.143892, 1.822133, 0.041579, -3.109871, -0.416799],
+    blend: [-2.143892, 0.222942, 1.064080, -0.272367, -0.416799]
+  };
+  const controls = panel.querySelector('.choices');
+  const buttons = controls.querySelectorAll('button');
+  const finding = panel.querySelector('.finding');
+  const original = finding.textContent;
+  function show(key) {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(key === button.dataset.benchmark));
+    panel.querySelectorAll('dd').forEach((value, i) => {
+      const n = spreads[key][i];
+      value.textContent = (n < 0 ? '−' : '+') + Math.abs(n).toFixed(2);
+      value.classList.toggle('loss', n < 0);
+      value.style.setProperty('--width', Math.abs(n) / 3.25 * 50 + '%');
+    });
+    finding.textContent = key === 'current' ? original :
+      'Against the blend, the average was −0.31 bp per day. The largest shortfall now comes in the first week, when the blend still matched the old index.';
+  }
+  for (const button of buttons) button.addEventListener('click', () => show(button.dataset.benchmark));
+  controls.hidden = false;
+  show('current');
+})();

@@ -13,7 +13,7 @@
 | 教育 | `education.html` | 学位、院校与项目排名、CQF 证书和课程概览 |
 | 成就 | `achievements.html` | 竞赛、专业证书和 Baruch 课程。核对证书正文中的组别和时间，只将适合公开的图片放在 `assets/achievements/`。 |
 | 项目 | `projects/index.html` | YuminQuant 和 Monte Carlo 定价项目的精选卡片，以及 `#courses` 下的 UW 课程项目。首页和 Education 也链接到这里 |
-| UW 课程项目 | `projects/ml-alpha.html`、`multi-period-optimization.html`、`dynamic-allocation.html`、`pension-liability-matching.html`、`index-reconstitution.html` | 图表、交互和样式在 `assets/courses/`。课程卡片标明个人或小组项目，新项目需同步检查筛选和详情页底部的下一项链接 |
+| UW 课程项目 | `projects/ml-alpha.html`、`multi-period-optimization.html`、`dynamic-allocation.html`、`pension-liability-matching.html`、`index-reconstitution.html`、`order-execution.html`、`intraday-momentum.html` | 图表、交互和样式在 `assets/courses/`。课程卡片标明个人或小组项目，新项目需同步检查筛选和详情页底部的下一项链接 |
 | YuminQuant | `projects/yuminquant.html` | 平台架构、股票十分组、期货 IC 热力图、中证 1000 增强回测、成交与归因 |
 | 定价引擎 | `projects/monte-carlo.html` | 收敛性、离散误差、障碍监控、方差缩减、并行性能和交互演示 |
 | 量化随想 A Quant’s Musings | `writing/index.html` | 研究、数学、论文阅读、工程、观点和个人随笔 |
@@ -22,10 +22,11 @@
 
 ## UW 课程项目维护
 
-- CFRM 521 的 `alpha.js` 采用小组报告表 9。按 5 日和 20 日分别比较，页面区分个人贡献和团队结果。
-- CFRM 590 的 `horizons.js` 使用两资产、20 天的合成场景，统一每日预测与费用。修改模型时同步更新卡片上的首日仓位。
+- CFRM 521 的 `alpha.js` 采用小组报告表 9 和表 10，按 5 日和 20 日分别比较。年度指标沿用 Notebook 的日收益口径，区分个人贡献和团队结果。
+- CFRM 590 的 `horizons.js` 使用两资产、20 天的合成场景，统一每日预测与费用。修改模型时同步更新卡片上的首日仓位。市场状态热力图从 HTML 表格读取报告图 15 的配对计数。
 - CFRM 507 的 `allocation.js` 用 10,000 个市场情景求策略，再以 100,000 条新路径评估，随机种子分别为 42 和 202612。`pension.js` 用 11 个信用评分上限重新求解现金流匹配问题。
-- CFRM 503 的 `transition.js` 采用 Notebook 中 65 只 REIT 的结果。权重来自分组后归一化的持仓，风险指标采用模型预测的周跟踪误差。
+- CFRM 503 的 `transition.js` 采用 Notebook 中 65 只 REIT 的结果。预测跟踪误差按周计量，事后超额收益按周分组取日均值。
+- CFRM 522 的 `execution.js` 使用 2023 年 1 月 4 日的实验记录，每 24 次决策汇总一次。原论文已撤回，展示的是课程实验。`intraday.js` 使用合成的价格路径。正文的绩效对照表只展示指数回测，底仓 ETF 版本需先校验复权和隔夜收益。
 - 更新数值时同步核对静态正文、交互图和同名 SVG 封面。公开页使用汇总数据，课程原件、作业代码、个人联系方式和原始行情留在本地。
 
 ## Monte Carlo 实验维护

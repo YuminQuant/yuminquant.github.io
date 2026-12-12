@@ -9,9 +9,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png?v=transparent-1">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/yuminquant-favicon-16.png?v=transparent-1">
   <link rel="stylesheet" href="../assets/site.css?v=honors-1">
-  <link rel="stylesheet" href="../assets/courses/courses.css">
+  <link rel="stylesheet" href="../assets/courses/courses.css?v=uw-2">
   <script src="../assets/site.js?v=portfolio-2" defer></script>
-  <script src="../assets/courses/transition.js" defer></script>
+  <script src="../assets/courses/transition.js?v=uw-2" defer></script>
 </head>
 <body class="course-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -67,14 +67,37 @@
       <p>I weighted each index by market capitalization. The share of the new index in the risk benchmark rose from 0% to 20%, 40%, 70% and finally 100%. This gave me a way to start buying additions before the switch. The return hurdle followed the index in force, which stayed on the old basket until the final stage.</p>
       <p>At each stage I solved a separate quadratic program in CVXPY. I minimized the estimated variance of portfolio returns relative to the blended benchmark. Its square root is tracking error. I required full investment, long-only weights and an expected weekly return at least two basis points above the index in force.</p>
       <p>For the risk estimate, I used weekly returns through early December 2025. Five REITs had incomplete histories. I extracted principal components from the other 60 and used regressions on those components to fill gaps for the covariance estimate. I estimated mean returns from available observations only.</p>
+      <p>I kept 49 components, enough to explain 99.01% of the standardized variation among those 60 names. For each shorter history, I fitted the regression on dates with observed returns and filled missing weeks with its predictions. That choice gives a common set of dates for the covariance matrix. It also leaves out the unpredictable part of each missing return, so I would stress-test the risk estimates for those five names.</p>
 
       <h2>What the optimizer kept</h2>
       <p>The 13 continuing companies fell from 72.0% to 45.7% of the portfolio. Even though they stayed in both indexes, their market values became a smaller share of the larger basket. Much of the capital for new positions came from trimming these continuing holdings.</p>
       <p>The final 3.0% in deleted names reflected a choice in my model. All 65 securities remained eligible. To enforce a clean exit, I would set the final weights of deletions to zero and check whether the return hurdle was still feasible. I would also add trading costs before using these target weights to schedule orders. The risk figures are forecasts, and a five-week evaluation window offers little evidence about their long-run accuracy.</p>
+
+      <h2>Five weeks after the first decision</h2>
+      <p>I applied the target weights to daily returns from December 8, 2025 through January 9, 2026. For each week I calculated the average daily difference between the portfolio and each benchmark. In the middle three weeks the very same trades look different depending on which comparison I make.</p>
+      <figure class="lab" id="realized-study">
+        <figcaption>What did the portfolio earn over its benchmark?</figcaption>
+        <p class="note">Mean daily excess return in basis points, grouped by week ending Friday. The vertical line marks zero. Switch benchmarks to see how the transition itself affected the measurement.</p>
+        <div class="choices" role="group" aria-label="Benchmark for realized daily returns" hidden>
+          <button type="button" data-benchmark="current" aria-pressed="true">Index in force</button>
+          <button type="button" data-benchmark="blend" aria-pressed="false">Blended benchmark</button>
+        </div>
+        <dl class="active-spreads">
+          <div><dt>Dec 12</dt><dd>−2.14</dd></div>
+          <div><dt>Dec 19</dt><dd>+1.82</dd></div>
+          <div><dt>Dec 26</dt><dd>+0.04</dd></div>
+          <div><dt>Jan 2</dt><dd>−3.11</dd></div>
+          <div><dt>Jan 9</dt><dd>−0.42</dd></div>
+        </dl>
+        <p class="finding" aria-live="polite">The five weekly averages had a mean of −0.76 bp per day against the index in force. The largest shortfall came in the week ending January 2.</p>
+        <p class="note">Project report · Realized performance, with the second benchmark taken from the accompanying notebook. Each week receives equal weight, including holiday weeks.</p>
+      </figure>
+      <p>On January 2 the portfolio ended the week with a 3.11 bp average daily shortfall to the old index, but only a 0.27 bp shortfall to the blend. By then, 70% of the risk benchmark had shifted to the new basket. About 2.84 bp of the apparent daily gap came from the difference between benchmarks.</p>
+      <p>The report’s tracking-error calculation also needs a time unit. The average of the five within-week standard deviations was 1.74 bp <em>per day</em>. My optimizer forecast the dispersion of <em>weekly</em> active returns. Comparing those two numbers directly would make the realized risk look artificially small.</p>
     </article>
     <nav class="wrap study-nav" aria-label="More course projects">
       <a href="index.html#courses">← All course projects</a>
-      <a href="ml-alpha.html"><span>Next project</span>Machine learning for alpha discovery →</a>
+      <a href="order-execution.html"><span>Next project</span>Reinforcement learning for order execution →</a>
     </nav>
   </main>
   <footer class="footer">

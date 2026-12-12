@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png?v=transparent-1">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/yuminquant-favicon-16.png?v=transparent-1">
   <link rel="stylesheet" href="../assets/site.css?v=honors-1">
-  <link rel="stylesheet" href="../assets/courses/courses.css">
+  <link rel="stylesheet" href="../assets/courses/courses.css?v=uw-2">
   <script src="../assets/site.js?v=portfolio-2" defer></script>
   <script src="../assets/courses/pension.js" defer></script>
 </head>
@@ -59,6 +59,28 @@
       <p>I converted nominal payments to today’s dollars, added the inflation-linked cash flows and deducted benefits. The balance after every payment must stay nonnegative. The objective minimizes the purchase bill plus initial cash and a penalty equal to the final unused balance.</p>
       <p>I allowed fractional holdings, capped purchases by issue and asset class, and limited nominal payments to 20% of total undiscounted security cash flows. The credit score is an average weighted by the purchase cost of each holding.</p>
 
+      <figure class="lab" id="cash-profile">
+        <figcaption>Where did the first quarter’s surplus go?</figcaption>
+        <p class="note">I reconstructed the cash account from the original 47 holdings. The line shows cash left after each quarterly benefit payment, in today’s dollars. The account starts and ends at zero.</p>
+        <div class="cash-history" aria-hidden="true">
+          <svg viewBox="0 0 400 100" preserveAspectRatio="none">
+            <path d="M0 44.44H400 M100 0V100 M200 0V100 M300 0V100" stroke="var(--line)" fill="none" vector-effect="non-scaling-stroke"/>
+            <polygon fill="#d3ece7" stroke="var(--teal)" stroke-width="2" vector-effect="non-scaling-stroke" points="
+              0,100 5,7.21 10,16.04 15,28.06 20,43.58 25,60.29 30,79.15 35,100 90,100
+              95,83.96 100,100 105,86.01 110,100 115,88.83 120,100 130,100 135,91.26 140,100
+              145,93.69 150,100 155,94.01 160,100 165,95.16 170,100 175,97.15 180,100 185,96.91 190,100
+              195,83.89 200,86.34 205,88.53 210,89.30 215,90.99 220,92.47 225,93.75 230,94.86
+              235,95.81 240,96.64 245,97.34 250,97.94 255,98.44 260,98.88 265,99.23 270,99.54 275,99.79
+              280,100 285,99.64 290,99.79 295,99.90 300,100 305,99.85 310,99.91 315,99.96 320,100
+              325,99.94 330,99.97 335,99.99 340,100 345,99.98 350,99.99 355,100 360,100 365,99.99 370,100 400,100"/>
+          </svg>
+          <span>Q1 · $1.67B</span><span>$1B</span><span>Q39 · $290M</span>
+        </div>
+        <div class="cash-time" aria-hidden="true"><span>Start</span><span>Q20</span><span>Q40</span><span>Q60</span><span>Q80</span></div>
+        <p class="finding">The first quarter brought in $1.77B against a benefit of about $100M. The remaining $1.67B helped cover the next six payments. By quarter seven the reserve was gone.</p>
+        <p class="note">A second large surplus of $290M in quarter 39 funded gaps through quarter 56. The graph uses the original credit cap of 0.400 throughout.</p>
+      </figure>
+
       <h2>Which limits actually mattered?</h2>
       <table>
         <caption>Original solution · 47 holdings · $9.311 billion invested</caption>
@@ -72,6 +94,10 @@
       </table>
       <p>The Treasury inflation-protected allocation and the nominal cash flow share both hit their ceilings. The average credit score was just 0.0354. Relaxing the sponsor’s 0.400 limit saved nothing. Even a tighter cap of 0.040 leaves the original portfolio feasible and therefore still optimal.</p>
       <p>At zero, only Treasuries qualify. Removing a corporate allocation of just 1.5% raises funding by $159 million because the remaining securities have to replace its payments on the right dates. That figure depends on the assumed inflation path and contractual payments. I did not simulate defaults or unexpected changes in benefits.</p>
+
+      <h2>The value of a higher purchase limit</h2>
+      <p>The 30% limit on inflation-linked corporate debt left plenty of room. But all 14 corporate issues in the portfolio hit their individual $10M purchase limits. I used the shadow price of each limit to estimate how much an extra dollar of available inventory could reduce total cost.</p>
+      <p>The largest shadow price was $1.62 per dollar. To check that local estimate, I raised the purchase limit on that issue alone from $10M to $11M and solved the full problem again. Funding fell by $1.62M. The extra bond payments let the plan replace more expensive combinations of securities elsewhere. The saving applies to this change and can shrink as other constraints start to bind.</p>
     </article>
     <nav class="wrap study-nav" aria-label="More course projects">
       <a href="index.html#courses">← All course projects</a>

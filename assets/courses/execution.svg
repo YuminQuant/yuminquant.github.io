@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 302 104" fill="none" font-family="Consolas, monospace" font-size="11">
+<circle cx="41" cy="8" r="3" fill="#f4d494"/>
+<text x="49" y="12" text-anchor="start" fill="#f4d494">Actor–critic</text>
+<circle cx="156" cy="8" r="3" fill="#80d5ce"/>
+<text x="164" y="12" text-anchor="start" fill="#80d5ce">DQN</text>
+<path d="M223 8H239" stroke="#a8a1ca" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="246" y="12" text-anchor="start" fill="#a8a1ca">TWAP</text>
+<path d="M40 85.0H293" stroke="#3c3754" stroke-width="1"/>
+<text x="33" y="88.0" text-anchor="end" fill="#a8a1ca">0%</text>
+<path d="M40 55.0H293" stroke="#3c3754" stroke-width="1"/>
+<text x="33" y="58.0" text-anchor="end" fill="#a8a1ca">50%</text>
+<path d="M40 25.0H293" stroke="#3c3754" stroke-width="1"/>
+<text x="33" y="28.0" text-anchor="end" fill="#a8a1ca">100%</text>
+<path d="M40 85L293 25" stroke="#a8a1ca" stroke-width="1.5" stroke-dasharray="4 4"/>
+<polyline points="40.0,85.0 65.3,25.0 90.6,25.0 115.9,25.0 141.2,25.0 166.5,25.0 191.8,25.0 217.1,25.0 242.4,25.0 267.7,25.0 293.0,25.0" stroke="#f4d494" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="40.0" cy="85.0" r="2.3" fill="#f4d494"/>
+<circle cx="65.3" cy="25.0" r="2.3" fill="#f4d494"/>
+<circle cx="90.6" cy="25.0" r="2.3" fill="#f4d494"/>
+<circle cx="115.9" cy="25.0" r="2.3" fill="#f4d494"/>
+<circle cx="141.2" cy="25.0" r="2.3" fill="#f4d494"/>
+<circle cx="166.5" cy="25.0" r="2.3" fill="#f4d494"/>
+<circle cx="191.8" cy="25.0" r="2.3" fill="#f4d494"/>
+<circle cx="217.1" cy="25.0" r="2.3" fill="#f4d494"/>
+<circle cx="242.4" cy="25.0" r="2.3" fill="#f4d494"/>
+<circle cx="267.7" cy="25.0" r="2.3" fill="#f4d494"/>
+<circle cx="293.0" cy="25.0" r="2.3" fill="#f4d494"/>
+<polyline points="40.0,85.0 65.3,85.0 90.6,85.0 115.9,73.0 141.2,56.2 166.5,46.6 191.8,41.8 217.1,41.8 242.4,41.8 267.7,32.2 293.0,25.0" stroke="#80d5ce" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="40.0" cy="85.0" r="2.3" fill="#80d5ce"/>
+<circle cx="65.3" cy="85.0" r="2.3" fill="#80d5ce"/>
+<circle cx="90.6" cy="85.0" r="2.3" fill="#80d5ce"/>
+<circle cx="115.9" cy="73.0" r="2.3" fill="#80d5ce"/>
+<circle cx="141.2" cy="56.2" r="2.3" fill="#80d5ce"/>
+<circle cx="166.5" cy="46.6" r="2.3" fill="#80d5ce"/>
+<circle cx="191.8" cy="41.8" r="2.3" fill="#80d5ce"/>
+<circle cx="217.1" cy="41.8" r="2.3" fill="#80d5ce"/>
+<circle cx="242.4" cy="41.8" r="2.3" fill="#80d5ce"/>
+<circle cx="267.7" cy="32.2" r="2.3" fill="#80d5ce"/>
+<circle cx="293.0" cy="25.0" r="2.3" fill="#80d5ce"/>
+<text x="40" y="101" text-anchor="start" fill="#a8a1ca">Start</text>
+<text x="297" y="101" text-anchor="end" fill="#a8a1ca">Checkpoint 10</text>
+
+</svg>

@@ -9,9 +9,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png?v=transparent-1">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/yuminquant-favicon-16.png?v=transparent-1">
   <link rel="stylesheet" href="../assets/site.css?v=honors-1">
-  <link rel="stylesheet" href="../assets/courses/courses.css">
+  <link rel="stylesheet" href="../assets/courses/courses.css?v=uw-2">
   <script src="../assets/site.js?v=portfolio-2" defer></script>
-  <script src="../assets/courses/alpha.js" defer></script>
+  <script src="../assets/courses/alpha.js?v=uw-2" defer></script>
 </head>
 <body class="course-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -44,8 +44,8 @@
       <p>A stock can close almost unchanged after a turbulent day. I wanted to know how much of that intraday path a model could use to rank Chinese A-shares by future return. My first test compared a recurrent network built on 15-minute bars with two versions that also saw daily data.</p>
 
       <figure class="lab" id="alpha-study">
-        <figcaption>How well did the models rank stocks?</figcaption>
-        <p>The information coefficient (IC) measures the correlation across stocks between a model’s scores and subsequent returns. Each horizon uses a different return target.</p>
+        <figcaption>From stock rankings to portfolio returns</figcaption>
+        <p>The information coefficient (IC) measures the correlation across stocks between a model’s scores and subsequent returns. Pick a forecast horizon, then compare the accuracy measures with the long-short backtest.</p>
         <div id="alpha-controls" hidden>
           <div class="alpha-options">
             <div class="choices" role="group" aria-label="Forward return target">
@@ -56,6 +56,8 @@
               <button type="button" data-metric="0" aria-pressed="true">Mean IC</button>
               <button type="button" data-metric="1" aria-pressed="false">ICIR</button>
               <button type="button" data-metric="2" aria-pressed="false">IC &gt; 0</button>
+              <button type="button" data-metric="3" aria-pressed="false">Annual return</button>
+              <button type="button" data-metric="4" aria-pressed="false">Sharpe</button>
             </div>
           </div>
           <div class="alpha-chart">
@@ -64,13 +66,40 @@
           </div>
         </div>
         <p class="finding" aria-live="polite">The 15-minute GRU averaged 0.0458. Adding daily data gave 0.0438 with joint training and 0.0449 with two-stage training.</p>
-        <p class="note">Source · Group report, Table 9. These are out-of-sample estimates for the selected models. Test dates can differ across models. The equal-weight benchmark has no reported horizon, so I left it out.</p>
+        <p class="note">Group report · Tables 9 and 10. The selected models have different test windows. The portfolio statistics are historical simulations before trading costs. The equal-weight benchmark had no stated forecast horizon, so I left it out.</p>
       </figure>
 
       <h2>Two ways to combine the signals</h2>
       <p>Our raw data covered Shanghai and Shenzhen stocks from January 2011 through April 2026. For the five-day experiment, I trained gated recurrent units (GRUs) on rolling three-year windows and refit them every six months. Each stock had 320 intraday bars covering 20 sessions. The second input was a longer history of 40 daily bars.</p>
       <p><strong>Joint training.</strong> One GRU read daily bars, another read intraday bars, and a single prediction layer combined their outputs. Both branches could adapt to each other.</p>
       <p><strong>Two-stage training.</strong> I first trained the daily model and froze its parameters. Then I trained the intraday branch to improve the IC of the sum of the two scores. The intraday branch could correct the daily forecast, but nothing forced that correction to be orthogonal to it.</p>
+
+      <h2>Where the training sample ends</h2>
+      <p>Suppose I use the last day of January to choose a model that predicts a twenty-day return. I need prices from February to score that forecast. Testing in February would reuse some of the same price history that helped me select the model.</p>
+      <figure class="lab" id="rolling-sample">
+        <figcaption>The first split for the 20-day benchmark</figcaption>
+        <ol class="split-timeline">
+          <li><span>2011–13</span><strong>Train</strong>36 month-end samples</li>
+          <li><span>Jan 2014</span><strong>Validate</strong>Choose settings</li>
+          <li><span>Feb 2014</span><strong>Leave a gap</strong>Let returns mature</li>
+          <li><span>Mar 2014</span><strong>Test</strong>Score fresh dates</li>
+        </ol>
+        <p class="note">Group report · Table 1. This is the baseline calendar. The five-day sequence models used a separate sampling schedule. In practice I would check the last trading date of each label explicitly, especially around market holidays.</p>
+      </figure>
+
+      <h2>When the IC winner changes places</h2>
+      <p>For a score-weighted portfolio, I centered the stock ranks and divided each centered rank by the sum of their absolute values. Four stocks ranked from lowest to highest get weights of −37.5%, −12.5%, 12.5% and 37.5%. The longs and shorts balance, with one dollar of gross exposure per dollar of capital.</p>
+      <table class="gru-comparison">
+        <caption>Five-day targets · 2,965 return observations per GRU</caption>
+        <thead><tr><th scope="col">GRU</th><th scope="col">Mean IC</th><th scope="col">Annual return</th><th scope="col">Sharpe</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">15-minute</th><td><strong>0.0458</strong></td><td>13.60%</td><td>2.74</td></tr>
+          <tr><th scope="row">Joint</th><td>0.0438</td><td>13.77%</td><td>2.78</td></tr>
+          <tr><th scope="row">Two-stage</th><td>0.0449</td><td><strong>14.48%</strong></td><td><strong>3.04</strong></td></tr>
+        </tbody>
+      </table>
+      <p>The two-stage model trailed the intraday GRU by 0.0009 in mean IC but led by 0.88 percentage points in annual return. A correct ranking on a day with large return spreads can be worth more than an equally accurate ranking on a quiet day. The averages alone cannot tell us how much that mechanism mattered here.</p>
+      <p>The evaluation notebook compounds daily portfolio returns over a 252-session year. Its Sharpe calculation multiplies the daily mean divided by the sample standard deviation by √252. These statistics describe the saved portfolios. Serial dependence can affect the interpretation of that annualization.</p>
 
       <h2>What would establish an improvement?</h2>
       <p>Freezing the daily branch recovered some of the gap to the intraday model. Both combinations still trailed it on mean IC. To isolate the contribution of each branch, I would add a daily-only baseline, compare predictions for the same stocks on the same dates, and estimate uncertainty in the paired IC differences with time blocks that account for overlapping returns.</p>

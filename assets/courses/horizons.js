@@ -108,3 +108,35 @@
   render();
   new ResizeObserver(() => draw(daily, planned)).observe(byId('trajectory'));
 })();
+
+// Figure 15 of the group report. Keep unrounded counts in the HTML as the source.
+(() => {
+  const study = document.querySelector('#regime-study');
+  if (!study) return;
+  const controls = study.querySelector('.choices');
+  const buttons = controls.querySelectorAll('button');
+  const rows = Array.from(study.querySelectorAll('tbody tr'), tr => [...tr.querySelectorAll('td')]);
+  const counts = rows.map(row => row.map(cell => Number(cell.textContent)));
+  const totals = [0, 1].map(j => counts.reduce((sum, row) => sum + row[j], 0));
+  const peak = Math.max(...counts.flat());
+  const notes = {
+    row: 'Of 17 crisis observations, 16 fell in stressed months (94.1%). For a commodity slump that share was just 41.2%.',
+    column: 'Among the 189 observations in stressed months, only 8.5% were crisis observations. Inflation or rate shocks accounted for 57.7%.',
+    count: study.querySelector('.finding').textContent
+  };
+  function update(base) {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.base === base));
+    rows.forEach((row, i) => row.forEach((cell, j) => {
+      const n = counts[i][j];
+      const denom = base === 'row' ? counts[i][0] + counts[i][1] : totals[j];
+      const intensity = base === 'count' ? n / peak : n / denom;
+      cell.textContent = base === 'count' ? n : (100 * n / denom).toFixed(1) + '%';
+      cell.style.backgroundColor = 'rgba(0,98,94,' + (0.04 + 0.96 * intensity) + ')';
+      cell.style.color = intensity > 0.70 ? 'white' : '#070e1a';
+    }));
+    study.querySelector('.finding').textContent = notes[base];
+  }
+  for (const button of buttons) button.addEventListener('click', () => update(button.dataset.base));
+  controls.hidden = false;
+  update('row');
+})();

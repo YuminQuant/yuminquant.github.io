@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png?v=transparent-1">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/yuminquant-favicon-16.png?v=transparent-1">
   <link rel="stylesheet" href="../assets/site.css?v=honors-1">
-  <link rel="stylesheet" href="../assets/courses/courses.css">
+  <link rel="stylesheet" href="../assets/courses/courses.css?v=uw-2">
   <script src="../assets/site.js?v=portfolio-2" defer></script>
   <script src="../assets/courses/allocation.js" defer></script>
 </head>
@@ -73,6 +73,27 @@
           <tr><th scope="row">$52</th><td>$108.94</td><td>$103.88</td><td>59.1%</td></tr>
         </tbody>
       </table>
+
+      <h2>How much growth would the foundation need?</h2>
+      <p>I first asked what constant annual return would take the fund to $100M. I applied each year’s net donations before compounding that year’s return. With $40M to start, the answer was 8.24%. With the $8M gift it fell to 6.41%. This calculation holds returns constant, so it tells me how demanding the goal is without assigning a probability to it.</p>
+
+      <figure class="lab" id="policy-sample">
+        <figcaption>Which mix does the policy choose?</figcaption>
+        <p class="note">I rebuilt the policy map from my final report. Read across a row to compare opening balances in millions of dollars, before that year’s cash flows. Each cell gives the chosen mix number. Higher numbers indicate higher volatility.</p>
+        <table aria-label="Selected mix by decision year and opening wealth in millions of dollars">
+          <thead><tr><th scope="col">Year</th><th scope="col">$40</th><th scope="col">$48</th><th scope="col">$60</th><th scope="col">$80</th><th scope="col">$100</th><th scope="col">$120</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td class="mix5">5</td><td class="mix4">4</td><td class="mix5">5</td><td class="mix6">6</td><td class="mix7">7</td><td class="mix7">7</td></tr>
+            <tr><th scope="row">3</th><td class="mix5">5</td><td class="mix4">4</td><td class="mix4">4</td><td class="mix5">5</td><td class="mix6">6</td><td class="mix7">7</td></tr>
+            <tr><th scope="row">5</th><td class="mix5">5</td><td class="mix5">5</td><td class="mix4">4</td><td class="mix5">5</td><td class="mix5">5</td><td class="mix6">6</td></tr>
+            <tr><th scope="row">7</th><td class="mix5">5</td><td class="mix5">5</td><td class="mix4">4</td><td class="mix4">4</td><td class="mix5">5</td><td class="mix6">6</td></tr>
+            <tr><th scope="row">10</th><td class="mix5">5</td><td class="mix5">5</td><td class="mix5">5</td><td class="mix4">4</td><td class="mix4">4</td><td class="mix5">5</td></tr>
+          </tbody>
+        </table>
+        <p class="finding">At $100M, the model chooses the most volatile mix with ten years left. With just one year left, the same balance calls for Mix 4.</p>
+        <p class="note">Each column holds wealth fixed to isolate the effect of time. I used the first grid point at or above each balance, as in the simulation. The table samples five of the ten annual decisions.</p>
+      </figure>
+      <p>In the first year, a gift that moves the fund from $40M to $48M changes the allocation from Mix 5 to Mix 4. That replaces a 19% equity position with 12% in bonds and seven additional percentage points in hedge funds. The gift gives the foundation room to reduce risk immediately.</p>
 
       <h2>The $8 million gift</h2>
       <p>This is the scenario I would show the board first. A few very strong paths lift the average above target, even as most paths fall short. Adding both gifts moves the median past the goal, though roughly four in ten paths still miss it.</p>

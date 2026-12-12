@@ -9,9 +9,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png?v=transparent-1">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/yuminquant-favicon-16.png?v=transparent-1">
   <link rel="stylesheet" href="../assets/site.css?v=honors-1">
-  <link rel="stylesheet" href="../assets/courses/courses.css">
+  <link rel="stylesheet" href="../assets/courses/courses.css?v=uw-2">
   <script src="../assets/site.js?v=portfolio-2" defer></script>
-  <script src="../assets/courses/horizons.js" defer></script>
+  <script src="../assets/courses/horizons.js?v=uw-2" defer></script>
 </head>
 <body class="course-page">
   <a class="skip" href="#main">Skip to content</a>
@@ -91,7 +91,34 @@
 
       <h2>The four-asset study</h2>
       <p>In our three-person project, we examined shifts in market conditions across U.S. equities, Treasuries, gold and crude oil. We compared Gaussian mixture models with hidden Markov models. The latter allow the probability of tomorrow’s market state to depend on today’s state.</p>
-      <p>My focus was portfolio construction. I used CVXPY to plan twenty trading days at a time, combining daily, weekly and monthly forecasts. The optimizer balanced expected return against the covariance risk of deviations from equal weights and a cost for each unit traded. Only the first set of orders carried into the next rebalance.</p>
+      <p>We fitted the models at two frequencies. The daily Gaussian mixture separated five types of market behavior, while its monthly counterpart separated just two. We then paired the two labels to see what a daily shock could tell us about the wider market.</p>
+
+      <figure class="lab" id="regime-study">
+        <figcaption>Did a crisis day imply a stressed month?</figcaption>
+        <p>Each cell counts observations that received both labels. Change the denominator to see why two seemingly opposite conclusions can both be true.</p>
+        <div class="choices" role="group" aria-label="Regime table denominator" hidden>
+          <button type="button" data-base="row" aria-pressed="true">Within each row</button>
+          <button type="button" data-base="column" aria-pressed="false">Within each column</button>
+          <button type="button" data-base="count" aria-pressed="false">Counts</button>
+        </div>
+        <table aria-label="Daily and monthly Gaussian mixture assignments">
+          <thead><tr><th scope="col">Daily regime</th><th scope="col">Stressed month</th><th scope="col">Stable month</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Equity-led expansion</th><td>3</td><td>117</td></tr>
+            <tr><th scope="row">Broad risk rally</th><td>47</td><td>92</td></tr>
+            <tr><th scope="row">Inflation or rate shock</th><td>109</td><td>18</td></tr>
+            <tr><th scope="row">Crisis</th><td>16</td><td>1</td></tr>
+            <tr><th scope="row">Commodity slump</th><td>14</td><td>20</td></tr>
+          </tbody>
+        </table>
+        <p class="finding" aria-live="polite">Of 17 crisis observations, 16 fell in stressed months. Yet they accounted for only 16 of the 189 observations in stressed months. Inflation and rate shocks were far more common.</p>
+        <p class="note">Group report · Figure 15, 437 paired classifications. Each observation pairs a daily regime with a monthly regime. These are retrospective descriptions. A completed month’s label would be unavailable on a trading day earlier that month.</p>
+      </figure>
+
+      <h2>From a market state to an order</h2>
+      <p>Our hidden Markov models distinguished six daily states and two monthly states. Moving from five daily clusters to six states also changed how we modeled time. Two days with similar returns could now receive different classifications because their preceding market conditions differed.</p>
+      <p>My focus was portfolio construction. I used CVXPY to plan twenty trading days at a time, combining daily, weekly and monthly forecasts. I started with 25% in each market and kept the portfolio fully invested and long only. The optimizer penalized the covariance risk of deviations from equal weights and charged for both purchases and sales. Only the first set of orders carried into the next rebalance.</p>
+      <p>In the January 2020 to August 2025 study, we compared this planner with single-period rules that rebalanced daily, weekly or monthly, and with a blend of those rules. I tracked turnover alongside return per trade and Sharpe. A weekly rule can trade less simply because it skips four opportunities to adjust. The planner can trade every day and still decide to wait.</p>
       <p>In the original backtest, the single-period comparison used a different mix of forecast inputs. That makes it hard to attribute a performance gap to planning alone. The experiment above holds the forecasts fixed and reduces the allocation to two assets so that the effect of looking ahead is visible.</p>
     </article>
     <nav class="wrap study-nav" aria-label="More course projects">
