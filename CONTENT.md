@@ -30,7 +30,6 @@
 | 定价引擎 | `projects/monte-carlo.html` | 收敛性、离散误差、障碍监控、方差缩减、并行性能和交互演示 |
 | 量化随想 A Quant’s Musings | `writing/index.html` | 研究、数学、论文阅读、工程、观点和个人随笔 |
 | 因子投资数学 | `writing/factor-investing.html` | 更新 `assets/factors/` 下的 PDF、封面、复算脚本和第 28 节交互示例时，同步核对页码与分部链接 |
-| 研究提纲 | `writing/signal-evaluation.html` | 摘要、数据、公式与代码、图表、局限、引用 |
 | 工程短文 | `writing/worker-scaling.html` | 根据定价项目的计时数据写成。更新实验时同步修改文章、首页和项目页 |
 
 ## Monte Carlo 实验维护
@@ -46,6 +45,6 @@
 ## 新增文章或项目
 
 - 复制同目录下的文章或项目页，使用短英文文件名。修改 title、description、h1、当前导航、内部锚点和正文。子目录引用公共资源时保留 `../assets/`。
-- 研究文章可复制 Beyond IC 提纲。公开草稿保留 Draft 和 noindex。正式发布时去掉这两个标记，添加实际发布日期和摘要，在 Musings 目录中列为正式文章，并更新首页的 Recent musings。noindex 无法阻止访问，请只放公开材料。
+- 公开草稿保留 Draft 和 noindex。正式发布时去掉这两个标记，添加实际发布日期和摘要，在 Musings 目录中列为正式文章，并更新首页的 Recent musings。noindex 无法阻止访问，请只放公开材料。
 - 项目案例可参考 YuminQuant 的系统架构或 Monte Carlo 的实验设计。记录问题、个人贡献、对照基准、配置、单位和复现入口。在项目目录添加链接。
 - 公共样式和交互位于 `assets/site.css`、`assets/site.js`。导航与页脚直接写在各页，修改链接时需同步更新。上线前检查手机菜单、页脚清单、图片与站内链接。
