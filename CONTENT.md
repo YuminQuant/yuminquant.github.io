@@ -23,7 +23,7 @@
 | --- | --- | --- |
 | 首页 | `index.html` | 中英文简历、当前工作、精选项目和最新文章 |
 | 研究 | `research.html` | 实证研究、演讲、论文 |
-| 经历 | `experience.html` | 非凸、悬铃、世坤、兴业证券的任职经历与技术栈 |
+| 经历 | `experience.html` | 现任岗位、过往经历与技术栈，正文和页面摘要均不披露现任公司名称 |
 | 教育 | `education.html` | 课程、学位与日期、CQF 论文，待补 UW 和 SUIBE 作品 |
 | 项目 | `projects/index.html` | 开源项目、CQF 对冲研究、待补项目和演示 |
 | YuminQuant | `projects/yuminquant.html` | 因子结果图、样本与分组、设计取舍、性能和复现步骤 |
