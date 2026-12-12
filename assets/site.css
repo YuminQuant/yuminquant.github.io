@@ -101,10 +101,11 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 .school-grid { display: grid; gap: 0; }
 .school-card { --school-color: #6b4997; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: .8rem clamp(1.8rem, 5vw, 4rem); padding-block: clamp(1.6rem, 4vw, 2.5rem); border-top: 1px solid var(--paper-line); }
 .school-suibe { --school-color: #156a78; }
+.school-chicago { --school-color: #800000; }
 .school-image { width: min(100%, 25rem); }
-.school-suibe .school-image { justify-self: end; }
+.school-suibe .school-image, .school-cqf .school-image { justify-self: end; }
 .school-image img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: .6rem; background: var(--paper-line); }
-.school-uw .school-image img { aspect-ratio: auto; }
+.school-uw .school-image img, .school-chicago .school-image img { aspect-ratio: auto; }
 .school-image figcaption { margin-top: .42rem; color: var(--paper-muted); font-size: .74rem; }
 .school-body { display: flex; flex-direction: column; align-items: flex-start; gap: .56rem; }
 .school-body .kicker { color: var(--school-color); }
@@ -214,8 +215,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 }
 @media (max-width: 680px) {
   .school-card { grid-template-columns: minmax(0, 1fr); }
-  .school-image, .school-suibe .school-image { width: min(100%, 20rem); justify-self: start; }
-  .school-uw .school-image, .school-cqf .school-image { grid-row: 2; }
+  .school-card .school-image { width: min(100%, 20rem); justify-self: start; grid-row: 2; }
 }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 36px); }
