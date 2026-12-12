@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Technical notes by Yumin Wu on quantitative trading, model validation and numerical computing.">
+  <meta name="description" content="Yumin Wu’s notes on the math of trading, experiments in code and the questions that survive a backtest.">
   <meta name="theme-color" content="#010116">
-  <title>Writing — Yumin Wu</title>
+  <title>A Quant’s Musings — Yumin Wu</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png?v=transparent-1">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/yuminquant-favicon-16.png?v=transparent-1">
   <link rel="stylesheet" href="../assets/site.css?v=portfolio-4">
+  <link rel="stylesheet" href="../assets/musings.css">
   <script src="../assets/site.js?v=portfolio-2" defer></script>
 </head>
 <body>
@@ -23,74 +24,47 @@
         <a href="../experience.html">Experience</a>
         <a href="../education.html">Education</a>
         <a href="../projects/index.html">Projects</a>
-        <a href="../writing/index.html" aria-current="page">Writing</a>
+        <a href="../writing/index.html" aria-current="page">Musings</a>
         <a class="nav-cv" href="../index.html#cv">CV</a>
       </nav>
     </div>
   </header>
   <main id="main">
-    <section class="wrap page-hero" aria-labelledby="title">
-      <div class="hero-copy">
-        <h1 id="title">Writing</h1>
-        <p>Notes on trading signals, numerical experiments and the tools behind them.</p>
-        <nav class="case-nav" aria-label="On this page">
-          <ul>
-            <li><a href="#notes">Technical notes</a></li>
-            <li><a href="#drafts">In preparation</a></li>
-            <li><a href="../research.html#writing-talks">Talks &amp; publications →</a></li>
-          </ul>
-        </nav>
-      </div>
-    </section>
-    <section class="band paper" aria-labelledby="notes">
-      <div class="wrap detail-grid">
-        <h2 id="notes">Technical notes</h2>
-        <article>
-          <p class="kicker">Engineering · C++</p>
-          <h3><a href="worker-scaling.html">Why 16 workers deliver an 11.57× speedup</a></h3>
-          <p class="quiet">A fixed workload, two contracts and a closer look at how batch assignment limits parallel speedup.</p>
-          <a class="text-link" href="worker-scaling.html">Read note →</a>
-        </article>
-      </div>
-    </section>
-    <section class="band" aria-labelledby="drafts">
+    <header class="wrap page-hero musings-intro">
+      <h1>A Quant’s Musings</h1>
+      <p>I keep coming back to the questions that interrupt a backtest. What does this number actually mean? Why did a slower signal make more money? Sometimes the answer fits on a napkin. Sometimes it takes 59 pages.</p>
+    </header>
+    <article class="band paper lead-note" id="notes" aria-labelledby="factor-title">
       <div class="wrap">
-        <div class="section-head"><h2 id="drafts">In preparation</h2></div>
-        <div class="placeholder-grid">
-          <article id="add-research-note" class="content-placeholder">
-            <p class="placeholder-label">To add</p>
-            <h3>Research note</h3>
-            <p>Beyond IC. What would it take for a ten-second forecast to cover execution costs?</p>
-            <a class="text-link" href="signal-evaluation.html">View draft outline →</a>
-          </article>
-          <article id="add-mathematical-note" class="content-placeholder">
-            <p class="placeholder-label">To add</p>
-            <h3>Mathematical note</h3>
-            <p>Factor neutralization. Derivation, assumptions and a worked example comparing residualized features and labels.</p>
-          </article>
-          <article id="add-paper-review" class="content-placeholder">
-            <p class="placeholder-label">To add</p>
-            <h3>Paper review</h3>
-            <p>Citation, the paper’s central claim, one test to replicate and a limitation.</p>
-          </article>
-          <article id="add-engineering-log" class="content-placeholder">
-            <p class="placeholder-label">To add</p>
-            <h3>Engineering log</h3>
-            <p>One implementation decision, a code example, test conditions and performance measurements.</p>
-          </article>
-          <article id="add-perspective" class="content-placeholder">
-            <p class="placeholder-label">To add</p>
-            <h3>Perspective</h3>
-            <p>An observation from quantitative research, a counterexample and an open question.</p>
-          </article>
-          <article id="add-personal-essay" class="content-placeholder">
-            <p class="placeholder-label">To add</p>
-            <h3>Personal essay</h3>
-            <p>A reflection on studying computational finance at UW, including a course or project that influenced my work.</p>
-          </article>
+        <div>
+          <p class="kicker">Factor investing · <time datetime="2026-12-12">12 December 2026</time></p>
+          <h2 id="factor-title"><a href="factor-investing.html">The Mathematics of Factor Investing</a></h2>
+          <p class="quiet">If a signal has an IC of 0.05, how much can it earn? I worked through the math of turning a forecast into a position, then let trading costs change the answer.</p>
+          <div class="actions">
+            <a class="button" href="factor-investing.html">Read the essay →</a>
+            <a class="text-link" href="../assets/factors/the-mathematics-of-factor-investing.pdf">Open PDF · 59 pages ↗</a>
+          </div>
         </div>
+        <img src="../assets/factors/cover.png" width="679" height="960" alt="Book cover showing a vector and its projection onto a line.">
       </div>
-    </section>
+    </article>
+    <div class="wrap short-notes">
+      <article>
+        <p class="kicker">Engineering · C++</p>
+        <div>
+          <h2><a href="worker-scaling.html">Why 16 workers deliver an 11.57× speedup</a></h2>
+          <p class="quiet">I split a Monte Carlo simulation into 25 batches. Counting the paths on the busiest worker explained most of the missing speedup.</p>
+        </div>
+      </article>
+      <article id="drafts">
+        <p class="kicker">Work in progress</p>
+        <div>
+          <h2><a href="signal-evaluation.html">Beyond IC</a></h2>
+          <p class="quiet">Can a ten-second forecast pay for its own execution? The test I’d run, from the first usable quote to the last fill.</p>
+          <a class="text-link" href="signal-evaluation.html">View draft outline →</a>
+        </div>
+      </article>
+    </div>
   </main>
   <footer class="footer">
     <div class="wrap footer-row">

@@ -1,0 +1,35 @@
+.musings-intro h1, .lead-note h2, .factor-essay h1 { text-wrap: balance; }
+.musings-intro p { line-height: 1.75; }
+.lead-note { padding-block: clamp(2rem, 4vw, 3.5rem); }
+.lead-note .wrap { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+.lead-note img { justify-self: center; width: min(100%, 14.5rem); height: auto; box-shadow: 0 1px 3px #21153120, 0 16px 35px #2115311a; }
+.lead-note h2 { margin-block: .95rem; }
+.lead-note h2 a, .short-notes h2 a { color: inherit; text-decoration: none; }
+.lead-note h2 a:hover, .short-notes h2 a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: .05em; }
+.lead-note .quiet { max-width: 57ch; font-size: 1.06rem; }
+.short-notes article { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; padding-block: clamp(2.4rem, 5vw, 4rem); }
+.short-notes article + article { border-top: 1px solid var(--line); }
+.short-notes .kicker { margin-top: .55rem; }
+.short-notes h2 { font-size: clamp(1.9rem, 3.3vw, 2.65rem); }
+.short-notes .quiet { margin-top: .85rem; max-width: 60ch; }
+
+.reading-list { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.reading-list li { display: flex; justify-content: space-between; gap: .75rem; padding-block: .7rem; border-bottom: 1px solid var(--line); }
+.reading-list span, .cost-study figcaption span, .range-ends, .chart-axis { font: .83rem/1.65 var(--mono); color: var(--muted); white-space: nowrap; }
+.cost-study { margin-block: 2rem; padding: clamp(1rem, 3vw, 1.8rem); border: 1px solid var(--paper-line); background: var(--surface); border-radius: .55rem; }
+.cost-study figcaption, .cost-study label, .range-ends { display: flex; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; flex-wrap: wrap; }
+.cost-study figcaption { font: 1.5rem/1.2 var(--serif); }
+.cost-study label { margin-top: 1.5rem; font-size: .95rem; }
+.cost-study output { font: bold 1rem var(--mono); color: var(--accent); }
+.cost-study input { width: 100%; margin: .25rem 0 0; accent-color: var(--accent); cursor: pointer; height: 1.8rem; }
+.cost-plot { margin-top: 1rem; }
+.cost-plot svg { width: 100%; display: block; height: 14rem; font: 12px var(--mono); fill: var(--muted); }
+.chart-axis { text-align: center; }
+#result { margin-top: 1rem; font-variant-numeric: tabular-nums; }
+#result strong { color: #006c67; }
+@media (max-width: 680px) {
+  .short-notes article, .lead-note .wrap { grid-template-columns: minmax(0, 1fr); }
+  .lead-note img { display: none; }
+  .musings-intro h1 { font-size: clamp(2.2rem, 10.7vw, 3.6rem); }
+  .factor-essay .page-hero h1 { font-size: clamp(2.05rem, 9.8vw, 3rem); }
+}
