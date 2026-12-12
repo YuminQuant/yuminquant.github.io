@@ -8,11 +8,10 @@
 
 | 页面 | 源文件 | 可补材料 |
 | --- | --- | --- |
-| 首页 | `index.html` | 中英文简历、当前工作、精选项目和研究方向 |
-| 研究 | `research.html` | 研究方向、项目案例和已有文章 |
+| 首页 | `index.html` | 中英文简历、个人背景和精选项目入口 |
 | 经历 | `experience.html` | 现任岗位、过往经历与技术栈，正文和页面摘要均不披露现任公司名称 |
 | 教育 | `education.html` | 学位、院校与项目排名、CQF 证书和课程概览 |
-| 项目 | `projects/index.html` | 开源项目、CQF 对冲研究和交互定价器 |
+| 项目 | `projects/index.html` | YuminQuant 和 Monte Carlo 定价项目的精选卡片 |
 | YuminQuant | `projects/yuminquant.html` | 平台架构、股票十分组、期货 IC 热力图、中证 1000 增强回测、成交与归因 |
 | 定价引擎 | `projects/monte-carlo.html` | 收敛性、离散误差、障碍监控、方差缩减、并行性能和交互演示 |
 | 量化随想 A Quant’s Musings | `writing/index.html` | 研究、数学、论文阅读、工程、观点和个人随笔 |

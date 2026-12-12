@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Yumin Wu’s research platform, C++ Monte Carlo option pricer and CQF final paper on hedging SSE 50 options.">
+  <meta name="description" content="Selected projects by Yumin Wu, including YuminQuant and a C++ Monte Carlo option pricer.">
   <meta name="theme-color" content="#010116">
   <title>Projects — Yumin Wu</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png?v=transparent-1">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/yuminquant-favicon-16.png?v=transparent-1">
-  <link rel="stylesheet" href="../assets/site.css?v=portfolio-5">
+  <link rel="stylesheet" href="../assets/site.css?v=projects-6">
   <script src="../assets/site.js?v=portfolio-2" defer></script>
 </head>
-<body>
+<body class="projects-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-row">
@@ -19,7 +19,6 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
       <nav id="navigation" class="site-nav" aria-label="Main navigation">
         <a href="../index.html">Home</a>
-        <a href="../research.html">Research</a>
         <a href="../experience.html">Experience</a>
         <a href="../education.html">Education</a>
         <a href="../projects/index.html" aria-current="page">Projects</a>
@@ -29,68 +28,24 @@
     </div>
   </header>
   <main id="main">
-    <section class="wrap page-hero" aria-labelledby="title">
-      <div class="hero-copy">
-        <h1 id="title">Selected projects</h1>
-        <p>Open-source research tools, a parallel C++ option pricer and a study of hedging error on SSE 50 options.</p>
-        <nav class="case-nav" aria-label="On this page">
-          <ul>
-            <li><a href="#project-cases">Open-source projects</a></li>
-            <li><a id="add-interactive-demo" href="monte-carlo.html#demo">Interactive option pricer ↗</a></li>
-            <li><a href="#hedging">CQF final paper</a></li>
-          </ul>
-        </nav>
-      </div>
-    </section>
-    <section class="project-catalog" id="project-cases" aria-label="Projects">
-      <div class="wrap catalog">
-        <a class="project-card" href="yuminquant.html">
-          <div class="project-media project-media-brand">
-            <img src="../assets/yuminquant-logo.png" width="2172" height="724" alt="" decoding="async">
-          </div>
-          <p class="kicker">Rust / Python</p>
-          <h2>YuminQuant</h2>
-          <p class="quiet">Explore a multi-asset research platform through equity and futures factor tests and a CSI 1000 enhanced-index backtest.</p>
-          <ul class="project-tags">
-            <li>Market data</li><li>Factor research</li><li>ML signals</li><li>Strategy backtests</li>
-          </ul>
-          <span class="card-link">View the research platform <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="project-card" href="monte-carlo.html">
-          <div class="project-media project-media-chart">
-            <img src="../assets/monte-carlo-worker-scaling.svg" width="730" height="325" alt="" decoding="async">
-          </div>
-          <p class="kicker">C++11 / C++14</p>
-          <h2>Monte Carlo Option Pricing</h2>
-          <p class="quiet">Compare numerical error across four time steppers and see how 16 workers price 100,000 paths.</p>
-          <ul class="project-tags">
-            <li>Option pricing</li><li>Parallel simulation</li><li>Numerical validation</li>
-          </ul>
-          <span class="card-link">Explore the study and demo <span aria-hidden="true">→</span></span>
-        </a>
-      </div>
-    </section>
-    <section class="band paper" aria-labelledby="hedging">
-      <div class="wrap detail-grid">
-        <div>
-          <p class="kicker">CQF final paper · 91/100</p>
-          <h2 id="hedging" class="role-title">Optimal Hedging with Advanced Greeks</h2>
-          <p class="quiet">Can a hedge based on Black–Scholes delta better track an option’s price if it also accounts for changes in implied volatility?</p>
-          <a class="text-link" href="../education.html#professional-training">CQF qualification →</a>
-        </div>
-        <div class="notes-list">
-          <article>
-            <h3>Simulation error</h3>
-            <p>Compared Euler, Milstein and exact simulation schemes. Tested how antithetic variates, control variates, Sobol sequences and Brownian bridges affected estimation error.</p>
-          </article>
-          <article>
-            <h3>Hedging P&amp;L</h3>
-            <p>Decomposed the gains and losses of a delta-hedged position one period at a time to separate the effects of the underlying price path and changes in volatility.</p>
-          </article>
-          <article>
-            <h3>Minimum-variance hedging</h3>
-            <p>Recovered implied volatility from SSE 50 option prices using Newton’s method. Fitted a quadratic correction to Black–Scholes delta, compared hedging errors with and without the adjustment, and tracked the stability of the coefficients over time.</p>
-          </article>
+    <section class="band featured" id="project-cases" aria-labelledby="title">
+      <div class="wrap">
+        <h1 id="title">Selected work</h1>
+        <div class="catalog">
+          <a class="project-card" href="yuminquant.html">
+            <img src="../assets/layers.svg" width="144" height="136" alt="">
+            <p class="kicker">Rust · Python</p>
+            <h2>YuminQuant</h2>
+            <p class="quiet">An open-source research platform spanning multiple asset classes and instruments, from raw data to portfolio backtests.</p>
+            <span class="card-link">Explore the architecture <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="project-card" href="monte-carlo.html">
+            <img src="../assets/paths.svg" width="144" height="136" alt="">
+            <p class="kicker">C++ · Numerical methods</p>
+            <h2>Monte Carlo pricing</h2>
+            <p class="quiet">A C++ pricer for European, Asian and barrier options. Sixteen workers cut call pricing time from 2.026&nbsp;s to 0.175&nbsp;s.</p>
+            <span class="card-link">Explore the study <span aria-hidden="true">→</span></span>
+          </a>
         </div>
       </div>
     </section>
