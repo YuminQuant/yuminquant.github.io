@@ -12,7 +12,7 @@
 | 经历 | `experience.html` | 现任岗位、过往经历与技术栈，正文和页面摘要均不披露现任公司名称 |
 | 教育 | `education.html` | 学位、院校与项目排名、CQF 证书和课程概览 |
 | 成就 | `achievements.html` | 竞赛、专业证书和 Baruch 课程。核对证书正文中的组别和时间，只将适合公开的图片放在 `assets/achievements/`。 |
-| 项目 | `projects/index.html` | YuminQuant 和 Monte Carlo 定价项目的精选卡片，以及 `#courses` 下的 UW 课程项目。首页和 Education 也链接到这里 |
+| 项目 | `projects/index.html` | YuminQuant 和 Monte Carlo 定价项目的精选卡片，以及 `#courses` 下的 UW 课程项目。Education 页面也链接到课程项目 |
 | UW 课程项目 | `projects/ml-alpha.html`、`multi-period-optimization.html`、`dynamic-allocation.html`、`pension-liability-matching.html`、`index-reconstitution.html`、`order-execution.html`、`intraday-momentum.html` | 图表、交互和样式在 `assets/courses/`。课程卡片标明个人或小组项目，新项目需同步检查筛选和详情页底部的下一项链接 |
 | YuminQuant | `projects/yuminquant.html` | 平台架构、股票十分组、期货 IC 热力图、中证 1000 增强回测、成交与归因 |
 | 定价引擎 | `projects/monte-carlo.html` | 收敛性、离散误差、障碍监控、方差缩减、并行性能和交互演示 |
