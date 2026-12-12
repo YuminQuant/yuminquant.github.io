@@ -1,0 +1,41 @@
+.awards { background: linear-gradient(145deg, #0e0b25, #010116); color: #faf5ee; padding-block: clamp(2rem,5vw,4.25rem); }
+.awards h1 { font: 400 clamp(2.5rem,7.8vw,5.75rem)/1 var(--serif); letter-spacing: -.06em; }
+.awards .kicker { color: #d2c2ff; margin: 2.5rem 0 1rem; letter-spacing: .1em; font: 650 .86rem/1.5 var(--mono); }
+.award-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem,2.4vw,2rem); }
+.award { text-decoration: none; display: flex; flex-direction: column; color: inherit; --focus: #edc88d; }
+.award img { width: 100%; height: auto; border-radius: .5rem; outline: 1px solid #ffffff26; }
+.award:hover img, .award:focus-visible img { outline: 2px solid #efd29f; }
+.award h3 { font: 400 clamp(1.75rem,3.2vw,2.65rem)/1.1 var(--serif); letter-spacing: -.04em; margin: 1.2rem 0 .5rem; }
+.award p, .award span { font-size: .93rem; color: #cec8df; }
+.award .proof-link { color: #efd29f; margin-top: auto; padding-top: .7rem; }
+.proof-link { font-weight: 650; font-size: .88rem; text-decoration: none; }
+.proof-link:hover, .award:hover .proof-link { text-decoration: underline; }
+.credential-section { display: grid; grid-template-columns: 1fr 2.5fr; gap: 2.5rem; padding-block: clamp(2.5rem,5vw,4.5rem); }
+.credential-section h2 { font-size: clamp(2.2rem,3.7vw,3.3rem); }
+.credential-section ul { margin: 0; padding: 0; list-style: none; }
+.credential-section li { border-top: 1px solid var(--line); display: grid; grid-template-columns: 7rem 1fr auto; align-items: baseline; gap: 1rem; padding: 1.35rem 0; }
+.credential-section li:last-child { padding-bottom: 0; }
+.credential-section time { font: .85rem var(--mono); color: var(--muted); }
+.credential-section h3 { font: 640 1.08rem/1.4 var(--sans); letter-spacing: -.02em; }
+.credential-section p { color: var(--muted); margin-top: .4rem; font-size: .92rem; }
+.credential-section .distinction { color: #635084; font-weight: 600; font-size: .85rem; }
+.honors dialog { width: min(94vw, 1120px); max-width: none; max-height: 94dvh; background: #101023; color: #fff; border: 1px solid #343047; border-radius: .6rem; padding: .5rem; }
+.honors dialog::backdrop { background: #010116d9; }
+body:has(.honors dialog[open]) { overflow: hidden; }
+.viewer-bar { display: flex; gap: .5rem; align-items: center; font-size: .88rem; padding-bottom: .45rem; }
+.viewer-bar button, .viewer-bar a { font: inherit; color: inherit; padding: .35rem .65rem; background: transparent; border: 1px solid #67637c; border-radius: .35rem; cursor: pointer; min-height: 40px; display: flex; align-items: center; }
+.viewer-bar a { margin-left: auto; text-decoration: none; }
+.viewer-bar :is(a,button):hover { background: #343047; }
+.honors dialog img { width: 100%; object-fit: contain; max-height: calc(94dvh - 5rem); }
+@media (max-width: 940px) {
+  .credential-section { grid-template-columns: 1fr; gap: 1.6rem; }
+}
+@media (max-width: 720px) {
+  .award-grid { grid-template-columns: 1fr; gap: 2.2rem; }
+  .awards .wrap { max-width: 30rem; }
+  .credential-section li { grid-template-columns: 1fr; gap: .55rem; }
+  .credential-section h2 { font-size: 2.15rem; }
+  .credential-section .proof-link { width: fit-content; padding-block: .35rem; }
+  .viewer-bar { font-size: .78rem; gap: .3rem; }
+  .viewer-bar button, .viewer-bar a { padding-inline: .42rem; }
+}
