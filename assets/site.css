@@ -307,7 +307,6 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 .eyebrow { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.6rem; font: 500 clamp(.66rem, 1vw, .8rem)/1.5 var(--mono); letter-spacing: .105em; text-transform: uppercase; color: var(--accent); }
 .eyebrow::before { content: ""; flex: 0 0 2.4rem; height: 1px; background: currentColor; }
 .home-hero h1 { letter-spacing: -.07em; }
-.home-hero .credential { color: var(--accent); }
 .home-hero .lead { margin-top: 1.55rem; font-size: clamp(1.08rem, 1.5vw, 1.22rem); max-width: 33rem; }
 .home-hero .actions { margin-top: 1.8rem; }
 .home-hero .button { padding-inline: 1.2rem; gap: 1.1rem; }
