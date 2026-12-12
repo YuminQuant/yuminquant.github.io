@@ -2,31 +2,18 @@
 
 网站使用静态 HTML、CSS 和 JavaScript。双击根目录的 `index.html` 即可本地预览。修改后刷新浏览器即可，无需安装依赖。
 
-## 从网页找到源码
-
-1. 正文中带虚线边框的 **+ TO ADD** 是待填区，所有访问者都能看到。它们只用于提示，不会保存输入。
-2. 展开页脚的 **To add on this page**，点击要补的条目。复制地址中 `#` 后面的文字，例如 `add-uw-cfrm`。
-3. 在相应 HTML 文件里搜索这个 ID。保留 ID，替换内容，删去带 `placeholder-label` 的提示段落，并从外层移除 `content-placeholder` 类。页脚清单会自动更新。新内容要保留合适的标题层级。
-4. 新增待填区时使用页内唯一的 ID，包含一个 h2 或 h3 标题。例子如下。
-
-```html
-<article id="add-award" class="content-placeholder">
-  <p class="placeholder-label">To add</p>
-  <h3>Award</h3>
-  <p>Name, issuer, date and public announcement.</p>
-</article>
-```
+新增内容时，先在下表找到相应页面，沿用同类条目的结构。尚未完成的材料保留在个人草稿中，公开页面只展示已有内容。
 
 ## 内容地图
 
 | 页面 | 源文件 | 可补材料 |
 | --- | --- | --- |
 | 首页 | `index.html` | 中英文简历、当前工作、精选项目和最新文章 |
-| 研究 | `research.html` | 实证研究、演讲、论文 |
+| 研究 | `research.html` | 研究方向、项目案例和已有文章 |
 | 经历 | `experience.html` | 现任岗位、过往经历与技术栈，正文和页面摘要均不披露现任公司名称 |
-| 教育 | `education.html` | 课程、学位与日期、CQF 论文，待补 UW 和 SUIBE 作品 |
-| 项目 | `projects/index.html` | 开源项目、CQF 对冲研究、交互定价器和待补项目 |
-| YuminQuant | `projects/yuminquant.html` | 平台架构、股票十分组、期货 IC 热力图、三模型等权排名的中证 1000 增强回测、成交与归因 |
+| 教育 | `education.html` | 课程、学位与日期、CQF 证书和论文 |
+| 项目 | `projects/index.html` | 开源项目、CQF 对冲研究和交互定价器 |
+| YuminQuant | `projects/yuminquant.html` | 平台架构、股票十分组、期货 IC 热力图、中证 1000 增强回测、成交与归因 |
 | 定价引擎 | `projects/monte-carlo.html` | 收敛性、离散误差、障碍监控、方差缩减、并行性能和交互演示 |
 | 量化随想 A Quant’s Musings | `writing/index.html` | 研究、数学、论文阅读、工程、观点和个人随笔 |
 | 因子投资数学 | `writing/factor-investing.html` | 更新 `assets/factors/` 下的 PDF、封面、复算脚本和第 28 节交互示例时，同步核对页码与分部链接 |
