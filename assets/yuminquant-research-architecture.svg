@@ -1,108 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 526" width="1220" height="526" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 456" width="540" height="456" role="img" aria-labelledby="title description">
   <title id="title">YuminQuant research architecture</title>
-  <desc id="description">Five aligned columns map market data, factors and risk, machine learning signals, backtests, and evaluation to their Python and Rust modules and to the files they produce. A dashed arrow connects factors directly to backtests as an alternative to the machine learning step.</desc>
+  <desc id="description">Python prepares market and fundamental data. Rust produces factors, labels and risk exposures. Researchers can test factors directly or train models in Python and replay orders in Rust. Python reports both results.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10Z" fill="#674690"/>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r=".8" fill="#49425d"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path fill="#ebca91" d="M0 0 8 4 0 8Z"/>
     </marker>
     <style>
-      text { font-family: system-ui, sans-serif; fill: #282139; }
-      .title { font-size: 31px; font-weight: 750; letter-spacing: -.7px; }
-      .subtitle { font-size: 14px; fill: #5d536d; }
-      .row-name { font-size: 16px; font-weight: 730; }
-      .row-note { font-size: 12px; fill: #5d536d; }
-      .stage-name { font-size: 16px; font-weight: 720; }
-      .stage-note { font-size: 12.5px; fill: #524761; }
-      .module { font: 600 12px ui-monospace, monospace; }
-      .path { font: 12px ui-monospace, monospace; fill: #463956; }
-      .runtime { font-size: 11px; font-weight: 750; letter-spacing: .6px; text-transform: uppercase; }
-      .python { fill: #22666a; }
-      .rust { fill: #845128; }
-      .legend { font-size: 12px; fill: #5d536d; }
-      .frame { fill: #faf7f2; stroke: #dbd0e5; }
-      .research-lane { fill: #f0e9f7; }
-      .module-lane { fill: #f4eef7; }
-      .artifact-lane { fill: #eee8f2; }
-      .stage-box { fill: #fffdf9; stroke: #a88ebf; }
-      .module-box { fill: #fffdf9; stroke: #c8b6d5; }
-      .path-box { fill: #faf6fc; stroke: #d4c4e2; }
-      .data-flow { fill: none; stroke: #674690; stroke-width: 1.5; marker-end: url(#arrow); }
-      .optional-flow { stroke-dasharray: 4 3; }
+      text{font:600 18px system-ui,sans-serif;fill:#fcf9f2}
+      .sub{font:15px system-ui,sans-serif;fill:#cec9de}
+      .lang{font:600 14px ui-monospace,monospace;letter-spacing:.3px;fill:#ecc98f}
+      .flow{fill:none;stroke:#ebca91;stroke-width:1.75;marker-end:url(#arrow)}
+      .icon{fill:none;stroke:#d2bae9;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
     </style>
   </defs>
-<rect class="frame" x="1" y="1" width="1218" height="524" rx="14"/>
-<text class="title" x="27" y="43">YuminQuant research architecture</text>
-<text class="subtitle" x="28" y="67">Market data, research signals and backtest results in one local workspace</text>
-<rect class="research-lane" x="14" y="85" width="1192" height="172" rx="8"/>
-<rect class="module-lane" x="14" y="269" width="1192" height="105" rx="8"/>
-<rect class="artifact-lane" x="14" y="386" width="1192" height="93" rx="8"/>
-<text class="row-name" x="29" y="160">Research flow</text>
-<text class="row-note" x="29" y="180">Equities and futures</text>
-<text class="row-name" x="29" y="307">Implementation</text>
-<text class="row-note" x="29" y="327">Python, Rust and TOML</text>
-<text class="row-name" x="29" y="424">Local artifacts</text>
-<text class="row-note" x="29" y="444">Parquet and reports</text>
-<rect class="stage-box" x="184" y="139" width="180" height="88" rx="7"/>
-<text class="stage-name" x="196" y="164">Market data</text>
-<text class="stage-note" x="196" y="185">Prices · fundamentals</text>
-<text class="stage-note" x="196" y="203">Historical / incremental</text>
-<rect class="module-box" x="184" y="281" width="180" height="79" rx="7"/>
-<text class="runtime python" x="196" y="301">Python</text>
-<rect class="path-box" x="184" y="399" width="180" height="66" rx="7"/>
-<text class="module" x="196" y="324">data_manager</text>
-<text class="module" x="196" y="340">scripts</text>
-<text class="path" x="196" y="424">chn_stock_data/</text>
-<text class="path" x="196" y="441">fund_data/ · derived/</text>
-<path class="data-flow" d="M364 183H382"/>
-<rect class="stage-box" x="385" y="139" width="180" height="88" rx="7"/>
-<text class="stage-name" x="397" y="164">Factors &amp; risk</text>
-<text class="stage-note" x="397" y="185">Factors · return labels</text>
-<text class="stage-note" x="397" y="203">Barra CNE6 exposures</text>
-<rect class="module-box" x="385" y="281" width="180" height="79" rx="7"/>
-<text class="runtime rust" x="397" y="301">Rust</text>
-<rect class="path-box" x="385" y="399" width="180" height="66" rx="7"/>
-<text class="module" x="397" y="324">factor_engine</text>
-<text class="path" x="397" y="424">factors/ · label/</text>
-<text class="path" x="397" y="441">barra/</text>
-<path class="data-flow" d="M565 183H583"/>
-<rect class="stage-box" x="586" y="139" width="180" height="88" rx="7"/>
-<text class="stage-name" x="598" y="164">ML signals</text>
-<text class="stage-note" x="598" y="185">Train · predict</text>
-<text class="stage-note" x="598" y="203">Publish ML factors</text>
-<rect class="module-box" x="586" y="281" width="180" height="79" rx="7"/>
-<text class="runtime python" x="598" y="301">Python</text>
-<rect class="path-box" x="586" y="399" width="180" height="66" rx="7"/>
-<text class="module" x="598" y="324">ml_alpha</text>
-<text class="path" x="598" y="424">models/</text>
-<text class="path" x="598" y="441">model_workspace/</text>
-<path class="data-flow" d="M766 183H784"/>
-<rect class="stage-box" x="787" y="139" width="180" height="88" rx="7"/>
-<text class="stage-name" x="799" y="164">Backtests</text>
-<text class="stage-note" x="799" y="185">Cross-sectional tests</text>
-<text class="stage-note" x="799" y="203">Event-driven strategies</text>
-<rect class="module-box" x="787" y="281" width="180" height="79" rx="7"/>
-<text class="runtime rust" x="799" y="301">Rust + TOML</text>
-<rect class="path-box" x="787" y="399" width="180" height="66" rx="7"/>
-<text class="module" x="799" y="324">factor_engine</text>
-<text class="module" x="799" y="340">strategy_config</text>
-<text class="path" x="799" y="424">backtest/</text>
-<text class="path" x="799" y="441">strategy/</text>
-<path class="data-flow" d="M967 183H985"/>
-<rect class="stage-box" x="988" y="139" width="180" height="88" rx="7"/>
-<text class="stage-name" x="1000" y="164">Evaluation</text>
-<text class="stage-note" x="1000" y="185">Factor IC</text>
-<text class="stage-note" x="1000" y="203">Strategy performance</text>
-<rect class="module-box" x="988" y="281" width="180" height="79" rx="7"/>
-<text class="runtime python" x="1000" y="301">Python</text>
-<rect class="path-box" x="988" y="399" width="180" height="66" rx="7"/>
-<text class="module" x="1000" y="324">analysis_tools</text>
-<text class="path" x="1000" y="424">IC reports</text>
-<text class="path" x="1000" y="441">Performance charts</text>
-<path class="data-flow optional-flow" d="M475 139V115H877V135"/>
-<rect class="research-lane" x="605" y="101" width="139" height="24" rx="4"/>
-<text class="legend" x="613" y="118">Direct factor backtest</text>
-<path class="data-flow" d="M30 503H52"/>
-<text class="legend" x="61" y="507">Common research path</text>
-<path class="data-flow optional-flow" d="M237 503H259"/>
-<text class="legend" x="267" y="507">Optional path without ML</text>
+  <rect width="540" height="456" rx="13" fill="#121127"/>
+  <rect width="540" height="456" rx="13" fill="url(#grid)"/>
+  <g fill="#211e3a" stroke="#62577d">
+    <rect x="32" y="24" width="476" height="54" rx="6"/>
+    <rect x="32" y="110" width="476" height="54" rx="6"/>
+    <rect x="32" y="204" width="220" height="142" rx="6"/>
+    <rect x="288" y="204" width="220" height="58" rx="6"/>
+    <rect x="288" y="288" width="220" height="58" rx="6"/>
+    <rect x="32" y="385" width="476" height="48" rx="6" fill="#40335e" stroke="#9f89c4"/>
+  </g>
+  <g class="flow">
+    <path d="M270 78v30"/>
+    <path d="M270 164v19H142v19"/>
+    <path d="M270 183h128v19"/>
+    <path d="M398 262v24"/>
+    <path d="M142 346v19h128v18"/>
+    <path d="M398 346v19H270" marker-end="none"/>
+  </g>
+  <g fill="#ebca91"><circle cx="270" cy="183" r="3"/><circle cx="270" cy="365" r="3"/></g>
+  <g class="icon">
+    <ellipse cx="62" cy="43" rx="12" ry="4"/>
+    <path d="M50 43v16a12 4 0 0 0 24 0V43M50 51a12 4 0 0 0 24 0"/>
+    <path d="m48 131 14-7 14 7-14 7zM48 137l14 7 14-7M48 143l14 7 14-7"/>
+    <path d="M50 397v24h25M56 415v-6M63 415v-15M70 415v-10"/>
+  </g>
+  <text x="93" y="57">Market &amp; fundamental data</text>
+  <text x="93" y="143">Factors, labels &amp; risk</text>
+  <text x="93" y="415">Diagnostics &amp; attribution</text>
+  <g text-anchor="end">
+    <text class="lang" x="489" y="56">PYTHON</text>
+    <text class="lang" x="489" y="142">RUST</text>
+    <text class="lang" x="489" y="414">PYTHON</text>
+  </g>
+  <g text-anchor="middle">
+    <text class="lang" x="142" y="232">RUST</text>
+    <text x="142" y="261">Factor tests</text>
+    <text class="sub" x="142" y="291">Equity deciles</text>
+    <text class="sub" x="142" y="315">Futures IC by horizon</text>
+    <text class="lang" x="398" y="226">PYTHON</text>
+    <text x="398" y="249">Model signals</text>
+    <text class="lang" x="398" y="310">RUST</text>
+    <text x="398" y="333">Portfolio &amp; fills</text>
+  </g>
 </svg>

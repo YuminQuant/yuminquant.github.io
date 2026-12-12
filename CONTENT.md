@@ -26,7 +26,7 @@
 | 经历 | `experience.html` | 现任岗位、过往经历与技术栈，正文和页面摘要均不披露现任公司名称 |
 | 教育 | `education.html` | 课程、学位与日期、CQF 论文，待补 UW 和 SUIBE 作品 |
 | 项目 | `projects/index.html` | 开源项目、CQF 对冲研究、交互定价器和待补项目 |
-| YuminQuant | `projects/yuminquant.html` | 因子结果图、样本与分组、设计取舍、性能和复现步骤 |
+| YuminQuant | `projects/yuminquant.html` | 平台架构、股票十分组、期货 IC 热力图、三模型等权排名的中证 1000 增强回测、成交与归因 |
 | 定价引擎 | `projects/monte-carlo.html` | 收敛性、离散误差、障碍监控、方差缩减、并行性能和交互演示 |
 | 量化随想 A Quant’s Musings | `writing/index.html` | 研究、数学、论文阅读、工程、观点和个人随笔 |
 | 因子投资数学 | `writing/factor-investing.html` | 更新 `assets/factors/` 下的 PDF、封面、复算脚本和第 28 节交互示例时，同步核对页码与分部链接 |

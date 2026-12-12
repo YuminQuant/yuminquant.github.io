@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Rust and Python workspace for data, factor research, machine learning, and backtesting.">
+  <meta name="description" content="A Rust and Python research platform for Chinese equities and futures. Explore stock deciles, futures information coefficients and a CSI 1000 enhanced-index backtest.">
   <meta name="theme-color" content="#010116">
   <title>YuminQuant — Yumin Wu</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png?v=transparent-1">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/yuminquant-favicon-16.png?v=transparent-1">
   <link rel="stylesheet" href="../assets/site.css?v=portfolio-4">
+  <link rel="stylesheet" href="../assets/yuminquant-study.css">
   <script src="../assets/site.js?v=portfolio-2" defer></script>
 </head>
 <body>
@@ -28,117 +29,171 @@
       </nav>
     </div>
   </header>
-  <main id="main">
-    <section class="wrap page-hero" aria-labelledby="title">
-      <div class="hero-copy">
-        <p class="kicker">Rust / Python · Apache 2.0</p>
+  <main id="main" class="yq">
+    <section class="wrap yq-hero" aria-labelledby="title">
+      <div>
+        <p class="kicker">Equities &amp; futures · Rust + Python</p>
         <h1 id="title">YuminQuant</h1>
-        <p>Research equity and futures strategies in one local workspace, from market data to backtest reports.</p>
+        <p class="intro">An open-source research platform for Chinese equities and futures. Follow a signal from its first market observation to a simulated trade and the resulting portfolio return.</p>
+        <p class="quiet">Two research paths share the same data. One tests individual factors against forward returns. The other trains models and replays orders under portfolio and trading constraints.</p>
         <div class="actions">
           <a class="button" href="https://github.com/YuminQuant/YuminQuant2026">View source <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="index.html">All projects</a>
+          <a class="text-link" href="#research-results">See factor tests ↓</a>
         </div>
-        <nav class="case-nav" aria-label="On this page">
-          <ul>
-            <li><a href="#architecture">Architecture</a></li>
-            <li><a href="#capabilities">Capabilities</a></li>
-            <li><a href="#factor-example">Factor example</a></li>
-            <li><a href="#research-results">Research results</a></li>
-            <li><a href="#decisions">Design choices</a></li>
-          </ul>
-        </nav>
       </div>
+      <figure id="architecture">
+        <img src="../assets/yuminquant-research-architecture.svg" width="540" height="456" alt="Python prepares the data. The Rust factor engine feeds direct factor tests or Python models followed by Rust portfolio simulation. Python reports both sets of results.">
+      </figure>
     </section>
-    <section class="band paper" id="architecture" aria-labelledby="workflow">
+    <nav class="wrap case-nav" aria-label="On this page">
+      <ul>
+        <li><a href="#workflow"><span>01</span>Architecture</a></li>
+        <li><a href="#research-results"><span>02</span>Factor studies</a></li>
+        <li><a href="#index-enhancement"><span>03</span>CSI 1000 enhancement</a></li>
+        <li><a href="#decisions"><span>04</span>Execution &amp; reporting</a></li>
+      </ul>
+    </nav>
+    <section class="band paper" id="capabilities" aria-labelledby="workflow">
       <div class="wrap">
-        <div class="section-head"><h2 id="workflow">Research architecture</h2></div>
-        <figure class="architecture-figure">
-          <p class="architecture-mobile-hint" id="architecture-scroll-hint">Swipe across to see all five stages.</p>
-          <div class="architecture-scroll" tabindex="0" role="region" aria-label="Scrollable YuminQuant architecture diagram" aria-describedby="architecture-scroll-hint">
-            <img src="../assets/yuminquant-research-architecture.svg" alt="A layered architecture diagram mapping the five research stages to Python and Rust modules and their local outputs. Factor tests can bypass machine learning." width="1220" height="526" decoding="async">
+        <div class="yq-title-row">
+          <div>
+            <p class="kicker">01 / Research architecture</p>
+            <h2 id="workflow">From data to signals</h2>
           </div>
-        </figure>
-        <p class="architecture-note">Python handles data access, modeling, and reporting. Rust handles factor, risk, and simulation workloads. Parquet connects the stages.</p>
-      </div>
-    </section>
-    <section class="band" aria-labelledby="capabilities">
-      <div class="wrap">
-        <div class="section-head"><h2 id="capabilities">What it handles</h2></div>
-        <div class="capability-grid">
-          <article class="capability">
-            <h3>Data preparation</h3>
-            <ul><li>Load historical data and run incremental updates.</li><li>Work with prices, fundamentals, analyst data, and fund holdings.</li></ul>
+          <p>Python manages data updates, model training and reports. Rust computes factors and risk exposures, then simulates trades. Parquet files separate the stages so a researcher can change a model without rebuilding its inputs.</p>
+        </div>
+        <div class="yq-steps">
+          <article class="yq-step">
+            <h3>Align the inputs</h3>
+            <p>Historical loads and incremental updates share a trading calendar. Equity research joins prices to financial disclosures as they become available. Futures research maps each product to the contract traded on that date.</p>
+            <a class="module" href="https://github.com/YuminQuant/YuminQuant2026/blob/92bfcb21cbe878238b489b9b3bd242f71beab2e5/docs/UPDATE_COMMANDS.md">data_manager ↗</a>
           </article>
-          <article class="capability">
-            <h3>Factor and risk research</h3>
-            <ul><li>Compute stock and futures factors and return labels.</li><li>Generate risk exposures, including Barra CNE6 outputs.</li></ul>
+          <article class="yq-step">
+            <h3>Build factors and labels</h3>
+            <p>The engine turns minute bars into daily equity scores and intraday futures signals. It stores forward returns separately from predictors. Industry and Barra CNE6 style exposures support factor neutralization and portfolio risk limits.</p>
+            <a class="module" href="https://github.com/YuminQuant/YuminQuant2026/blob/92bfcb21cbe878238b489b9b3bd242f71beab2e5/factor_engine/README.md">factor_engine ↗</a>
           </article>
-          <article class="capability">
-            <h3>Machine learning</h3>
-            <ul><li>Build feature datasets for training and inference.</li><li>Generate model signals for downstream strategy research.</li></ul>
-          </article>
-          <article class="capability">
-            <h3>Strategy testing</h3>
-            <ul><li>Configure equity or futures strategies in TOML.</li><li>Review backtest performance and factor IC in reports and charts.</li></ul>
+          <article class="yq-step">
+            <h3>Train on available outcomes</h3>
+            <p>A ten-day return from T+1 to T+11 becomes known on T+11. The rolling-window planner excludes labels that have yet to mature at a split. Linear models, boosted trees and neural networks can then produce dated predictions.</p>
+            <a class="module" href="https://github.com/YuminQuant/YuminQuant2026/blob/92bfcb21cbe878238b489b9b3bd242f71beab2e5/ml_alpha/docs/TRAINING_WORKFLOW.md">ml_alpha ↗</a>
           </article>
         </div>
-      </div>
-    </section>
-    <section class="band paper" aria-labelledby="factor-example">
-      <div class="wrap detail-grid">
-        <div>
-          <h2 id="factor-example">Example research task</h2>
-          <p class="quiet">Use the built-in <code>ret20</code> factor to test a short date range before scaling up.</p>
-        </div>
-        <ol class="example-list">
-          <li>Load the trading calendar and the stock data.</li>
-          <li>Preview the factor’s inputs and date range, then run the factor engine.</li>
-          <li>Use the generated factor in an IC report or a strategy backtest.</li>
-        </ol>
       </div>
     </section>
     <section class="band" aria-labelledby="research-results">
       <div class="wrap">
-        <div class="section-head"><h2 id="research-results">Research results</h2></div>
-        <article id="add-factor-ic-or-grouped-returns" class="content-placeholder result-placeholder">
-          <div class="placeholder-plot">
-            <div>
-              <p class="placeholder-label">Figure placeholder</p>
-              <h3>Factor IC or grouped returns</h3>
-            </div>
-          </div>
+        <div class="yq-title-row">
           <div>
-            <p class="placeholder-label">To add</p>
-            <h3>20-day return factor</h3>
-            <dl class="placeholder-fields">
-              <div><dt>Sample</dt><dd>Date range and stock universe.</dd></div>
-              <div><dt>Setup</dt><dd>Forward return horizon and grouping rules.</dd></div>
-              <div><dt>Finding</dt><dd>One takeaway from the figure.</dd></div>
-            </dl>
+            <p class="kicker">02 / Factor studies</p>
+            <h2 id="research-results">What does the signal predict?</h2>
           </div>
+          <p>For stocks, sort the cross-section and compare the returns of ten portfolios. For futures, vary both the lookback and the forecast horizon. These historical diagnostics precede the account-level backtest.</p>
+        </div>
+        <article class="yq-pair" id="factor-example">
+          <div class="yq-copy">
+            <p class="kicker">A-shares · Daily</p>
+            <h3>Volume and absolute returns</h3>
+            <p>For each stock, identify minutes when its return diverges from the market more than a regression predicts. Within those minutes, measure the correlation between trading volume and the absolute stock return.</p>
+            <p>Average the score over ten sessions, remove industry and size effects, then sort Shanghai and Shenzhen A-shares into ten equal-weighted groups every five trading days.</p>
+            <p>The lowest-scoring decile earned 4.60 basis points per day on average, versus 0.13 for the highest. The <strong>4.47 bp daily spread</strong> before costs reversed direction in 2021 and 2024.</p>
+            <a class="text-link" href="https://github.com/YuminQuant/YuminQuant2026/blob/92bfcb21cbe878238b489b9b3bd242f71beab2e5/factor_engine/src/factor/common/xyzq_trade_disagreement.rs#L424-L443">Read the factor calculation ↗</a>
+          </div>
+          <figure class="yq-chart">
+            <p class="yq-figure-title">Cumulative wealth by factor decile</p>
+            <img src="../assets/yq-equity.svg" width="540" height="346" loading="lazy" alt="Ten gross wealth curves. The lowest factor decile ends at 2.62, the fifth at 1.69 and the highest at 0.80.">
+            <figcaption>5 Jan 2016 – 24 Apr 2026 · 2,501 daily returns. Each series starts at one and compounds gross group returns. The middle eight deciles appear in grey. Trading costs and shorting costs are excluded.</figcaption>
+          </figure>
+        </article>
+        <article class="yq-pair" id="futures">
+          <div class="yq-copy">
+            <p class="kicker">Futures · One-minute bars</p>
+            <h3>When is reversal strongest?</h3>
+            <p>The signal is the trailing close-to-close return over 5 to 360 bars. Forward returns start at the next bar’s open and end 1 to 60 trading minutes later, within the same trading day.</p>
+            <p>For each lookback, retain observations with all six forward returns. Pool the available contracts and minutes within a day, calculate the Pearson information coefficient (IC), then average ICs equally across days.</p>
+            <p>All 54 estimates are negative. The strongest reversal appears at <strong>180 bars and a 60-minute horizon</strong> (−0.046). A negative IC alone cannot establish profitability after execution costs.</p>
+            <a class="text-link" href="https://github.com/YuminQuant/YuminQuant2026/blob/92bfcb21cbe878238b489b9b3bd242f71beab2e5/factor_engine/src/factor/future/moving_average.rs#L215">Read the futures signal ↗</a>
+          </div>
+          <figure class="yq-chart">
+            <p class="yq-figure-title">Mean daily IC by lookback and horizon</p>
+            <img src="../assets/yq-futures.svg" width="504" height="379" loading="lazy" alt="Nine lookback windows by six forward horizons. All correlations are negative, from −0.011 to −0.046. For a 180-bar lookback the IC moves from −0.012 at one minute to −0.046 at 60 minutes.">
+            <figcaption>2 Jan 2020 – 8 Dec 2026 · 1,680 sessions across 72 products over the sample. Rows give the lookback in one-minute bars. Darker cells indicate more negative correlations.</figcaption>
+          </figure>
         </article>
       </div>
     </section>
-    <section class="band paper" aria-labelledby="decisions">
+    <section class="band paper" aria-labelledby="index-enhancement">
       <div class="wrap">
-        <div class="section-head"><h2 id="decisions">Design choices</h2></div>
-        <div class="placeholder-grid">
-          <article id="add-python-and-rust" class="content-placeholder">
-            <p class="placeholder-label">To add</p>
-            <h3>Python and Rust</h3>
-            <p>One computation, the reason for moving it to Rust and the cost of transferring data.</p>
+        <div class="yq-title-row">
+          <div>
+            <p class="kicker">03 / Historical simulation <span>3 Jan 2019 – 8 Dec 2026</span></p>
+            <h2 id="index-enhancement">CSI 1000 index enhancement</h2>
+          </div>
+          <p>The three-model portfolio beat its reconstructed benchmark each year from 2019 through 2025. In 2026 through 8 December, it lost 17.62% while the benchmark lost 16.93%.</p>
+        </div>
+        <dl class="yq-kpis">
+          <div><dt>Annualized net return</dt><dd>19.00%</dd></div>
+          <div><dt>Annualized relative return</dt><dd>+12.35%</dd></div>
+          <div><dt>Information ratio</dt><dd>1.57</dd></div>
+          <div><dt>Portfolio max drawdown</dt><dd>−34.71%</dd></div>
+        </dl>
+        <div class="yq-bottom">
+          <div class="yq-copy">
+            <h3>Three rankings, one portfolio</h3>
+            <p>Three XGBoost models predict returns over ten or twenty sessions. Each uses a rolling 36-month training window, three months of validation and quarterly refits. For stocks scored by all three, the strategy averages their cross-sectional ranks with one-third weight per model.</p>
+            <p>Every 20 sessions, the optimizer uses the previous session’s scores, index weights and risk exposures to set positions subject to turnover, industry and style limits. It found feasible targets on 95 of 97 scheduled dates. The 7% tracking error limit applies to target weights. Realized tracking error was 7.31%.</p>
+            <p>Orders face price limits and fill at the next minute’s open when eligible. Returns include commissions of 2.1 bp per side with a ¥5 minimum and 5 bp stamp duty on sales. <strong>Assumed slippage is zero.</strong></p>
+            <p class="yq-note">The simulation spans 1,923 sessions. The benchmark uses monthly CSI 1000 constituent weights, letting them drift with adjusted closes between resets. This proxy can differ from the official index.</p>
+          </div>
+          <div>
+            <table class="data-table yq-table">
+              <caption>Net portfolio and benchmark returns</caption>
+              <thead><tr><th scope="col">Year</th><th scope="col">Strategy</th><th scope="col"><span class="long">CSI 1000 proxy</span><span class="short">Proxy</span></th><th scope="col">Relative</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">2019</th><td>+47.39%</td><td>+27.30%</td><td>+15.78%</td></tr>
+                <tr><th scope="row">2020</th><td>+35.32%</td><td>+20.21%</td><td>+12.57%</td></tr>
+                <tr><th scope="row">2021</th><td>+46.31%</td><td>+22.15%</td><td>+19.77%</td></tr>
+                <tr><th scope="row">2022</th><td>−6.98%</td><td>−20.61%</td><td>+17.17%</td></tr>
+                <tr><th scope="row">2023</th><td>+11.00%</td><td>−4.96%</td><td>+16.80%</td></tr>
+                <tr><th scope="row">2024</th><td>+14.47%</td><td>+2.62%</td><td>+11.54%</td></tr>
+                <tr><th scope="row">2025</th><td>+32.77%</td><td>+29.00%</td><td>+2.92%</td></tr>
+                <tr><th scope="row">2026</th><td>−17.62%</td><td>−16.93%</td><td>−0.84%</td></tr>
+              </tbody>
+              <tfoot><tr><th scope="row">Total</th><td>+277.24%</td><td>+55.12%</td><td>+143.20%</td></tr></tfoot>
+            </table>
+            <p class="yq-note">2026 ends on 8 December. Relative return divides the strategy’s growth factor by the proxy’s and subtracts one. Annualized figures use 252 trading days. Information ratio uses daily return differences.</p>
+            <a class="text-link" href="https://github.com/YuminQuant/YuminQuant2026/blob/92bfcb21cbe878238b489b9b3bd242f71beab2e5/analysis_tools/yq_analysis/stock/strategy/strategy_002.py#L60-L111">Inspect the benchmark calculation ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="band" aria-labelledby="decisions">
+      <div class="wrap">
+        <div class="yq-title-row">
+          <div>
+            <p class="kicker">04 / Execution &amp; reporting</p>
+            <h2 id="decisions">From orders to returns</h2>
+          </div>
+          <p>The event-driven engine processes bars in time order, applies trading rules and updates the account only as orders fill. A signal can get the direction right and still lose money after costs.</p>
+        </div>
+        <div class="yq-steps">
+          <article class="yq-step">
+            <h3>Equity orders</h3>
+            <p>The engine converts portfolio weights to whole lots. Minute orders can fill at the next bar’s open, subject to price limits. Stock commissions accrue across slices of the same rebalance, with stamp duty charged separately on sales.</p>
+            <a class="module" href="https://github.com/YuminQuant/YuminQuant2026/blob/92bfcb21cbe878238b489b9b3bd242f71beab2e5/strategy_config/README.md">strategy_config ↗</a>
           </article>
-          <article id="add-performance-comparison" class="content-placeholder">
-            <p class="placeholder-label">To add</p>
-            <h3>Performance comparison</h3>
-            <p>Hardware, sample size and median runtime for two implementations with matching outputs.</p>
+          <article class="yq-step">
+            <h3>Futures positions</h3>
+            <p>The CTA strategy checks contract multipliers, margin, volume and trading hours. When a contract rolls, an unfilled exit stays attached to the original contract. The next session can retry the close before entering a new position.</p>
+            <a class="module" href="https://github.com/YuminQuant/YuminQuant2026/blob/92bfcb21cbe878238b489b9b3bd242f71beab2e5/factor_engine/docs/STRATEGY_README.md">strategy engine ↗</a>
           </article>
-          <article id="add-reproduce-the-run" class="content-placeholder">
-            <p class="placeholder-label">To add</p>
-            <h3>Reproduce the run</h3>
-            <p>Public data sample, pinned version, TOML settings, command and expected output.</p>
+          <article class="yq-step">
+            <h3>Account attribution</h3>
+            <p>Equity reports compare portfolio returns, active risk and turnover against a benchmark. Futures reports reconcile realized gains and changes in open positions, deduct fees and slippage, then break net P&amp;L down by product.</p>
+            <a class="module" href="https://github.com/YuminQuant/YuminQuant2026/blob/92bfcb21cbe878238b489b9b3bd242f71beab2e5/analysis_tools/README.md">analysis_tools ↗</a>
           </article>
         </div>
+        <p class="yq-source">Apache 2.0 · <a href="https://github.com/YuminQuant/YuminQuant2026/tree/92bfcb21cbe878238b489b9b3bd242f71beab2e5">Platform source</a> · The repository excludes market data and trained weights.</p>
       </div>
     </section>
   </main>
