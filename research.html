@@ -8,7 +8,7 @@
   <title>Research — Yumin Wu</title>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/yuminquant-favicon-32.png?v=transparent-1">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/yuminquant-favicon-16.png?v=transparent-1">
-  <link rel="stylesheet" href="assets/site.css?v=portfolio-4">
+  <link rel="stylesheet" href="assets/site.css?v=portfolio-5">
   <script src="assets/site.js?v=portfolio-2" defer></script>
 </head>
 <body>
@@ -32,7 +32,7 @@
     <section class="wrap page-hero" aria-labelledby="title">
       <div class="hero-copy">
         <h1 id="title">Research</h1>
-        <p>How much of a signal survives portfolio constraints and execution costs? I study that question across equities and futures.</p>
+        <p>How much of a trading signal survives portfolio constraints and execution costs? Research spans intraday commodity futures, equity selection and algorithmic execution.</p>
         <nav class="case-nav" aria-label="On this page">
           <ul>
             <li><a href="#interests">Research interests</a></li>
@@ -57,7 +57,7 @@
           </li>
           <li id="execution">
             <h3>Execution</h3>
-            <p>When the forecast is smaller than the spread, how do fill probability and adverse selection change the value of a limit order?</p>
+            <p>How should an execution algorithm balance price improvement against the risk of falling behind a client’s trading schedule?</p>
           </li>
           <li id="engineering">
             <h3>Research systems</h3>
@@ -70,7 +70,7 @@
       <div class="wrap detail-grid">
         <div>
           <h2 id="notes">Project studies</h2>
-          <p class="quiet">Examples and measurements from the open-source projects.</p>
+          <p class="quiet">Examples from open-source software and the CQF final paper.</p>
         </div>
         <div class="notes-list">
           <article>
@@ -80,6 +80,10 @@
           <article>
             <h3><a href="projects/monte-carlo.html#scaling">How Monte Carlo pricing scales <span aria-hidden="true">→</span></a></h3>
             <p>Compare measured pricing times for one, two, and four workers.</p>
+          </article>
+          <article>
+            <h3><a href="projects/index.html#hedging">Hedging SSE 50 options <span aria-hidden="true">→</span></a></h3>
+            <p>Evaluate a minimum-variance adjustment to Black–Scholes delta using observed option prices.</p>
           </article>
         </div>
       </div>
@@ -94,7 +98,7 @@
           <li>
             <h3>Signal robustness</h3>
             <p>Which equity and futures signals hold up out of sample?</p>
-            <p>Compare rank IC and turnover across markets and time periods.</p>
+            <p>Compare cross-sectional rankings for equities with time-series forecasts for individual futures contracts. Track turnover and performance across market regimes.</p>
           </li>
           <li>
             <h3>Trading frictions</h3>

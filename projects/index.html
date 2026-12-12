@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Selected open-source quantitative research and numerical computing projects by Yumin Wu.">
+  <meta name="description" content="Yumin Wu’s research platform, C++ Monte Carlo option pricer and CQF final paper on hedging SSE 50 options.">
   <meta name="theme-color" content="#010116">
   <title>Projects — Yumin Wu</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png?v=transparent-1">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/yuminquant-favicon-16.png?v=transparent-1">
-  <link rel="stylesheet" href="../assets/site.css?v=portfolio-4">
+  <link rel="stylesheet" href="../assets/site.css?v=portfolio-5">
   <script src="../assets/site.js?v=portfolio-2" defer></script>
 </head>
 <body>
@@ -32,10 +32,11 @@
     <section class="wrap page-hero" aria-labelledby="title">
       <div class="hero-copy">
         <h1 id="title">Selected projects</h1>
-        <p>Open-source tools for systematic research and numerical pricing.</p>
+        <p>Open-source research tools, a parallel C++ option pricer and a study of hedging error on SSE 50 options.</p>
         <nav class="case-nav" aria-label="On this page">
           <ul>
             <li><a href="#project-cases">Open-source projects</a></li>
+            <li><a href="#hedging">CQF final paper</a></li>
             <li><a href="#next-project">Future projects</a></li>
           </ul>
         </nav>
@@ -61,12 +62,40 @@
           </div>
           <p class="kicker">C++11 / C++14</p>
           <h2>Monte Carlo Option Pricing</h2>
-          <p class="quiet">A configurable pricing engine for vanilla and path-dependent options.</p>
+          <p class="quiet">Price European, Asian and barrier options, then check how estimates change with the number of workers.</p>
           <ul class="project-tags">
             <li>Option pricing</li><li>Parallel simulation</li><li>Numerical validation</li>
           </ul>
           <span class="card-link">View the engine and benchmarks <span aria-hidden="true">→</span></span>
         </a>
+      </div>
+    </section>
+    <section class="band paper" aria-labelledby="hedging">
+      <div class="wrap detail-grid">
+        <div>
+          <p class="kicker">CQF final paper · 91/100</p>
+          <h2 id="hedging" class="role-title">Optimal Hedging with Advanced Greeks</h2>
+          <p class="quiet">Can a hedge based on Black–Scholes delta better track an option’s price if it also accounts for changes in implied volatility?</p>
+          <a class="text-link" href="../education.html#professional-training">CQF qualification →</a>
+        </div>
+        <div class="notes-list">
+          <article>
+            <h3>Simulation error</h3>
+            <p>Compared Euler, Milstein and exact simulation schemes. Tested how antithetic variates, control variates, Sobol sequences and Brownian bridges affected estimation error.</p>
+          </article>
+          <article>
+            <h3>Hedging P&amp;L</h3>
+            <p>Decomposed the gains and losses of a delta-hedged position one period at a time to separate the effects of the underlying price path and changes in volatility.</p>
+          </article>
+          <article>
+            <h3>Minimum-variance hedging</h3>
+            <p>Recovered implied volatility from SSE 50 option prices using Newton’s method. Fitted a quadratic correction to Black–Scholes delta, compared hedging errors with and without the adjustment, and tracked the stability of the coefficients over time.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="band" aria-label="Future projects">
+      <div class="wrap catalog">
         <article id="add-next-project" class="content-placeholder project-placeholder" aria-labelledby="next-project">
           <div>
             <p class="placeholder-label">To add</p>

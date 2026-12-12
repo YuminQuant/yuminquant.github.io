@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Yumin Wu’s current work and selected areas of quantitative practice.">
+  <meta name="description" content="Yumin Wu’s work in commodity futures, equity execution, factor research and index enhancement at Nonconvex, Xuanling, WorldQuant and Industrial Securities.">
   <meta name="theme-color" content="#010116">
   <title>Experience — Yumin Wu</title>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/yuminquant-favicon-32.png?v=transparent-1">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/yuminquant-favicon-16.png?v=transparent-1">
-  <link rel="stylesheet" href="assets/site.css?v=portfolio-4">
+  <link rel="stylesheet" href="assets/site.css?v=portfolio-5">
   <script src="assets/site.js?v=portfolio-2" defer></script>
 </head>
 <body>
@@ -32,12 +32,11 @@
     <section class="wrap page-hero" aria-labelledby="title">
       <div class="hero-copy">
         <h1 id="title">Experience</h1>
-        <p>Quantitative research and engineering across equities and futures.</p>
+        <p>Intraday strategies for Chinese commodity futures and execution algorithms for institutional equity orders.</p>
         <nav class="case-nav" aria-label="On this page">
           <ul>
             <li><a href="#current-role">Current role</a></li>
-            <li><a href="#career-timeline">Career timeline</a></li>
-            <li><a href="#work-examples">Selected contributions</a></li>
+            <li><a href="#career-timeline">Earlier roles</a></li>
             <li><a href="#tools">Technical skills</a></li>
           </ul>
         </nav>
@@ -45,65 +44,72 @@
     </section>
     <section class="band paper" aria-labelledby="current-role">
       <div class="wrap detail-grid">
-        <h2 id="current-role">Current role</h2>
-        <div class="experience-lede">
-          <h3>Full-stack quant</h3>
-          <p>I develop trading strategies at a hedge fund in China. My work spans signal research and the systems used to test mid- and high-frequency strategies.</p>
-          <a class="text-link" href="research.html">Explore research interests <span aria-hidden="true">→</span></a>
+        <div>
+          <p class="kicker">Mar 2025 – Present · Full-time</p>
+          <h2 class="role-title" id="current-role">Shanghai Nonconvex Intelligent Technology</h2>
+          <p class="role">Quantitative Researcher</p>
+        </div>
+        <div class="notes-list" id="work-examples">
+          <article>
+            <h3>Commodity futures</h3>
+            <p>Manage tens of millions of CNY in proprietary capital across commodity futures traded in China. Build research tools, develop factors, train deep learning models, combine signals into intraday strategies and monetize.</p>
+          </article>
+          <article>
+            <h3>Optimal execution</h3>
+            <p>Deployed strategies tailored to different parent order types for brokers and quantitative funds. Consistently beat VWAP by 3–4 bps. Daily turnover averages over CNY 35 billion (3%–6% of the market).</p>
+          </article>
         </div>
       </div>
     </section>
     <section class="band" aria-labelledby="career-timeline">
       <div class="wrap">
-        <div class="section-head"><h2 id="career-timeline">Career timeline</h2></div>
+        <div class="section-head"><h2 id="career-timeline">Earlier roles</h2></div>
         <div class="timeline">
-          <article id="add-current-appointment" class="content-placeholder">
-            <p class="placeholder-label">To add</p>
-            <h3>Current appointment</h3>
-            <p>Start date – Present · Location · Public role title or team description. One research responsibility and one engineering contribution.</p>
+          <article id="xuanling">
+            <div>
+              <p class="kicker">Apr 2024 – Feb 2025 · Internship</p>
+              <h3>Shanghai Xuanling Asset Management</h3>
+              <p class="role">Quantitative Research Intern</p>
+            </div>
+            <div class="quiet">
+              <p>Used opening auction snapshots to identify stocks showing early strength. Built the factors, trained the model and traded the strategy. Built CSI 1000 and CSI 500 index enhancement strategies that beat 90% of peers.</p>
+              <p>Built point-in-time data pipelines and developed over 100 factors from company filings, analyst forecasts, research reports and alternative data including hiring and patent activity.</p>
+              <p>Designed a genetic programming system with over 170 time-series and cross-sectional operators. Used risk-adjusted returns to score expressions and accelerated common operators with Numba and Cython.</p>
+            </div>
           </article>
-          <article id="add-previous-position" class="content-placeholder">
-            <p class="placeholder-label">To add</p>
-            <h3>Previous position</h3>
-            <p>Dates · Organization · Role. A specific problem, my contribution and a measurable outcome.</p>
+          <article id="worldquant">
+            <div>
+              <p class="kicker">May 2023 – Feb 2025 · Part-time</p>
+              <h3>WorldQuant, Shanghai</h3>
+              <p class="role">BRAIN Research Consultant</p>
+            </div>
+            <div class="quiet">
+              <p>Developed over 1,500 equity factors across US, European, Asia-Pacific and global stock universes. Built two factor discovery tools, one using multi-objective genetic programming and the other using DeepSeek language models.</p>
+              <p>Ranked second in China by factor weight, in the global top 10% for multiple quarters, in the top 1% of the 2023 IQC and fourth worldwide in the Q2 2025 PPAC.</p>
+            </div>
           </article>
-          <article id="add-internship" class="content-placeholder">
-            <p class="placeholder-label">To add</p>
-            <h3>Internship</h3>
-            <p>Dates · Team · Project. The method I tested and the deliverable I handed over.</p>
+          <article id="industrial-securities">
+            <div>
+              <p class="kicker">Nov 2023 – Mar 2024 · Internship</p>
+              <h3>Industrial Securities Research Institute</h3>
+              <p class="role">Financial Engineering Intern</p>
+            </div>
+            <div class="quiet">
+              <p>Measured stock liquidity over multiple horizons and trained models to time factor exposures separately for each liquidity group.</p>
+              <p>Built tools for factor selection, rolling model training and event-driven backtesting. Helped clients reproduce the research with xarray and Qlib.</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
-    <section class="band paper" aria-labelledby="work-examples">
+    <section class="band paper" aria-labelledby="tools">
       <div class="wrap">
-        <div class="section-head"><h2 id="work-examples">Selected contributions</h2></div>
-        <div class="placeholder-grid">
-          <article id="add-strategy-research" class="content-placeholder">
-            <p class="placeholder-label">To add</p>
-            <h3>Strategy research</h3>
-            <p>Hypothesis, baseline, out-of-sample test and a result suitable for public release.</p>
-          </article>
-          <article id="add-research-engineering" class="content-placeholder">
-            <p class="placeholder-label">To add</p>
-            <h3>Research engineering</h3>
-            <p>Bottleneck, design choice and before-and-after runtime on a fixed workload.</p>
-          </article>
-          <article id="add-execution-research" class="content-placeholder">
-            <p class="placeholder-label">To add</p>
-            <h3>Execution research</h3>
-            <p>Public data example, order assumptions and one measure of execution quality.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-    <section class="band" aria-labelledby="tools">
-      <div class="wrap detail-grid">
-        <h2 id="tools">Technical skills</h2>
-        <div class="notes-list">
-          <article><h3><a href="projects/yuminquant.html#architecture">Python, Rust &amp; Parquet</a></h3><p>Data pipelines, factor computation, machine learning and backtesting in YuminQuant.</p></article>
-          <article><h3><a href="projects/monte-carlo.html#simulation">C++11 / C++14</a></h3><p>Parallel path simulation, random number generation and numerical validation.</p></article>
-        </div>
+        <div class="section-head"><h2 id="tools">Technical skills</h2></div>
+        <ul class="interest-list">
+          <li><h3>Python &amp; Rust</h3><p>Factor computation, model training and backtesting in <a href="projects/yuminquant.html#architecture">YuminQuant</a>.</p></li>
+          <li><h3>C++14</h3><p>Parallel simulation and numerical validation in the <a href="projects/monte-carlo.html#simulation">option pricing engine</a>.</p></li>
+          <li><h3>SQL, HDFS &amp; Slurm</h3><p>Data queries, distributed storage and batch job scheduling for quantitative research.</p></li>
+        </ul>
       </div>
     </section>
   </main>

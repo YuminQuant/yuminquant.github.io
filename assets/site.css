@@ -235,8 +235,9 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 }
 .placeholder-plot > div { padding: .75rem; background: #fcfbfd; border-radius: .4rem; }
 .placeholder-plot h3 { font-size: clamp(1rem, 2vw, 1.25rem); }
-.experience-lede { max-width: 44rem; }
-.experience-lede p + p { margin-top: .65rem; }
+.role-title { margin-top: .65rem; font-size: clamp(2.2rem, 3.9vw, 3.4rem); }
+.role { font-weight: 620; margin-top: .45rem; }
+.paper .notes-list article { border-color: var(--paper-line); }
 .footer { padding-block: 1.2rem; background: #f1f0ed; }
 .footer-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.25rem; flex-wrap: wrap; }
 .copyright { color: var(--muted); font-size: .84rem; }
@@ -337,9 +338,14 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 /* Research, work history and writing */
 .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .timeline { display: grid; gap: 1rem; border-left: 1px solid var(--paper-line); padding-left: 2rem; margin-left: .45rem; }
-.timeline article { position: relative; }
+.timeline article { position: relative; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.15fr); gap: 1rem 4rem; padding-block: 1.5rem; }
+.timeline article + article { border-top: 1px solid var(--line); }
+.timeline .quiet p + p { margin-top: .7rem; }
+@media (max-width: 860px) {
+  .timeline article { grid-template-columns: minmax(0, 1fr); }
+}
 .timeline article::before { content: ""; position: absolute; left: calc(-2rem - 8px); top: 1.6rem; width: 13px; height: 13px; border-radius: 50%; border: 3px solid var(--bg); background: var(--accent); }
-.school-body .content-placeholder { padding: .85rem 1rem; width: 100%; font-size: .89rem; }
+#add-cqf { margin-bottom: 2rem; }
 .school-body h3 { font-size: 1.04rem; }
 .kicker + h3 { margin-top: .6rem; }
 .essay { max-width: 46rem; padding-block: clamp(2rem,5vw,4rem) 5rem; }

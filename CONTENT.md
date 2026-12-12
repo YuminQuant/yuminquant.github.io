@@ -5,7 +5,7 @@
 ## 从网页找到源码
 
 1. 正文中带虚线边框的 **+ TO ADD** 是待填区，所有访问者都能看到。它们只用于提示，不会保存输入。
-2. 展开页脚的 **To add on this page**，点击要补的条目。复制地址中 `#` 后面的文字，例如 `add-current-appointment`。
+2. 展开页脚的 **To add on this page**，点击要补的条目。复制地址中 `#` 后面的文字，例如 `add-uw-cfrm`。
 3. 在相应 HTML 文件里搜索这个 ID。保留 ID，替换内容，删去带 `placeholder-label` 的提示段落，并从外层移除 `content-placeholder` 类。页脚清单会自动更新。新内容要保留合适的标题层级。
 4. 新增待填区时使用页内唯一的 ID，包含一个 h2 或 h3 标题。例子如下。
 
@@ -21,11 +21,11 @@
 
 | 页面 | 源文件 | 可补材料 |
 | --- | --- | --- |
-| 首页 | `index.html` | 研究理念、英文简历，精选项目和最新文章手动更新 |
+| 首页 | `index.html` | 中英文简历、当前工作、精选项目和最新文章 |
 | 研究 | `research.html` | 实证研究、演讲、论文 |
-| 经历 | `experience.html` | 任职日期、岗位、实习、研究贡献与工程改进 |
-| 教育 | `education.html` | 课程、学位与日期、荣誉、三段学习经历的作品 |
-| 项目 | `projects/index.html` | 新项目卡片、Notebook、交互演示 |
+| 经历 | `experience.html` | 非凸、悬铃、世坤、兴业证券的任职经历与技术栈 |
+| 教育 | `education.html` | 课程、学位与日期、CQF 论文，待补 UW 和 SUIBE 作品 |
+| 项目 | `projects/index.html` | 开源项目、CQF 对冲研究、待补项目和演示 |
 | YuminQuant | `projects/yuminquant.html` | 因子结果图、样本与分组、设计取舍、性能和复现步骤 |
 | 定价引擎 | `projects/monte-carlo.html` | 收敛性、耗时分解 |
 | 写作目录 | `writing/index.html` | 研究、数学、论文阅读、工程、观点和个人随笔 |
@@ -34,14 +34,7 @@
 
 ## 简历
 
-将公开版 PDF 放在 `assets/`。保留首页 `id="cv"`，把占位块替换为带版本日期的下载链接。例如文件名为 `Yumin-Wu-CV.pdf` 时可用以下结构。各页面导航中的 CV 都指向这个位置。
-
-```html
-<div id="cv">
-  <h3>Curriculum vitae</h3>
-  <a class="text-link" href="assets/Yumin-Wu-CV.pdf" download>Download CV (PDF)</a>
-</div>
-```
+各页面导航中的 CV 都指向首页 `index.html#cv`。替换 `assets/Yumin-Wu-CV-EN.pdf` 和 `assets/Yumin-Wu-CV-ZH.pdf` 后，同步修改首页的 `time` 日期。两份公开版均使用 `yuminquant.github.io` 代替手机号。更新后检查 PDF 文本和链接，避免把含手机号的原稿提交到公开仓库。
 
 ## 新增文章或项目
 
