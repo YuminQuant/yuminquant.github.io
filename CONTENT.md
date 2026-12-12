@@ -16,7 +16,7 @@
 | YuminQuant | `projects/yuminquant.html` | 平台架构、股票十分组、期货 IC 热力图、中证 1000 增强回测、成交与归因 |
 | 定价引擎 | `projects/monte-carlo.html` | 收敛性、离散误差、障碍监控、方差缩减、并行性能和交互演示 |
 | 量化随想 A Quant’s Musings | `writing/index.html` | 研究、数学、论文阅读、工程、观点和个人随笔 |
-| 因子投资数学 | `writing/factor-investing.html` | 更新 `assets/factors/` 下的 PDF、封面、复算脚本和第 28 节交互示例时，同步核对页码与分部链接 |
+| 因子投资数学 | `writing/factor-investing.html` | 更新 `assets/factors/` 下的 PDF、封面、复算脚本和交互示例时，同步核对页码与分部链接。第 28 节用 `lookback.js`，第 38–40 节用 `blend.js`，第 36 节的表格在正文中 |
 | 工程短文 | `writing/worker-scaling.html` | 根据定价项目的计时数据写成。更新实验时同步修改文章、首页和项目页 |
 
 ## Monte Carlo 实验维护

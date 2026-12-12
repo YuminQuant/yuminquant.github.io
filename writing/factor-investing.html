@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="What does an IC of 0.05 earn? Explore a trading cost experiment and read Yumin Wu’s 59-page guide to the mathematics of factor investing.">
+  <meta name="description" content="Can two highly correlated factors beat the stronger one? Explore factor combinations, Barra residual returns and trading costs in Yumin Wu’s 78-page guide.">
   <meta name="theme-color" content="#010116">
   <title>The Mathematics of Factor Investing — Yumin Wu</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png?v=transparent-1">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/yuminquant-favicon-16.png?v=transparent-1">
   <link rel="stylesheet" href="../assets/site.css?v=portfolio-4">
-  <link rel="stylesheet" href="../assets/musings.css">
+  <link rel="stylesheet" href="../assets/musings.css?v=factors-2">
   <script src="../assets/factors/lookback.js" defer></script>
+  <script src="../assets/factors/blend.js" defer></script>
   <script src="../assets/site.js?v=portfolio-2" defer></script>
 </head>
 <body>
@@ -38,8 +39,8 @@
         <h1>The Mathematics of Factor Investing</h1>
         <p>Suppose I tell you a signal has an information coefficient of 0.05. How much money does it make?</p>
         <div class="actions">
-          <a class="button" href="../assets/factors/the-mathematics-of-factor-investing.pdf">Read the full PDF · 59 pages ↗</a>
-          <a class="text-link" href="#guide">Browse six parts ↓</a>
+          <a class="button" href="../assets/factors/the-mathematics-of-factor-investing.pdf">Read the full PDF · 78 pages ↗</a>
+          <a class="text-link" href="#guide">Browse eight parts ↓</a>
         </div>
       </header>
       <p>I started these notes in July 2024 with a question about a stock ranking. I could calculate the correlation between today’s scores and tomorrow’s returns. I wanted to know which portfolio, if any, would actually earn that number.</p>
@@ -47,6 +48,77 @@
       <p>Take a day with 100 stocks. Center the scores, divide by their cross-sectional standard deviation, then give each stock a weight equal to its standardized score divided by 100. A stock two standard deviations above the mean gets a 2% long position. A stock one standard deviation below the mean gets a 1% short.</p>
       <p>For these weights, the gross return is exactly the Pearson IC times the dispersion of forward returns. Both standard deviations use 100 as the divisor. If the realized IC is 0.05 and dispersion is 2%, the portfolio earns <strong>10 basis points</strong> before costs.</p>
       <p>Now keep the same scores and buy only the top ten stocks while shorting the bottom ten. The IC hasn’t changed. The portfolio has. To recover its return I need to know what happened in the tails.</p>
+      <h2 id="residual-labels">Where did the IC go?</h2>
+      <p>Suppose most of my best-ranked stocks belong to one industry. On a day when that industry rallies, my score looks prescient. How well did it rank stocks <em>within</em> each industry?</p>
+      <p>A Barra equity risk model describes what stocks have in common through exposures such as industry and size. I can regress realized returns on exposures known at the start of the period and use the residuals as labels. For a small example, I took <a href="../assets/factors/the-mathematics-of-factor-investing.pdf#page=66">six stocks in two industries</a> and subtracted each industry’s average return.</p>
+      <figure class="cost-study label-study">
+        <figcaption>Same six stocks, different labels <span>Example · Section 36</span></figcaption>
+        <table aria-label="Effect of industry demeaning on the same six stocks">
+          <thead><tr><th scope="col">Measure</th><th scope="col">Return</th><th scope="col">Residual</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Label SD (bp)</th><td>3.731</td><td>1.291</td></tr>
+            <tr><th scope="row">Raw score IC</th><td>0.9100</td><td>0.1195</td></tr>
+            <tr><th scope="row">Neutral score IC</th><td>0.1094</td><td>0.3162</td></tr>
+            <tr><th scope="row">Neutral IC × SD (bp)</th><td>0.4082</td><td>0.4082</td></tr>
+          </tbody>
+        </table>
+      </figure>
+      <p>The raw score keeps just <strong>4.5%</strong> of its covariance with returns. The label keeps <strong>34.6%</strong> of its standard deviation. The numerator shrinks faster than the denominator, so IC falls.</p>
+      <p>Now subtract the industry means from the score as well. This neutral score has zero covariance with industry returns. Switching labels leaves its numerator intact, so its IC rises. The standardized neutral trade still earns <strong>0.4082 bp</strong>. This identity needs the same stocks and weights throughout. <a href="../assets/factors/the-mathematics-of-factor-investing.pdf#page=58">Part VII</a> works through weighted regression, covariance forecasts and what changes when I retrain on the new label.</p>
+      <h2 id="combining-factors">Would I keep a 99% correlated factor?</h2>
+      <p>My first score has a Pearson IC of 0.05. A second one has an IC of 0.04. Their correlation is 0.99. Before throwing the second one away, I want to know what happens on the stocks where they disagree.</p>
+      <p>Picture the two standardized scores as unit arrows. Their correlation is the cosine of the angle between them. The best linear forecast points along the projection of future returns onto their plane. With nonnegative weights I can only point between the two arrows.</p>
+      <figure class="cost-study blend-study" id="blend">
+        <figcaption>Can the blend beat 0.05? <span>Model · Sections 38–40</span></figcaption>
+        <div id="blend-controls" hidden>
+          <div class="blend-presets" role="group" aria-label="Example combinations">
+            <button type="button" data-rho="0.99" data-ic="0.0400">High correlation</button>
+            <button type="button" data-rho="0.05" data-ic="0.0100">Low correlation</button>
+            <button type="button" data-rho="0.50" data-ic="0.0250">No gain</button>
+            <button type="button" data-rho="0" data-ic="0.0400">Equal weights help</button>
+          </div>
+          <div class="blend-inputs">
+            <div>
+              <label for="rho">Factor correlation <output for="rho" id="rho-value">0.99</output></label>
+              <input type="range" id="rho" min="0" max="0.99" step="0.01" value="0.99">
+            </div>
+            <div>
+              <label for="second-ic">Second IC <output for="second-ic" id="second-value">0.0400</output></label>
+              <input type="range" id="second-ic" min="0" max="0.05" step="0.0005" value="0.04">
+            </div>
+          </div>
+          <div class="blend-view">
+            <svg viewBox="0 0 210 240" aria-hidden="true">
+              <defs>
+                <marker id="head" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="currentColor"/></marker>
+                <marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#ad431e"/></marker>
+              </defs>
+              <g transform="translate(34 145)">
+                <path id="cone" fill="#cbe7e4"/>
+                <path d="M0 -130V91" stroke="#aeb2bc" stroke-dasharray="3 4"/>
+                <text x="-10" y="-111" text-anchor="end">U</text>
+                <path d="M0 0H126" stroke="currentColor" stroke-width="2" marker-end="url(#head)"/>
+                <text x="134" y="11">X₁</text>
+                <line id="second-ray" stroke="currentColor" stroke-width="2" marker-end="url(#head)"/>
+                <text id="second-name">X₂</text>
+                <line id="target-ray" stroke="#ad431e" stroke-width="3" marker-end="url(#tip)"/>
+              </g>
+            </svg>
+            <dl class="blend-results">
+              <div><dt>First factor</dt><dd>0.05000</dd></div>
+              <div><dt>Equal weights</dt><dd id="equal-ic"></dd></div>
+              <div><dt>Best nonnegative</dt><dd id="positive-ic"></dd></div>
+              <div><dt>Best signed</dt><dd id="signed-ic"></dd></div>
+              <div><dt>Target angle</dt><dd id="blend-angle"></dd></div>
+            </dl>
+          </div>
+          <p class="blend-key">The <strong>orange arrow</strong> shows the direction of projected returns, drawn at a fixed length. The shaded sector allows only nonnegative weights. U is the part of X₂ orthogonal to X₁, scaled to unit length.</p>
+        </div>
+        <p id="blend-result" aria-live="polite">At 0.99 correlation, equal weights give an IC of 0.04511. Subtracting 0.9135 units of the second score from the first raises the theoretical IC to 0.08388.</p>
+      </figure>
+      <p>Here’s the test for these two scores. Multiply the stronger IC by the correlation between the scores. If the second IC <strong>matches that number</strong>, the first score already explains all of the second score’s linear association with returns. Above that number, a small positive allocation helps. Below it, only a negative coefficient can help.</p>
+      <p>Try “Low correlation.” The second factor clears the threshold, but giving it half the weight cuts IC to 0.04140. Its best weight is just 13.2%. The <a href="../assets/factors/the-mathematics-of-factor-investing.pdf#page=74">decision map</a> shows where an equal split works too.</p>
+      <p>These are theoretical optima for known correlations. When two factors almost coincide, estimating their difference is especially unforgiving. In the <a href="../assets/factors/the-mathematics-of-factor-investing.pdf#page=76">last example</a>, missing the second IC by just 0.001 wipes out the gain. I’d compare the fitted blend and the first score on the same unseen dates before changing the portfolio.</p>
       <h2>When I’d trade a slower signal</h2>
       <p>For a single instrument, I can also change how much history the signal remembers. Averaging more observations smooths out noise, but older readings can be stale. In one model I tried, five bars of history gave the highest correlation with the next bar’s return.</p>
       <p>Then I put a price on every change in position. Move the slider to see which of the 30 lookbacks earns the most after costs.</p>
@@ -64,7 +136,7 @@
       <p>The five-bar signal trades about 0.323 units of capital per bar. The fifteen-bar version trades just 0.148. At 2 bp per unit, the slower signal keeps <strong>0.302 bp</strong> per bar, compared with <strong>0.073 bp</strong> for the faster one.</p>
       <p>These are model expectations. I used a simulated state with 0.9 lag-one correlation, noisy observations and positions scaled to unit root mean square. The calculation ignores slippage beyond a flat fee. The best window depends on these assumptions.</p>
       <h2 id="guide">Inside the notes</h2>
-      <p>The 33 sections follow a signal from the first correlation to a test on fresh data. Each link opens the corresponding part of the PDF.</p>
+      <p>These 40 sections follow a forecast from its first correlation through portfolio construction, testing and risk attribution. Each link opens the corresponding part of the PDF.</p>
       <ol class="reading-list">
         <li><a href="../assets/factors/the-mathematics-of-factor-investing.pdf#page=5">Mathematical foundations</a><span>§ 1–4</span></li>
         <li><a href="../assets/factors/the-mathematics-of-factor-investing.pdf#page=14">Cross-sectional factors</a><span>§ 5–10</span></li>
@@ -72,6 +144,8 @@
         <li><a href="../assets/factors/the-mathematics-of-factor-investing.pdf#page=33">Multi-factor investing</a><span>§ 18–22</span></li>
         <li><a href="../assets/factors/the-mathematics-of-factor-investing.pdf#page=41">From prediction to trading</a><span>§ 23–28</span></li>
         <li><a href="../assets/factors/the-mathematics-of-factor-investing.pdf#page=49">Statistical inference</a><span>§ 29–33</span></li>
+        <li><a href="../assets/factors/the-mathematics-of-factor-investing.pdf#page=58">Equity risk models and residual labels</a><span>§ 34–37</span></li>
+        <li><a href="../assets/factors/the-mathematics-of-factor-investing.pdf#page=71">Factor correlation and combination</a><span>§ 38–40</span></li>
       </ol>
       <div class="actions">
         <a class="button" href="../assets/factors/the-mathematics-of-factor-investing.pdf" download>Download PDF ↓</a>

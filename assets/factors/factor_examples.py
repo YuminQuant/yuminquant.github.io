@@ -107,7 +107,7 @@ def timing():
                                 corr(x, payoff[t + k]),
                                 corr(x, sum(payoff[t + j] for j in range(k + 1))),
                             )
-                        )
+                        ),
                     )
 
 
@@ -188,7 +188,7 @@ def analytic_examples():
                     gross - 2 * turn,
                 ],
                 5,
-            )
+            ),
         )
     for cost, expected in ((0, 5), (0.5, 8), (2, 15)):
 
@@ -255,8 +255,192 @@ def diagnostics():
         print(m, benchmark, score)
 
 
+def equity_risk():
+    """Part VII, sections 34–37. All returns are in bp and variances in bp²."""
+    check = np.testing.assert_allclose
+    # Same six stocks as section 9. Changing the identification constraint
+    # changes the market and industry coefficients but preserves the fit.
+    industry = np.repeat(np.eye(2), 3, axis=0)
+    s = np.array([1.0, 2, 3, 5, 6, 7])
+    y = np.array([2.0, 4, 6, 12, 11, 10])
+    X = np.column_stack((np.ones(6), industry))
+    for q in ([0.5, 0.5], [0.8, 0.2]):
+        constraint = np.array([0.0, *q])[:, None]
+        system = np.block([[X.T @ X, constraint], [constraint.T, np.zeros((1, 1))]])
+        f = np.linalg.solve(system, np.r_[X.T @ y, 0.0])[:3]
+        check(X @ f, industry @ [4, 11])
+        check(constraint.T @ f, 0.0, atol=1e-12)
+        print("Industry shares, market and industry returns", q, f)
+
+    # Most recent observation first. Compare zero and estimated factor means.
+    g = np.array([[6.0, 3], [3, -6], [-6, -3], [-3, 6]])
+    p = 0.5 ** np.arange(len(g))
+    p /= p.sum()
+    Q = g.T @ (p[:, None] * g)
+    mu = p @ g
+    S = (Q - np.outer(mu, mu)) / (1 - p @ p)
+    check(S, np.cov(g, rowvar=False, aweights=p))
+    check(Q, [[27, 6], [6, 18]])
+    F = 0.5 * Q + 0.5 * np.diag(np.diag(Q))
+    X = np.array([[1.0, 1], [1, 0], [1, -1]])
+    D = np.diag([9.0, 16, 25])
+    V = X @ F @ X.T + D
+    check(V, [[60, 30, 9], [30, 43, 24], [9, 24, 64]])
+    np.linalg.cholesky(V)
+    print("Factor covariance, raw / corrected / shrunk", Q, S, F, sep="\n")
+    print("Stock covariance", V, sep="\n")
+    portfolios = np.array([[0.5, 0.5, 0], [0.5, 0, -0.5], [0.25, -0.5, 0.25]])
+    for w, total in zip(portfolios, [40.75, 26.5, 6.125]):
+        exposure = X.T @ w
+        common = exposure @ F @ exposure
+        specific = w @ D @ w
+        check([w @ V @ w, common + specific], [total, total])
+        print(
+            "weights, common, specific, volatility", w, common, specific, np.sqrt(total)
+        )
+
+    # Fix a metric and compare the label with the payoff actually traded.
+    M = np.eye(6) - industry @ np.linalg.pinv(industry)
+    z, e = M @ s, M @ y
+    check(e, [-2, 0, 2, 1, 0, -1], atol=1e-12)
+    check(1 - e.var() / y.var(), 1 - 10 / 83.5)
+    print("Score, label, dispersion, IC, IC x SD, slope, realized gross")
+    for score_name, score in [("raw", s), ("neutral", z)]:
+        w = (score - score.mean()) / (len(score) * score.std())
+        for label_name, label in [("total", y), ("residual", e)]:
+            ic = corr(score, label)
+            payoff = ic * label.std()
+            slope = np.polyfit(score, label, 1)[0]
+            check(payoff, w @ label)
+            check(slope, payoff / score.std())
+            if score_name == "neutral":
+                check(w @ label, 2 / np.sqrt(24))
+            print(score_name, label_name, label.std(), ic, payoff, slope, w @ y)
+    check(s.std() ** 2 * np.polyfit(s, e, 1)[0], z.var() * np.polyfit(z, y, 1)[0])
+
+    # A WLS projection can raise dispersion measured with a different metric.
+    W = np.diag([4.0, 4, 1]) / 9
+    x = np.column_stack((np.ones(3), np.arange(3)))
+    r = np.array([0.0, 1, 0])
+    fit = np.linalg.solve(x.T @ W @ x, x.T @ W @ r)
+    residual = r - x @ fit
+
+    def wvar(a):
+        centered = a - np.diag(W) @ a
+        return centered @ W @ centered
+
+    check(
+        [wvar(r), wvar(residual), r.var(), residual.var()],
+        [20 / 81, 16 / 81, 2 / 9, 8 / 27],
+    )
+    print(
+        "WLS example, before and after",
+        wvar(r),
+        wvar(residual),
+        r.var(),
+        residual.var(),
+    )
+
+    # Unit risk penalty. Neutrality to both columns makes the common term vanish.
+    def constrained_position(matrix, alpha):
+        A = np.linalg.solve(matrix, X)
+        b = np.linalg.solve(X.T @ A, A.T @ alpha)
+        return np.linalg.solve(matrix, alpha - X @ b)
+
+    alpha = np.array([2.0, -1, 3])
+    w = constrained_position(V, alpha)
+    check(X.T @ w, 0.0, atol=1e-12)
+    check(w, constrained_position(D, alpha))
+    check(w, constrained_position(V, alpha - X @ [1.0, 2.0]))
+    print("Fully neutral optimum", w)
+
+
+def blend_geometry():
+    """Part VIII, sections 38–40. Use four stocks with three orthogonal contrasts."""
+    check = np.testing.assert_allclose
+    x, y, z = np.array([[1, 1, -1, -1], [1, -1, 1, -1], [1, -1, -1, 1]], float)
+    basis = np.stack([x, y, z])
+    check(basis.mean(axis=1), 0)
+    check(basis @ basis.T / 4, np.eye(3))
+
+    def evaluate(a, b, rho):
+        scale = np.sqrt(1 - rho**2)
+        delta = (b - rho * a) / scale
+        if abs(delta) < 1e-14:  # Round-off in the zero-gain examples.
+            delta = 0.0
+        second = rho * x + scale * y
+        target = a * x + delta * y + np.sqrt(1 - a**2 - delta**2) * z
+        check(
+            [corr(x, target), corr(second, target), corr(x, second)],
+            [a, b, rho],
+            atol=1e-13,
+        )
+        design = np.column_stack((x, second))
+        w = np.linalg.lstsq(design, target, rcond=None)[0]
+        check(design @ w, a * x + delta * y, atol=1e-13)
+        equal = corr(x + second, target)
+        signed = corr(design @ w, target)
+        # Interior projection if both coefficients are positive, best ray otherwise.
+        positive = signed if min(w) > 0 else max(a, b)
+        check(
+            [equal, positive, signed],
+            [
+                (a + b) / np.sqrt(2 + 2 * rho),
+                np.hypot(a, max(0, delta)),
+                np.hypot(a, delta),
+            ],
+        )
+        assert positive <= a * np.sqrt(2 / (1 + rho)) + 1e-13
+        print(f"{rho:.2f} {b:.4f} {equal:.5f} {positive:.5f} {signed:.5f} {delta:.5f}")
+
+    print("rho, second IC, equal, best nonnegative, best signed, delta")
+    for delta in [0.3, 0, -0.3]:
+        evaluate(0.6, 0.3 + delta * np.sqrt(0.75), 0.5)
+    for rho, b in [
+        (0.99, 0.05),
+        (0.99, 0.0495),
+        (0.99, 0.04),
+        (0.05, 0.01),
+        (0.05, 0.0025),
+        (0, 0.04),
+        (0, 0),
+    ]:
+        evaluate(0.05, b, rho)
+
+    def neutral(score):
+        return score - z * (z @ score / 4)
+
+    for first, second, before, after in [
+        (3 * z + x, 3 * z + y, 0.9, 0),
+        (x + z, x - z, 0, 1),
+    ]:
+        check(
+            [corr(first, second), corr(neutral(first), neutral(second))],
+            [before, after],
+            atol=1e-13,
+        )
+    g = (x + y) / 2
+    V = np.eye(4) + 4 * np.outer(g, g)
+    W = np.stack([x, y]) / 4
+    check(W @ V @ W.T, [[1.25, 1], [1, 1.25]])
+
+    a, rho = 0.05, 0.99
+    scale = np.sqrt(1 - rho**2)
+    delta = (a - rho * a) / scale
+    target = a * x + delta * y + np.sqrt(1 - a**2 - delta**2) * z
+    print("Estimated b, fitted d, rotation (degrees), test IC")
+    for b_hat in [0.049, 0.0495, 0.05, 0.051]:
+        d = (b_hat - rho * a) / scale
+        angle = np.arctan2(d, a)
+        test = corr(a * x + d * y, target)
+        check(test, np.hypot(a, delta) * np.cos(angle - np.arctan2(delta, a)))
+        print(f"{b_hat:.4f} {d:.5f} {np.degrees(angle):.2f} {test:.5f}")
+
+
 if __name__ == "__main__":
     panel()
     timing()
     analytic_examples()
     diagnostics()
+    equity_risk()
+    blend_geometry()
