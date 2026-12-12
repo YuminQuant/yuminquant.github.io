@@ -197,6 +197,10 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 .notes-list article p { color: var(--muted); }
 
 .role-title { margin-top: .65rem; font-size: clamp(min(10vw, 2.2rem), 3.9vw, 3.4rem); }
+.role-location { font-size: .85em; letter-spacing: -.045em; }
+.interest-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 4vw, 3.5rem); padding: 0; margin: 0; list-style: none; }
+.interest-list li { border-top: 1px solid var(--paper-line); padding-top: 1rem; }
+.interest-list p { margin-top: .45rem; color: var(--paper-muted); }
 .role { font-weight: 620; margin-top: .45rem; }
 .paper .notes-list article { border-color: var(--paper-line); }
 .footer { padding-block: 1.2rem; background: #f1f0ed; }
@@ -208,6 +212,7 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 
 @media (max-width: 860px) {
   .wrap { width: min(660px, calc(100% - 48px)); }
+  .interest-list { grid-template-columns: 1fr; }
   .home-hero .hero-grid, .detail-grid, .evidence-grid { grid-template-columns: minmax(0, 1fr); }
   .workflow, .workflow-four { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
   .workflow li { border-top-width: 1px; border-left: 2px solid var(--accent); }
