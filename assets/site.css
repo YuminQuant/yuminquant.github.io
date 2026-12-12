@@ -124,6 +124,8 @@ h3 { font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.2; letter-spacing: 
 .page-hero { padding-block: clamp(2.55rem, 5.2vw, 4.5rem); }
 .page-hero h1 { font: 400 clamp(3.35rem, 7.3vw, 6.5rem)/.98 var(--serif); letter-spacing: -.065em; max-width: 52rem; }
 .page-hero .kicker { margin-bottom: .6rem; }
+.experience-summary { margin: .9rem 0 0; padding-left: 1.25em; color: var(--muted); font-size: 1.09rem; }
+.experience-summary li + li { margin-top: .35rem; }
 .page-hero p:not(.kicker) { max-width: 45rem; margin-top: .9rem; color: var(--muted); font-size: 1.09rem; }
 .catalog { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .project-card {
