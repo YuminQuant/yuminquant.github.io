@@ -4,24 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Selected open-source quantitative research and numerical computing projects by Yumin Wu.">
-  <meta name="theme-color" content="#f8f7f3">
+  <meta name="theme-color" content="#010116">
   <title>Projects — Yumin Wu</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/yuminquant-favicon-16.png">
-  <link rel="stylesheet" href="../assets/site.css?v=content-scaffold">
-  <script src="../assets/site.js" defer></script>
+  <link rel="stylesheet" href="../assets/site.css?v=portfolio-2">
+  <script src="../assets/site.js?v=portfolio-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="../index.html">Yumin Wu</a>
-      <nav class="site-nav" aria-label="Main navigation">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" class="site-nav" aria-label="Main navigation">
         <a href="../index.html">Home</a>
         <a href="../research.html">Research</a>
         <a href="../experience.html">Experience</a>
         <a href="../education.html">Education</a>
         <a href="../projects/index.html" aria-current="page">Projects</a>
+        <a href="../writing/index.html">Writing</a>
+        <a class="nav-cv" href="../index.html#cv">CV</a>
       </nav>
     </div>
   </header>
@@ -64,11 +67,11 @@
           </ul>
           <span class="card-link">View the engine and benchmarks <span aria-hidden="true">→</span></span>
         </a>
-        <article class="content-placeholder project-placeholder" aria-labelledby="next-project">
+        <article id="add-next-project" class="content-placeholder project-placeholder" aria-labelledby="next-project">
           <div>
-            <p class="placeholder-label">Reserved</p>
+            <p class="placeholder-label">To add</p>
             <h2 id="next-project">Next project</h2>
-            <p>A space for another public research or engineering case study.</p>
+            <p>Project name, technology stack and a link to the repository.</p>
           </div>
           <dl class="placeholder-fields">
             <div><dt>Question</dt><dd>What is the project trying to answer?</dd></div>
@@ -77,13 +80,13 @@
             <div><dt>Reproduce</dt><dd>Code, configuration, or a demo.</dd></div>
           </dl>
         </article>
-        <article class="content-placeholder">
-          <p class="placeholder-label">Reserved</p>
+        <article id="add-research-notebook" class="content-placeholder">
+          <p class="placeholder-label">To add</p>
           <h3>Research notebook</h3>
           <p>Share a small experiment with a clear question, a chart, and reproducible code.</p>
         </article>
-        <article class="content-placeholder">
-          <p class="placeholder-label">Reserved</p>
+        <article id="add-interactive-demo" class="content-placeholder">
+          <p class="placeholder-label">To add</p>
           <h3>Interactive demo</h3>
           <p>Let a reader vary inputs and see how a model or strategy responds.</p>
         </article>

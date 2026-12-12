@@ -4,24 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A parallel C++ Monte Carlo pricing engine with numerical benchmarks and reproducible results.">
-  <meta name="theme-color" content="#f8f7f3">
+  <meta name="theme-color" content="#010116">
   <title>Monte Carlo Option Pricing — Yumin Wu</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/yuminquant-favicon-16.png">
-  <link rel="stylesheet" href="../assets/site.css?v=content-scaffold">
-  <script src="../assets/site.js" defer></script>
+  <link rel="stylesheet" href="../assets/site.css?v=portfolio-2">
+  <script src="../assets/site.js?v=portfolio-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="../index.html">Yumin Wu</a>
-      <nav class="site-nav" aria-label="Main navigation">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" class="site-nav" aria-label="Main navigation">
         <a href="../index.html">Home</a>
         <a href="../research.html">Research</a>
         <a href="../experience.html">Experience</a>
         <a href="../education.html">Education</a>
         <a href="../projects/index.html" aria-current="page">Projects</a>
+        <a href="../writing/index.html">Writing</a>
+        <a class="nav-cv" href="../index.html#cv">CV</a>
       </nav>
     </div>
   </header>
@@ -47,7 +50,7 @@
       </div>
     </section>
     <section class="band paper" aria-labelledby="scaling">
-      <div class="wrap" data-reveal>
+      <div class="wrap">
         <div class="section-head"><h2 id="scaling">Measured performance</h2></div>
         <div class="evidence-grid">
           <div>
@@ -55,6 +58,7 @@
             <h3>Speedup with four workers</h3>
             <p class="quiet benchmark-note">Median of three runs per contract and worker count.</p>
             <p class="quiet benchmark-note">xz336 · C++11 Release · GBM + Euler · 100,000 paths × 500 steps.</p>
+            <a class="text-link" href="../writing/worker-scaling.html">Read the scaling analysis →</a>
           </div>
           <div class="evidence-chart">
             <figure class="benchmark-visual">
@@ -76,7 +80,7 @@
       </div>
     </section>
     <section class="band" aria-labelledby="capabilities">
-      <div class="wrap" data-reveal>
+      <div class="wrap">
         <div class="section-head"><h2 id="capabilities">What it handles</h2></div>
         <div class="capability-grid">
           <article class="capability">
@@ -99,7 +103,7 @@
       </div>
     </section>
     <section class="band paper" aria-labelledby="simulation">
-      <div class="wrap" data-reveal>
+      <div class="wrap">
         <div class="section-head"><h2 id="simulation">How pricing works</h2></div>
         <ol class="workflow workflow-four">
           <li><strong>Configure</strong><span>Select the model, payoff, and simulation settings.</span></li>
@@ -111,7 +115,7 @@
       </div>
     </section>
     <section class="band" aria-labelledby="validation">
-      <div class="wrap detail-grid" data-reveal>
+      <div class="wrap detail-grid">
         <div>
           <h2 id="validation">Pricing check</h2>
           <p class="quiet">The European call’s Black–Scholes reference is <strong>10.45058</strong>.</p>
@@ -130,13 +134,13 @@
       <div class="wrap">
         <div class="section-head"><h2 id="further-experiments">Further experiments</h2></div>
         <div class="placeholder-grid">
-          <article class="content-placeholder">
-            <p class="placeholder-label">Planned</p>
+          <article id="add-convergence-check" class="content-placeholder">
+            <p class="placeholder-label">To add</p>
             <h3>Convergence check</h3>
             <p>Plot price estimates and their uncertainty as the path count grows.</p>
           </article>
-          <article class="content-placeholder">
-            <p class="placeholder-label">Planned</p>
+          <article id="add-runtime-breakdown" class="content-placeholder">
+            <p class="placeholder-label">To add</p>
             <h3>Runtime breakdown</h3>
             <p>Show how much time goes into simulation, payoff evaluation, and aggregation.</p>
           </article>

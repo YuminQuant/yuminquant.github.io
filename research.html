@@ -4,24 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Yumin Wu’s research interests and technical notes on systematic trading, quantitative research, and numerical pricing.">
-  <meta name="theme-color" content="#f8f7f3">
+  <meta name="theme-color" content="#010116">
   <title>Research — Yumin Wu</title>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/yuminquant-favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/yuminquant-favicon-16.png">
-  <link rel="stylesheet" href="assets/site.css?v=content-scaffold">
-  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=portfolio-2">
+  <script src="assets/site.js?v=portfolio-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-row">
       <a class="brand" href="index.html">Yumin Wu</a>
-      <nav class="site-nav" aria-label="Main navigation">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Menu</button>
+      <nav id="navigation" class="site-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="research.html" aria-current="page">Research</a>
         <a href="experience.html">Experience</a>
         <a href="education.html">Education</a>
         <a href="projects/index.html">Projects</a>
+        <a href="writing/index.html">Writing</a>
+        <a class="nav-cv" href="index.html#cv">CV</a>
       </nav>
     </div>
   </header>
@@ -29,11 +32,11 @@
     <section class="wrap page-hero" aria-labelledby="title">
       <div class="hero-copy">
         <h1 id="title">Research</h1>
-        <p>Systematic trading research and the engineering behind reproducible experiments.</p>
+        <p>How much of a signal survives portfolio constraints and execution costs? I study that question across equities and futures.</p>
         <nav class="case-nav" aria-label="On this page">
           <ul>
             <li><a href="#interests">Research interests</a></li>
-            <li><a href="#notes">Technical notes</a></li>
+            <li><a href="#notes">Project studies</a></li>
             <li><a href="#agenda">Research agenda</a></li>
             <li><a href="#writing-talks">Writing &amp; talks</a></li>
           </ul>
@@ -43,26 +46,30 @@
     <section class="band paper" aria-labelledby="interests">
       <div class="wrap">
         <div class="section-head"><h2 id="interests">Research interests</h2></div>
-        <ul class="interest-list">
-          <li>
-            <h3>Systematic equities and futures</h3>
-            <p>Signal design and strategy evaluation for mid- and high-frequency trading.</p>
+        <ul class="interest-list themes">
+          <li id="signals">
+            <h3>Signal design</h3>
+            <p>How do cross-sectional rankings and time-series forecasts behave when the largest returns occur in just a few observations?</p>
           </li>
-          <li>
-            <h3>Factor and machine learning research</h3>
-            <p>Building signals from market data, assessing factor quality, and evaluating strategies in backtests.</p>
+          <li id="risk">
+            <h3>Portfolio risk</h3>
+            <p>How much of a portfolio’s drawdown comes from its exposure to momentum, volatility or liquidity?</p>
           </li>
-          <li>
-            <h3>Quantitative engineering</h3>
-            <p>Reproducible research workflows and parallel numerical methods for option pricing.</p>
+          <li id="execution">
+            <h3>Execution</h3>
+            <p>When the forecast is smaller than the spread, how do fill probability and adverse selection change the value of a limit order?</p>
+          </li>
+          <li id="engineering">
+            <h3>Research systems</h3>
+            <p>How can a parallel simulation run faster while keeping the result reproducible across worker counts?</p>
           </li>
         </ul>
       </div>
     </section>
     <section class="band" aria-labelledby="notes">
-      <div class="wrap detail-grid" data-reveal>
+      <div class="wrap detail-grid">
         <div>
-          <h2 id="notes">Technical notes</h2>
+          <h2 id="notes">Project studies</h2>
           <p class="quiet">Examples and measurements from the open-source projects.</p>
         </div>
         <div class="notes-list">
@@ -104,27 +111,22 @@
     </section>
     <section class="band" aria-labelledby="writing-talks">
       <div class="wrap">
-        <div class="section-head"><h2 id="writing-talks">Writing &amp; talks</h2></div>
+        <div class="spread"><h2 id="writing-talks">Writing &amp; talks</h2><a class="text-link" href="writing/index.html">Read the notes →</a></div>
         <div class="placeholder-grid">
-          <article class="content-placeholder">
-            <p class="placeholder-label">Planned</p>
-            <h3>Research write-ups</h3>
-            <p>Short articles documenting the question, method, and findings from a research experiment.</p>
+          <article id="add-empirical-study" class="content-placeholder">
+            <p class="placeholder-label">To add</p>
+            <h3>Empirical study</h3>
+            <p>Research question, sample dates, out-of-sample comparison, figure and notebook.</p>
           </article>
-          <article class="content-placeholder">
-            <p class="placeholder-label">Planned</p>
+          <article id="add-talks-and-slides" class="content-placeholder">
+            <p class="placeholder-label">To add</p>
             <h3>Talks &amp; slides</h3>
-            <p>Slides or recordings from public presentations, with the event and date.</p>
+            <p>Talk title, venue, date and a public recording or slide deck.</p>
           </article>
-          <article class="content-placeholder">
-            <p class="placeholder-label">Planned</p>
-            <h3>Reading notes</h3>
-            <p>Takeaways from papers or books and how they could inform a research experiment.</p>
-          </article>
-          <article class="content-placeholder">
-            <p class="placeholder-label">Planned</p>
+          <article id="add-publications-and-preprints" class="content-placeholder">
+            <p class="placeholder-label">To add</p>
             <h3>Publications &amp; preprints</h3>
-            <p>Paper citations with an abstract and a link to the published or preprint version.</p>
+            <p>Authors, title, publication date, abstract and a permanent link.</p>
           </article>
         </div>
       </div>
