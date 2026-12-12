@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="718" viewBox="0 0 360 718" role="img" aria-labelledby="title desc">
+  <title id="title">Research pipeline</title>
+  <desc id="desc">Five stages connect market data to performance reports. A dashed arrow leads from factors directly to backtesting, bypassing model training.</desc>
+  <defs>
+    <marker id="tip" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path fill="#614383" d="M0 0L6 3 0 6Z"/>
+    </marker>
+    <rect id="stage" width="300" height="104" rx="7" fill="#fffdfa" stroke="#d5cbdc"/>
+    <style>
+      text { fill: #282439; font: 14px system-ui, sans-serif }
+      .title { font-weight: 700; font-size: 18px }
+      .lang { font: bold 12px monospace; fill: #076861; text-anchor: end }
+      .rust { fill: #965018 }
+      .module { font: bold 13px monospace; fill: #614383 }
+      .output { fill: #59536c; font-size: 13px }
+    </style>
+  </defs>
+  <rect width="360" height="718" fill="#faf7f2"/>
+  <rect x="6" y="6" width="348" height="706" rx="7" fill="#efeaf6"/>
+  <g stroke="#614383" stroke-width="1.6" fill="none" marker-end="url(#tip)">
+    <path d="M168 122v37"/>
+    <path d="M168 266v37"/>
+    <path d="M168 410v37"/>
+    <path d="M168 554v37"/>
+    <path stroke-dasharray="4 3" d="M318 214h18v288h-16"/>
+  </g>
+  <g transform="translate(18 18)">
+    <use href="#stage"/>
+    <text class="title" x="14" y="26">Market data</text>
+    <text class="lang" x="286" y="25">PYTHON</text>
+    <text x="14" y="49">Align prices and fundamentals</text>
+    <text class="module" x="14" y="71">data_manager</text>
+    <text class="output" x="14" y="90">Market data and derived datasets</text>
+  </g>
+  <g transform="translate(18 162)">
+    <use href="#stage"/>
+    <text class="title" x="14" y="26">Factors &amp; risk</text>
+    <text class="lang rust" x="286" y="25">RUST</text>
+    <text x="14" y="49">Compute signals and risk exposures</text>
+    <text class="module" x="14" y="71">factor_engine</text>
+    <text class="output" x="14" y="90">factors/ · label/ · barra/</text>
+  </g>
+  <g transform="translate(18 306)">
+    <use href="#stage"/>
+    <text class="title" x="14" y="26">ML signals</text>
+    <text class="lang" x="286" y="25">PYTHON</text>
+    <text x="14" y="49">Train models and publish predictions</text>
+    <text class="module" x="14" y="71">ml_alpha</text>
+    <text class="output" x="14" y="90">models/ · model_workspace/</text>
+  </g>
+  <g transform="translate(18 450)">
+    <use href="#stage"/>
+    <text class="title" x="14" y="26">Backtests</text>
+    <text class="lang rust" x="286" y="25">RUST + TOML</text>
+    <text x="14" y="49">Test factors and simulate trades</text>
+    <text class="module" x="14" y="71">factor_engine · strategy_config</text>
+    <text class="output" x="14" y="90">backtest/ · strategy/</text>
+  </g>
+  <g transform="translate(18 594)">
+    <use href="#stage"/>
+    <text class="title" x="14" y="26">Evaluation</text>
+    <text class="lang" x="286" y="25">PYTHON</text>
+    <text x="14" y="49">Measure IC and portfolio performance</text>
+    <text class="module" x="14" y="71">analysis_tools</text>
+    <text class="output" x="14" y="90">IC reports and performance charts</text>
+  </g>
+</svg>

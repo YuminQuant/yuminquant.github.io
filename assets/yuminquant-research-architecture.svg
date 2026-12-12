@@ -52,8 +52,8 @@
   <g text-anchor="middle">
     <text class="lang" x="142" y="232">RUST</text>
     <text x="142" y="261">Factor tests</text>
-    <text class="sub" x="142" y="291">Equity deciles</text>
-    <text class="sub" x="142" y="315">Futures IC by horizon</text>
+    <text class="sub" x="142" y="291">Group returns</text>
+    <text class="sub" x="142" y="315">IC by horizon</text>
     <text class="lang" x="398" y="226">PYTHON</text>
     <text x="398" y="249">Model signals</text>
     <text class="lang" x="398" y="310">RUST</text>

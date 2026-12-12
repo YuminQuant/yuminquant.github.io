@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Rust and Python research platform for Chinese equities and futures. Explore stock deciles, futures information coefficients and a CSI 1000 enhanced-index backtest.">
+  <meta name="description" content="An open-source, multi-asset research platform built with Rust and Python. Explore stock deciles, futures information coefficients and a CSI 1000 enhanced-index backtest.">
   <meta name="theme-color" content="#010116">
   <title>YuminQuant — Yumin Wu</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/yuminquant-favicon-32.png?v=transparent-1">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/yuminquant-favicon-16.png?v=transparent-1">
   <link rel="stylesheet" href="../assets/site.css?v=portfolio-4">
-  <link rel="stylesheet" href="../assets/yuminquant-study.css">
+  <link rel="stylesheet" href="../assets/yuminquant-study.css?v=2">
   <script src="../assets/site.js?v=portfolio-2" defer></script>
 </head>
 <body>
@@ -32,17 +32,17 @@
   <main id="main" class="yq">
     <section class="wrap yq-hero" aria-labelledby="title">
       <div>
-        <p class="kicker">Equities &amp; futures · Rust + Python</p>
+        <p class="kicker">Multi-asset research · Rust + Python</p>
         <h1 id="title">YuminQuant</h1>
-        <p class="intro">An open-source research platform for Chinese equities and futures. Follow a signal from its first market observation to a simulated trade and the resulting portfolio return.</p>
-        <p class="quiet">Two research paths share the same data. One tests individual factors against forward returns. The other trains models and replays orders under portfolio and trading constraints.</p>
+        <p class="intro">An open-source platform for quantitative research across asset classes and instruments, from market data and signal design to portfolio construction and simulated execution.</p>
+        <p class="quiet">The examples here use equities and futures to show how the platform evaluates individual factors and combines model predictions into a portfolio.</p>
         <div class="actions">
           <a class="button" href="https://github.com/YuminQuant/YuminQuant2026">View source <span aria-hidden="true">↗</span></a>
           <a class="text-link" href="#research-results">See factor tests ↓</a>
         </div>
       </div>
-      <figure id="architecture">
-        <img src="../assets/yuminquant-research-architecture.svg" width="540" height="456" alt="Python prepares the data. The Rust factor engine feeds direct factor tests or Python models followed by Rust portfolio simulation. Python reports both sets of results.">
+      <figure>
+        <img src="../assets/yuminquant-research-architecture.svg?v=2" width="540" height="456" alt="Python prepares the data. The Rust factor engine feeds direct factor tests or Python models followed by Rust portfolio simulation. Python reports both sets of results.">
       </figure>
     </section>
     <nav class="wrap case-nav" aria-label="On this page">
@@ -53,32 +53,21 @@
         <li><a href="#decisions"><span>04</span>Execution &amp; reporting</a></li>
       </ul>
     </nav>
-    <section class="band paper" id="capabilities" aria-labelledby="workflow">
+    <section class="band paper" id="architecture" aria-labelledby="workflow">
       <div class="wrap">
-        <div class="yq-title-row">
+        <div class="yq-title-row" id="capabilities">
           <div>
             <p class="kicker">01 / Research architecture</p>
-            <h2 id="workflow">From data to signals</h2>
+            <h2 id="workflow">From data to backtests</h2>
           </div>
-          <p>Python manages data updates, model training and reports. Rust computes factors and risk exposures, then simulates trades. Parquet files separate the stages so a researcher can change a model without rebuilding its inputs.</p>
+          <p>Python and Rust modules exchange data through Parquet files. Researchers can train a model on a factor or follow the dashed arrow to test the factor directly.</p>
         </div>
-        <div class="yq-steps">
-          <article class="yq-step">
-            <h3>Align the inputs</h3>
-            <p>Historical loads and incremental updates share a trading calendar. Equity research joins prices to financial disclosures as they become available. Futures research maps each product to the contract traded on that date.</p>
-            <a class="module" href="https://github.com/YuminQuant/YuminQuant2026/blob/92bfcb21cbe878238b489b9b3bd242f71beab2e5/docs/UPDATE_COMMANDS.md">data_manager ↗</a>
-          </article>
-          <article class="yq-step">
-            <h3>Build factors and labels</h3>
-            <p>The engine turns minute bars into daily equity scores and intraday futures signals. It stores forward returns separately from predictors. Industry and Barra CNE6 style exposures support factor neutralization and portfolio risk limits.</p>
-            <a class="module" href="https://github.com/YuminQuant/YuminQuant2026/blob/92bfcb21cbe878238b489b9b3bd242f71beab2e5/factor_engine/README.md">factor_engine ↗</a>
-          </article>
-          <article class="yq-step">
-            <h3>Train on available outcomes</h3>
-            <p>A ten-day return from T+1 to T+11 becomes known on T+11. The rolling-window planner excludes labels that have yet to mature at a split. Linear models, boosted trees and neural networks can then produce dated predictions.</p>
-            <a class="module" href="https://github.com/YuminQuant/YuminQuant2026/blob/92bfcb21cbe878238b489b9b3bd242f71beab2e5/ml_alpha/docs/TRAINING_WORKFLOW.md">ml_alpha ↗</a>
-          </article>
-        </div>
+        <figure class="yq-flow">
+          <picture>
+            <source media="(max-width: 1000px)" srcset="../assets/yq-workflow-vertical.svg" width="360" height="718">
+            <img src="../assets/yq-workflow.svg" alt="Market data feeds factor and risk calculations, optional model training, backtests and evaluation. Python handles updates, training and reporting. Rust computes factors and simulates trades." width="1220" height="526">
+          </picture>
+        </figure>
       </div>
     </section>
     <section class="band" aria-labelledby="research-results">
@@ -96,13 +85,13 @@
             <h3>Volume and absolute returns</h3>
             <p>For each stock, identify minutes when its return diverges from the market more than a regression predicts. Within those minutes, measure the correlation between trading volume and the absolute stock return.</p>
             <p>Average the score over ten sessions, remove industry and size effects, then sort Shanghai and Shenzhen A-shares into ten equal-weighted groups every five trading days.</p>
-            <p>The lowest-scoring decile earned 4.60 basis points per day on average, versus 0.13 for the highest. The <strong>4.47 bp daily spread</strong> before costs reversed direction in 2021 and 2024.</p>
+            <p>The lowest-scoring decile averaged +3.15 basis points per day, compared with −3.03 for the highest. The <strong>6.18 bp daily spread</strong> varied substantially across years, from 12.15 bp in 2018 to 0.40 bp in 2024.</p>
             <a class="text-link" href="https://github.com/YuminQuant/YuminQuant2026/blob/92bfcb21cbe878238b489b9b3bd242f71beab2e5/factor_engine/src/factor/common/xyzq_trade_disagreement.rs#L424-L443">Read the factor calculation ↗</a>
           </div>
           <figure class="yq-chart">
             <p class="yq-figure-title">Cumulative wealth by factor decile</p>
-            <img src="../assets/yq-equity.svg" width="540" height="346" loading="lazy" alt="Ten gross wealth curves. The lowest factor decile ends at 2.62, the fifth at 1.69 and the highest at 0.80.">
-            <figcaption>5 Jan 2016 – 24 Apr 2026 · 2,501 daily returns. Each series starts at one and compounds gross group returns. The middle eight deciles appear in grey. Trading costs and shorting costs are excluded.</figcaption>
+            <img src="../assets/yq-equity.svg?v=20261208" width="540" height="346" loading="lazy" alt="Ten gross wealth curves. The lowest factor decile ends at 1.90, the fifth at 1.11 and the highest at 0.35.">
+            <figcaption>5 Jan 2016 – 8 Dec 2026 · 2,653 daily returns. Each series starts at one and compounds gross group returns. The middle eight deciles appear in grey. Trading costs and shorting costs are excluded.</figcaption>
           </figure>
         </article>
         <article class="yq-pair" id="futures">
@@ -137,6 +126,18 @@
           <div><dt>Information ratio</dt><dd>1.57</dd></div>
           <div><dt>Portfolio max drawdown</dt><dd>−34.71%</dd></div>
         </dl>
+        <figure class="yq-nav-chart">
+          <figcaption>
+            <h3>Portfolio and relative NAV</h3>
+            <ul>
+              <li>Strategy, net of costs</li>
+              <li>CSI 1000 proxy</li>
+              <li>Relative NAV</li>
+            </ul>
+            <p class="yq-note">All three series start at 1 before the first session. Relative NAV divides the strategy NAV by the benchmark NAV. A rise indicates outperformance.</p>
+          </figcaption>
+          <img src="../assets/yq-csi1000.svg" width="632" height="306" loading="lazy" alt="From January 2019 through 8 December 2026, the three-model portfolio grew to 3.77, the CSI 1000 proxy to 1.55 and relative NAV to 2.43.">
+        </figure>
         <div class="yq-bottom">
           <div class="yq-copy">
             <h3>Three rankings, one portfolio</h3>
@@ -161,7 +162,7 @@
               </tbody>
               <tfoot><tr><th scope="row">Total</th><td>+277.24%</td><td>+55.12%</td><td>+143.20%</td></tr></tfoot>
             </table>
-            <p class="yq-note">2026 ends on 8 December. Relative return divides the strategy’s growth factor by the proxy’s and subtracts one. Annualized figures use 252 trading days. Information ratio uses daily return differences.</p>
+            <p class="yq-note">2026 ends on 8 December. Relative return measures the percentage change in relative NAV. Annualized figures use 252 trading days. Information ratio uses daily return differences.</p>
             <a class="text-link" href="https://github.com/YuminQuant/YuminQuant2026/blob/92bfcb21cbe878238b489b9b3bd242f71beab2e5/analysis_tools/yq_analysis/stock/strategy/strategy_002.py#L60-L111">Inspect the benchmark calculation ↗</a>
           </div>
         </div>
