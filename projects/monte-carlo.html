@@ -152,7 +152,7 @@
             <h3>Halving the error takes about four times the work</h3>
             <p>For each sample size, take the root mean square of the 64 pricing errors relative to Black–Scholes. Regressing log RMSE on log path count gives a slope of <strong>−0.487</strong>, close to the theoretical −0.5.</p>
             <p>At 100,000 paths, RMSE was 0.04528 in a median 7.13 ms. One million paths brought it to 0.01450 in 60.35 ms. At that size, 60 of 64 pointwise intervals contained the analytic price.</p>
-            <a class="text-link" download href="../assets/mc/study/convergence/runs.csv">All 448 estimates and intervals ↓</a>
+            <a class="text-link" href="https://github.com/YuminQuant/Advanced-CPP-and-Modern-Designs/blob/e5341bf927907f6f60c87ea9a67d1eee8f415072/study/convergence/runs.csv">All 448 estimates and intervals ↗</a>
           </div>
           <figure class="mc-chart">
             <h3>Pricing RMSE versus runtime</h3>
@@ -213,7 +213,7 @@
             </div>
             <p class="mc-note">Single-worker stepping time for precomputed increments, excluding random generation and payoff evaluation. Each entry is one observation. The exact row has zero error by construction.</p>
             <p>Approximate paired 95% intervals for call bias are [−0.00351, −0.00118] for Euler and [−0.00713, −0.00703] for Milstein.</p>
-            <a class="text-link" download href="../assets/mc/study/schemes/schemes.csv">All nine grids and paired errors ↓</a>
+            <a class="text-link" href="https://github.com/YuminQuant/Advanced-CPP-and-Modern-Designs/blob/e5341bf927907f6f60c87ea9a67d1eee8f415072/study/schemes/schemes.csv">All nine grids and paired errors ↗</a>
           </div>
         </div>
       </div>
@@ -247,7 +247,7 @@
             <h3>Check every payoff</h3>
             <p>Exactly one of the two no-rebate contracts pays the vanilla payoff whenever it is positive. The identity held in all 15.6 million path, barrier and schedule combinations.</p>
             <div class="mc-math"><div>V<sub>in</sub> + V<sub>out</sub> = V<sub>vanilla</sub></div><div>9.15316 + 1.28492 = 10.43808</div></div>
-            <a class="text-link" download href="../assets/mc/study/path/barrier.csv">All 78 barrier tests ↓</a>
+            <a class="text-link" href="https://github.com/YuminQuant/Advanced-CPP-and-Modern-Designs/blob/e5341bf927907f6f60c87ea9a67d1eee8f415072/study/path/barrier.csv">All 78 barrier tests ↗</a>
           </div>
         </div>
       </div>
@@ -276,7 +276,7 @@
             </table>
           </div>
           <p>The plain estimator had <strong>22.42 times</strong> the sample variance of the combined estimator across seeds. That ratio measures precision. The timing column separately shows the cost of each run, including the pilot.</p>
-          <a class="text-link" download href="../assets/mc/study/variance/runs.csv">All 384 estimator runs ↓</a>
+          <a class="text-link" href="https://github.com/YuminQuant/Advanced-CPP-and-Modern-Designs/blob/e5341bf927907f6f60c87ea9a67d1eee8f415072/study/variance/runs.csv">All 384 estimator runs ↗</a>
         </div>
       </div>
     </section>
@@ -332,7 +332,7 @@
             <details class="mc-detail">
               <summary>Memory and measurement limits</summary>
               <p>In separate CLI tests, the median observed peak resident set across three runs rose from 1,948 to 2,316 KiB for the call and from 1,928 to 2,536 KiB for the Asian put between one and 16 workers. Sampling Linux VmHWM every 10 ms includes the whole process and can miss late peaks.</p>
-              <a href="../assets/mc/study/perf/memory.csv" download>Memory observations ↓</a>
+              <a href="https://github.com/YuminQuant/Advanced-CPP-and-Modern-Designs/blob/e5341bf927907f6f60c87ea9a67d1eee8f415072/study/perf/memory.csv">Memory observations ↗</a>
             </details>
           </div>
         </div>
@@ -350,7 +350,7 @@
               </tbody>
             </table>
           </div>
-          <a class="text-link" href="../assets/mc/study/perf/runs.csv" download>All 112 timing runs ↓</a>
+          <a class="text-link" href="https://github.com/YuminQuant/Advanced-CPP-and-Modern-Designs/blob/e5341bf927907f6f60c87ea9a67d1eee8f415072/study/perf/runs.csv">All 112 timing runs ↗</a>
         </details>
       </div>
     </section>
@@ -418,8 +418,8 @@
           <h2 id="reproduce">Run the study</h2>
           <p>The archive includes the experiment drivers, raw observations, summaries, figure generator and instructions. The scripts link to revision <a href="https://github.com/YuminQuant/Advanced-CPP-and-Modern-Designs/tree/5d012b7a21cc266cb0b4c63c71aeadc4953e22ed">5d012b7</a> of the original engine.</p>
           <div class="actions">
-            <a class="button" href="../assets/mc/study.zip" download>Download study (.zip) ↓</a>
-            <a class="text-link" href="../assets/mc/study/README.md">Study notes</a>
+            <a class="button" href="https://raw.githubusercontent.com/YuminQuant/Advanced-CPP-and-Modern-Designs/e5341bf927907f6f60c87ea9a67d1eee8f415072/docs/study.zip">Download study (.zip) ↓</a>
+            <a class="text-link" href="https://github.com/YuminQuant/Advanced-CPP-and-Modern-Designs/blob/e5341bf927907f6f60c87ea9a67d1eee8f415072/study/README.md">Study notes ↗</a>
           </div>
         </div>
         <div class="mc-story">

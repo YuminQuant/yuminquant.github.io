@@ -36,7 +36,7 @@
 
 定价案例的样式在 `assets/mc-study.css`，浏览器定价器独立使用 `assets/mc-demo.css` 和 `assets/mc-demo.js`。初始示例是预计算结果，只有访客提交表单才重新模拟。更改默认参数或算法后需重新生成示例并验证重置功能。
 
-实验代码、原始数据和复现步骤在 `assets/mc/study/`。在服务器的独立副本运行 `repeat.sh`，保留旧数据。仅重绘图表时运行 `python3 figures.py`，将生成的 `cover.svg` 用于 `assets/monte-carlo-worker-scaling.svg`，其余放入 `assets/mc/`。更新后同步正文、表格、图表说明、工程短文和首页，重新打包 `assets/mc/study.zip`，只包含研究源码、说明和 CSV。不要包含构建目录、可执行文件或内部路径。
+实验代码、原始数据和复现步骤保存在 [C++ 仓库的 study 目录](https://github.com/YuminQuant/Advanced-CPP-and-Modern-Designs/tree/main/study)，下载包位于同一仓库的 `docs/study.zip`。网站仓库仅保留图表和交互演示。更新时先在服务器的独立副本运行 `repeat.sh`，保留旧数据。仅重绘图表时运行 `python3 figures.py`，将生成的 `cover.svg` 用于 `assets/monte-carlo-worker-scaling.svg`，其余放入 `assets/mc/`。先发布 C++ 仓库，再将网页的 CSV、说明、ZIP 链接固定到对应的实验提交，保留实际使用的引擎版本号。同步更新正文、表格、图表说明、工程短文和首页。
 
 ## 简历
 
