@@ -27,7 +27,7 @@ def panel():
         c, u, noise = rng.standard_normal((3, 200))
         x = 0.6 * c + 0.8 * u
         f = (x - x.mean()) / x.std()
-        y = 6 * f + 10 * c + 100 * noise  # basis points
+        y = 2 * f + 3 * c + 100 * noise  # basis points
         deciles = y[f.argsort()].reshape(10, 20).mean(axis=1)
         b = np.linalg.lstsq(np.column_stack((np.ones_like(f), f, c)), y, rcond=None)[0][
             1
@@ -36,6 +36,11 @@ def panel():
         assert np.isclose(ic * y.std(), f @ y / len(y))
         rows.append([*deciles, deciles[-1] - deciles[0], ic, ic * y.std(), b])
     a = np.array(rows)
+    means = a[:, 10:].mean(axis=0)
+    errors = np.array([hac_se(v, 4) for v in a[:, 10:].T])
+    np.testing.assert_allclose(means, [16.13, 0.0439, 4.41, 2.72], atol=0.005)
+    np.testing.assert_allclose(means[1], 0.0439, atol=0.00005)
+    np.testing.assert_allclose(means / errors, [4.71, 6.23, 6.14, 3.27], atol=0.005)
     print("Cross-sectional deciles (bp)", a.mean(axis=0)[:10])
     for label, v in zip(
         ["Spread", "IC", "Simple slope", "Controlled slope"], a[:, 10:].T
@@ -123,13 +128,26 @@ def analytic_examples():
         z = normal.inv_cdf(1 - q)
         print(q, z, 2 * normal.pdf(z) / q, 2 * normal.pdf(z))
     print("IC, win rate, continuous and sign Sharpe ratios")
-    for r in (0.01, 0.03, 0.05, 0.1, 0.2, 0.3, 0.5):
+    for r in (0.01, 0.02, 0.03, 0.05, 0.075, 0.1, 0.15):
         m = sqrt(2 / pi) * r
         print(r, 0.5 + asin(r) / pi, r / sqrt(1 + r * r), m / sqrt(1 - m * m))
+    # A 55% hit rate can coexist with zero mean payoff and zero IC.
+    assert 55 * 9 - 45 * 11 == 0
+    # Section 8. All six returns are distinct, so ordinary ranks suffice.
+    score = np.arange(1, 7)
+    for last in (-4, -5):
+        ret = 50 * np.array([0, -3, 1, 5, 3, last])
+        ranks = ret.argsort().argsort() + 1
+        w = (score - score.mean()) / (6 * score.std())
+        cosine = score @ ret / (np.linalg.norm(score) * np.linalg.norm(ret))
+        np.testing.assert_allclose(corr(score, ranks), 1 / 35)
+        np.testing.assert_allclose(w @ ret, corr(score, ret) * ret.std())
+        print("IC, CosIC, RankIC, SD and payoff (bp)", corr(score, ret),
+              cosine, corr(score, ranks), ret.std(), w @ ret)
     # Partial out two industry indicators, then regress on the residual.
     industry = np.repeat(np.eye(2), 3, axis=0)
     x = np.array([1.0, 2, 3, 5, 6, 7])
-    y = np.array([2.0, 4, 6, 12, 11, 10])
+    y = np.array([58.0, -116, 70, 72, -109, 70])
     u = x - industry @ np.linalg.lstsq(industry, x, rcond=None)[0]
     b = (u @ y) / (u @ u)
     assert np.isclose(
@@ -141,6 +159,7 @@ def analytic_examples():
         b,
         industry.T @ u,
     )
+    np.testing.assert_allclose([np.polyfit(x, y, 1)[0], b], [52 / 28, 2.5])
     # Expected conditional spread vs. average profit for a threshold entry.
     print("threshold, participation, gross, net (bp per opportunity)")
     for z in np.arange(0, 3.01, 0.25):
@@ -209,19 +228,37 @@ def diagnostics():
     from statistics import NormalDist
 
     n = NormalDist()
+    # Gauss-Legendre quadrature integrates the degree-six moments exactly.
+    x, mass = np.polynomial.legendre.leggauss(4)
+    mass /= 2
+    for mean, var, expected in [(x**3, 399 / 7, sqrt(21) / 100),
+                                (x**2 - 1 / 3, 399 * 4 / 45, 0)]:
+        pred_var = mass @ mean**2
+        total = pred_var + var
+        ic = (mass @ (x * mean)) / sqrt((mass @ x**2) * total)
+        np.testing.assert_allclose([ic, sqrt(pred_var / total)], [expected, 0.05], atol=1e-12)
+    for rho in [0, 0.1, 0.5]:
+        cov = (1 - rho) * np.eye(25) + rho
+        ic = 0.03 / sqrt(cov.mean())
+        np.testing.assert_allclose(ic, 0.03 * sqrt(25 / (1 + 24 * rho)))
+        print("25-signal library", rho, ic)
     print("Pearson, Gaussian Spearman, Gaussian Kendall")
-    for r in (0.05, 0.1, 0.3, 0.6, 0.9):
+    for r in (0.01, 0.03, 0.05, 0.1, 0.15):
         print(r, 6 * asin(r / 2) / pi, 2 * asin(r) / pi)
-    x, y = np.array([-1.0, 0, 1]), np.array([0.0, 4, 1])
+    # Returns in bp. Each pair shares a score and a total weight.
+    x = np.repeat([-1.0, 0, 1], 2)
+    y = np.repeat([0.0, 40, 10], 2) + np.tile([-100, 100], 3)
     for p in (np.ones(3) / 3, np.array([0.1, 0.4, 0.5])):
+        p = np.repeat(p / 2, 2)
         f = (x - p @ x) / sqrt(p @ ((x - p @ x) ** 2))
         w = p * f
-        design = np.column_stack([np.ones(3), f])
+        design = np.column_stack([np.ones_like(x), f])
         bp = np.linalg.lstsq(design * np.sqrt(p[:, None]), y * np.sqrt(p), rcond=None)[
             0
         ][1]
         np.testing.assert_allclose([w.sum(), w @ f, w @ y], [0, 1, bp], atol=1e-12)
-        print("observation weights and weighted slope", p, bp)
+        sd = sqrt(p @ ((y - p @ y) ** 2))
+        print("observation weights, weighted slope and IC", p, bp, bp / sd)
     print("incremental IC after orthogonalization, optimal IC")
     for a, d in ((0.045, 0.9), (0.02, 0), (0.01, -0.5), (0, 0.8)):
         delta = (a - d * 0.05) / sqrt(1 - d * d)
@@ -261,7 +298,7 @@ def equity_risk():
     # Same six stocks as section 9. Changing the identification constraint
     # changes the market and industry coefficients but preserves the fit.
     industry = np.repeat(np.eye(2), 3, axis=0)
-    y = np.array([2.0, 4, 6, 12, 11, 10])
+    y = np.array([58.0, -116, 70, 72, -109, 70])
     X = np.column_stack((np.ones(6), industry))
     for q in ([0.5, 0.5], [0.8, 0.2]):
         constraint = np.array([0.0, *q])[:, None]
@@ -411,8 +448,8 @@ def blend_geometry():
         print(f"{rho:.2f} {b:.4f} {equal:.5f} {positive:.5f} {signed:.5f} {delta:.5f}")
 
     print("rho, second IC, equal, best nonnegative, best signed, delta")
-    for delta in [0.3, 0, -0.3]:
-        evaluate(0.6, 0.3 + delta * np.sqrt(0.75), 0.5)
+    for delta in [0.03, 0, -0.03]:
+        evaluate(0.06, 0.03 + delta * np.sqrt(0.75), 0.5)
     for rho, b in [
         (0.99, 0.05),
         (0.99, 0.0495),
@@ -436,6 +473,11 @@ def blend_geometry():
             [before, after],
             atol=1e-13,
         )
+    # Section 40. Opposite shocks within each pair create unforecastable risk.
+    xx, yy = np.repeat(x, 2), np.repeat(y, 2)
+    ret = 4 * (xx + yy) + np.sqrt(9968) * np.tile([1, -1], 4)
+    check([ret.std(), corr(xx, ret), corr(yy, ret), corr(xx + yy, ret)],
+          [100, 0.04, 0.04, 0.04 * np.sqrt(2)])
     g = (x + y) / 2
     V = np.eye(4) + 4 * np.outer(g, g)
     W = np.stack([x, y]) / 4
