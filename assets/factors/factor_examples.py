@@ -261,7 +261,6 @@ def equity_risk():
     # Same six stocks as section 9. Changing the identification constraint
     # changes the market and industry coefficients but preserves the fit.
     industry = np.repeat(np.eye(2), 3, axis=0)
-    s = np.array([1.0, 2, 3, 5, 6, 7])
     y = np.array([2.0, 4, 6, 12, 11, 10])
     X = np.column_stack((np.ones(6), industry))
     for q in ([0.5, 0.5], [0.8, 0.2]):
@@ -299,11 +298,29 @@ def equity_risk():
             "weights, common, specific, volatility", w, common, specific, np.sqrt(total)
         )
 
-    # Fix a metric and compare the label with the payoff actually traded.
-    M = np.eye(6) - industry @ np.linalg.pinv(industry)
-    z, e = M @ s, M @ y
-    check(e, [-2, 0, 2, 1, 0, -1], atol=1e-12)
-    check(1 - e.var() / y.var(), 1 - 10 / 83.5)
+    # Section 36. Impose exact sample moments on one synthetic cross-section.
+    rng = np.random.default_rng(36)
+    groups = np.repeat(np.eye(20), 50, axis=0)
+
+    def within(x):
+        return x - groups @ (groups.T @ x / 50)
+
+    def pair(data, rho):
+        # Orthogonalize two centered columns, then scale each to unit SD.
+        u, v = np.linalg.qr(data)[0].T * np.sqrt(len(data))
+        return u, rho * u + np.sqrt(1 - rho**2) * v
+
+    draws = rng.standard_normal((20, 2))
+    a, b = pair(draws - draws.mean(axis=0), 0.25)
+    c, d = pair(within(rng.standard_normal((1000, 2))), 0.05)
+    s = 0.28 * (groups @ a) + 0.96 * c
+    y = 120 * (groups @ b) + 160 * d
+    z, e = within(s), within(y)
+    check([s.std(), z.std(), y.std(), e.std()], [1, 0.96, 200, 160])
+    check([corr(s, y), corr(s, e), corr(z, y), corr(z, e)],
+          [0.0804, 0.0480, 0.0400, 0.0500])
+    check(1 - e.var() / y.var(), 0.36)
+    check((s @ e) / (s @ y), 7.68 / 16.08)
     print("Score, label, dispersion, IC, IC x SD, slope, realized gross")
     for score_name, score in [("raw", s), ("neutral", z)]:
         w = (score - score.mean()) / (len(score) * score.std())
@@ -314,7 +331,7 @@ def equity_risk():
             check(payoff, w @ label)
             check(slope, payoff / score.std())
             if score_name == "neutral":
-                check(w @ label, 2 / np.sqrt(24))
+                check(w @ label, 8.0)
             print(score_name, label_name, label.std(), ic, payoff, slope, w @ y)
     check(s.std() ** 2 * np.polyfit(s, e, 1)[0], z.var() * np.polyfit(z, y, 1)[0])
 

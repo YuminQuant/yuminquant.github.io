@@ -50,21 +50,21 @@
       <p>Now keep the same scores and buy only the top ten stocks while shorting the bottom ten. The IC hasn’t changed. The portfolio has. To recover its return I need to know what happened in the tails.</p>
       <h2 id="residual-labels">Where did the IC go?</h2>
       <p>Suppose most of my best-ranked stocks belong to one industry. On a day when that industry rallies, my score looks prescient. How well did it rank stocks <em>within</em> each industry?</p>
-      <p>A Barra equity risk model describes what stocks have in common through exposures such as industry and size. I can regress realized returns on exposures known at the start of the period and use the residuals as labels. For a small example, I took <a href="../assets/factors/the-mathematics-of-factor-investing.pdf#page=66">six stocks in two industries</a> and subtracted each industry’s average return.</p>
+      <p>A Barra equity risk model describes what stocks have in common through exposures such as industry and size. I can regress realized returns on exposures known at the start of the period and use the residuals as labels. For one synthetic trading day, I used <a href="../assets/factors/the-mathematics-of-factor-investing.pdf#page=66">1,000 stocks in 20 industries</a> with 50 stocks each. I subtracted each industry’s equal-weighted return from its stocks’ returns.</p>
       <figure class="cost-study label-study">
-        <figcaption>Same six stocks, different labels <span>Example · Section 36</span></figcaption>
-        <table aria-label="Effect of industry demeaning on the same six stocks">
+        <figcaption>Same 1,000 stocks, different labels <span>Example · Section 36</span></figcaption>
+        <table aria-label="Effect of industry demeaning on the same 1,000 stocks">
           <thead><tr><th scope="col">Measure</th><th scope="col">Return</th><th scope="col">Residual</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Label SD (bp)</th><td>3.731</td><td>1.291</td></tr>
-            <tr><th scope="row">Raw score IC</th><td>0.9100</td><td>0.1195</td></tr>
-            <tr><th scope="row">Neutral score IC</th><td>0.1094</td><td>0.3162</td></tr>
-            <tr><th scope="row">Neutral IC × SD (bp)</th><td>0.4082</td><td>0.4082</td></tr>
+            <tr><th scope="row">Label SD (bp)</th><td>200</td><td>160</td></tr>
+            <tr><th scope="row">Raw score IC</th><td>0.0804</td><td>0.0480</td></tr>
+            <tr><th scope="row">Neutral score IC</th><td>0.0400</td><td>0.0500</td></tr>
+            <tr><th scope="row">Neutral IC × SD (bp)</th><td>8.00</td><td>8.00</td></tr>
           </tbody>
         </table>
       </figure>
-      <p>The raw score keeps just <strong>4.5%</strong> of its covariance with returns. The label keeps <strong>34.6%</strong> of its standard deviation. The numerator shrinks faster than the denominator, so IC falls.</p>
-      <p>Now subtract the industry means from the score as well. This neutral score has zero covariance with industry returns. Switching labels leaves its numerator intact, so its IC rises. The standardized neutral trade still earns <strong>0.4082 bp</strong>. This identity needs the same stocks and weights throughout. <a href="../assets/factors/the-mathematics-of-factor-investing.pdf#page=58">Part VII</a> works through weighted regression, covariance forecasts and what changes when I retrain on the new label.</p>
+      <p>Industry exposure accounts for 8.40 bp of the raw portfolio’s 16.08 bp return. Removing it leaves 7.68 bp. The raw score keeps <strong>47.8%</strong> of its covariance with returns. The label keeps <strong>80%</strong> of its standard deviation. The numerator shrinks faster than the denominator, so IC falls.</p>
+      <p>Now subtract the industry means from the score as well. This neutral score has zero covariance with industry returns. Switching labels leaves its numerator intact, so its IC rises by 25%. The standardized neutral trade still earns <strong>8.00 bp</strong>. This identity needs the same stocks and weights throughout. <a href="../assets/factors/the-mathematics-of-factor-investing.pdf#page=58">Part VII</a> works through weighted regression, covariance forecasts and what changes when I retrain on the new label.</p>
       <h2 id="combining-factors">Would I keep a 99% correlated factor?</h2>
       <p>My first score has a Pearson IC of 0.05. A second one has an IC of 0.04. Their correlation is 0.99. Before throwing the second one away, I want to know what happens on the stocks where they disagree.</p>
       <p>Picture the two standardized scores as unit arrows. Their correlation is the cosine of the angle between them. The best linear forecast points along the projection of future returns onto their plane. With nonnegative weights I can only point between the two arrows.</p>
