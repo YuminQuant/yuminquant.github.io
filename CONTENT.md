@@ -35,6 +35,10 @@
 
 实验代码、原始数据和复现步骤保存在 [C++ 仓库的 study 目录](https://github.com/YuminQuant/Advanced-CPP-and-Modern-Designs/tree/main/study)，下载包位于同一仓库的 `docs/study.zip`。网站仓库仅保留图表和交互演示。更新时先在服务器的独立副本运行 `repeat.sh`，保留旧数据。仅重绘图表时运行 `python3 figures.py`，将生成的 `cover.svg` 用于 `assets/monte-carlo-worker-scaling.svg`，其余放入 `assets/mc/`。先发布 C++ 仓库，再将网页的 CSV、说明、ZIP 链接固定到对应的实验提交，保留实际使用的引擎版本号。同步更新正文、表格、图表说明、工程短文和首页。
 
+## 因子投资数学第二版
+
+双语源文件位于 [tex/factor-investing](tex/factor-investing/README.md)。执行 `make all verify` 后，将两份 PDF 发布至 `assets/factors/`。英文沿用原文件名，中文加 `-zh`。用 `python3 scripts/audit.py` 核对编号、链接和图注。同步更新封面、文章列表、文章内页的页数和跳转页码。修改模型参数后还要核对两个交互演示。
+
 ## 简历
 
 各页面导航中的 CV 都指向首页 `index.html#cv`。目前暂停提供下载，保留禁用按钮。中英文简历留在网站仓库之外。恢复前检查正文、链接和元数据，避免披露现任雇主及个人联系方式。

@@ -1,0 +1,56 @@
+\labstart{VIII}{\bi{How much weight should a new signal receive?}{新信号应分到多少权重？}}
+
+\subsection*{\bi{1. A cap on a new signal}{1. 新信号的权重上限}}
+
+\bi{\textbf{Problem.} A desk standardizes two scores on the same stocks. Their Pearson ICs are \(a=0.060\) and \(b=0.044\), and their correlation is \(\rho=0.60\). Initially take these as known moments. The desk permits convex score combinations \(S_q=(1-q)X_1+qX_2\) with no more than \(10\%\) on the second signal. Does the cap bind? How much IC would the desk gain by relaxing it? A colleague proposes evaluating the candidate by trying a 50--50 split. Would that trial reach the same decision?}{\textbf{问题。} 研究团队在相同股票上标准化两个得分。皮尔逊 IC 分别为 \(a=0.060\)、\(b=0.044\)，两者相关系数为 \(\rho=0.60\)。暂时把这些矩视为已知。团队允许凸组合 \(S_q=(1-q)X_1+qX_2\)，第二个信号的权重上限为 \(10\%\)。该上限是否起作用？放宽它能多获得多少 IC？一名同事提议直接测试各占一半的组合，这样能否得到相同的决策？}
+
+\subsection*{\bi{Solution. Convert a ratio into a share}{解答　把系数比转换为组合占比}}
+
+\bi{The second score clears the entry threshold \(b>\rho a=0.036\). Equation by equation, Section 39 gives the optimal coefficient ratio \(t_*\) and then the normalized share \(q_*\).}{第二个得分跨过了加入组合的门槛 \(b>\rho a=0.036\)。根据第 39 节，先求最优系数之比 \(t_*\)，再求归一化后的占比 \(q_*\)。}
+\[
+ t_*=\frac{0.044-0.60(0.060)}{0.060-0.60(0.044)}
+     =\frac{5}{21},\qquad q_*=\frac{t_*}{1+t_*}=\frac5{26}\approx0.1923 .
+\]
+\bi{The derivative is positive up to \(t_*\), and \(q=t/(1+t)\) increases with \(t\). Thus the optimum within the cap is \(q=0.10\). The IC denominator follows by expanding the variance of the blend.}{导数在 \(t_*\) 之前为正，且 \(q=t/(1+t)\) 随 \(t\) 递增。因此受限最优解为 \(q=0.10\)。展开组合方差即可得到 IC 的分母。}
+\[
+ \mathrm{IC}(q)=\frac{(1-q)a+qb}{\sqrt{(1-q)^2+q^2+2\rho q(1-q)}}
+ =\frac{0.060-0.016q}{\sqrt{1-0.8q(1-q)}} .
+\]
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\bi{Rule}{规则}&\(q\)&IC&\bi{Change from first}{相对首个得分的变化}\\\midrule
+\bi{First alone}{仅用首个得分}&0&0.060000&0.000000\\
+\bi{Capped}{有上限}&0.10&0.060623&0.000623\\
+\bi{Uncapped}{无上限}&\(5/26\)&0.060828&0.000828\\
+\bi{Equal}{等权}&0.50&0.058138&\(-0.001862\)\\\bottomrule
+\end{tabular}\end{center}
+\bi{\textbf{Decision.} The cap binds but costs only about \(0.000205\) in theoretical IC. An equal split would lead the colleague to reject a useful small allocation. These are score weights. Translating the difference into money requires the position scale and return dispersion from Section 8, and an estimate of extra trading costs.}{\textbf{决策。} 上限确实起作用，但理论 IC 只损失了约 \(0.000205\)。等权测试会让同事否决本来有益的小额配置。这里讨论的是得分权重。若要将差异换算成金额，还需给出第 8 节的持仓尺度、收益离散度，并估计新增交易成本。}
+
+\clearpage
+\subsection*{\bi{2. A candidate whose incremental direction may change sign}{2. 增量方向可能变号的候选因子}}
+
+\bi{\textbf{Problem.} On a second desk take \(a=0.050\), \(\rho=0.50\) and a point estimate \(\hat b=0.028\). A sensitivity study considers all \(b\in[0.024,0.032]\), keeping the other two moments fixed. This interval is a set of scenarios. No probabilities are assigned. Which blend maximizes the worst-case Pearson IC? Would permitting subtraction change the decision?}{\textbf{问题。} 另一团队取 \(a=0.050\)、\(\rho=0.50\)，第二个得分的 IC 点估计为 \(\hat b=0.028\)。敏感性研究固定其余两个矩，考察所有 \(b\in[0.024,0.032]\)。这是一个情景集合，各情景没有指定概率。哪个组合能使最差情景下的皮尔逊 IC 最大？若允许负权重，结论是否改变？}
+
+\subsection*{\bi{Solution. One scenario bounds every possible blend}{解答　一个情景就能限定所有组合的表现}}
+
+\bi{First use the point estimate. The estimated incremental covariance is \(0.028-0.50(0.050)=0.003\), so a positive addition looks useful. The fitted ratio is}{先用点估计。估计的增量协方差为 \(0.028-0.50(0.050)=0.003\)，看起来适合加入正权重。拟合的系数比为}
+\[
+ \hat t=\frac{0.003}{0.050-0.50(0.028)}=\frac1{12},\qquad
+ \hat q=\frac1{13}.
+\]
+\bi{Hold the fitted ratio fixed when evaluating different true ICs. Substituting \(t=1/12\) into \(I(t)\) and multiplying numerator and denominator by 12 gives}{在不同真实 IC 下评价时，必须固定已经拟合出的比值。将 \(t=1/12\) 代入 \(I(t)\)，分子、分母同乘 12，得到}
+\[
+ I(\hat t;b)=\frac{12a+b}{\sqrt{144+24\rho+1}}
+            =\frac{0.600+b}{\sqrt{157}} .
+\]
+\bi{This gives \(0.05012\) at the point estimate and only \(0.04980\) at the lower endpoint. The estimated gain disappears when the second score disappoints.}{在点估计处，结果为 \(0.05012\)，而区间下端只有 \(0.04980\)。第二个得分表现不及预期时，估计增益随之消失。}
+
+\bi{To bound every rule at once, choose the admissible scenario \(b_0=\rho a=0.025\). There the new orthogonal direction has \(\delta=0\). Even the best signed blend can only reach \(a\) by Section 38. For every nonconstant linear blend \(S\),}{若要一次性给出所有规则的上界，取允许的情景 \(b_0=\rho a=0.025\)。此时新正交方向的 \(\delta=0\)。根据第 38 节，即使允许正负权重，最优组合也只能达到 \(a\)。对任意非常数线性组合 \(S\)，有}
+\[
+ \min_{b\in[0.024,0.032]} \mathrm{IC}(S;b)
+ \le\mathrm{IC}(S;b_0)\le a.
+\]
+\bi{Using \(X_1\) alone attains \(a\) in every scenario. Its worst-case IC therefore equals the upper bound. Allowing negative coefficients does not improve this guarantee.}{单独使用 \(X_1\) 在所有情景中均达到 \(a\)。其最差情景 IC 因而等于上述上界。允许负系数也无法提高这一保证。}
+
+\bi{\textbf{Decision.} Retain the first score alone under the stated criterion. The result depends on the scenario set containing the zero-increment case. A researcher willing to specify probabilities could instead compare expected payoffs, provided those probabilities and the evaluation rule are set before testing.}{\textbf{决策。} 按指定准则，只保留第一个得分。这个结论依赖于情景集合包含零增量情形。若研究者愿意为情景指定概率，也可以转而比较期望收益，前提是在检验前确定这些概率和评价规则。}

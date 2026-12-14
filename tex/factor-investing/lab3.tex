@@ -1,0 +1,66 @@
+\labstart{III}{\bi{Auditing a timing backtest}{核查择时回测}}
+
+\subsection*{\bi{1. Can a later observation change yesterday's order?}{1. 明天的观测能改变昨天的订单吗？}}
+
+\bi{A backtest buys the standardized score for one bar. The submitted program recomputes the mean and standard deviation over its entire input on each run. Run it once on the first three dates and again after adding date four. The fourth return is still unknown.}{一个回测按标准化信号持仓一期。程序每次运行都在全部输入上重新计算均值与标准差。先用前三天运行一次，再加入第四天的数据重新运行。第四天对应的未来收益尚未实现。}
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\bi{Decision date}{决策日} $t$ & 1 & 2 & 3 & 4\\\midrule
+\bi{Available score}{已知分数} $x_t$ & 1 & 2 & 3 & 10\\
+\bi{Next return}{下一期收益} $r_{t+1}$ (bp) & $-4$ & 1 & 2 & \bi{pending}{待定}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bi{Use the row count as the variance divisor. Does the third order keep its sign? Calculate the mean gross payoff over the same three realized returns in both runs. Compare with a rule using a mean of one and a standard deviation of one fixed before date one.}{方差的除数取样本行数。第三天订单的方向是否改变？对两次运行都只用相同的三笔已实现收益计算平均毛收益。再与第一天之前就固定均值和标准差均为一的规则比较。}
+
+\subsection*{\bi{Solution. Reconstruct the order history}{解答　重建订单记录}}
+
+\bi{For a run ending at date $n$, write $m_n$ and $s_n$ for the mean and standard deviation and $w_t^{[n]}=(x_t-m_n)/s_n$ for its recorded position. The first run has $m_3=2$ and $s_3^2=(1+0+1)/3=2/3$. The second has $m_4=4$ and $s_4^2=(9+4+1+36)/4=12.5$.}{对截至第 $n$ 天的运行，记均值、标准差为 $m_n,s_n$，程序记录的历史仓位为 $w_t^{[n]}=(x_t-m_n)/s_n$。首次运行得到 $m_3=2$、$s_3^2=(1+0+1)/3=2/3$。第二次运行得到 $m_4=4$、$s_4^2=(9+4+1+36)/4=12.5$。}
+\[
+ w_3^{[3]}=\frac{1}{\sqrt{2/3}}\simeq 1.225,
+ \qquad w_3^{[4]}=\frac{-1}{\sqrt{12.5}}\simeq -0.283.
+\]
+\bi{The program has rewritten a long as a short. Dot the first three positions with $(-4,1,2)$ and divide by three.}{程序把原先的多头改写成空头。将前三天的仓位与 $(-4,1,2)$ 做内积，再除以三。}
+\[
+ \begin{aligned}
+ \bi{\text{First run}}{\text{第一次运行}}&:\quad (4+0+2)/(3\sqrt{2/3})\simeq2.45\ \mathrm{bp},\\
+ \bi{\text{Second run}}{\text{第二次运行}}&:\quad (12-2-2)/(3\sqrt{12.5})\simeq0.75\ \mathrm{bp},\\
+ \bi{\text{Frozen rule}}{\text{固定参数}}&:\quad (0+1+4)/3\simeq1.67\ \mathrm{bp}.
+ \end{aligned}
+\]
+
+\bi{The frozen positions $(0,1,2)$ survive the rerun. A useful automated check appends future observations and compares every prior order with its saved value, holding past inputs fixed. The first run's $2.45$ bp is a valid diagnostic from Section 12. It could not have been traded as reported because the early positions already use later scores. Even without reading a future return, a program can leak future information.}{固定规则的仓位 $(0,1,2)$ 经重新运行仍保持不变。可以把这一步写成自动检查：固定所有历史输入，追加未来观测，逐笔核对过去的订单。首次运行的 $2.45$ bp 可用作第 12 节的诊断量，但早期仓位已经使用了较晚的分数，当时无法照此成交。即使程序没有读取未来收益，也可能泄露未来信息。}
+
+\clearpage
+\subsection*{\bi{2. When does order netting change the verdict?}{2. 订单抵销何时会改变盈亏结论？}}
+
+\bi{At four consecutive decisions a rule produces directions $w_t$ of $+1,+1,+1,-1$. Each new trade takes half a unit of capital and lasts two bars. The five consecutive returns, starting at the first executable interval, are $2,0,-1,1,-3$ bp. Assume fixed notionals, simultaneous fills at the same price, no financing charges and a one-way fee of $0.40$ bp per unit traded.}{连续四次决策给出的方向 $w_t$ 为 $+1,+1,+1,-1$。每笔新交易使用半单位本金，持有两期。从首个可执行区间开始，连续五期的收益为 $2,0,-1,1,-3$ bp。假设名义本金固定，同一时刻的订单按同一价格成交，无融资费用，每成交一单位收取单边费用 $0.40$ bp。}
+
+\bi{Reconcile gross payoff from the four forecast starts with that from five realized positions. Compare the net payoff if orders can be crossed internally with the payoff when each trade must be opened and closed separately. Include liquidation. Find the fee range in which only the netted policy makes a strictly positive profit.}{分别从四个预测起点和五期实际仓位出发，核对毛收益。比较允许内部抵销订单与每笔交易必须单独开平仓时的净收益，计入最终平仓。求出只有抵销方案严格盈利的费率区间。}
+
+\subsection*{\bi{Solution. Follow the capital through the last exit}{解答　跟踪资金直到最后一笔平仓}}
+
+\bi{Summing adjacent returns gives two-bar labels $y=(2,-1,0,-2)$ bp. The four trades earn a total of $w^\top y/2=(2-1+0+2)/2=1.50$ bp on the common capital base. For an independent check, extend $w_t$ by zero outside dates one to four. The actual exposure during interval $s$ is $e_s=(w_s+w_{s-1})/2$. Start flat at $e_0=0$.}{相邻收益相加得到两期标签 $y=(2,-1,0,-2)$ bp。以共同本金为基准，四笔交易合计赚取 $w^\top y/2=(2-1+0+2)/2=1.50$ bp。为独立复核，令第一至第四天以外的 $w_t$ 为零。区间 $s$ 的实际敞口为 $e_s=(w_s+w_{s-1})/2$，初始空仓 $e_0=0$。}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\bi{Interval}{区间} $s$&1&2&3&4&5&\bi{Exit}{平仓}\\\midrule
+$e_s$&.5&1&1&0&$-.5$&0\\
+\bi{Gross payoff}{毛收益} (bp)&1&0&$-1$&0&1.5&0\\
+$|e_s-e_{s-1}|$&.5&.5&0&1&.5&.5\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bi{The gross total agrees. At the third decision a half-unit long expires just as another opens. Crossing these orders saves one unit of turnover. At the fourth, selling to close and selling to open point the same way, so both quantities must trade. The last row sums to three. Separate execution trades four units because each of four round trips trades half a unit twice.}{两种毛收益算法一致。第三次决策时，半单位多头到期，恰好有一笔新的半单位多头入场，内部抵销可节省一单位成交量。第四次决策时，卖出平多与卖出开空方向相同，两笔都要成交。末行合计三单位。若每笔独立执行，四次往返各买卖半单位，合计四单位。}
+
+\bi{Let $c$ be the fee in bp per traded unit. The two totals after costs are $1.50-3c$ and $1.50-4c$ bp. At $c=0.40$ these are $+0.30$ and $-0.10$ bp, or $+0.06$ and $-0.02$ bp per elapsed bar. For only the first to be profitable we need}{设每单位成交费用为 $c$ bp。两种方案的累计净收益分别为 $1.50-3c$ 与 $1.50-4c$ bp。取 $c=0.40$，结果为 $+0.30$ 和 $-0.10$ bp，按实际经过的五期平均为 $+0.06$ 和 $-0.02$ bp。仅第一种方案盈利需要}
+\[
+ 1.50-3c>0,\qquad 1.50-4c\le0
+ \quad\Longleftrightarrow\quad 0.375\le c<0.50.
+\]
+\bi{Identical forecasts and gross payoffs can support opposite trading decisions. Confirm whether the accounts can actually share orders before crediting the savings.}{相同预测和毛收益可以对应相反的交易决策。在计入节省的费用之前，应确认相关账户确实可以合并执行。}

@@ -1,0 +1,118 @@
+\section{\bi{The mathematical structure of IC heatmaps}{IC 热力图的数学结构}}\label{sec:17}
+
+\bi{An IC heatmap varies the lookback $L$ down its rows and the horizon $h$ across its columns. The two preceding sections give its marginal calculations. We can now construct the whole surface from three curves, namely score autocorrelation $A$, delayed IC $D$ and return autocorrelation $\rho_r$.}{IC 热力图沿行改变回看窗口 $L$，沿列改变预测期限 $h$。前两节分别计算了两个方向的变化。现在可用三条曲线构造整个曲面，即信号自相关 $A$、延迟 IC $D$ 和收益自相关 $\rho_r$。}
+
+\subsection*{\bi{Why neighboring cells move together}{相邻单元格为何一起变动}}
+
+\bi{For jointly covariance-stationary observations $x_t$ and returns $r_t$, let $S_L=\sum_{i=0}^{L-1}x_{t-i}$ and $Y_h=\sum_{j=1}^h r_{t+j}$. Write their variances in units of the respective one-bar variances $\sigma_x^2,\sigma_r^2$.}{设观测 $x_t$ 与收益 $r_t$ 联合协方差平稳，令 $S_L=\sum_{i=0}^{L-1}x_{t-i}$、$Y_h=\sum_{j=1}^h r_{t+j}$。分别用单期方差 $\sigma_x^2,\sigma_r^2$ 度量两者的方差。}
+\begin{equation}
+ V_L=L+2\sum_{k=1}^{L-1}(L-k)A(k),\qquad
+ W_h=h+2\sum_{k=1}^{h-1}(h-k)\rho_r(k).
+\end{equation}
+\bi{Observation $t-i$ precedes the end of return $t+j$ by $i+j$ bars. The next return has delay zero, so the delay index is $i+j-1$. Sum the $Lh$ covariances and divide by the product of positive standard deviations.}{从观测 $t-i$ 到收益 $t+j$ 结束相隔 $i+j$ 期。下一期的收益对应零延迟，因此延迟下标为 $i+j-1$。将 $Lh$ 项协方差相加，再除以两个正标准差的乘积。}
+\begin{equation}
+\begin{aligned}
+ \operatorname{Cov}(x_{t-i},r_{t+j})&=\sigma_x\sigma_r D(i+j-1),\\
+ \mathrm{IC}(L,h)&=\frac{\operatorname{Cov}(S_L,Y_h)}
+ {\sigma_x\sigma_r\sqrt{V_LW_h}}
+ =\frac{\sum_{i=0}^{L-1}\sum_{j=1}^h D(i+j-1)}{\sqrt{V_LW_h}}.
+\end{aligned}
+\end{equation}
+\bi{At $(L,h)=(3,4)$, the numerator sums these twelve entries.}{当 $(L,h)=(3,4)$ 时，分子是以下十二项的总和。}
+\begin{equation}
+ \begin{pmatrix}
+ D(0)&D(1)&D(2)&D(3)\\
+ D(1)&D(2)&D(3)&D(4)\\
+ D(2)&D(3)&D(4)&D(5)
+ \end{pmatrix}
+\end{equation}
+\bi{There are only six distinct delays with weights $1,2,3,3,2,1$. A longer horizon adds a column. A longer lookback adds a row. A high band can therefore reflect one predictive mechanism observed repeatedly. Counting its cells as independent confirmations would overstate the evidence.}{不同的延迟只有六个，权重依次为 $1,2,3,3,2,1$。期限加一就多一列，回看加一就多一行。一片高值区域可能反复反映同一种预测机制。把其中各格视为独立验证，会夸大证据强度。}
+
+\subsection*{\bi{A population benchmark for noisy observations}{带噪观测的总体基准}}
+
+\bi{Let $s_t$ be a zero-mean, unit-variance latent state with autocorrelation $0.9^k$ at lag $k\ge0$. The observable $a_t$ plays the role of $x_t$ above. Measurement noise $u_t$ and return noise $\epsilon_{t+1}$ are mutually independent standardized white noises, independent of the state. Measure returns in bp.}{设不可观测状态 $s_t$ 的均值为零、方差为一，在滞后 $k\ge0$ 时的自相关为 $0.9^k$。可观测量 $a_t$ 对应上文的 $x_t$。测量噪声 $u_t$ 和收益噪声 $\epsilon_{t+1}$ 是彼此独立且与状态独立的标准化白噪声。收益单位为 bp。}
+\begin{equation}
+ a_t=0.6+s_t+1.5u_t,\qquad r_{t+1}=0.3+s_t+10\epsilon_{t+1}.
+\end{equation}
+\bi{The constants disappear on centering. Cross-covariance comes only from the states, so $\operatorname{Cov}(a_{t-i},r_{t+j})=0.9^{i+j-1}$. Define $G_m$ as a geometric sum and $U_m(v)$ as the variance of $m$ summed observations with independent noise variance $v$.}{中心化消去了常数。交叉协方差只来自状态，因此 $\operatorname{Cov}(a_{t-i},r_{t+j})=0.9^{i+j-1}$。定义几何级数之和 $G_m$，并用 $U_m(v)$ 表示独立噪声方差为 $v$ 时连续 $m$ 个观测之和的方差。}
+\begin{equation}
+ G_m=\sum_{k=0}^{m-1}0.9^k=\frac{1-0.9^m}{0.1},\qquad
+ U_m(v)=m(1+v)+2\sum_{k=1}^{m-1}(m-k)0.9^k.
+\end{equation}
+\bi{Noise contributes only to the $m$ diagonal terms. The covariance sum factors because $0.9^{i+j-1}=0.9^i\,0.9^{j-1}$. The population IC is therefore}{噪声只进入 $m$ 个对角项。由于 $0.9^{i+j-1}=0.9^i\,0.9^{j-1}$，协方差之和可以分解，总体 IC 因而为}
+\begin{equation}
+ \mathrm{IC}(L,h)=
+ \frac{G_LG_h}{\sqrt{U_L(2.25)U_h(100)}}
+ =\frac{G_L}{\sqrt{U_L(2.25)}}\frac{G_h}{\sqrt{U_h(100)}}.
+\end{equation}
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\bi{Population IC}{总体 IC}&$h=1$&$h=5$&$h=10$&$h=20$\\\midrule
+$L=1$&.055&.099&.110&.103\\
+$L=5$&.071&.129&.143&.134\\
+$L=15$&.060&.107&.119&.112\\
+$L=30$&.044&.080&.088&.083\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{This particular population matrix has rank one before rounding. Its columns differ by positive scale factors, so the best lookback is identical across horizons. A mixture of latent states with different decay rates need not have this property.}{该模型的总体矩阵在舍入之前秩为一。各列只相差一个正比例系数，因此所有期限下的最佳回看窗口一致。若混合多个衰减速度不同的潜在状态，未必仍有这一性质。}
+
+\subsection*{\bi{Simulated lookback and horizon maps}{模拟的回看窗口与预测期限热力图}}
+
+\bi{Use mutually independent standard normal innovations $\eta_t,u_t,\epsilon_t$ across series and dates, with an independent $s_0$ drawn from the standard normal stationary distribution. Use the preceding observation and return equations and set}{设 $\eta_t,u_t,\epsilon_t$ 在序列间及日期间均为相互独立的标准正态新息，初始状态 $s_0$ 从标准正态平稳分布独立抽取。沿用上文观测与收益方程，并设}
+\begin{equation}
+ s_t=0.9s_{t-1}+\sqrt{0.19}\,\eta_t,\qquad
+ x_t^{(L)}=\frac1L\sum_{i=0}^{L-1}a_{t-i}.
+\end{equation}
+\bi{The innovation variance $0.19=1-0.9^2$ preserves unit state variance. With seed 2026, use the same 20,000 decision indices $2{,}000,\ldots,21{,}999$ everywhere. The bottom panels multiply each correlation by its corresponding label scale from Section 12.}{新息方差 $0.19=1-0.9^2$ 使状态方差保持为一。随机种子为 2026，所有单元格均使用 $2{,}000,\ldots,21{,}999$ 这 20,000 个决策时点。下排将各相关系数乘以第 12 节对应的标签尺度。}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{3pt}
+\begin{minipage}{.49\linewidth}\centering
+$\mathrm{IC}$\par\smallskip
+\begin{tabular}{@{}rrrrr@{}}
+$L\backslash h$&1&5&10&20\\
+1&\colorbox{teal!6}{.045}&\colorbox{teal!30}{.094}&\colorbox{teal!36}{.106}&\colorbox{teal!32}{.099}\\
+5&\colorbox{teal!17}{.068}&\colorbox{teal!46}{.126}&\colorbox{teal!49}{.133}&\colorbox{teal!44}{.123}\\
+15&\colorbox{teal!11}{.056}&\colorbox{teal!34}{.103}&\colorbox{teal!38}{.110}&\colorbox{teal!34}{.102}\\
+30&\colorbox{teal!5}{.043}&\colorbox{teal!22}{.077}&\colorbox{teal!24}{.082}&\colorbox{teal!18}{.070}\\
+\end{tabular}
+\end{minipage}%
+\begin{minipage}{.49\linewidth}\centering
+$\mathrm{CosIC}$\par\smallskip
+\begin{tabular}{@{}rrrrr@{}}
+$L\backslash h$&1&5&10&20\\
+1&\colorbox{teal!5}{.054}&\colorbox{teal!26}{.114}&\colorbox{teal!34}{.134}&\colorbox{teal!36}{.140}\\
+5&\colorbox{teal!13}{.076}&\colorbox{teal!38}{.146}&\colorbox{teal!45}{.167}&\colorbox{teal!49}{.177}\\
+15&\colorbox{teal!9}{.066}&\colorbox{teal!31}{.128}&\colorbox{teal!39}{.150}&\colorbox{teal!45}{.167}\\
+30&\colorbox{teal!5}{.055}&\colorbox{teal!24}{.108}&\colorbox{teal!33}{.131}&\colorbox{teal!39}{.149}\\
+\end{tabular}
+\end{minipage}\par\medskip
+\begin{minipage}{.49\linewidth}\centering
+$\mathrm{IC}\times\sigma_y\ (\mathrm{bp})$\par\smallskip
+\begin{tabular}{@{}rrrrr@{}}
+$L\backslash h$&1&5&10&20\\
+1&\colorbox{teal!5}{0.45}&\colorbox{teal!19}{2.17}&\colorbox{teal!30}{3.51}&\colorbox{teal!40}{4.69}\\
+5&\colorbox{teal!7}{0.69}&\colorbox{teal!25}{2.89}&\colorbox{teal!37}{4.41}&\colorbox{teal!49}{5.85}\\
+15&\colorbox{teal!6}{0.57}&\colorbox{teal!21}{2.36}&\colorbox{teal!31}{3.65}&\colorbox{teal!41}{4.83}\\
+30&\colorbox{teal!5}{0.43}&\colorbox{teal!16}{1.76}&\colorbox{teal!24}{2.72}&\colorbox{teal!28}{3.31}\\
+\end{tabular}
+\end{minipage}%
+\begin{minipage}{.49\linewidth}\centering
+$\mathrm{CosIC}\times\operatorname{RMS}(y)\ (\mathrm{bp})$\par\smallskip
+\begin{tabular}{@{}rrrrr@{}}
+$L\backslash h$&1&5&10&20\\
+1&\colorbox{teal!5}{0.54}&\colorbox{teal!16}{2.62}&\colorbox{teal!27}{4.46}&\colorbox{teal!39}{6.71}\\
+5&\colorbox{teal!6}{0.77}&\colorbox{teal!21}{3.38}&\colorbox{teal!33}{5.56}&\colorbox{teal!49}{8.50}\\
+15&\colorbox{teal!6}{0.66}&\colorbox{teal!18}{2.94}&\colorbox{teal!30}{5.01}&\colorbox{teal!46}{8.00}\\
+30&\colorbox{teal!5}{0.55}&\colorbox{teal!16}{2.49}&\colorbox{teal!26}{4.37}&\colorbox{teal!41}{7.13}\\
+\end{tabular}
+\end{minipage}
+\par\smallskip
+\raggedright\color{slate}\textbf{\color{sea}\bi{Figure}{图} 6.\enspace}\bi{Darker cells mark larger values within each panel. Rows and columns are in bars.}{各图独立设色，越深表示数值越大。行列均以期数为单位。}\end{minipage}
+\end{center}
+
+\bi{At $L=5$, Pearson IC falls from $0.133$ at ten bars to $0.123$ at twenty. Forward dispersion rises enough that the centered payoff grows from $4.41$ to $5.85$ bp. Dividing by horizon gives about $0.44$ and $0.29$ bp per bar, respectively. Longer trades commit capital for longer, and successive labels overlap. The largest cell alone cannot choose a holding period. Section 28 adds costs to the choice of $L$.}{在 $L=5$ 时，皮尔逊 IC 从十期的 $0.133$ 降至二十期的 $0.123$。未来收益的离散度增大，使中心化仓位的收益反而从 $4.41$ 升至 $5.85$ bp。分别除以期限后，每期却约为 $0.44$ 和 $0.29$ bp。长周期占用资本更久，相邻标签也会重叠。仅凭最大的格子无法选定持有期。第 28 节将在选择 $L$ 时计入成本。}
+
+\bi{Rows of this grid use many of the same inputs. If we keep several lookbacks, how much do they add to each other? That is the same problem as combining signals from different research teams.}{这张表的多行使用了大量相同的输入。如果同时保留几个回看窗口，它们之间究竟能互补多少？这也正是组合不同团队研究出的信号时要回答的问题。}

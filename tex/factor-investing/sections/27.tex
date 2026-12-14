@@ -1,0 +1,42 @@
+\section{\bi{Optimal trading thresholds}{最优交易阈值}}\label{sec:27}
+\bi{A weak signal arrives. Should the desk ignore it? A trader starting flat must recover a round trip. A trader already long may save a sale by waiting. We solve both problems, keeping the units of the fee explicit.}{一个微弱信号出现时，是否应该忽略它？空仓者新开一笔交易要收回往返成本。已有多头的交易者等待一期，可能省去一次卖出。下面分别求解，注意两种费用的口径。}
+\subsection*{\bi{An isolated round trip}{独立开平仓}}
+\bi{Let $X$ be standard normal and let the next payoff $Y$ have conditional mean $bX$, with slope $b>0$. The total cost of opening and closing a unit position is $k\ge0$. For threshold $z\ge0$ trade $w=\operatorname{sign}(X)\mathbf 1_{\{|X|>z\}}$, where the indicator is one on the indicated event and zero elsewhere. For a realized score $x$ the expected gross benefit if active is $b|x|$. Symmetry makes the two tails contribute equally. With $\phi,\Phi$ the standard normal density and distribution function, the net mean per opportunity is}{令 $X$ 为标准正态信号，下一期收益 $Y$ 的条件均值为 $bX$，斜率 $b>0$。一单位仓位开仓再平仓总共花费 $k\ge0$。给定阈值 $z\ge0$，仓位为 $w=\operatorname{sign}(X)\mathbf 1_{\{|X|>z\}}$，指示函数在所列事件发生时为一，否则为零。信号取值为 $x$ 时，交易的条件预期毛收益为 $b|x|$。由对称性，两侧尾部贡献相同。记标准正态密度和分布函数为 $\phi,\Phi$，则每次机会的平均净收益为}
+\begin{equation}
+\begin{aligned}
+ J(z)&=2\int_z^\infty (bx-k)\phi(x)\,dx\\
+ &=2b\phi(z)-2k[1-\Phi(z)],\\
+ J'(z)&=-2bz\phi(z)+2k\phi(z)=2\phi(z)(k-bz).
+\end{aligned}
+\end{equation}
+\bi{We integrated $x\phi(x)=-\phi'(x)$ and then differentiated the lower boundary. The derivative changes from positive to negative at $z^*=k/b$. For zero cost the maximum is at the boundary zero. More generally compare the expected benefit of the chosen side with its full cost at each $x$. That decision needs no Gaussian density.}{积分时使用 $x\phi(x)=-\phi'(x)$，再对下限求导。导数在 $z^*=k/b$ 由正转负。零成本时最优值位于边界零。更一般地，只需逐个信号比较所选方向的预期收益与完整成本，这条决策原则无需正态密度。}
+\plotfig{9}{\bi{Net bp per opportunity at $b=k=1$ bp. The curve joins calculated values and peaks at $z=1$.}{当 $b=k=1$ bp 时，每次机会的净收益以基点计。曲线连接计算值，在 $z=1$ 达到峰值。}}
+\subsection*{\bi{An attractive trade can be a poor use of time}{单笔盈利更高，单位时间收益却更低}}
+\bi{Set $b=k=1$ bp. Participation $p(z)=2[1-\Phi(z)]$ divides the unconditional mean into a mean per completed trade. The idle dates remain in $J$.}{令 $b=k=1$ bp。将无条件均值除以参与率 $p(z)=2[1-\Phi(z)]$ 得单笔成交的均值。计算 $J$ 时保留所有空仓日。}
+\begin{center}\small\begin{tabular}{rrrr}\toprule
+$z$&$p(z)$&$J(z)$ (bp)&$J(z)/p(z)$ (bp)\\\midrule
+0&100\%&$-0.2021$&$-0.202$\\1&31.73\%&0.1666&0.525\\2&4.55\%&0.0625&1.373\\\bottomrule
+\end{tabular}\end{center}
+\bi{At two standard deviations the average trade earns about 1.37 bp, well above 0.53 bp at one. The opportunities lost more than offset that gain. A Sharpe objective or capacity limit calls for a fresh optimization.}{阈值为两个标准差时，单笔平均赚约 1.37 bp，高于一个标准差时的 0.53 bp，但失去的机会足以抵消这项改善。若目标是夏普比率或存在容量约束，需要重新优化。}
+\subsection*{\bi{Inventory creates a band of inaction}{已有持仓产生不交易区间}}
+\bi{Let $u$ be current inventory, $\alpha$ conditional excess return per unit, $\lambda>0$ the quadratic risk penalty coefficient and $c\ge0$ a one-way cost. Choose the new position $w\in\mathbb R$ to maximize one-period utility}{设 $u$ 为当前仓位，$\alpha$ 为单位仓位的条件超额收益，$\lambda>0$ 为二次风险惩罚系数，$c\ge0$ 为单边成本。选择新仓位 $w\in\mathbb R$ 使单期效用最大，}
+\begin{equation}
+ J(w)=\alpha w-\tfrac12\lambda w^2-c|w-u|.
+\end{equation}
+\bi{At $c=0$ the derivative $\alpha-\lambda w$ vanishes at $w_0=\alpha/\lambda$. With fees, set $d=w-u$ and subtract the value of holding. Expanding $(u+d)^2=u^2+2ud+d^2$ gives}{当 $c=0$ 时，令导数 $\alpha-\lambda w$ 为零得到 $w_0=\alpha/\lambda$。有费用时，令交易量 $d=w-u$，扣除维持原仓位的效用。展开 $(u+d)^2=u^2+2ud+d^2$，得到}
+\begin{equation}
+ J(u+d)-J(u)=(\alpha-\lambda u)d-\tfrac12\lambda d^2-c|d|.
+\end{equation}
+\bi{The marginal benefit before cost is $m=\alpha-\lambda u$. On the buy side the derivative $m-\lambda d-c$ gives $d=(m-c)/\lambda$, feasible only if $m>c$. On the sell side $m-\lambda d+c$ gives $d=(m+c)/\lambda$, feasible only if $m<-c$. At zero, the left derivative $m+c$ is nonnegative and the right derivative $m-c$ nonpositive exactly when $|m|\le c$. Strict concavity makes the solution unique.}{交易前的边际收益为 $m=\alpha-\lambda u$。买入侧导数 $m-\lambda d-c$ 给出 $d=(m-c)/\lambda$，仅在 $m>c$ 时可行。卖出侧导数 $m-\lambda d+c$ 给出 $d=(m+c)/\lambda$，仅在 $m<-c$ 时可行。在零点，左导数 $m+c$ 非负且右导数 $m-c$ 非正，等价于 $|m|\le c$。严格凹性保证解唯一。}
+\begin{equation}
+ w^*=\begin{cases}
+ (\alpha-c)/\lambda&\alpha>\lambda u+c,\\
+ u&|\alpha-\lambda u|\le c,\\
+ (\alpha+c)/\lambda&\alpha<\lambda u-c .
+ \end{cases}
+\end{equation}
+\clearpage
+\plotfig{10}{\bi{For $u=0.5$, $\lambda=2$, $c=1$ in consistent bp units, the optimal position (solid) holds over $[0,2]$. The dashed line ignores fees.}{统一基点口径下，取 $u=0.5$、$\lambda=2$、$c=1$。实线是最优仓位，在 $[0,2]$ 持仓不动。虚线忽略费用。}}
+\bi{At $\alpha=1.5$, $u=0.5$, $\lambda=2$ and $c=1$, the frictionless target is 0.75. Moving the first unit fraction offers only 0.5 in marginal benefit per unit, below the fee. The optimal order is zero. A trader starting at $u=0$ with the same forecast would buy to 0.25.}{若 $\alpha=1.5$、$u=0.5$、$\lambda=2$、$c=1$，无摩擦目标为 0.75。此时增持的初始单位边际收益仅为 0.5，低于费用，最优订单为零。若从 $u=0$ 出发，同样的预测会让交易者买至 0.25。}
+
+\bi{If forecasts persist or liquidation is mandatory, add $\mathbb E[V_{t+1}(w,S_{t+1})\mid S_t,w]$ to today's objective. Here $S_t$ collects the market state and $V_t$ is the highest expected remaining utility. A final liquidation at the end of $T$ imposes $V_{T+1}(w,S)=-c|w|$. Dropping continuation value makes the rule myopic.}{若预测持续或必须清仓，需在当期目标中加上未来价值的条件期望 $\mathbb E[V_{t+1}(w,S_{t+1})\mid S_t,w]$。这里 $S_t$ 汇集市场状态，$V_t$ 表示剩余期间可获得的最大期望效用。若第 $T$ 期末强制清仓，终值为 $V_{T+1}(w,S)=-c|w|$。忽略延续价值就得到短视规则。}

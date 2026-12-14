@@ -1,0 +1,151 @@
+\section{\bi{Estimating the covariance matrix}{协方差矩阵的估计}}\label{sec:35}
+
+\bi{A cross-sectional regression each day supplies one vector of fitted factor returns \(\hat f_s\) and one residual \(\hat u_{i,s}\) per stock \(i\) for the interval ending at \(s\). At time \(t\), use only completed intervals \(s\le t\). Align factor definitions, units and identification constraints. Apply the resulting estimates to today's exposures \(X_t\). This separates a change in what the portfolio holds from a change in how risks move together.}{每日截面回归产生一个拟合因子收益向量 \(\hat f_s\)，每只股票 \(i\) 也有一个残差 \(\hat u_{i,s}\)，对应的收益区间结束于 \(s\)。在时点 \(t\)，只使用已经结束的区间 \(s\le t\)。统一因子定义、计量单位和识别约束，再把估计结果应用到今天的暴露矩阵 \(X_t\)。这样可以区分持仓暴露的变化与风险之间联动关系的变化。}
+
+\bi{For a fixed constraint basis \(B\) from Section 34, suppose \(F_\theta\) is the covariance in reduced coordinates. Substituting \(Z_t=X_tB\) gives \(X_t(BF_\theta B^\top)X_t^\top=Z_tF_\theta Z_t^\top\). Either representation gives the same stock risk. Our estimator omits adjustments for volatility regimes and optimization bias discussed in the MSCI USE4 overview.}{若第 34 节中的约束基 \(B\) 固定，令 \(F_\theta\) 为降维后系数的协方差。代入 \(Z_t=X_tB\)，得到 \(X_t(BF_\theta B^\top)X_t^\top=Z_tF_\theta Z_t^\top\)。两种表示给出的个股风险一致。这里省略了 MSCI USE4 概述中讨论的波动率状态调整和优化偏差调整。}
+
+\subsection*{\bi{How much history enters the estimate?}{多少历史数据进入估计？}}
+
+\bi{For \(T\ge2\) observations choose a half-life \(H>0\) measured in observation periods. Set \(\lambda=2^{-1/H}\) and let age \(j=0\) denote the newest observation. Normalize the geometric sequence to get deterministic weights}{取 \(T\ge2\) 个观测值，以观测期为单位选择半衰期 \(H>0\)。令 \(\lambda=2^{-1/H}\)，以 \(j=0\) 表示最近一次观测。将几何数列归一化得到确定性权重}
+\begin{equation}
+ p_j=\frac{\lambda^j}{\sum_{\ell=0}^{T-1}\lambda^\ell}
+     =\frac{(1-\lambda)\lambda^j}{1-\lambda^T},\qquad
+ j=0,\ldots,T-1,\qquad \sum_j p_j=1.
+\end{equation}
+\bi{For integer \(H\) and available dates \(p_{j+H}/p_j=\lambda^H=1/2\). This half-life is a choice about the estimator's memory. Section 14 measured the persistence of a signal. A slowly decaying signal can trade in a rapidly changing risk environment.}{当 \(H\) 为整数且两期数据都可用时，\(p_{j+H}/p_j=\lambda^H=1/2\)。这里的半衰期由研究者选择，决定估计器的记忆长度。第 14 节考察的则是信号自身的持续性。即使信号衰减很慢，交易所处的风险环境也可能迅速变化。}
+
+\bi{Let \(g_j=\hat f_{t-j}\) and \(\bar g=\sum_jp_jg_j\). If the mean is known to be zero, use the weighted second moment \(Q=\sum_jp_jg_jg_j^\top\). If the mean is estimated, expanding the centered outer product produces two cross terms \(-\bar g\bar g^\top\) and one positive term \(+\bar g\bar g^\top\). Define}{令 \(g_j=\hat f_{t-j}\)，\(\bar g=\sum_jp_jg_j\)。若已知均值为零，可用加权二阶矩 \(Q=\sum_jp_jg_jg_j^\top\)。若需估计均值，展开中心化后的外积并求和，得到两个负交叉项 \(-\bar g\bar g^\top\) 和一个正项 \(+\bar g\bar g^\top\)。定义}
+\begin{equation}
+ S=\frac{\sum_jp_j(g_j-\bar g)(g_j-\bar g)^\top}{1-\sum_jp_j^2}
+  =\frac{Q-\bar g\bar g^\top}{1-\sum_jp_j^2}.
+\end{equation}
+
+\bi{\textbf{Why divide by this number?} Assume a common mean \(\mu\), common covariance \(C\) and zero cross-date covariance. Only the diagonal terms survive in the covariance of the mean, so}{\textbf{分母为何这样选？} 假定各期均值均为 \(\mu\)，协方差均为 \(C\)，且不同日期之间的协方差为零。均值的协方差展开后只剩对角项，故}
+\begin{equation}
+\begin{aligned}
+ \mathbb E Q&=C+\mu\mu^\top,\\
+ \mathbb E[\bar g\bar g^\top]
+ &=\mu\mu^\top+\sum_{j,\ell}p_jp_\ell\operatorname{Cov}(g_j,g_\ell)
+ =\mu\mu^\top+\Big(\sum_jp_j^2\Big)C .
+\end{aligned}
+\end{equation}
+\bi{Subtracting gives \(\mathbb ES=C\). Equal weights yield \(\sum_jp_j^2=1/T\), hence the familiar divisor \(T-1\) on the sum of centered outer products. The correction targets the covariance of fitted returns under the stated assumptions. Serial dependence or changing volatility makes the choice a forecast to test.}{两式相减得到 \(\mathbb ES=C\)。等权时 \(\sum_jp_j^2=1/T\)，中心化外积之和的分母便是熟悉的 \(T-1\)。该修正针对上述假设下拟合收益序列的协方差。若存在序列相关或波动率时变，则须检验这种加权方式的预测表现。}
+
+\subsection*{\bi{Four dates, two factors}{四期、两个因子的算例}}
+
+\bi{Set \(H=1\), so \(p=(8,4,2,1)^\top/15\). List returns in bp from newest to oldest. The outer products are in squared basis points.}{令 \(H=1\)，得 \(p=(8,4,2,1)^\top/15\)。收益按从新到旧排列，以 bp 计，外积的单位为 \(\mathrm{bp}^2\)。}
+\begin{equation}
+ [g_0\ g_1\ g_2\ g_3]=
+ \begin{pmatrix}6&3&-6&-3\\3&-6&-3&6\end{pmatrix},
+ \qquad \bar g=\binom{3}{0},\qquad Q=\begin{pmatrix}27&6\\6&18\end{pmatrix}.
+\end{equation}
+\bi{For instance \(Q_{12}=18(8-4+2-1)/15=6\). Since \(\sum_jp_j^2=85/225\), the estimated-mean convention instead gives}{例如 \(Q_{12}=18(8-4+2-1)/15=6\)。由于 \(\sum_jp_j^2=85/225\)，若估计均值则得到}
+\begin{equation}
+ S=\frac{225}{140}\begin{pmatrix}18&6\\6&18\end{pmatrix}
+ \approx\begin{pmatrix}28.93&9.64\\9.64&28.93\end{pmatrix}.
+\end{equation}
+\bi{The portfolio example below starts from the zero-mean choice \(Q\). Four dates make the arithmetic transparent but offer little precision.}{本节稍后的组合算例从零均值假设下的 \(Q\) 出发。四期观测便于展示计算过程，估计精度很有限。}
+
+\subsection*{\bi{Which variance belongs to a stock?}{究竟要估计哪一种个股方差？}}
+
+\bi{Condition on information at the beginning of one interval and suppress the date. Take excess returns \(r=Xf+u\), known exposures \(X\), finite second moments and}{以期初信息为条件，暂略时间下标。设超额收益 \(r=Xf+u\)，暴露 \(X\) 已知，各变量二阶矩有限，且}
+\begin{equation}
+ \operatorname{Cov}(f)=F,\quad \operatorname{Cov}(u)=D=\operatorname{diag}(d_1,\ldots,d_n),
+ \quad \operatorname{Cov}(f,u)=0.
+\end{equation}
+\bi{Then \(V=XFX^\top+D\) by Section 34. Diagonal \(D\) assumes that specific shocks to different stocks are conditionally uncorrelated. A shared risk omitted from \(X\) can break this assumption. There is a second challenge even with a correctly specified model. We observe fitted residuals. How closely do they reproduce \(u\)?}{根据第 34 节，\(V=XFX^\top+D\)。对角矩阵 \(D\) 意味着给定期初信息后，不同股票的特异冲击不相关。若 \(X\) 遗漏了共同风险，该假设就可能失效。即使模型设定正确，还有另一重困难。我们能观测到的是拟合残差，它与 \(u\) 有多接近？}
+
+\bi{Use a full-rank basis \(X\) and positive diagonal regression weights \(W\) known at entry. Define \(A=(X^\top WX)^{-1}X^\top W\) and \(M=I-XA\). Since \(AX=I\) and \(MX=0\), substituting the model gives}{使用列满秩的暴露基 \(X\) 和期初已知、对角元为正的对角权重矩阵 \(W\)。定义 \(A=(X^\top WX)^{-1}X^\top W\)、\(M=I-XA\)。由于 \(AX=I\)、\(MX=0\)，代入模型得}
+\begin{equation}
+ \hat f=Ar=f+Au,\qquad \hat u=Mr=Mu.
+\end{equation}
+\bi{Expanding each covariance and dropping the terms involving \(\operatorname{Cov}(f,u)\) gives}{展开各协方差，去掉含有 \(\operatorname{Cov}(f,u)\) 的项，得到}
+\begin{equation}
+\begin{aligned}
+ \operatorname{Cov}(\hat f)&=F+ADA^\top,\\
+ \operatorname{Cov}(\hat u)&=MDM^\top,\\
+ \operatorname{Cov}(\hat f,\hat u)&=ADM^\top .
+\end{aligned}
+\end{equation}
+\bi{Some specific risk enters the fitted factor returns. Residuals across stocks can be correlated even with diagonal \(D\). The sample equation \(X^\top W\hat u=0\) concerns one cross-section. It does not imply that the estimated coefficients and residuals have zero covariance over repeated realizations.}{部分特异风险进入了拟合因子收益。即使 \(D\) 为对角矩阵，个股残差之间也可能相关。样本等式 \(X^\top W\hat u=0\) 只描述一个截面，无法推出重复抽样时估计系数和残差之间的协方差为零。}
+
+\bi{Under ordinary least squares (OLS) with \(D=dI\), \(M\) is symmetric and idempotent, so \(MDM^\top=dM\). Define leverage \(h_i=(XA)_{ii}\), the sensitivity of a stock's fitted return to its own return. Thus \(\operatorname{Var}(\hat u_i)=d(1-h_i)\). A leverage of \(0.25\) leaves \(75\%\) of the original variance. With heterogeneous specific risks the general expression is \(\sum_kM_{ik}^2d_k\). A universal division by \(1-h_i\) would be unjustified.}{普通最小二乘（OLS）下若 \(D=dI\)，则 \(M\) 对称且幂等，故 \(MDM^\top=dM\)。定义杠杆值 \(h_i=(XA)_{ii}\)，即个股拟合收益对自身收益的敏感度。于是 \(\operatorname{Var}(\hat u_i)=d(1-h_i)\)。杠杆值为 \(0.25\) 时，残差只保留原方差的 \(75\%\)。特异风险不相同时，一般表达式为 \(\sum_kM_{ik}^2d_k\)，不能一律除以 \(1-h_i\) 修正。}
+
+\bi{As a starting estimate under a zero-mean convention, let \(\mathcal J_i\) contain the available ages for stock \(i\). For a peer prior variance \(b_i>0\) and shrinkage intensity \(0\le\eta_i\le1\), use}{在零均值口径下，以 \(\mathcal J_i\) 表示股票 \(i\) 可用的历史观测期龄集合。以同类股票的方差 \(b_i>0\) 作为先验，选定收缩强度 \(0\le\eta_i\le1\)，初步估计可写为}
+\begin{equation}
+ q_i=\frac{\sum_{j\in\mathcal J_i}p_j\hat u_{i,t-j}^2}
+             {\sum_{j\in\mathcal J_i}p_j},\qquad
+ \hat d_i=(1-\eta_i)q_i+\eta_i b_i .
+\end{equation}
+\bi{With no history use \(b_i\) alone. Shrinking toward similar stocks can stabilize a short history but generally leaves projection bias. Test the forecast on later returns. MSCI (2012), \emph{Is Your Risk Model Letting Your Optimized Portfolio Down?}, discusses estimation errors in both sources of risk.}{没有历史数据时直接用 \(b_i\)。向同类股票收缩可稳定短样本估计，一般仍留有投影偏差。应在后续收益上验证预测。MSCI（2012）的 \emph{Is Your Risk Model Letting Your Optimized Portfolio Down?} 讨论了两类风险的估计误差。}
+
+\subsection*{\bi{Keeping the covariance positive semidefinite}{保证协方差矩阵半正定}}
+
+\bi{Every candidate exposure vector \(a\) must have nonnegative forecast variance. The estimator passes this test because \(a^\top Qa=\sum_jp_j(a^\top g_j)^2\ge0\). The same proof works for \(S\) using centered observations and a positive denominator. Estimating each pair on different dates can destroy this property. For three unit-variance factors with every pairwise correlation set to \(-0.8\), the implied variance of their sum is \(3+6(-0.8)=-1.8\). No joint return sample can have those moments.}{任意暴露向量 \(a\) 的预测方差都应非负。由于 \(a^\top Qa=\sum_jp_j(a^\top g_j)^2\ge0\)，上述估计满足该要求。对 \(S\) 使用中心化观测和正分母即可同理证明。若每一对因子使用不同日期估计，可能破坏这一性质。三个单位方差因子若两两相关系数均为 \(-0.8\)，则其和的方差为 \(3+6(-0.8)=-1.8\)。不存在同时满足这些矩的联合收益样本。}
+
+\bi{For our two-factor example set}{对本节的双因子例子，令}
+\begin{equation}
+ F=(1-\alpha)Q+\alpha\operatorname{diag}(Q_{11},Q_{22}),
+ \qquad 0\le\alpha\le1 .
+\end{equation}
+\bi{This convex combination preserves positive semidefiniteness. If \(\alpha>0\) and both diagonal entries are positive, the diagonal term contributes strictly positive variance for every nonzero vector. At \(\alpha=1/2\) the variances remain \(27,18\), while covariance drops from \(6\) to \(3\) in \(\mathrm{bp}^2\). Shrinkage reduces sensitivity to a noisy cross-term at the cost of bias when true covariance is nonzero.}{这一凸组合保持半正定性。若 \(\alpha>0\) 且两个对角元都为正，对任意非零向量，对角项贡献的方差严格为正。当 \(\alpha=1/2\) 时，方差仍为 \(27,18\)，协方差从 \(6\) 降至 \(3\)，单位为 \(\mathrm{bp}^2\)。收缩降低了估计结果对交叉项噪声的敏感性，当真实协方差非零时也会引入偏差。}
+
+\bi{\textbf{Different memories for volatility and correlation.} Estimate a long-memory positive semidefinite covariance \(C_L\) with positive diagonal. Let \(L=\operatorname{diag}(\sqrt{(C_L)_{ii}})\) and place short-memory volatility forecasts on the diagonal of \(B_s\), with zeros elsewhere. Then \(R=L^{-1}C_LL^{-1}\) has unit diagonal, and \(B_sRB_s\) has the desired short-memory variances. Its validity follows from}{\textbf{波动率和相关性采用不同的记忆长度。} 用较长半衰期估计对角元为正的半正定协方差矩阵 \(C_L\)。记 \(L=\operatorname{diag}(\sqrt{(C_L)_{ii}})\)，将短半衰期预测的波动率排成对角矩阵 \(B_s\)。则 \(R=L^{-1}C_LL^{-1}\) 的对角元均为一，\(B_sRB_s\) 的对角元为短期预测的方差。其半正定性可由下式验证。}
+\begin{equation}
+ a^\top B_sRB_sa=(L^{-1}B_sa)^\top C_L(L^{-1}B_sa)\ge0.
+\end{equation}
+
+\subsection*{\bi{Matching the forecast to the holding period}{风险预测与持有期匹配}}
+
+\bi{For weakly stationary factor returns let \(\Gamma_k=\operatorname{Cov}(f_s,f_{s-k})\) be the lag-\(k\) covariance matrix. Expand the covariance of an additive \(h\)-period return one pair of periods at a time.}{对弱平稳因子收益，令 \(\Gamma_k=\operatorname{Cov}(f_s,f_{s-k})\) 为滞后 \(k\) 期的协方差矩阵。将 \(h\) 期加总收益的协方差按日期对展开。}
+\begin{equation}
+\begin{aligned}
+ F^{(h)}&=\operatorname{Var}\Big(\sum_{\ell=1}^h f_{t+\ell}\Big)
+       =\sum_{\ell=1}^h\sum_{j=1}^h\operatorname{Cov}(f_{t+\ell},f_{t+j})\\
+       &=h\Gamma_0+\sum_{k=1}^{h-1}(h-k)(\Gamma_k+\Gamma_k^\top).
+\end{aligned}
+\end{equation}
+\bi{There are \(h\) diagonal terms. For each positive lag \(k\) there are \(h-k\) pairs in each order. Reversing order transposes a matrix that need not be symmetric. Zero cross-date covariance recovers \(h\Gamma_0\). With daily variance \(25\ \mathrm{bp}^2\) and lag-one correlation \(0.2\), a single factor has lag-one covariance \(5\), so two-day variance is \(2(25)+2(5)=60\ \mathrm{bp}^2\), compared with \(50\) under serial independence.}{对角线上有 \(h\) 项。每个正滞后 \(k\) 在两个方向上各有 \(h-k\) 对，交换顺序需要转置，因为滞后协方差矩阵未必对称。若跨期协方差为零，则退化为 \(h\Gamma_0\)。某因子的日方差为 \(25\ \mathrm{bp}^2\)，一阶相关系数为 \(0.2\)，则一阶协方差为 \(5\)，两日方差为 \(2(25)+2(5)=60\ \mathrm{bp}^2\)，而序列独立假设给出 \(50\)。}
+
+\bi{The last line uses stationary population moments. Conditional forecasting requires the double sum of future pairwise covariances given today's information. Reusing the stationary formula assumes the same lag structure in that future block. One can instead estimate weighted outer products directly on completed \(h\)-period sums. Overlap then affects uncertainty as in Section 31.}{最后一行使用的是平稳总体矩。条件预测需要在给定今日信息后，对未来每一对时期的条件协方差求和。直接沿用平稳公式意味着假设未来区间内具有相同的滞后结构。另一种做法是直接对已经结束的 \(h\) 期加总收益估计加权外积。此时，区间重叠会像第 31 节所述那样影响估计的不确定性。}
+
+\bi{To use \(X_tF^{(h)}X_t^\top+D^{(h)}\), freeze exposures, assume zero cross-covariance of the aggregated common and specific components, and forecast specific risk over the same horizon. Dependence across stocks or dates can require a richer \(D^{(h)}\).}{使用 \(X_tF^{(h)}X_t^\top+D^{(h)}\) 时，要固定暴露，假定加总后的共同收益与特异收益交叉协方差为零，并对相同期限预测特异风险。若存在跨股票或跨期依赖，可能需要更一般的 \(D^{(h)}\)。}
+
+\subsection*{\bi{A portfolio risk check}{从矩阵到组合风险}}
+
+\bi{Consider three stocks with unit market exposure, style loadings \(1,0,-1\) and separately specified specific volatilities \(3,4,5\) bp. Use the shrunk estimate from the four-date example. In one-period squared basis points,}{考虑三只市场暴露均为一的股票，风格暴露依次为 \(1,0,-1\)，另行给定的特异波动率为 \(3,4,5\) bp。沿用前面四期算例的收缩估计。各协方差矩阵以单期 \(\mathrm{bp}^2\) 计。}
+\begin{equation}
+ X=\begin{pmatrix}1&1\\1&0\\1&-1\end{pmatrix},\quad
+ F=\begin{pmatrix}27&3\\3&18\end{pmatrix},\quad
+ D=\operatorname{diag}(9,16,25),\quad
+ V=\begin{pmatrix}60&30&9\\30&43&24\\9&24&64\end{pmatrix}.
+\end{equation}
+\bi{For example \(V_{13}=(1,1)F(1,-1)^\top=9\). For stock weights \(w\) compute \(b=X^\top w\) first. Then}{例如 \(V_{13}=(1,1)F(1,-1)^\top=9\)。给定股票权重 \(w\)，先计算 \(b=X^\top w\)。于是}
+\begin{equation}
+ w^\top Vw=(X^\top w)^\top F(X^\top w)+w^\top Dw
+          =b^\top Fb+\sum_iw_i^2d_i .
+\end{equation}
+\bi{This avoids forming a dense stock-by-stock matrix. For the first row below, common risk equals \(27+2(0.5)3+0.5^2(18)=34.5\). Specific risk is \(0.5^2(9+16)=6.25\). Add variances before taking the square root to obtain volatility.}{这样无需构造稠密的个股协方差矩阵。下表第一行中，共同风险为 \(27+2(0.5)3+0.5^2(18)=34.5\)，特异风险为 \(0.5^2(9+16)=6.25\)。两项方差相加后再开方，才得到波动率。}
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\(w^\top\)&\(b^\top\)&\bi{Common}{共同方差}&\bi{Specific}{特异方差}&\bi{Volatility (bp)}{波动率（bp）}\\\midrule
+\((0.5,0.5,0)\)&\((1,0.5)\)&34.50&6.250&6.38\\
+\((0.5,0,-0.5)\)&\((0,1)\)&18.00&8.500&5.15\\
+\((0.25,-0.5,0.25)\)&\((0,0)\)&0&6.125&2.47\\
+\bottomrule
+\end{tabular}\end{center}
+\plotfig{14}{\bi{Unit gross exposure. Common (green) and specific (orange) variances add in squared bp. Take the square root of each total for volatility.}{总绝对敞口为一。共同方差（绿）和特异方差（橙）以基点平方相加。对总方差开方才得到波动率。}}
+\bi{All three portfolios have unit gross exposure. Market neutrality in row two leaves style risk. The third portfolio neutralizes both modeled factors, yet positive specific variances guarantee strictly positive risk for every nonzero position.}{三个组合的总绝对权重均为一。第二行实现了市场中性，仍有风格风险。第三行对两个建模因子均中性，但各股特异方差严格为正，任何非零组合都仍然有风险。}
+
+\subsection*{\bi{Testing on future returns}{在未来收益上检验}}
+
+\bi{Freeze \(w_t\), the conditional mean forecast \(m_t\) and the covariance forecast \(V_t\) at each decision. For positive forecast variance form the standardized innovation}{每次决策时固定 \(w_t\)、条件均值预测 \(m_t\) 和协方差预测 \(V_t\)。当预测方差为正时，构造标准化新息}
+\begin{equation}
+ z_{t+1}=\frac{w_t^\top(r_{t+1}-m_t)}{\sqrt{w_t^\top V_tw_t}},
+ \qquad
+ \mathbb E_t[z_{t+1}^2]=
+ \frac{w_t^\top\mathbb E_t[(r_{t+1}-m_t)(r_{t+1}-m_t)^\top]w_t}
+      {w_t^\top V_tw_t}=1
+\end{equation}
+\bi{when both forecasts are correct. Compare the mean of \(z^2\) with one by portfolio type, allowing for serial dependence in the uncertainty bounds. A persistent excess can reflect underestimated variance or an incorrect mean. The next section asks why the spread of residual returns on a single date cannot replace this test.}{其中最后一个等号要求两项预测均正确。按组合类型比较 \(z^2\) 的样本均值与一，并在构造区间时考虑序列相关。持续高于一可能源于方差低估，也可能源于均值预测有偏。下一节将说明，为何单日残差收益的截面离散度无法替代这一检验。}

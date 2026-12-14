@@ -1,0 +1,70 @@
+\labstart{V}{\bi{When should a position change?}{何时应该调整仓位？}}
+
+\subsection*{\bi{1. A winning reversal that loses after costs}{1. 猜对反转，扣费后却落后}}
+
+\bi{\textbf{Problem.} Two rules hold one unit of absolute exposure through four consecutive bars. Rule A reverses for one bar. Rule B stays long. Both start and end in cash, with no price drift in the exposure units and no financing charge. The fee is $c$ basis points (bp) per unit bought or sold. Find the fee at which the rules tie, then compare them at $c=2$ with the option of staying in cash.}
+{\textbf{问题。}两条规则在连续四个时段均保持一单位绝对敞口。规则 A 中间反向持有一期，规则 B 始终做多。两者都从空仓开始，最后平仓。假设仓位单位不因价格变动而漂移，且不计融资费用。每买入或卖出一单位的费用为 $c$ 个基点（bp）。求两条规则净收益相同的费率，再取 $c=2$，将它们与全程空仓进行比较。}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\bi{Decision}{决策}&1&2&3&4&\bi{Liquidation}{平仓}\\\midrule
+\bi{Next return}{随后收益} (bp)&4&2&$-3$&2&\textemdash\\
+$w_A$&1&1&$-1$&1&0\\
+$w_B$&1&1&1&1&0\\
+$|\Delta w_A|$&1&0&2&2&1\\
+$|\Delta w_B|$&1&0&0&0&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bi{\textbf{Solution.} The positions $w_A,w_B$ are set before the next return is earned. The trade $\Delta w$ equals the new position less the preceding position. A switch between $+1$ and $-1$ closes a unit and opens another, so it trades two units. On a fixed capital base the cumulative arithmetic payoffs are}
+{\textbf{解答。}仓位 $w_A,w_B$ 均在对应收益实现前确定。交易量的带符号变化 $\Delta w$ 等于新仓位减原仓位。在 $+1$ 与 $-1$ 之间反转要先平一单位，再开一单位，合计交易两单位。在固定资金基准上，累计算术收益为}
+\[
+ \begin{aligned}
+ P_A(c)&=4+2+3+2-c(1+2+2+1)=11-6c,\\
+ P_B(c)&=4+2-3+2-c(1+1)=5-2c,\\
+ P_A(c)-P_B(c)&=6-4c .
+ \end{aligned}
+\]
+\bi{The correct call on bar three improves gross payoff by $6$ bp. The round trip into and out of the short costs $4c$. The incremental decision breaks even at $c=1.5$ bp. Rule A breaks even against cash at $11/6\simeq1.83$ bp, and rule B at $5/2=2.5$ bp. These three thresholds answer three different questions.}
+{第三期判断正确使毛收益增加 $6$ bp。切换为空头再切回多头共花费 $4c$。这次额外决策的盈亏平衡费率为 $1.5$ bp。相对空仓，规则 A 的盈亏平衡费率为 $11/6\simeq1.83$ bp，规则 B 为 $5/2=2.5$ bp。三个阈值分别回答不同的问题。}
+
+\bi{At $c=2$, A earns $-1$ bp and B earns $1$ bp. Cash earns zero under the stated convention. Dropping both opening and closing charges would leave the paired difference unchanged but raise each reported payoff by $4$ bp. That mistake would even reverse the conclusion for A versus cash.}
+{当 $c=2$ 时，A 收益为 $-1$ bp，B 收益为 $1$ bp，按约定现金收益为零。若同时漏掉首次建仓和最终平仓费用，配对收益差保持不变，但报告的两条收益都将多出 $4$ bp。这一错误甚至会逆转 A 相对空仓的结论。}
+
+\bi{For repeated blocks, carry the actual ending position into the next block unless liquidation is part of the strategy. Artificially forcing every test fold to close and reopen a continuing position charges trades that would never be sent.}
+{若连续评估多个区间，除非策略明确要求平仓，否则应将期末实际持仓带入下一区间。若在每个测试折的边界强制平仓再开仓，就会为实际交易中不会发出的订单计费。}
+
+\clearpage
+\subsection*{\bi{2. A spread with different fees on the two legs}{2. 两侧费率不同的配对交易}}
+
+\bi{\textbf{Problem.} A dollar-neutral strategy holds $x$ units of stock A and $-x$ of stock B. Their conditional expected returns are $5$ and $1$ bp, their standard deviations are both $10$ bp and their return correlation is $0.8$. Trading a unit of A costs $1.50$ bp and trading B costs $0.75$ bp. For a single rebalance, maximize expected payoff less a variance penalty and trading costs. The penalty coefficient is $\lambda=0.10$ per bp and the penalty equals $\lambda/2$ times portfolio variance. Find the targets from current spread holdings $u=0$, $0.7$ and $2$. Assume unrestricted positions and no terminal liquidation.}
+{\textbf{问题。}一个金额中性策略持有 $x$ 单位股票 A 和 $-x$ 单位股票 B。两者条件预期收益分别为 $5$ 和 $1$ bp，标准差均为 $10$ bp，收益相关系数为 $0.8$。交易一单位 A 收费 $1.50$ bp，交易一单位 B 收费 $0.75$ bp。只考虑一次调仓，最大化扣除方差惩罚与交易费用后的预期收益。惩罚系数为 $\lambda=0.10$ 每基点，惩罚项等于组合方差乘以 $\lambda/2$。若当前价差仓位 $u$ 分别为 $0$、$0.7$ 和 $2$，最优目标各是多少？假设仓位不受限制，且期末无需平仓。}
+
+\bi{\textbf{Solution.} The traded return per unit of spread is $R_A-R_B$. Its expected value is $\alpha=4$ bp. The covariance between legs is $0.8(10)(10)=80$ squared bp. Consequently the variance $v$ per unit of spread is}
+{\textbf{解答。}每单位价差对应的收益为 $R_A-R_B$，其期望为 $\alpha=4$ bp。两只股票的协方差为 $0.8(10)(10)=80$ 平方基点。故一单位价差的收益方差 $v$ 为}
+\[
+ v=10^2+10^2-2(80)=40\ \mathrm{bp}^2 .
+\]
+\bi{Changing the spread by $x-u$ trades $|x-u|$ on each leg. Costs therefore add to $k=2.25$ bp per unit of spread change. They do not cancel with the net dollar exposure. With $J$ denoting the objective in bp,}
+{价差仓位改变 $x-u$，两侧各交易 $|x-u|$ 单位。每改变一单位价差的成本合计为 $k=2.25$ bp。即使净资金敞口为零，两侧费用也不会抵消。以基点为单位，目标函数 $J$ 为}
+\[
+ J(x)=\alpha x-\frac{\lambda v}{2}x^2-k|x-u|
+     =4x-2x^2-2.25|x-u| .
+\]
+\bi{The frictionless optimum is $1$. For a purchase of the spread ($x>u$) the derivative is $4-4x-2.25$, which vanishes at $0.4375$. For a sale ($x<u$) it is $4-4x+2.25$, which vanishes at $1.5625$. The objective is strictly concave. If $u$ lies between these roots the derivative changes from nonnegative to nonpositive at $u$ and the best action is to hold.}
+{无摩擦最优仓位为 $1$。增持价差时（$x>u$）导数为 $4-4x-2.25$，在 $0.4375$ 处为零。减持价差时（$x<u$）导数为 $4-4x+2.25$，在 $1.5625$ 处为零。目标函数严格凹。若 $u$ 位于两根之间，导数会在 $u$ 处从非负跳至非正，此时持仓不动最优。}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\bi{Current}{原仓位} $u$&\bi{Target}{目标} $x^*$&\bi{Trade}{交易} $x^*-u$&\bi{Cost}{费用} (bp)\\\midrule
+0&0.4375&0.4375&0.9844\\
+0.7&0.7000&0&0\\
+2&1.5625&$-0.4375$&0.9844\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{One forecast can justify buying, holding or selling. The state variable is the inherited position. Risk depends on the difference in returns, while fees depend on the sum of absolute trades. Dropping the covariance or pricing only one leg changes the decision boundaries.}
+{同一个预测可以对应增持、不动或减持，区别来自调仓前的持仓。风险取决于两只股票的收益差，费用则取决于两侧绝对交易量。漏掉协方差或只计算一侧费用，都会改变决策边界。}

@@ -1,0 +1,66 @@
+\section{\bi{Training and trading on residual returns}{用残差收益训练模型与构建组合}}\label{sec:37}
+
+\bi{A researcher replaces next-day returns with residuals. Validation loss falls, average daily IC rises, and the backtest barely moves. Which finding demonstrates improvement? Section 36 kept scores fixed. We now separate changes in the loss function, learned forecast and portfolio decision.}{研究者将次日收益替换为残差收益后，验证损失下降、日均 IC 提高，回测表现却几乎不变。哪些现象能说明模型有所进步？第 36 节固定了得分。本节分别考察损失函数、学习到的预测以及组合决策的变化。}
+
+\subsection*{\bi{Comparing losses on a common target}{使用共同目标比较损失}}
+
+\bi{Even a predictor that always returns zero has weighted squared error \(\|y_c\|_W^2=\sigma_y^2\) on centered returns and \(\|e\|_W^2=\sigma_e^2\) on residuals. In the 1,000-stock case the loss falls by \(1-160^2/200^2=36\%\) without learning anything. Compare forecasts on the same label, sample and scale.}{始终预测零的模型，在中心化收益上的加权平方误差为 \(\|y_c\|_W^2=\sigma_y^2\)，在残差上的误差为 \(\|e\|_W^2=\sigma_e^2\)。在一千只股票的例子中，模型没有学到任何东西，损失却下降了 \(1-160^2/200^2=36\%\)。比较预测时应固定标签、样本和尺度。}
+
+\bi{Let \(t\) index decisions, \(e_t\) the subsequently realized residual vector and \(W_t\) the evaluation weights. Freeze the candidate \(\hat e_t\) and baseline \(\hat e_t^{\rm base}\) before observing returns. Provided the denominator is positive, define the out-of-sample relative coefficient of determination}{用 \(t\) 标记决策，\(e_t\) 表示其后实现的残差向量，\(W_t\) 为评价权重。观察收益之前，固定候选预测 \(\hat e_t\) 与基准预测 \(\hat e_t^{\rm base}\)。在分母为正时，定义样本外相对决定系数}
+\begin{equation}
+ R^2_{\rm rel}=1-
+ \frac{\sum_t\|e_t-\hat e_t\|_{W_t}^2}
+      {\sum_t\|e_t-\hat e_t^{\rm base}\|_{W_t}^2}.
+\end{equation}
+\bi{A value of \(0.02\) means a two percent reduction in aggregate squared error relative to that baseline. A negative value means the candidate lost the comparison. Also report how the resulting positions performed on actual returns.}{取值 \(0.02\) 意味着相对该基准，总平方误差减少了百分之二。若取值为负，候选预测在这项比较中落后。还需报告最终持仓在实际收益上的表现。}
+
+\subsection*{\bi{Scaling every date to unit dispersion}{将各日期的离散度归一化}}
+
+\bi{Let \(\sigma_{e,t}>0\) denote realized cross-sectional dispersion. Dividing both a prediction in return units and its target by this number gives}{以 \(\sigma_{e,t}>0\) 表示已实现的截面离散度。将按收益单位表示的预测与目标同时除以它，得到}
+\begin{equation}
+ \sum_t\left\|\frac{e_t}{\sigma_{e,t}}-
+                \frac{\hat e_t}{\sigma_{e,t}}\right\|_{W_t}^2
+ =\sum_t\frac{\|e_t-\hat e_t\|_{W_t}^2}{\sigma_{e,t}^2}.
+\end{equation}
+\bi{Half the dispersion gives four times the weight to a given squared error in bp. Daily Pearson IC is invariant to positive scaling on that date. A correlation pooled across dates can change because relative scales change.}{离散度减半，相同的基点平方误差获得四倍权重。单日皮尔逊 IC 对当日正比例缩放不敏感。若合并不同日期计算相关系数，各日相对尺度发生变化，结果就可能不同。}
+
+\bi{Training directly on \(q_t=e_t/\sigma_{e,t}\) changes the estimand. With decision information \(\mathcal I_t\) and square-integrable labels, Section 4 gives the squared-loss target \(\mathbb E_t[q_t]\), where \(\mathbb E_t\) conditions on \(\mathcal I_t\). Since \(e_t=q_t\sigma_{e,t}\), finite second moments give the componentwise identity}{直接用 \(q_t=e_t/\sigma_{e,t}\) 训练会改变估计目标。设决策信息为 \(\mathcal I_t\)，标签平方可积。根据第 4 节，平方损失对应的目标为 \(\mathbb E_t[q_t]\)，其中 \(\mathbb E_t\) 表示给定 \(\mathcal I_t\) 的条件期望。由 \(e_t=q_t\sigma_{e,t}\)，在二阶矩有限时，逐个分量有}
+\begin{equation}
+ \mathbb E_t[e_t]=\mathbb E_t[q_t]\,\mathbb E_t[\sigma_{e,t}]
+                    +\operatorname{Cov}_t(q_t,\sigma_{e,t}).
+\end{equation}
+\bi{Multiplying a normalized forecast by mean dispersion misses the covariance term. A model that predicts relative winners chiefly on volatile days can have a larger return contribution than its average normalized prediction suggests. Zero dispersion makes normalization undefined.}{将标准化预测乘以平均离散度会遗漏协方差项。若模型主要在高波动日识别出相对赢家，其收益贡献可能高于平均标准化预测所暗示的水平。离散度为零时，归一化无定义。}
+
+\bi{\textbf{Respect the label clock.} Freeze membership, exposures and regression weights at entry. Compute factor returns, residuals and realized dispersion only when the holding interval ends. Keep entire dates together in a time split and purge training labels that reach into the test period. Historical target construction can use matured dispersion. Live sizing requires a forecast available at entry.}{\textbf{注意标签的可用时间。} 建仓时固定股票池、暴露和回归权重。持有期结束后才能计算因子收益、残差和已实现离散度。按时间切分样本时，同一日期的股票必须放在一起，并剔除收益区间伸入测试期的训练标签。构造历史标签可用到期后观测到的离散度，实时定仓则需使用建仓时可得的预测。}
+
+\subsection*{\bi{Can neutralizing the forecast change the trade?}{预测中性化会改变交易吗？}}
+
+\bi{Let \(\alpha\in\mathbb R^n\) contain return forecasts and require \(Z^\top w=0\) for every feasible active position \(w\). For any coefficient vector \(b\) of compatible size,}{令 \(\alpha\in\mathbb R^n\) 为收益预测，要求每个可行的主动持仓 \(w\) 都满足 \(Z^\top w=0\)。对任意维度相容的系数向量 \(b\)，有}
+\begin{equation}
+ w^\top(\alpha-Zb)=w^\top\alpha-(Z^\top w)^\top b=w^\top\alpha .
+\end{equation}
+\bi{Replacing \(\alpha\) by \(M\alpha\) therefore preserves the entire objective \(w^\top\alpha-\lambda w^\top Vw/2-\operatorname{cost}(w)\) for every feasible \(w\). Here \(\lambda\) is risk aversion and \(\operatorname{cost}\) measures trading costs in return units. The maximizing set is unchanged even with additional constraints. Soft penalties or exposure bands let \(Z^\top w\) vary, so equivalence can fail. A separately trained residual model also need not produce \(M\alpha\).}{因此将 \(\alpha\) 换成 \(M\alpha\)，每个可行 \(w\) 的目标函数值 \(w^\top\alpha-\lambda w^\top Vw/2-\operatorname{cost}(w)\) 都不变。这里 \(\lambda\) 为风险厌恶系数，\(\operatorname{cost}\) 以收益单位计量交易成本。即使另有约束，最优解集合也不变。若采用软惩罚或暴露区间，\(Z^\top w\) 可以变化，等价性就可能失效。单独训练的残差模型也未必给出 \(M\alpha\)。}
+
+\bi{\textbf{Which projection does the optimizer use?} Assume only the neutrality constraints, zero costs, \(\lambda>0\), full column rank \(Z\) and positive definite \(V\). Subtract \(b^\top Z^\top w\) from the objective and differentiate. Stationarity in \(w\) and feasibility imply}{\textbf{优化器使用哪种投影？} 假定仅有中性约束，成本为零，\(\lambda>0\)，\(Z\) 列满秩且 \(V\) 正定。从目标函数中减去 \(b^\top Z^\top w\) 并求导。由关于 \(w\) 的驻点条件和可行性得到}
+\begin{equation}
+\begin{aligned}
+ \lambda Vw&=\alpha-Zb, &
+ 0&=Z^\top V^{-1}(\alpha-Zb),\\
+ b&=(Z^\top V^{-1}Z)^{-1}Z^\top V^{-1}\alpha,&
+ w^*&=\lambda^{-1}V^{-1}(\alpha-Zb).
+\end{aligned}
+\end{equation}
+\bi{Strict concavity ensures uniqueness. The forecast projection uses the risk metric \(V^{-1}\), which can differ from the regression weights used to construct labels. If \(V=ZFZ^\top+D\) with positive diagonal \(D\), then \(w^\top Vw=w^\top Dw\) on the neutral set. The same solution follows using \(D\) in place of \(V\). Industry neutrality alone leaves style risk whenever styles add directions outside the industry space.}{严格凹性保证解唯一。预测投影使用风险度量 \(V^{-1}\)，可以与构造标签的回归权重不同。若 \(V=ZFZ^\top+D\)，且对角矩阵 \(D\) 的对角元为正，则在中性集合上 \(w^\top Vw=w^\top Dw\)，用 \(D\) 替代 \(V\) 可得同一最优解。若风格还含有行业空间之外的方向，仅做行业中性仍可能留下风格风险。}
+
+\bi{In the three-stock example of Section 35 set \(Z=X\), \(\alpha=(2,-1,3)^\top\) bp and \(\lambda=1\) in reciprocal bp. The two constraints imply \(w=c(1,-2,1)^\top\) for a scalar \(c\). The objective reduces to \(7c-(9+64+25)c^2/2\). Its derivative vanishes at \(c=7/98=1/14\). Removing any forecast of the form \(Xb\) leaves this trade unchanged.}{沿用第 35 节的三只股票，取 \(Z=X\)，\(\alpha=(2,-1,3)^\top\) bp，\(\lambda=1\ \mathrm{bp}^{-1}\)。两个约束要求 \(w=c(1,-2,1)^\top\)，其中 \(c\) 为标量。目标函数化简为 \(7c-(9+64+25)c^2/2\)，导数在 \(c=7/98=1/14\) 处为零。剔除任意形如 \(Xb\) 的预测都不会改变该交易。}
+
+\bi{\clearpage}{}
+\subsection*{\bi{A paired research design}{成对比较的研究设计}}
+
+\begin{enumerate}
+\item \bi{Freeze predictions. Compare both labels' dispersions, ICs, \(R_y^2\) for the return fit and each IC times its own dispersion, date by date.}{固定预测。逐日比较两种标签的离散度、IC、收益回归的 \(R_y^2\) 以及各 IC 与对应离散度的乘积。}
+\item \bi{Freeze labels. Compare raw and neutral scores, residual score variance and remaining exposures after ranking, clipping and portfolio construction.}{固定标签。比较原始得分与中性得分、得分残差方差，并检查排序、截断和构建组合后的剩余暴露。}
+\item \bi{Freeze training procedure. Fit both targets using identical features, samples and search budgets. Test on common future dates.}{固定训练流程。对两种目标使用相同特征、样本和调参预算，并在共同的未来日期上检验。}
+\item \bi{Freeze portfolio rules, constraints and risk budgets. Compare realized net active returns, turnover, gross exposure and tracking error.}{固定组合规则、约束及风险预算。比较扣费后的主动收益、换手率、总敞口和跟踪误差。}
+\end{enumerate}
+\bi{Use the paired inference of Section 33. A higher residual IC can be evidence about stock selection. Testing unchanged positions separates that interpretation from a claim about realized performance. Part VIII applies the same logic to a new factor. What information remains after accounting for the signals already held?}{采用第 33 节的配对推断。较高的残差 IC 可以反映选股能力。固定头寸的检验有助于区分选股能力与实际绩效提升这两种判断。第八部分把同样的思路用于新因子。考虑已有信号后，候选因子还剩下多少信息？}

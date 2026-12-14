@@ -1,0 +1,41 @@
+\section{\bi{Out-of-sample evaluation}{样本外评估}}\label{sec:33}
+\bi{Evaluate the procedure that will be run. A strategy choosing a lookback, fitting a transformation and estimating a trading threshold makes three decisions. Every one must be reconstructed with information available at the decision time. A forecast can use yesterday's prices while still leaking tomorrow's label through its fitted scale.}{评估对象是将要实际执行的流程。选择回看窗口、拟合变换和估计交易阈值是三次决策，每一步都必须只使用当时可得的信息。即使预测只读取昨天的价格，拟合尺度时也可能泄露未来信息。}
+\subsection*{\bi{The label clock}{标签什么时候才可用？}}
+\bi{Let $a_i$ be the first time at which the complete label for decision $i$ is available. Freeze the model immediately before the first test decision $s$. The admissible supervised training indices are}{令 $a_i$ 为第 $i$ 次决策对应的完整标签首次可用的时刻。在首个测试决策时刻 $s$ 之前冻结模型，监督学习可用的训练索引为}
+\begin{equation}
+ \mathcal T(s)=\{i:i<s,\ a_i<s\}.
+\end{equation}
+\bi{With $a_i=i+h$ for an $h$-bar horizon, integer starts must satisfy $i\le s-h-1$. At $h=5$, $s=101$, start 95 ends at 100. Start 96 ends at 101 and must wait. Starts 96 through 100 therefore remain unresolved. If the label arriving at $s$ is processed before fitting, document that event order and change the inequality. Publication and execution lags can also move $a_i$.}{若预测期限为 $h$ 期且 $a_i=i+h$，整数起点须满足 $i\le s-h-1$。取 $h=5$、$s=101$，起点 95 的标签在 100 完成，起点 96 要等到 101，因此起点 96 至 100 都不能使用。若在 $s$ 到达的标签可以先于拟合处理，应记录事件顺序并调整不等号。发布和执行延迟也会改变 $a_i$。}
+\plotfig{13}{\bi{Decision boundaries for expanding folds. Green indicates available labels, orange the five unresolved starts and blue the test. The first test uses starts 101--120. Earlier test outcomes enter later fits only after maturity.}{扩展窗口的决策边界。绿色为已有标签，橙色为尚未完成的五个起点，蓝色为测试段。首次测试覆盖起点 101 至 120。早期测试结果只有在标签完整后才能用于后续拟合。}}
+\subsection*{\bi{Inner selection and outer evaluation}{内层选择与外层评估}}
+\begin{enumerate}[leftmargin=1.7em,itemsep=3pt]
+\item \bi{Inside each training period, compare candidates at earlier rolling forecast origins. Apply the same availability rule to each inner split. Estimate scaling, clipping and decile cutoffs within that split.}{在每个训练期内，选取更早的滚动预测时点比较候选方案。内层划分同样遵守标签可用性规则。在每个划分内部估计缩放参数、截尾界限和十分组阈值。}
+\item \bi{Freeze the selected procedure for the outer interval. If daily refitting is part of the rule, refit daily using newly available data. A frozen procedure can produce changing coefficients.}{外层区间开始前冻结选定流程。若规则要求每天重估，就每天使用新增可用数据重估。冻结的是流程，系数仍可变化。}
+\item \bi{Concatenate each outer forecast exactly once. Historical prices observed in training may enter a test feature. Check instead whether a future outcome affected a feature, a fitted parameter or the selection itself.}{每条外层预测只拼接一次。测试特征可以使用训练期已观察到的历史价格。应检查的是未来结果是否影响了特征、拟合参数或选择决策。}
+\end{enumerate}
+\bi{Changing a rule after inspecting its outer results turns those dates into validation data for the new idea. Record the change and seek another period for confirmation.}{查看外层结果后若修改规则，这段日期对新想法就已成为验证数据。应记录变更，另找一段数据作确认。}
+\subsection*{\bi{Does the candidate beat the existing strategy?}{候选策略能否超过现有策略？}}
+\bi{Compare candidate $A$ and baseline $B$ on identical unseen dates. Let $w_{j,t}^-$ and $w_{j,t}$ denote pre-trade and post-trade exposures of rule $j$. With common next return $r_{t+1}$ and proportional fee $c$, subtract the two net payoffs to obtain $d_t$. Test $H_0:\mathbb E[d_t]\le0$.}{在同一批未见日期上比较候选策略 $A$ 与基准 $B$。记 $w_{j,t}^-$ 和 $w_{j,t}$ 为策略 $j$ 的交易前后敞口。给定下一期收益 $r_{t+1}$ 与比例费率 $c$，将两者净收益相减得到 $d_t$。检验 $H_0:\mathbb E[d_t]\le0$。}
+\begin{equation}
+ d_t=(w_{A,t}-w_{B,t})r_{t+1}
+ -c\left(|w_{A,t}-w^-_{A,t}|-|w_{B,t}-w^-_{B,t}|\right).
+\end{equation}
+\bi{Match capital, risk targets and execution clocks. Sum costs across assets. With overlapping trades first aggregate all open positions for each rule at each bar. Compute actual net orders in each book before taking the difference.}{统一资金基数、风险目标和执行时钟。跨资产加总交易成本。若持仓重叠，每期先在各自组合内汇总所有未平仓位，计算各组合实际净订单，再比较结果。}
+
+\bi{For estimated means $\hat\mu_A,\hat\mu_B$ on the same dates, expanding the square of the centered difference gives}{对相同日期上的均值估计量 $\hat\mu_A,\hat\mu_B$，展开中心化差值的平方，得到}
+\begin{equation}
+ \operatorname{Var}(\hat\mu_A-\hat\mu_B)=
+ \operatorname{Var}(\hat\mu_A)+\operatorname{Var}(\hat\mu_B)
+ -2\operatorname{Cov}(\hat\mu_A,\hat\mu_B).
+\end{equation}
+\bi{If both standard errors are 0.50 bp and the estimators have correlation 0.92, the paired standard error is $\sqrt{2(0.50)^2(1-0.92)}=0.20$ bp. Independence would give 0.71 bp. An advantage of 0.30 bp yields a statistic of 1.5 and an approximate two-sided 95\% interval $0.30\pm1.96(0.20)=[-0.09,0.69]$ bp after rounding. A positive point estimate still leaves room for a small loss.}{若两者标准误均为 0.50 bp，估计量相关系数为 0.92，配对标准误为 $\sqrt{2(0.50)^2(1-0.92)}=0.20$ bp。按独立计算则为 0.71 bp。若优势为 0.30 bp，统计量为 1.5，近似双侧 95\% 区间经舍入为 $0.30\pm1.96(0.20)=[-0.09,0.69]$ bp。点估计为正，仍不能排除小幅亏损。}
+
+\bi{Estimate long-run variance directly on $d_t$. For two time-series ICs, draw common blocks of scores and label $(x_{A,t},x_{B,t},y_t)$. Recompute both correlations and their difference in every draw. Use common dates and disclose coverage outside that intersection.}{直接在 $d_t$ 上估计长期方差。比较两个时序 IC 时，对信号和标签 $(x_{A,t},x_{B,t},y_t)$ 使用相同时间块重抽样。每次重算两项相关及其差值。使用共同日期，同时披露交集以外的覆盖情况。}
+\subsection*{\bi{A record for the next replication}{为下一次复现保留什么}}
+
+\par\textbf{\bi{Universe and timing}{股票池与时点}}\quad \bi{Point-in-time membership, releases, entries, exits, missing rows and last usable label for every fit.}{各时点真实可见的成分、发布时间、进入退出、缺失记录及每次拟合可用的最后一个标签。}
+\par\textbf{\bi{Search}{搜索}}\quad \bi{Candidate family, all variants tried, selection objective, inner splits and frozen outer procedure.}{候选集合、所有变体、选择目标、内层划分和冻结的外层流程。}
+\par\textbf{\bi{Prediction}{预测}}\quad \bi{Sample counts, ICs, decile means, uncertainty, dependence assumptions and sensitivity to lag or block length.}{样本数、IC、十分组均值、不确定性、依赖假设以及结果对滞后阶数或块长的敏感性。}
+\par\textbf{\bi{Trading}{交易}}\quad \bi{Paired net returns, turnover, costs, risk, capacity, subperiods and dates of rule changes.}{配对净收益、换手、成本、风险、容量、分期结果和规则变更日期。}
+
+\bi{Even a clean out-of-sample comparison leaves an attribution question. If $A$ beat $B$ during an industry rally, did it choose better stocks within industries or carry a larger industry position? Part VII makes the distinction measurable.}{即使样本外比较完全合规，仍有归因问题。如果 $A$ 在行业上涨期间超过了 $B$，究竟是行业内选股更准，还是承担了更多行业敞口？第七部分将量化这一区别。}

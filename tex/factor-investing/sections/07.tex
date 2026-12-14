@@ -1,0 +1,99 @@
+\section{\bi{Fama--MacBeth regressions}{Fama--MacBeth 截面回归}}\label{sec:07}
+
+\bi{The returns in a decile spread may come from a second, correlated stock characteristic. In the characteristic version of a Fama--MacBeth regression, we fit a separate cross-section on every date and average its slopes through time. This makes the date the unit of observation for inference. It also gives each valid date the same weight when the universe grows.}
+{十分组收益差可能来自另一个与得分相关的股票特征。在基于特征的 Fama--MacBeth 回归中，先在每个日期分别拟合截面，再沿时间维度对斜率取平均。这样，统计推断的观测单位就是日期。即使股票池扩大，各有效日期的权重仍相同。}
+
+\subsection*{\bi{The daily regression and its units}{逐日回归及其单位}}
+\bi{At time $t$, let $f_{i,t}$ be a score standardized across stocks and let $z_{i,t}$ be a column of controls known at the same time. For example, include log market capitalization and industry indicators with one category omitted to avoid collinearity with the intercept. Fit by ordinary least squares (OLS)}
+{令 $f_{i,t}$ 为时点 $t$ 股票 $i$ 经截面标准化后的得分，$z_{i,t}$ 为当时已知的控制变量列向量。例如，可纳入市值的对数和行业指示变量，并省去一个行业以避免与截距共线。使用普通最小二乘法（OLS）拟合}
+\begin{equation}
+ R_{i,t+1}=a_t+b_t f_{i,t}+z_{i,t}^{\top}\gamma_t+u_{i,t+1}.
+\end{equation}
+\bi{Here $a_t$ is a common intercept, $b_t$ the score slope, $\gamma_t$ the control coefficients and $u$ the unexplained return. With full column rank, the least-squares estimate $\hat b_t$ measures the fitted return difference for a one-standard-deviation increase in score at fixed controls. Without controls, Section~8 proves $\hat b_t=\operatorname{IC}_t\sigma_{R,t+1}$, where $\sigma_{R,t+1}$ is the dispersion across stocks of the subsequent returns. Adding controls can change both size and sign.}
+{其中 $a_t$ 为共同截距，$b_t$ 为得分斜率，$\gamma_t$ 为控制变量系数，$u$ 为未解释的收益。若设计矩阵列满秩，最小二乘估计 $\hat b_t$ 衡量在控制变量不变时，得分增加一个截面标准差所对应的拟合收益差。没有控制变量时，第 8 节将证明 $\hat b_t=\operatorname{IC}_t\sigma_{R,t+1}$，其中 $\sigma_{R,t+1}$ 是随后收益的截面离散度。加入控制变量后，斜率的大小和符号都可能改变。}
+
+\subsection*{\bi{Testing an average slope}{如何检验平均斜率}}
+\bi{Let $T$ be the number of dates with identifiable slopes sharing a common expectation. To test $H_0:\mathbb E[\hat b_t]=0$, compute the mean $\bar b$ and divide it by its estimated standard error. If the slopes are independent and identically distributed with finite variance, independence removes cross-date covariances and gives $\operatorname{Var}(\bar b)=\operatorname{Var}(\hat b_t)/T$. Hence the conventional calculation is}
+{设存在 $T$ 个斜率可识别且具有共同期望的日期。为检验 $H_0:\mathbb E[\hat b_t]=0$，计算均值 $\bar b$ 并除以其估计标准误。若各期斜率独立同分布且方差有限，跨期协方差为零，所以 $\operatorname{Var}(\bar b)=\operatorname{Var}(\hat b_t)/T$。常规计算为}
+\begin{equation}
+ \bar b=\frac1T\sum_{t=1}^T\hat b_t,\qquad
+ s_b^2=\frac1{T-1}\sum_t(\hat b_t-\bar b)^2,\qquad
+ t_{\rm FM}=\frac{\bar b}{\widehat{\operatorname{SE}}(\bar b)},\quad
+ \widehat{\operatorname{SE}}_{\rm iid}(\bar b)=\frac{s_b}{\sqrt T}.
+\end{equation}
+\bi{With serial dependence, use a long-run variance estimate as in Part VI. The example below uses heteroskedasticity and autocorrelation consistent (HAC) standard errors with four Bartlett lags. To reproduce them for any series $a_t$ of interest, put $d_t=a_t-\bar a$ and define the lag-$k$ sample autocovariance $\hat\gamma_k=T^{-1}\sum_{t=k+1}^T d_t d_{t-k}$. Then}
+{若存在序列依赖，应使用第六部分介绍的长期方差估计。下例采用异方差与自相关一致（HAC）标准误，使用四阶 Bartlett 权重。对任一待检验序列 $a_t$，令 $d_t=a_t-\bar a$，定义滞后 $k$ 期的样本自协方差 $\hat\gamma_k=T^{-1}\sum_{t=k+1}^T d_t d_{t-k}$。计算式为}
+\begin{equation}
+ \widehat{\operatorname{SE}}_{\rm HAC}(\bar a)
+ =\sqrt{\frac{\hat\gamma_0+
+ 2\sum_{k=1}^4(1-k/5)\hat\gamma_k}{T}} .
+\end{equation}
+\bi{Averaging the daily regression $t$-statistics would first divide each date's slope by a different cross-sectional standard error. That tests a different quantity.}
+{若改为平均每天的回归 $t$ 统计量，就相当于先将各日斜率分别除以不同的截面标准误。这样的检验对象已经改变。}
+
+\subsection*{\bi{Returning to the simulated panel}{回到模拟面板}}
+\bi{On each of the 120 dates, draw independent standard normals $z,v,\epsilon$ for each of 200 stocks. Construct the raw score $x=0.6z+0.8v$ and its daily standardized value $f$. The next return in bp is $R=2f+3z+100\epsilon$. The coefficient on $f$ holding $z$ fixed is $2$ bp by construction. Why might the simple regression be much larger?}
+{在 120 个日期的每一天，为 200 只股票分别抽取独立的标准正态变量 $z,v,\epsilon$。构造原始得分 $x=0.6z+0.8v$，按日标准化后得到 $f$。下一期收益以基点计，为 $R=2f+3z+100\epsilon$。根据构造，保持 $z$ 不变时，$f$ 的系数就是 $2$ bp。为什么简单回归斜率可能大得多？}
+\begin{equation}
+ \frac{\operatorname{Cov}_n(f,R)}{\operatorname{Var}_n(f)}
+ =2+3\operatorname{Cov}_n(f,z)+100\operatorname{Cov}_n(f,\epsilon).
+\end{equation}
+\bi{In a large cross-section, $\operatorname{Var}(x)=0.6^2+0.8^2=1$ and $\operatorname{Cov}(x,z)=0.6$ suggest a simple slope near $2+3(0.6)=3.8$ bp. Finite-sample noise remains substantial. The table uses identical dates for all four series. Statistics are calculated before rounding.}
+{由于总体上 $\operatorname{Var}(x)=0.6^2+0.8^2=1$ 且 $\operatorname{Cov}(x,z)=0.6$，大截面下简单回归的斜率应接近 $2+3(0.6)=3.8$ bp。不过，有限样本噪声仍然很大。下表四个序列使用相同日期，统计量均在舍入前计算。}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\bi{Simulated series}{模拟序列}&\bi{Mean}{均值}&\bi{HAC standard error}{HAC 标准误}&$t$\\
+\midrule
+\bi{D10 minus D1}{D10 减 D1} (bp)&16.13&3.43&4.71\\
+Pearson IC&0.0439&0.0071&6.23\\
+\bi{Simple slope}{简单回归斜率} (bp)&4.41&0.72&6.14\\
+\bi{Slope controlling for $z$}{控制 $z$ 后的斜率} (bp)&2.72&0.83&3.27\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{The controlled slope is within one standard error of $2$ bp. The raw score benefits from loading on $z$. Whether to retain that exposure depends on the mandate. A stock-selection test with industry limits and an unconstrained return forecast have different targets.}
+{控制后的斜率与 $2$ bp 之差不到一个标准误。原始得分从对 $z$ 的暴露中获益。是否保留这种暴露取决于组合目标。受行业约束的选股检验与无约束的收益预测关注的目标不同。}
+
+\subsection*{\bi{Two passes when exposures must be estimated}{风险暴露需要估计时的两步回归}}
+\bi{An asset-pricing test may first need to estimate risk loadings. Write $R^e_{i,s}$ for an asset's excess return at date $s$ and $g_s$ for a $K$-vector of factor returns. On date $t$, choose a historical window $\mathcal H_t$ containing only data available by $t$. Fit for each asset a time-series intercept $a_i$ and loading vector $b_i$ by}
+{资产定价检验可能需要先估计风险暴露。用 $R^e_{i,s}$ 表示资产在日期 $s$ 的超额收益，$g_s$ 表示 $K$ 维因子收益向量。到日期 $t$，选取只包含届时可用数据的历史窗口 $\mathcal H_t$，对每只资产分别估计时间序列截距 $a_i$ 和暴露向量 $b_i$，}
+\begin{equation}
+ R^e_{i,s}=a_i+b_i^\top g_s+\epsilon_{i,s},\qquad s\in\mathcal H_t .
+\end{equation}
+\bi{Stack $\hat b_{i,t}^\top$ as rows of an $n_t\times K$ matrix $\hat B_t$. In the second pass regress the vector $R^e_{t+1}$ across assets on these rows with an intercept. For any trial price vector $\lambda$, the fitted intercept is the mean of $R^e_{t+1}-\hat B_t\lambda$. Thus $M_t=I-\mathbf1\mathbf1^\top/n_t$ removes the intercept. The remaining normal equations are}
+{将 $\hat b_{i,t}^\top$ 按行堆为 $n_t\times K$ 矩阵 $\hat B_t$。第二步按资产截面，将超额收益向量 $R^e_{t+1}$ 对这些暴露与截距进行回归。给定任意风险价格向量 $\lambda$，拟合截距等于 $R^e_{t+1}-\hat B_t\lambda$ 的均值，故 $M_t=I-\mathbf1\mathbf1^\top/n_t$ 可以消去截距。剩余正规方程为}
+\begin{equation}
+ \hat B_t^\top M_t(R^e_{t+1}-\hat B_t\hat\lambda_{t+1})=0 .
+\end{equation}
+\bi{If the centered columns are linearly independent, solve and then average the price estimates over dates.}
+{若中心化后的各列线性无关，就可以求解并对各日风险价格估计取平均。}
+\begin{equation}
+ \hat\lambda_{t+1}=(\hat B_t^\top M_t\hat B_t)^{-1}
+ \hat B_t^\top M_t R^e_{t+1}.
+\end{equation}
+\bi{The earlier characteristic test starts from observed scores, omits the first fit and by itself cannot establish that a risk exposure earns a premium. The price test has a further source of uncertainty because the regressors are estimated.}
+{前面的特征检验直接从可观测得分开始，省去第一步拟合，仅凭该检验还无法证明某个风险暴露具有风险溢价。风险价格检验另有一层不确定性，因为解释变量本身来自估计。}
+
+\subsection*{\bi{Why measurement error can shrink a slope}{测量误差为何可能压低斜率}}
+\bi{For one exposure suppose the population cross-sectional model is $R^e=\alpha+\lambda b+e$ but the available loading is $\tilde b=b+u$. Assume $b,u,e$ are pairwise uncorrelated with finite second moments and $\operatorname{Var}(b)>0$. The population slope with an intercept becomes}
+{考虑单一暴露的总体截面模型 $R^e=\alpha+\lambda b+e$，实际可用的暴露估计为 $\tilde b=b+u$。假设 $b,u,e$ 两两不相关、二阶矩有限，且 $\operatorname{Var}(b)>0$。含截距时，总体回归斜率为}
+\begin{equation}
+ \frac{\operatorname{Cov}(\tilde b,R^e)}{\operatorname{Var}(\tilde b)}
+ =\frac{\operatorname{Cov}(b+u,\lambda b+e)}
+ {\operatorname{Var}(b)+2\operatorname{Cov}(b,u)+\operatorname{Var}(u)}
+ =\lambda\frac{\operatorname{Var}(b)}{\operatorname{Var}(b)+\operatorname{Var}(u)} .
+\end{equation}
+\bi{Only $\lambda\operatorname{Var}(b)$ survives in the numerator. Error variance equal to one quarter of true variance gives $0.8\lambda$. Correlated errors or several loadings can change the direction of bias. A standard error on the time series of fitted slopes cannot remove such bias.}
+{分子中仅保留 $\lambda\operatorname{Var}(b)$。若误差方差为真实暴露方差的四分之一，斜率就变为 $0.8\lambda$。误差相关或存在多个暴露时，偏差方向可能变化。对拟合斜率序列计算标准误无法消除这种偏差。}
+
+\subsection*{\bi{Why pooling gives a different average}{合并回归隐含了什么权重}}
+\bi{For one observed score $F$ with date intercepts and no other controls, put $Q_t=\sum_i(F_{i,t}-\bar F_t)^2>0$. After subtracting each date's means, the pooled regression minimizes the sum of squared residuals using one common slope. Its derivative sums all date-specific normal equations, giving}
+{只有一个可观测得分 $F$、各日分别有截距且无其他控制变量时，令 $Q_t=\sum_i(F_{i,t}-\bar F_t)^2>0$。减去各日均值后，合并回归用同一条斜率最小化全部残差平方和。对共同斜率求导，相当于将各日正规方程相加，得到}
+\begin{equation}
+ \hat b_{\rm pooled}=
+ \frac{\sum_t\sum_i(F_{i,t}-\bar F_t)(R_{i,t+1}-\bar R_{t+1})}{\sum_t Q_t}
+ =\frac{\sum_t Q_t\hat b_t}{\sum_t Q_t}.
+\end{equation}
+\bi{Daily standardization with divisor $n_t$ gives $Q_t=n_t$. A day with twice as many stocks receives twice the weight in the pooled fit. Equal $Q_t$ recovers the date average. Section~8 takes the next step by identifying the stock positions that earn each daily slope.}
+{按 $n_t$ 作分母逐日标准化后，$Q_t=n_t$。某日股票数翻倍，其合并回归权重也翻倍。各日 $Q_t$ 相等时便回到等权日期平均。第 8 节将进一步找到能够获得逐日回归斜率的股票仓位。}

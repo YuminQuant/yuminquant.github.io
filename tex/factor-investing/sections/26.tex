@@ -1,0 +1,32 @@
+\section{\bi{Turnover and transaction costs}{换手与交易成本}}\label{sec:26}
+\bi{Let $w_t$ be the target exposure for the return $r_{t+1}$ over the next bar. Assume the previous target has not drifted. A one-way charge $c\ge0$ per unit bought or sold applies to $|\Delta w_t|=|w_t-w_{t-1}|$. A reversal from $-1$ to $+1$ trades two units. In a finite backtest include initial entry and final liquidation separately. For stationary positions with finite expected absolute position and gross payoff,}{令 $w_t$ 为下一时段收益 $r_{t+1}$ 对应的目标敞口。假设前一期目标仓位没有漂移。每买入或卖出一单位收取单边费用 $c\ge0$，成交量为 $|\Delta w_t|=|w_t-w_{t-1}|$。从 $-1$ 反转至 $+1$ 需交易两单位。有限期回测还须单独处理建仓和平仓。若仓位平稳，仓位和毛收益均绝对可积，则}
+\begin{equation}
+ \mathbb E[P_t^{\rm net}]=\mathbb E[w_t r_{t+1}]-c\,\mathbb E|\Delta w_t|.
+\end{equation}
+\bi{Use the same units for $c$ and returns. In \S10 one can report half the total absolute change for a balanced cross-sectional book. Here a charge applies to every unit on both sides. Multiplying a half-turnover measure by a one-way fee would undercharge.}{费用和收益须使用相同单位。第 10 节中，多空平衡组合可按仓位绝对变化之和的一半报告换手率。这里买卖两侧逐单位收费，直接用半换手乘单边费率将低估成本。}
+\subsection*{\bi{Linear positions and break-even IC}{线性仓位与盈亏平衡 IC}}
+\bi{Let consecutive standardized scores $(X_{t-1},X_t)$ be jointly Gaussian with means zero, variances one and correlation $a$. Write $\sigma_r>0$ for return dispersion and $\rho=\operatorname{Corr}(X_t,r_{t+1})$. For $w_t=X_t$ the expected gross payoff equals the covariance $\rho\sigma_r$. The difference of the scores is Gaussian, and}{设相邻标准化信号 $(X_{t-1},X_t)$ 联合正态，均值为零，方差为一，相关系数为 $a$。记收益标准差为 $\sigma_r>0$，$\rho=\operatorname{Corr}(X_t,r_{t+1})$。当 $w_t=X_t$ 时，预期毛收益等于协方差 $\rho\sigma_r$。相邻信号之差服从正态分布，且}
+\begin{equation}
+ \operatorname{Var}(\Delta w_t)=1+1-2a,\qquad
+ \mathbb E|\Delta w_t|=\sqrt{2(1-a)}\sqrt{2/\pi}
+ =2\sqrt{(1-a)/\pi}.
+\end{equation}
+\bi{We used the absolute normal moment from \S23. Equating gross payoff to cost and dividing by $\sigma_r$ gives the minimum IC for a nonnegative mean,}{上式使用第 23 节的正态绝对矩。令毛收益等于交易成本，再除以 $\sigma_r$，得到平均净收益非负所需的最低 IC，}
+\begin{equation}
+ \rho_{\rm break\text{-}even}=\frac{2c}{\sigma_r}\sqrt{\frac{1-a}{\pi}} .
+\end{equation}
+\bi{At $a=1$ the score never changes after entry. At $a=-1$ it reverses every bar, but the cost still scales with its magnitude. No assumption of independence across successive signals was needed.}{当 $a=1$ 时，建仓后信号不再改变。当 $a=-1$ 时，每期反向，但成本仍随信号幅度变化。整个计算无需假定相邻信号独立。}
+\bi{\clearpage}{}
+\subsection*{\bi{A rule that only trades reversals}{只在方向反转时交易}}
+\bi{For $w_t=\operatorname{sign}(X_t)$, the two adjacent signs differ with probability $\arccos(a)/\pi$ by \S23. Each switch trades two units. If the score and next return are also jointly Gaussian, the conditional mean is $\mathbb E r_{t+1}+\rho\sigma_r X_t$. The constant vanishes after multiplication by a symmetric sign and averaging. Hence}{若 $w_t=\operatorname{sign}(X_t)$，由第 23 节，前后信号异号的概率为 $\arccos(a)/\pi$。每次反转交易两单位。若信号与下一期收益也联合正态，则条件均值为 $\mathbb E r_{t+1}+\rho\sigma_r X_t$。乘以对称的符号仓位并取平均后，常数项消失。因此}
+\begin{equation}
+ \mathbb E[P_t^{\rm net,sign}]=\sqrt{2/\pi}\,\rho\sigma_r-
+ \frac{2c}{\pi}\arccos a .
+\end{equation}
+\begin{center}\small\begin{tabular}{rrrr}\toprule
+$a$&\bi{Linear volume}{线性成交量}&\bi{Sign volume}{符号成交量}&\bi{Linear break-even IC}{线性盈亏平衡 IC}\\\midrule
+0&1.128&1.000&.113\\.50&.798&.667&.080\\.90&.357&.287&.036\\.99&.113&.090&.011\\\bottomrule
+\end{tabular}\end{center}
+\bi{Here $c=1$ bp and $\sigma_r=10$ bp. At $\rho=0.05$, $a=0.90$, linear sizing leaves $0.50-0.357=0.143$ bp. Sign sizing saves about 0.07 bp in fees but gives up about 0.10 bp in gross payoff. Ranking by turnover alone would miss that exchange.}{表中 $c=1$ bp，$\sigma_r=10$ bp。当 $\rho=0.05$、$a=0.90$ 时，线性规则还剩 $0.50-0.357=0.143$ bp。符号规则省去约 0.07 bp 费用，却牺牲约 0.10 bp 毛收益。仅按换手率排序会忽略这一交换。}
+
+\bi{With time-varying fees $c_t$, the expected cost is $\mathbb E[c_t|\Delta w_t|]=\mathbb E[c_t]\mathbb E|\Delta w_t|+\operatorname{Cov}(c_t,|\Delta w_t|)$. If urgent trades coincide with poor liquidity, a constant average fee can understate cost. For market impact specify a nonlinear cost and the capital scale. Next we allow the decision to skip a trade.}{费率 $c_t$ 随时间变化时，预期成本为 $\mathbb E[c_t|\Delta w_t|]=\mathbb E[c_t]\mathbb E|\Delta w_t|+\operatorname{Cov}(c_t,|\Delta w_t|)$。若紧急大单恰逢流动性较差，使用平均费率会低估成本。研究市场冲击还须给出非线性成本函数和资金规模。下一节允许策略主动放弃一笔交易。}

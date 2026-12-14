@@ -1,0 +1,51 @@
+\section{\bi{Time-series factor evaluation}{时序因子的评估}}\label{sec:11}
+
+\bi{On one date a cross-sectional score can put one stock above another. For one instrument the comparison is between dates. Suppose today's score is positive and yesterday's was larger. A trader who treats zero as neutral may still buy. A trader who compares the score with its historical mean may sell. Which forecast is being tested? We need both a clock for measuring returns and a reference level for interpreting scores.}{截面打分在同一天比较不同股票。固定一个品种后，比较的对象变成了不同日期。假设今天的分数为正，但低于昨天。以零为基准的交易员仍可能做多，而以历史均值为基准的交易员可能做空。我们检验的到底是哪种预测？要回答这个问题，既要定好收益的计量时段，又要说明信号以什么水平为基准。}
+
+\subsection*{\bi{Fix the trading clock first}{先确定能够成交的时点}}
+
+\bi{Call one completed observation interval a bar. Let $t$ index the decision and let $x_t^{(L)}$ be a score computed from the last $L$ completed bars through $t$. A positive reading favors buying and a negative one favors selling under the raw sign convention. The lookback $L$ determines how much of the past enters the score. Smoothing can reveal a persistent trend, yet respond too late to a short-lived shock that soon reverses.}{把一个完整的观测区间称为一期（bar）。用 $t$ 标记决策时点，$x_t^{(L)}$ 是利用截至 $t$ 最近 $L$ 期已完成的数据计算的分数。按原始符号规则，正值偏向买入，负值偏向卖出。回看窗口 $L$ 决定了信号包含多少历史信息。平滑有助于识别持续趋势，但短期冲击可能在慢信号作出反应之前就已经反转。}
+
+\bi{Let $r_{t+1}$ be the return over the first full interval after executable entry. A signal requiring the close of day $t$ might enter at the next open. Its first open-to-open return ends at the open of day $t+2$. The overnight move into the entry price cannot be earned by that order. State how session breaks, missing prices and contract rolls affect this clock.}{令 $r_{t+1}$ 为能够入场后首个完整区间的收益。若信号依赖第 $t$ 日收盘数据，最早可能在下一日开盘入场。第一段开盘到开盘的收益到第 $t+2$ 日开盘才结束。这笔订单赚不到入场前的隔夜涨跌。还应说明交易时段中断、价格缺失和合约换月如何影响计时。}
+
+\bi{The forecast horizon $h$ counts future intervals. For constant notional exposure, define the additive label $y_t^{(h)}$. With capital reinvested, the buy-and-hold simple return $y_{t,\mathrm{hold}}^{(h)}$ compounds. For the product use simple returns in decimal units.}{预测期限 $h$ 统计未来的区间数。维持固定名义本金时，定义可加标签 $y_t^{(h)}$。买入持有时，收益随本金滚存，简单收益率 $y_{t,\mathrm{hold}}^{(h)}$ 要通过连乘计算。连乘式中的单期简单收益率用小数表示。}
+\begin{equation}
+ y_t^{(h)}=\sum_{j=1}^h r_{t+j},\qquad
+ y_{t,\mathrm{hold}}^{(h)}=\prod_{j=1}^h(1+r_{t+j})-1.
+\end{equation}
+\bi{A gain of $10\%$ followed by a loss of $10\%$ gives zero at fixed notional and $-1\%$ under compounding. We use additive labels in the covariance calculations below. The forecast horizon also need not equal a position's lifetime if a new decision can close the position early.}{先涨 $10\%$ 再跌 $10\%$，固定名义本金下合计收益为零，复利口径则为 $-1\%$。下文的协方差计算采用可加标签。如果新决策可以提前平仓，预测期限也未必等于实际持仓期。}
+
+\subsection*{\bi{Vary the two clocks independently}{分别改变两个窗口}}
+
+\bi{Choose the candidate $L$ and $h$ values before examining the test block. Let $\mathcal T$ contain the dates usable for every pair, after the longest warm-up and excluding incomplete forward windows. Write $x_t=x_t^{(L)}$ and $y_t=y_t^{(h)}$ within a cell. Pearson IC centers the two series. Cosine IC (CosIC) leaves the origin fixed. Compute both over the same $\mathcal T$, with positive denominators.}{在查看测试期之前选定 $L$ 和 $h$ 的候选值。将最长预热期和未来窗口不完整的日期剔除，得到所有组合都能使用的日期集合 $\mathcal T$。在一个单元格内简写 $x_t=x_t^{(L)}$、$y_t=y_t^{(h)}$。皮尔逊 IC 对两个序列做中心化，余弦 IC（CosIC）保留原点。在相同的 $\mathcal T$ 上计算两者，并要求各自的分母为正。}
+\begin{equation}
+ \mathrm{IC}_{L,h}=\operatorname{Corr}_{t\in\mathcal T}(x_t,y_t),
+ \qquad
+ \mathrm{CosIC}_{L,h}=
+ \frac{\sum_{t\in\mathcal T}x_ty_t}
+ {\sqrt{\sum_{t\in\mathcal T}x_t^2}\sqrt{\sum_{t\in\mathcal T}y_t^2}}.
+\end{equation}
+
+\begin{center}\small
+\begin{tabular}{@{}p{.29\linewidth}p{.64\linewidth}@{}}
+\toprule
+\bi{Diagnostic}{诊断指标}&\bi{Question for each instrument}{对每个品种分别要问的问题}\\\midrule
+\bi{IC and Rank IC}{IC 与秩 IC}&\bi{Does magnitude help, or mainly the ordering?}{信号的幅度有用，还是主要靠排序？}\\
+\bi{Return proxies}{收益代理量}&\bi{How many bp does a unit-scale position earn per forecast?}{单位尺度仓位每次预测能赚多少基点？}\\
+\bi{Score deciles}{信号十分组}&\bi{Does the opportunity come from both tails or just one?}{两端都有机会，还是只靠一端？}\\
+\bi{Autocorrelation}{自相关}&\bi{How persistent would positions tracking this score be?}{仓位若跟随信号，能持续多久？}\\
+\bi{Delayed IC}{延迟 IC}&\bi{How much forecast power survives execution delay?}{推迟执行后还剩多少预测能力？}\\
+\bottomrule
+\end{tabular}\end{center}
+
+\subsection*{\bi{Keep the comparison out of sample}{用样本外数据做比较}}
+
+\bi{Estimate thresholds and scaling rules from past observations. Freeze them for a later block and remove training labels whose exits reach that block. Repeat forward through time, reporting each instrument and period before pooling. For instance, two instruments can have zero timing covariance each, yet the one with a higher average score can also have a higher mean return.}{用过去的数据估计阈值和缩放规则，固定参数后在后续区间评估。凡训练标签的退出时点落入或越过评估区间起点，都应从训练中剔除。向前滚动重复此过程，先按品种、时期报告结果，再考虑合并。例如，两个品种各自的择时协方差都为零，平均分数更高的品种却可能也有更高的平均收益。}
+
+\bi{Let $I$ denote instrument identity and $X,Y$ a pooled score and return. Subtract and add their instrument means. The within-instrument deviations have conditional mean zero, so the cross terms vanish and the covariance decomposes as}{令 $I$ 表示品种，$X,Y$ 表示合并样本中的信号和收益。分别减去再加回各品种的均值。品种内部的偏差条件均值为零，因此交叉项消失，协方差分解为}
+\begin{equation}
+ \operatorname{Cov}(X,Y)
+ =\mathbb E[\operatorname{Cov}(X,Y\mid I)]
+ +\operatorname{Cov}(\mathbb E[X\mid I],\mathbb E[Y\mid I]).
+\end{equation}
+\bi{The second term alone can generate a positive pooled IC. A similar distinction between timing and average exposure appears even within a single instrument once we translate the score into a position.}{仅第二项就可能产生正的合并 IC。即便只看单个品种，把信号转化为仓位时，同样需要区分择时贡献与平均敞口贡献。}

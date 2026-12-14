@@ -1,0 +1,82 @@
+\section{\bi{Regularization and estimation error}{正则化与估计误差}}\label{sec:22}
+
+\bi{A large coefficient on a low-variance component may express real information or amplify a small error in an estimated IC. Section 21 showed what can go wrong with discarding the component entirely. Ridge regression offers a continuous way to limit sensitivity.}{低方差主成分上的大系数既可能反映真实信息，也可能放大 IC 估计中的小误差。第 21 节展示了直接舍弃这类成分的代价。岭回归提供了一种连续调节敏感度的方法。}
+
+\subsection*{\bi{Shrink unstable directions}{收缩不稳定的方向}}
+
+\bi{Let $\widehat\Sigma$ and $\widehat c$ be the correlation matrix and IC vector estimated after standardizing the training sample. For a penalty $\alpha>0$, add the squared Euclidean norm of coefficients $b$, multiplied by $\alpha$, to the mean squared error.}{令 $\widehat\Sigma$ 和 $\widehat c$ 分别为在训练样本内标准化后估计的相关矩阵和 IC 向量。选定惩罚强度 $\alpha>0$，在均方误差中加入系数 $b$ 的欧氏范数平方乘以 $\alpha$。}
+\begin{equation}
+ \min_b\left\{1-2b^\top\widehat c+b^\top\widehat\Sigma b+
+ \alpha\|b\|^2\right\}.
+\end{equation}
+\bi{The gradient vanishes at $(\widehat\Sigma+\alpha I)b=\widehat c$. The penalty adds $\alpha$ to each eigenvalue, making the system invertible even when a training direction has zero variance. Write $\widehat v_j,\widehat\lambda_j$ for the orthonormal eigenvectors and estimated eigenvalues. Then}{梯度为零时有 $(\widehat\Sigma+\alpha I)b=\widehat c$。惩罚项给每个特征值加上 $\alpha$，即使某个训练方向的方差为零，系统也可逆。以 $\widehat v_j,\widehat\lambda_j$ 分别表示标准正交特征向量与估计特征值，则}
+\begin{equation}
+ b_\alpha=(\widehat\Sigma+\alpha I)^{-1}\widehat c
+ =\sum_j\frac{\widehat v_j^\top\widehat c}{\widehat\lambda_j+\alpha}\widehat v_j.
+\end{equation}
+\bi{Relative to ordinary least squares, each positive-eigenvalue coefficient is multiplied by $\widehat\lambda_j/(\widehat\lambda_j+\alpha)$. With $\alpha=0.02$ and eigenvalues $1.98,0.02$, the respective multipliers are $0.99,0.50$. Small eigenvalues receive stronger shrinkage. As $\alpha$ grows, $\alpha b_\alpha\to\widehat c$. The direction thus approaches IC weighting if $\widehat c\ne0$, while the unscaled magnitude tends to zero.}{相对普通最小二乘，每个正特征值对应的系数乘以 $\widehat\lambda_j/(\widehat\lambda_j+\alpha)$。当 $\alpha=0.02$、特征值分别为 $1.98,0.02$ 时，乘数分别为 $0.99,0.50$。较小特征值受到更强收缩。随着 $\alpha$ 增大，$\alpha b_\alpha\to\widehat c$。若 $\widehat c\ne0$，系数方向趋向按 IC 加权，未经放大的系数大小则趋于零。}
+
+\bi{The scale convention matters. If software minimizes a sum of squared errors on $n$ observations, multiply the penalty above by $n$ to preserve the minimizer. See Hoerl and Kennard (1970), \emph{Ridge Regression}.}{尺度约定很重要。如果软件对 $n$ 个观测最小化平方误差之和，则应将这里的惩罚系数乘以 $n$，才能保持最优解不变。参见 Hoerl 与 Kennard（1970），\emph{Ridge Regression}。}
+
+\subsection*{\bi{A controlled error in the input ICs}{单独考察输入 IC 的误差}}
+
+\bi{Keep the score correlation at $0.98$. Now the true IC vector is $c=(0.05,0.05)^\top$, but the estimate is $\widehat c=(0.06,0.04)^\top$. Treat $\Sigma$ as known to isolate the IC error. The sum direction is measured exactly. The contrast is entirely noise. For the same fitted $b_\alpha$, evaluate both numerators from Section 18.}{仍令信号相关系数为 $0.98$。现在真实 IC 向量为 $c=(0.05,0.05)^\top$，估计值却为 $\widehat c=(0.06,0.04)^\top$。为分离 IC 误差，视 $\Sigma$ 为已知。和方向恰好估对，差方向全部是噪声。对同一个拟合系数 $b_\alpha$，分别代入第 18 节公式的分子。}
+\begin{equation}
+ \widehat{\mathrm{IC}}(b_\alpha)
+ =\frac{b_\alpha^\top\widehat c}{\sqrt{b_\alpha^\top\Sigma b_\alpha}},\qquad
+ \mathrm{IC}(b_\alpha)
+ =\frac{b_\alpha^\top c}{\sqrt{b_\alpha^\top\Sigma b_\alpha}}.
+\end{equation}
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\bi{Penalty}{惩罚强度} $\alpha$&$b_1$&$b_2$&\bi{Estimated IC}{估计 IC}&\bi{True IC}{真实 IC}\\\midrule
+0&.5253&$-.4747$&.1119&.0226\\
+.02&.2750&$-.2250$&.1063&.0354\\
+.10&.1074&$-.0593$&.0804&.0475\\
+.50&.0394&.0009&.0596&.0500\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{At zero penalty, subtracting the normal equations gives $b_1-b_2=(0.06-0.04)/(1-0.98)=1$. The fit responds aggressively to a difference that does not exist in the population. Ridge reduces that exposure. Section 21 used the same difference direction to carry the entire genuine forecast. Select the penalty on earlier validation blocks and leave a later block untouched.}{零惩罚时，两条正规方程相减，得到 $b_1-b_2=(0.06-0.04)/(1-0.98)=1$。拟合对总体中并不存在的差异作出了很大反应。岭回归降低了这份敞口，但在第 21 节，同一个差方向承载了全部真实预测力。因此应在较早的验证区间选择惩罚强度，另留后续区间用于最终检验。}
+
+\subsection*{\bi{Why training IC rises even under a null model}{即使没有预测能力，训练 IC 为何仍会上升}}
+
+\bi{Take $n$ independent observations and a fixed centered design matrix $X$ of rank $0<r<n-1$. Suppose the targets are independent, identically distributed $\mathcal N(\mu,\sigma^2)$ variables with $\sigma>0$. Subtracting their sample mean leaves a centered target vector $y$ in the $(n-1)$-dimensional space orthogonal to the constant vector. The Gaussian distribution is rotationally symmetric within this space.}{取 $n$ 个独立观测，固定一个列已中心化、秩为 $0<r<n-1$ 的设计矩阵 $X$。假设目标独立同分布于 $\mathcal N(\mu,\sigma^2)$，其中 $\sigma>0$。减去样本均值后，中心化目标向量 $y$ 落在与常数向量正交的 $n-1$ 维空间中。高斯分布在这个空间中具有旋转对称性。}
+
+\bi{Let $P_X$ project orthogonally onto the columns of $X$ and set $s=y/\|y\|$. Choose an orthonormal basis of the centered space whose first $r$ directions span the design. In this basis the coordinates $s_j$ have equal expected squares by symmetry. Since their squares sum to one, each contributes $1/(n-1)$ in expectation. For ordinary least squares with an intercept,}{令 $P_X$ 为向 $X$ 列空间的正交投影，置 $s=y/\|y\|$。为中心化空间选择一组标准正交基，使前 $r$ 个方向张成设计矩阵的列空间。对称性保证各坐标 $s_j$ 的平方期望相等。由于平方和为一，每个方向的期望贡献为 $1/(n-1)$。因此带截距的普通最小二乘满足}
+\begin{equation}
+ R^2_{\mathrm{train}}
+ =\frac{\|P_Xy\|^2}{\|y\|^2}=s^\top P_Xs=\sum_{j=1}^r s_j^2,
+ \qquad
+ \mathbb E[R^2_{\mathrm{train}}\mid X]=\frac{r}{n-1}.
+\end{equation}
+\bi{With $n=501$, $r=20$, expected training $R^2$ is $0.04$. Since fitted IC squared equals $R^2$, the root mean square fitted IC is $0.20$ even without predictive content. Here we take the square root after taking the expectation. On independent test data, conditional on any nonconstant fitted score, the population IC under the same null is zero.}{若 $n=501$、$r=20$，训练 $R^2$ 的期望为 $0.04$。拟合 IC 的平方等于 $R^2$，所以即使没有预测能力，拟合 IC 的均方根也为 $0.20$。这里先取平方的期望，再开方。直接对开方后的值取期望是另一个量。在独立测试数据上，同一零假设下给定任意非常数拟合分数，总体 IC 为零。}
+
+\bi{This calculation fixes the design independently of target noise. Screening scores after inspecting $y$ changes the benchmark. Overlapping returns also violate the independent-noise assumption. Sections 31 and 32 revisit these two sources of optimism.}{这一计算假设设计矩阵的选定独立于目标噪声。看过 $y$ 之后再筛选信号会改变基准。重叠收益也会破坏噪声独立假设。第 31、32 节将分别讨论这些使评估偏乐观的来源。}
+
+\subsection*{\bi{How much of a fitted direction transfers?}{拟合方向能保留多少预测能力？}}
+
+\bi{Freeze the fitted vector $\widehat b\ne0$. Use the later population moments $\Sigma,c$ with $\Sigma$ positive definite and $c\ne0$. Let $\theta$ be the angle between $\Sigma^{1/2}\widehat b$ and $\Sigma^{-1/2}c$. Section 19's inner product gives}{固定拟合好的向量 $\widehat b\ne0$。使用后续时期的总体矩 $\Sigma,c$，其中 $\Sigma$ 正定且 $c\ne0$。令 $\theta$ 表示 $\Sigma^{1/2}\widehat b$ 与 $\Sigma^{-1/2}c$ 之间的夹角。由第 19 节的内积表示可得}
+\begin{equation}
+ \mathrm{IC}_{\mathrm{later}}(\widehat b)=
+ \frac{(\Sigma^{1/2}\widehat b)^\top(\Sigma^{-1/2}c)}
+ {\|\Sigma^{1/2}\widehat b\|}
+ =\|\Sigma^{-1/2}c\|\cos\theta
+ =\mathrm{IC}_*\cos\theta.
+\end{equation}
+\bi{A $60^\circ$ directional error loses half the attainable IC. A positive scale error leaves IC intact while changing exposure and costs. Part VIII returns to this angle in a two-score example.}{方向误差为 $60^\circ$ 时，会损失一半可达到的 IC。正比例尺度误差不会改变 IC，却会改变实际敞口和成本。第八部分将在双因子案例中重新考察这个角度。}
+
+\subsection*{\bi{A fair comparison for a new score}{公平评估新信号}}
+
+\begin{center}\small
+\begin{tabular}{@{}p{.13\linewidth}p{.80\linewidth}@{}}
+\toprule
+\bi{Step}{步骤}&\bi{Implementation}{执行方法}\\\midrule
+\bi{Fit}{拟合}&\bi{Estimate centers, loadings and coefficients only on observations whose forward labels have matured.}{只用未来标签已经完整实现的观测估计中心、载荷和系数。}\\
+\bi{Validate}{验证}&\bi{Compare the original and expanded libraries on common dates with the same selection budget and exposure limits.}{在共同日期上比较原库与扩展库，给予相同的筛选预算和敞口限制。}\\
+\bi{Test}{测试}&\bi{Freeze the procedure. Report paired changes in IC, forecast error, turnover and net payoff. Preserve time dependence when quantifying uncertainty.}{固定流程，报告 IC、预测误差、换手与净收益的配对变化。量化不确定性时保留时间依赖结构。}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{For nested unpenalized least-squares fits on identical rows, unchanged $R^2$ means no additional in-sample fit. An increase alone says little about future gains. To decide whether a better forecast is worth trading, the next step is to specify the position and its costs.}{对相同样本行上的嵌套无惩罚最小二乘模型，$R^2$ 不变意味着样本内没有新增拟合贡献。仅观察到上升，很难判断未来收益会改善多少。要决定一个更好的预测是否值得交易，下一步还需明确仓位和成本。}

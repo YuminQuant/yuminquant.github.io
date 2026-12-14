@@ -1,0 +1,40 @@
+\section{\bi{IC and win rate}{信息系数与胜率}}\label{sec:23}
+\bi{If the information coefficient (IC) is 0.10, how often will the position make money? To answer, specify a trade. Let $X$ be a standardized score, $Y$ the following excess return, and take one unit long when $X>0$ and one unit short when $X<0$. Its gross payoff is $\operatorname{sign}(X)Y$. A zero score means no position. Here we count a win only for strictly positive payoff.}{信息系数（IC）为 0.10，一笔交易赚钱的概率有多大？先明确交易方式。用 $X$ 表示标准化信号，$Y$ 表示下一期超额收益。信号为正时做多一单位，为负时做空一单位，等于零时空仓。毛收益为 $\operatorname{sign}(X)Y$。本节只把严格为正的收益计作获胜。}
+\subsection*{\bi{A benchmark with a uniform angle}{从均匀分布的角度出发}}
+\bi{Take $X,Z$ independent standard normal variables. For return standard deviation $\sigma>0$ and population correlation $\rho\in[-1,1]$, put}{令 $X,Z$ 为相互独立的标准正态变量。给定收益标准差 $\sigma>0$ 和总体相关系数 $\rho\in[-1,1]$，构造}
+\begin{equation}
+ Y=\sigma(\rho X+\sqrt{1-\rho^2}\,Z).
+\end{equation}
+\bi{The coefficients inside parentheses have squared sum one. Independence gives $\operatorname{Var}(Y)=\sigma^2$ and $\operatorname{Cov}(X,Y)=\rho\sigma$, so the model has the requested IC. In the $(X,Z)$ plane, write $X=r\cos\beta$, $Z=r\sin\beta$. The density times the area element becomes $r e^{-r^2/2}\,dr\,d\beta/(2\pi)$. Integrating the radius leaves a uniform angle $\beta$ on a full turn.}{括号中两项的系数平方和为一。由独立性，$\operatorname{Var}(Y)=\sigma^2$ 且 $\operatorname{Cov}(X,Y)=\rho\sigma$，因此模型的 IC 正好为 $\rho$。在 $(X,Z)$ 平面上写成极坐标 $X=r\cos\beta$，$Z=r\sin\beta$。密度乘面积元等于 $r e^{-r^2/2}\,dr\,d\beta/(2\pi)$。将半径积分掉，角度 $\beta$ 在整圆上均匀分布。}
+
+\bi{The sign tests have unit normals $(1,0)$ and $(\rho,\sqrt{1-\rho^2})$. Write $\theta=\arccos\rho$ for the angle between them. Then $Y/\sigma=r\cos(\beta-\theta)$. Rotating a positive semicircle by $\theta$ loses a sector of width $\theta$ at one end and gains one at the other. These two sectors are exactly the disagreements. As in the quadrant calculation of \S2,}{两个符号检验对应的单位法向量为 $(1,0)$ 和 $(\rho,\sqrt{1-\rho^2})$，夹角记为 $\theta=\arccos\rho$。于是 $Y/\sigma=r\cos(\beta-\theta)$。把正半圆旋转 $\theta$，一端失去宽度为 $\theta$ 的扇区，另一端得到同样宽的扇区。恰好在这两块区域中符号不同。沿用第 2 节的象限计算，得到}
+\begin{equation}
+ p=\Pr(XY>0)=1-\frac{2\theta}{2\pi}
+   =\frac12+\frac{\arcsin\rho}{\pi}.
+\end{equation}
+\bi{The endpoints follow from $Y=\pm\sigma X$. Near zero, $\arcsin\rho=\rho+O(\rho^3)$, where the error is bounded by a constant times $|\rho|^3$. An extra 0.01 of IC therefore adds about 0.318 percentage points to accuracy.}{端点由 $Y=\pm\sigma X$ 直接得到。零附近有 $\arcsin\rho=\rho+O(\rho^3)$，余项绝对值至多为常数乘以 $|\rho|^3$。所以 IC 每提高 0.01，方向准确率约提高 0.318 个百分点。}
+\begin{center}\small\begin{tabular}{lrrrrrrr}\toprule
+IC & .01&.02&.03&.05&.075&.10&.15\\
+\bi{Win rate}{胜率} (\%)&50.32&50.64&50.96&51.59&52.39&53.19&54.79\\\bottomrule
+\end{tabular}\end{center}
+
+\subsection*{\bi{Same winners, different cash flows}{同一批盈利交易，不同的收益}}
+\bi{The normal density $\phi(x)=e^{-x^2/2}/\sqrt{2\pi}$ satisfies $\phi'(x)=-x\phi(x)$. The independent shock has conditional mean zero, so $\mathbb E[Y\mid X]=\sigma\rho X$. Multiplying this conditional mean by the position and averaging gives}{标准正态密度 $\phi(x)=e^{-x^2/2}/\sqrt{2\pi}$ 满足 $\phi'(x)=-x\phi(x)$。独立冲击的条件均值为零，因此 $\mathbb E[Y\mid X]=\sigma\rho X$。用仓位乘条件均值，再对信号分布取平均，得到}
+\begin{equation}
+\begin{aligned}
+ \mathbb E[\operatorname{sign}(X)Y]
+ &=\sigma\rho\,\mathbb E|X|
+ =2\sigma\rho\int_0^\infty x\phi(x)\,dx\\
+ &=2\sigma\rho[\phi(0)-\phi(\infty)]
+ =\sqrt{2/\pi}\,\sigma\rho,\\
+ \mathbb E[XY]&=\sigma\rho\,\mathbb E[X^2]=\sigma\rho .
+\end{aligned}
+\end{equation}
+\bi{Both the linear and sign positions have root mean square (RMS) one. They win on exactly the same observations almost surely. For $\sigma=10$ basis points (bp) and $\rho=0.10$, the linear trade earns 1 bp on average and the sign trade about 0.798 bp. Linear sizing puts more capital into large scores where this model predicts larger moves. A position limit can remove precisely this advantage.}{线性仓位和符号仓位的均方根（RMS）均为一，两者几乎必然在完全相同的样本上获胜。若 $\sigma=10$ 个基点（bp），$\rho=0.10$，线性交易平均赚 1 bp，符号交易约赚 0.798 bp。模型预测信号绝对值越大，预期波动方向上的收益幅度越大，线性规则正是在这些时刻投入更多资金。仓位上限可能削弱这一优势。}
+
+\subsection*{\bi{A 55 percent win rate with zero IC}{胜率为 55\%，IC 却为零}}
+\bi{Let $X$ take $+1$ and $-1$ equally often in probability. Independently draw a payoff $B$ of $+9$ bp with probability 0.55 and $-11$ bp otherwise. Set $Y=XB$. Then $\mathbb E X=\mathbb E Y=0$ and $XY=B$ since $X^2=1$. Both marginal variances are positive, yet}{令 $X$ 等概率取 $+1$ 或 $-1$，独立抽取收益 $B$，以 0.55 的概率得 $+9$ bp，否则为 $-11$ bp。令 $Y=XB$。由于 $X^2=1$，有 $XY=B$，并且 $\mathbb E X=\mathbb E Y=0$。两者方差均为正，但}
+\begin{equation}
+ \operatorname{Cov}(X,Y)=0.55(9)-0.45(11)=0.
+\end{equation}
+\bi{The sign rule wins 55 percent of the time with zero expected gross payoff. A report of accuracy needs the average gain and loss alongside it. Even these two conditional means leave open how variable the payoffs are. That is the next calculation.}{符号策略的胜率达到 55\%，预期毛收益却恰好为零。报告方向准确率时应同时报告平均盈利和平均亏损。即使知道这两个条件均值，仍然不知道收益有多分散。下一节将计算这一风险。}

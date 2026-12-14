@@ -1,0 +1,91 @@
+\section{\bi{The geometry of a forecast}{预测的几何结构}}\label{sec:01}
+
+\bi{Imagine adding the same two percentage points to every stock's return. A portfolio with equal dollars long and short earns exactly what it earned before. Now imagine adding the same two points to every period's return on a single market. A trader who tends to be long benefits. To see why the same operation has different consequences, we need to specify what each row represents and which position we trade.}
+{设想所有股票的收益率都增加两个百分点。若多空两侧的头寸金额相等，组合收益就保持不变。再设想同一个市场每期收益率都增加两个百分点。平均持有多头仓位的择时策略会从中获益。要理解这两种结果，先要知道每一行代表什么，以及我们持有什么仓位。}
+
+\subsection*{\bi{Alignment and scale}{方向与尺度}}
+\bi{Let $x,y,w\in\mathbb R^n$ be columns of scores known at entry, subsequent returns and positions per unit of reference capital. The superscript $\top$ means transpose. Define the Euclidean inner product $w^\top y=\sum_{i=1}^n w_i y_i$ and length $\|w\|=\sqrt{w^\top w}$. For nonzero columns the angle $\theta$ between the position and return vectors satisfies}
+{设 $x,y,w\in\mathbb R^n$ 分别为开仓时已知的得分、随后实现的收益率和每单位基准资金对应的仓位，均为列向量。上标 $\top$ 表示转置。欧氏内积为 $w^\top y=\sum_{i=1}^n w_i y_i$，长度为 $\|w\|=\sqrt{w^\top w}$。若仓位向量和收益向量都非零，两者的夹角 $\theta$ 满足}
+\begin{equation}
+ w^\top y=\|w\|\|y\|\cos\theta.
+\end{equation}
+\bi{If rows index stocks on one date, the left side is the portfolio return before costs. If rows index dates for one instrument, divide it by $n$ for the arithmetic mean payoff per decision. A small angle is valuable only in conjunction with scale. Doubling every position doubles both the payoff and the capital exposure without changing the angle.}
+{若各行代表同一天的不同股票，左侧就是组合的成本前收益。若各行代表同一资产的不同日期，左侧除以 $n$ 才得到每次决策的算术平均收益。夹角的经济价值还取决于尺度。将每个仓位翻倍，收益和资金敞口都翻倍，夹角却没有变化。}
+
+\subsection*{\bi{Removing a common level}{剔除共同水平}}
+\bi{Write $\mathbf 1$ for the $n$-vector of ones and $I$ for the $n\times n$ identity matrix. The mean is $\bar x=\mathbf 1^\top x/n$. Define the centering matrix $M=I-\mathbf 1\mathbf 1^\top/n$. Subtracting the mean leaves a column whose entries sum to zero. Centering it again has no effect. Algebraically,}
+{用 $\mathbf 1$ 表示 $n$ 维全一列向量，$I$ 表示 $n$ 阶单位矩阵。均值为 $\bar x=\mathbf 1^\top x/n$。定义中心化矩阵 $M=I-\mathbf 1\mathbf 1^\top/n$。减去均值后，各元素之和为零，第二次中心化不会再改变结果。写成矩阵形式，}
+\begin{equation}
+ \begin{aligned}
+ Mx&=x-\bar x\mathbf 1,\qquad \mathbf 1^\top Mx=0,\qquad M^\top=M,\\
+ M^2&=I-2\mathbf 1\mathbf 1^\top/n+
+ \mathbf 1(\mathbf 1^\top\mathbf 1)\mathbf 1^\top/n^2=M.
+ \end{aligned}
+\end{equation}
+\bi{Thus $M$ projects onto the zero-sum subspace. In $x=Mx+\bar x\mathbf1$ the two terms are perpendicular. Taking squared lengths, then dividing by $n$, gives the link between standard deviation $\sigma_x=\|Mx\|/\sqrt n$ and root mean square $\operatorname{RMS}(x)=\|x\|/\sqrt n$.}
+{所以 $M$ 将向量正交投影到元素之和为零的子空间。在分解式 $x=Mx+\bar x\mathbf1$ 中，两项互相垂直。先计算长度的平方，再除以 $n$，就能看出标准差 $\sigma_x=\|Mx\|/\sqrt n$ 与均方根 $\operatorname{RMS}(x)=\|x\|/\sqrt n$ 的关系。}
+\begin{equation}
+ \|x\|^2=\|Mx\|^2+n\bar x^2,\qquad
+ \operatorname{RMS}(x)^2=\sigma_x^2+\bar x^2.
+\end{equation}
+\plotfig{1}{\bi{The common component is perpendicular to every zero-sum position. Divide squared lengths by $n$ to obtain the variance decomposition.}{共同分量与每个零和仓位正交。把长度平方除以 $n$ 即得方差分解。}}
+\bi{Define $\operatorname{CosIC}(x,y)$ as the uncentered cosine $x^\top y/(\|x\|\|y\|)$. For two nonconstant columns, divide their covariance $\operatorname{Cov}_n(x,y)=(Mx)^\top My/n$ by their standard deviations. The factors of $n$ cancel in the Pearson information coefficient (IC).}
+{定义 $\operatorname{CosIC}(x,y)$ 为未经中心化的余弦 $x^\top y/(\|x\|\|y\|)$。对于两个非常量列向量，将协方差 $\operatorname{Cov}_n(x,y)=(Mx)^\top My/n$ 除以两者标准差的乘积，约去 $n$，得到皮尔逊信息系数（IC）。}
+\begin{equation}
+ \operatorname{IC}(x,y)
+ =\frac{\operatorname{Cov}_n(x,y)}{\sigma_x\sigma_y}
+ =\frac{(Mx)^\top My}{\|Mx\|\|My\|}
+ =\operatorname{CosIC}(Mx,My).
+\end{equation}
+\bi{Expand $x^\top y$ using both decompositions. Each cross term contains $\mathbf 1^\top M=0$, so $x^\top y=(Mx)^\top My+n\bar x\bar y$. A dollar-neutral position has $\mathbf1^\top w=0$ and earns $w^\top y=w^\top My$. A raw timing rule can earn $\bar w\bar y$ per period from average exposure alone. Centering discards that source of return. A constant score has no centered direction, so its Pearson IC is undefined.}
+{将两个向量的分解式代入 $x^\top y$，两个交叉项都含有 $\mathbf 1^\top M=0$，因此 $x^\top y=(Mx)^\top My+n\bar x\bar y$。金额中性仓位满足 $\mathbf1^\top w=0$，故 $w^\top y=w^\top My$。直接使用原始得分的择时策略，仅靠平均敞口就会产生每期 $\bar w\bar y$ 的收益贡献。中心化会剔除这一项。若得分恒定，中心化后向量没有方向，皮尔逊 IC 无定义。}
+
+\subsection*{\bi{A change in observation weights changes the trade}{观测权重变化会改变交易}}
+\bi{An investor who assigns more weight to liquid stocks changes the geometry of the test. Let the column $p$ have entries $p_i>0$ summing to one. Set $W=\operatorname{diag}(p_1,\ldots,p_n)$. For columns $a,b$ define the weighted inner product, weighted mean and centering operator by}
+{若投资者提高流动性好股票的观测权重，检验所用的几何结构也随之变化。设列向量 $p$ 的各项 $p_i>0$ 且总和为一，令 $W=\operatorname{diag}(p_1,\ldots,p_n)$。对列向量 $a,b$，定义加权内积、加权均值和中心化算子为}
+\begin{equation}
+ \langle a,b\rangle_p=a^\top Wb,\quad
+ \mu_{x,p}=p^\top x,\quad M_p=I-\mathbf1 p^\top .
+\end{equation}
+\bi{Because $p^\top\mathbf1=1$ and $W\mathbf1=p$, direct multiplication gives}
+{利用 $p^\top\mathbf1=1$ 和 $W\mathbf1=p$，直接相乘可得}
+\begin{equation}
+ M_p^2=I-2\mathbf1p^\top+\mathbf1(p^\top\mathbf1)p^\top=M_p,\quad
+ M_p^\top W=WM_p=W-pp^\top .
+\end{equation}
+\bi{The second identity allows $M_p$ to move across this inner product. Set $\sigma_{x,p}^2=\langle M_px,M_px\rangle_p$ and define $\operatorname{IC}_p$ by dividing $\langle M_px,M_py\rangle_p$ by $\sigma_{x,p}\sigma_{y,p}$ when both dispersions are positive. Standardize $f=M_px/\sigma_{x,p}$ and trade $w=Wf$. Then $\mathbf1^\top w=p^\top f=0$ and $w^\top f=f^\top Wf=1$. It follows that}
+{第二个等式允许将 $M_p$ 从加权内积的一侧移到另一侧。定义 $\sigma_{x,p}^2=\langle M_px,M_px\rangle_p$。当两列离散度均为正时，以 $\langle M_px,M_py\rangle_p$ 除以 $\sigma_{x,p}\sigma_{y,p}$ 得到 $\operatorname{IC}_p$。将得分标准化为 $f=M_px/\sigma_{x,p}$，持有仓位 $w=Wf$，就有 $\mathbf1^\top w=p^\top f=0$ 和 $w^\top f=f^\top Wf=1$。于是}
+\begin{equation}
+ w^\top y=f^\top Wy=f^\top WM_p y=\operatorname{IC}_p\,\sigma_{y,p}.
+\end{equation}
+\bi{The same number is the slope $\beta_{f,p}$ in a regression with intercept. Differentiate $\sum_i p_i(y_i-a-bf_i)^2$ in the intercept $a$ and slope $b$. The two normal equations simplify because the weighted mean of $f$ is zero and its weighted second moment is one.}
+{这个数值也是含截距回归的斜率 $\beta_{f,p}$。对 $\sum_i p_i(y_i-a-bf_i)^2$ 分别关于截距 $a$、斜率 $b$ 求导。由于 $f$ 的加权均值为零、加权二阶矩为一，两条正规方程可简化为}
+\begin{equation}
+ \begin{aligned}
+ 0&=\sum_i p_i(y_i-a-bf_i)=\mu_{y,p}-a,\\
+ 0&=\sum_i p_if_i(y_i-a-bf_i)=w^\top y-b.
+ \end{aligned}
+ \qquad\Longrightarrow\quad \beta_{f,p}=w^\top y .
+\end{equation}
+\bi{Using an equally standardized score with unequal trading weights can violate both neutrality and unit score exposure.}
+{若先等权标准化，再用不同权重交易，金额中性和单位得分敞口都可能失效。}
+
+\subsection*{\bi{Six stocks and a sign reversal}{六只股票的符号反转}}
+\bi{Consider three pairs with scores $(-1,0,1)$ and pair mean returns $(0,40,10)$ in basis points (bp). One bp equals $0.01\%$. Each pair contains two stocks, one $100$ bp above its mean and one $100$ bp below. Split each pair's weight equally. For pair means $m_j$ and pair weights $p_j$, the within-pair deviations cancel in the covariance but add $100^2$ to the variance.}
+{有三对股票，每对的得分依次为 $(-1,0,1)$，组内平均收益为 $(0,40,10)$ 个基点（bp），每基点等于 $0.01\%$。每对中的两只股票分别比均值高、低 $100$ bp，平分该对权重。记各对均值为 $m_j$，权重为 $p_j$，则对内偏差在协方差中相互抵消，却给方差增加了 $100^2$。}
+\begin{equation}
+ \sigma_{y,p}^2=\sum_j p_j(m_j-\mu_{y,p})^2+100^2,\qquad
+ w^\top y=\frac{\sum_j p_j x_jm_j-\mu_{x,p}\mu_{y,p}}{\sigma_{x,p}} .
+\end{equation}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\bi{Pair weights}{各对权重} & $\mu_{x,p}$ & $\mu_{y,p}$ & $\operatorname{Cov}_p(x,y)$ & $w^\top y$ & $\operatorname{IC}_p$\\
+\midrule
+$(1/3,1/3,1/3)$&0&16.67&3.33&4.08&0.0402\\
+$(0.1,0.4,0.5)$&0.400&21.00&$-3.40$&$-5.13$&$-0.0506$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{Under equal weights the middle pair has zero position. In the second row $\sigma_{x,p}^2=0.6-0.4^2=0.44$. The pair with the highest mean return now carries $0.4(0-0.4)/\sqrt{0.44}$, a short. Document the observation weights, centering and exposure target with the coefficient. Across dates, giving equal weight to each day and weighting by trade size also produce different tests. All weights that determine a position must be known at entry.}
+{等权时，中间一对的持仓为零。第二行中 $\sigma_{x,p}^2=0.6-0.4^2=0.44$，平均收益最高的这对股票反而对应 $0.4(0-0.4)/\sqrt{0.44}$ 的空头仓位。报告相关系数时应注明观测权重、中心化方式和敞口目标。跨日期时，按日等权与按交易金额加权也会得到不同的检验结果。决定仓位的权重都必须在开仓时已知。}

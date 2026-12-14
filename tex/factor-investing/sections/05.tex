@@ -1,0 +1,48 @@
+\section{\bi{Cross-sectional factor evaluation}{截面因子评估}}\label{sec:05}
+
+\bi{On each rebalance date a manager ranks eligible stocks from least to most attractive. A portfolio manager may ask how much the top group earned relative to the bottom. A researcher may ask how much of the relation survives within industries or among stocks of comparable size. Start with the first question and retain the same observations for the second.}
+{每个调仓日，管理人按照吸引力从低到高排列可投资的股票。投资经理可能关心最高组相对最低组赚了多少，研究员还想知道在同行业或规模相近的股票中，这种关系保留了多少。先回答第一个问题，再用同一批观测回答第二个问题。}
+
+\subsection*{\bi{Fix the universe before measuring returns}{先确定股票池，再计算收益}}
+\bi{At decision time $t$, form the eligible universe of $n_t$ stocks using only information available by $t$. Rank the scores $F_{i,t}$, where $i$ indexes stocks. Break ties for group assignment by a fixed rule independent of future returns, such as a stable identifier. The midranks in Section~2 still apply to RankIC. Divide the ordered list into ten groups of similar size. Label them D1 through D10 and let $D_{d,t}$ denote the set of stocks in group $d$.}
+{在决策时点 $t$，只根据当时可得信息确定包含 $n_t$ 只股票的投资范围。按得分 $F_{i,t}$ 排序，其中 $i$ 为股票索引。分组时，按预先确定且与未来收益无关的规则打破并列，例如按固定证券代码排序。计算 RankIC 时仍使用第 2 节的平均秩。将有序名单分成规模相近的十组，从 D1 到 D10，记第 $d$ 组股票集合为 $D_{d,t}$。}
+
+\bi{Let $R_{i,t+1}$ denote the return earned after entry over the stated holding interval. Equal weighting within each nonempty group gives group return $r_{d,t+1}$ and high-minus-low spread $S_{t+1}$. Here $|D_{d,t}|$ counts members.}
+{用 $R_{i,t+1}$ 表示入场后在规定持有期内取得的收益率。每个非空组内部等权，得到组收益 $r_{d,t+1}$ 和最高组减最低组的收益差 $S_{t+1}$。其中 $|D_{d,t}|$ 为组内股票数。}
+\begin{equation}
+ r_{d,t+1}=\frac{1}{|D_{d,t}|}\sum_{i\in D_{d,t}}R_{i,t+1},
+ \qquad S_{t+1}=r_{10,t+1}-r_{1,t+1}.
+\end{equation}
+\bi{The high group carries one unit long and the low group one unit short. The sum of absolute positions, or gross exposure, equals two. Divide $S_{t+1}$ by two for unit gross exposure. Each group average over dates describes the return of repeatedly rebuilding that group. The members may change completely.}
+{最高组持有一单位多头，最低组持有一单位空头。总敞口即仓位绝对值之和，等于二。若要求单位总敞口，就将 $S_{t+1}$ 除以二。各组的跨日平均值衡量每次重新构建该组的收益，即使成分股可能完全更换。}
+
+\subsection*{\bi{One panel, three questions}{用同一份面板回答三个问题}}
+\bi{The simulation in Section~7 uses 120 dates and 200 stocks on each date, with 20 names in each decile. The seed is 1973. No realized return enters the sort. Examine all ten means in bp.}
+{第 7 节的模拟有 120 个日期，每日 200 只股票，每组 20 只。随机种子为 1973，排序不使用实现收益。先观察全部十组的平均收益，单位为基点。}
+\plotfig{3}{\bi{Average forward returns by decile in bp. Each of 120 simulated dates contributes 20 stocks to each group.}{按十分组统计未来平均收益（bp）。模拟共 120 期，每期每组 20 只股票。}}
+
+\bi{\textbf{Is there a spread?} Using unrounded group means, D10 earns $6.9853$ bp and D1 earns $-9.1463$ bp, giving $16.13$ bp before costs or $8.07$ bp per unit gross. Several middle groups reverse order. In a finite panel, even a positive average slope can coexist with local reversals. Conversely, the U-shaped model of Section~4 has a zero population spread despite strong differences between the middle and both tails.}
+{\textbf{两端有没有收益差？}用舍入前的组均值计算，D10 约为 $6.9853$ bp，D1 约为 $-9.1463$ bp，成本前收益差为 $16.13$ bp，单位总敞口为 $8.07$ bp。若干中间组的顺序出现反转。在有限样本中，即使平均斜率为正，也可能出现局部反转。反过来，第 4 节的 U 形模型中，两端相对中部差异明显，两端之间的总体收益差却为零。}
+
+\bi{\textbf{How stable is the association?} Compute Pearson IC and RankIC across stocks separately on each date. For either valid series $a_t$ with $T$ observations, define the time mean, sample standard deviation and unannualized information ratio $\operatorname{IR}_a$ by}
+{\textbf{关联有多稳定？}每日分别在股票截面上计算皮尔逊 IC 和 RankIC。对任一包含 $T$ 个有效观测的序列 $a_t$，定义时间均值、样本标准差和未年化信息比率 $\operatorname{IR}_a$ 为}
+\begin{equation}
+ \bar a=\frac1T\sum_t a_t,\qquad
+ s_a=\sqrt{\frac{\sum_t(a_t-\bar a)^2}{T-1}},\qquad
+ \operatorname{IR}_a=\frac{\bar a}{s_a}\quad(s_a>0).
+\end{equation}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\bi{Series}{序列}&\bi{Mean}{均值}&\bi{SD}{标准差}&\bi{Positive}{正值占比}&$T$&$\operatorname{IR}_a$\\
+\midrule
+Pearson IC&0.0439&0.0693&74.17\%&120&0.634\\
+RankIC&0.0393&0.0691&70.83\%&120&0.569\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{For example, 89 of 120 Pearson ICs are positive. The information ratio measures average association relative to date-to-date fluctuation. A test of the mean uses its standard error and must account for dependence across dates. Section~7 calculates that test.}
+{例如，120 个皮尔逊 IC 中有 89 个为正。信息比率衡量平均关联程度相对于日期间波动的大小。检验均值时要用均值的标准误，并考虑日期间的依赖性。第 7 节将计算这一检验。}
+
+\bi{\textbf{Does the signal survive controls?} A regression expresses the effect in units of return while holding other characteristics fixed. Before adding a control, Section~6 asks what spread the measured linear association might suggest if the score distribution and response curve were known.}
+{\textbf{控制其他特征后，信号是否仍然有效？}回归可以在固定其他特征时，用收益单位刻画影响。引入控制变量之前，第 6 节将先考察在已知得分分布和响应曲线时，线性相关性可以推算出多大的收益差。}

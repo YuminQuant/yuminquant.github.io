@@ -1,0 +1,87 @@
+\section{\bi{Statistical significance of IC}{IC 的统计显著性}}\label{sec:29}
+\bi{A reported IC of 0.05 over 2,000 observations might look persuasive. Were those observations dates, stocks, or overlapping trading intervals? Was the signal chosen before measuring it? The observation structure determines the standard error. The selection procedure affects how we interpret the result.}{在 2,000 个观测上得到 0.05 的 IC，似乎很有说服力。这些观测是日期、股票，还是相互重叠的交易区间？信号是在计算前选定的吗？检验统计量的分母取决于观测结构，结果的解释还取决于选择过程。}
+\subsection*{\bi{Choose the unit of evidence}{先明确证据的单位}}
+\begin{center}\small
+\begin{tabular}{@{}p{.29\linewidth}p{.29\linewidth}p{.33\linewidth}@{}}\toprule
+\bi{Question}{问题}&\bi{Statistic}{统计量}&\bi{Sampling unit}{抽样单位}\\\midrule
+\bi{Does the score rank assets on average?}{平均而言能否给资产排序？}&\bi{Mean cross-sectional Rank IC}{截面秩 IC 均值}&\bi{One rank correlation per date}{每期一个秩相关系数}\\
+\bi{Is a partial slope positive?}{偏回归斜率是否为正？}&\bi{Mean controlled slope}{控制变量后的斜率均值}&\bi{One fitted slope per date}{每期一个拟合斜率}\\
+\bi{Can the signal time an asset?}{能否对单个资产择时？}&\bi{One time-series IC}{一个时间序列 IC}&\bi{A dated signal and forward return pair}{带日期的信号与未来收益配对}\\
+\bi{Does trading add value?}{交易能否创造增量价值？}&\bi{Mean net payoff difference}{净收益差的均值}&\bi{Two realized returns on the same interval}{同一时段两种策略的实际收益}\\\bottomrule
+\end{tabular}\end{center}
+\bi{An average of daily correlations gives one vote to each date. Stacking observations weights larger universes more heavily and can import differences between date means. For example, if every score and every return has a high mean on the same dates, the pooled correlation can be positive even with zero within-date covariances. The two estimands already differ before we compute a standard error.}{每天的相关系数取平均，每个日期只有一票。把股票和日期堆叠起来，股票池较大的日期权重更高，日期之间的均值差异也会进入结果。例如，若信号与收益的截面均值总是在相同日期偏高，即使每日截面协方差均为零，混合相关系数仍可能为正。还没有计算标准误，两者的估计目标就已不同。}
+\subsection*{\bi{An independent Gaussian benchmark}{独立高斯基准}}
+\bi{Let $\hat\rho$ be the sample Pearson correlation of $T>2$ independent, identically distributed bivariate normal pairs with positive marginal variances. Under the null hypothesis $H_0:\rho=0$ for the population correlation, the regression test of zero slope becomes}{设有 $T>2$ 对独立同分布的二元正态样本，两边方差均为正，样本皮尔逊相关为 $\hat\rho$。在总体相关为零的原假设 $H_0:\rho=0$ 下，回归斜率为零的检验可写为}
+\begin{equation}
+ t=\hat\rho\sqrt{\frac{T-2}{1-\hat\rho^2}}\ \sim\ t_{T-2}.
+\end{equation}
+\bi{Here $t_{T-2}$ denotes Student's distribution with $T-2$ degrees of freedom. At $T=2{,}000$ and $\hat\rho=0.05$, $t=2.24$, giving a two-sided $p$-value of about 0.025. For large $T$, the approximate 95\% Fisher interval applies the inverse hyperbolic tangent, adds and subtracts a standard-normal critical value times the transformed standard error, then maps back.}{右边是自由度为 $T-2$ 的学生分布。取 $T=2{,}000$、$\hat\rho=0.05$，得 $t=2.24$，双侧 $p$ 值约为 0.025。大样本下，Fisher 近似 95\% 区间先做反双曲正切变换，再加减标准正态临界值乘变换后的标准误，最后映射回来。}
+\begin{equation}
+ \tanh\left(\operatorname{arctanh}(\hat\rho)\ \pm\ \frac{1.96}{\sqrt{T-3}}\right)
+ \simeq [0.006,0.094].
+\end{equation}
+\bi{This is one prespecified test. Overlapping labels, correlated stocks and a search through many candidate scores each change the inference. To see where the assumptions enter, we derive the exact test and the approximate interval separately.}{这里只检验一个预先指定的信号。标签重叠、股票相关和搜索多个候选信号都会改变推断。下面分别推导精确检验和近似区间，找出各自使用假设的位置。}
+\subsection*{\bi{Proof of the exact zero-correlation test}{零相关精确检验的证明}}
+\bi{Under the Gaussian null, the signal vector $x$ and return vector $y$ are independent. Condition on $x$. Write $\mathbf1$ for the $T$-vector of ones, $I_T$ for the identity matrix, $e=\mathbf1/\sqrt T$ for the intercept direction and $a=(x-\bar x\mathbf1)/\|x-\bar x\mathbf1\|$ for the centered score direction. Then $a^\top e=0$. With return mean $\mu_y$ and standard deviation $\sigma_y$, write $y=\mu_y\mathbf1+\sigma_y z$, $z\sim\mathcal N(0,I_T)$.}{高斯零相关假设下，信号向量 $x$ 与收益向量 $y$ 独立。给定 $x$，记 $\mathbf1$ 为 $T$ 维全一向量，$I_T$ 为单位矩阵，$e=\mathbf1/\sqrt T$ 为截距方向，$a=(x-\bar x\mathbf1)/\|x-\bar x\mathbf1\|$ 为中心化信号方向。于是 $a^\top e=0$。记收益均值为 $\mu_y$、标准差为 $\sigma_y$，可写 $y=\mu_y\mathbf1+\sigma_y z$，其中 $z\sim\mathcal N(0,I_T)$。}
+
+\bi{Remove the intercept. Project what remains onto $a$ and its orthogonal complement. Name the signed projection $U$ and the residual squared length $V$.}{去掉截距后，把剩余向量投影到 $a$ 及其正交补。记带符号投影为 $U$，残差长度的平方为 $V$。}
+\begin{equation}
+\begin{aligned}
+ (I_T-ee^\top)z&=aU+(I_T-ee^\top-aa^\top)z,\\
+ U&=a^\top z,\qquad V=\|(I_T-ee^\top-aa^\top)z\|^2,\\
+ \hat\rho&=\frac{U}{\sqrt{U^2+V}},\qquad 1-\hat\rho^2=\frac{V}{U^2+V}.
+\end{aligned}
+\end{equation}
+\bi{Completing $(e,a)$ to an orthonormal basis rotates standard Gaussian noise into independent standard normal coordinates. One coordinate estimates the intercept and one supplies $U$. The remaining $T-2$ squared coordinates sum to an independent $V\sim\chi^2_{T-2}$. Substitution cancels the length,}{将 $(e,a)$ 补成标准正交基，只是旋转标准高斯噪声，所得各坐标仍为独立标准正态变量。一个坐标用于估计截距，一个给出 $U$。剩下 $T-2$ 个坐标的平方和 $V\sim\chi^2_{T-2}$，与 $U$ 独立。代入后长度约去，}
+\begin{equation}
+ \hat\rho\sqrt{(T-2)/(1-\hat\rho^2)}
+ =\frac{U}{\sqrt{V/(T-2)}} .
+\end{equation}
+\bi{This is the defining ratio of Student's distribution. Almost every signal vector gives the same conditional law, so averaging over signals preserves it. Dependence across dates breaks the independent-coordinate step.}{这就是学生分布的定义式。几乎所有信号向量都对应相同的条件分布，对信号积分后分布不变。日期间的依赖会破坏坐标独立这一步。}
+\subsection*{\bi{Why the Fisher transformation stabilizes variance}{Fisher 变换为何能稳定方差}}
+\bi{For $|\rho|<1$, let $u_t,v_t$ be the observations standardized with population moments. A bar denotes the average over $T$ dates. Define the three moment errors $a_T=\overline{u^2}-1$, $b_T=\overline{v^2}-1$, $c_T=\overline{uv}-\rho$. A joint central limit theorem for these moments and the two means makes all five errors $O_p(T^{-1/2})$, meaning bounded in probability after multiplication by $\sqrt T$.}{当 $|\rho|<1$ 时，设 $u_t,v_t$ 为按总体矩标准化的观测。上横线表示在 $T$ 期上取平均。定义三个矩误差 $a_T=\overline{u^2}-1$、$b_T=\overline{v^2}-1$、$c_T=\overline{uv}-\rho$。若这三个矩和两个均值满足联合中心极限定理，则五项误差均为 $O_p(T^{-1/2})$，即乘 $\sqrt T$ 后依概率有界。}
+
+\bi{The products of two such errors have order $T^{-1}$ in probability. Apply $(1+d)^{-1/2}=1-d/2+O(d^2)$ to each scale factor and retain the first-order terms.}{两项误差相乘的概率阶为 $T^{-1}$。对两个尺度因子分别使用 $(1+d)^{-1/2}=1-d/2+O(d^2)$，保留一阶项。}
+\begin{equation}
+\begin{aligned}
+ \hat\rho&=\frac{\rho+c_T-\bar u\bar v}
+ {\sqrt{(1+a_T-\bar u^2)(1+b_T-\bar v^2)}}\\
+ &=\rho+c_T-\frac{\rho}{2}(a_T+b_T)+O_p(T^{-1})\\
+ &=\rho+T^{-1}\sum_{t=1}^T\psi_t+O_p(T^{-1}),\\
+ \psi_t&=(u_tv_t-\rho)-\tfrac{\rho}{2}[(u_t^2-1)+(v_t^2-1)]
+ =u_tv_t-\tfrac{\rho}{2}(u_t^2+v_t^2).
+\end{aligned}
+\end{equation}
+\bi{The contribution $\psi_t$ corrects the cross-product for both estimated scales. For independent Gaussian pairs substitute $v=\rho u+\sqrt{1-\rho^2}z$ with $z$ independent standard normal. Odd shock terms average to zero. By \S24, $\mathbb E u^4=\mathbb E v^4=3$, so $\mathbb E[u^2v^2]=3\rho^2+1-\rho^2=1+2\rho^2$ and $\mathbb E[u^3v]=\mathbb E[uv^3]=3\rho$. Thus}{单期贡献 $\psi_t$ 对乘积项作了两项尺度估计修正。对独立高斯样本对，代入 $v=\rho u+\sqrt{1-\rho^2}z$，其中 $z$ 为独立标准正态变量。冲击的奇次项均值为零。由第 24 节，$\mathbb E u^4=\mathbb E v^4=3$，所以 $\mathbb E[u^2v^2]=3\rho^2+1-\rho^2=1+2\rho^2$，且 $\mathbb E[u^3v]=\mathbb E[uv^3]=3\rho$。因此}
+\begin{equation}
+\begin{aligned}
+ \mathbb E\psi_t^2
+ &=\mathbb E[u^2v^2]-\rho\,\mathbb E[u^3v+uv^3]
+  +\tfrac{\rho^2}{4}\mathbb E[u^4+2u^2v^2+v^4]\\
+ &=(1+2\rho^2)-6\rho^2+\rho^2(2+\rho^2)=(1-\rho^2)^2.
+\end{aligned}
+\end{equation}
+\bi{The derivative of $\operatorname{arctanh}\rho$ is $1/(1-\rho^2)$. The squared derivative cancels the factor in the variance, giving $1/T$ to first order. The usual $1/(T-3)$ for $T>3$ is a finite-sample refinement, still approximate.}{反双曲正切的导数为 $1/(1-\rho^2)$。导数平方恰好抵消方差中的系数，得到一阶方差 $1/T$。常用的 $1/(T-3)$ 是 $T>3$ 时的有限样本修正，仍为近似。}
+\subsection*{\bi{Serial dependence in a mean}{均值中的序列依赖}}
+\bi{Now use $v_t$ for a daily IC, fitted slope or return spread. For a stationary series define $\gamma_k=\operatorname{Cov}(v_t,v_{t-k})$. As in \S24, $T-k$ pairs occur in each order at lag $k$. Dividing the variance of the sum by $T^2$ gives}{本段用 $v_t$ 表示每天的 IC、拟合斜率或收益差。对平稳序列定义 $\gamma_k=\operatorname{Cov}(v_t,v_{t-k})$。同第 24 节，滞后 $k$ 期的样本对按两个方向各有 $T-k$ 组。将和的方差除以 $T^2$，得到}
+\begin{equation}
+ \operatorname{Var}(\bar v)=T^{-2}\sum_{s,t=1}^T\operatorname{Cov}(v_s,v_t)
+ =\frac1T\left[\gamma_0+2\sum_{k=1}^{T-1}(1-k/T)\gamma_k\right].
+\end{equation}
+\bi{Long lags have few pairs. For equally spaced data the Newey--West estimator truncates at a bandwidth $B<T$ and downweights sample autocovariances with Bartlett weights. The heteroskedasticity and autocorrelation consistent (HAC) standard error is}{远期滞后只有很少的样本对。对等间隔数据，Newey--West 估计量截断在带宽 $B<T$，按 Bartlett 权重逐步降低样本自协方差的权重。异方差与自相关一致（HAC）标准误为}
+\begin{equation}
+\begin{aligned}
+ \hat\gamma_k&=T^{-1}\sum_{t=k+1}^T(v_t-\bar v)(v_{t-k}-\bar v),\\
+ \hat\Omega_B&=\hat\gamma_0+2\sum_{k=1}^B(1-k/(B+1))\hat\gamma_k,\qquad
+ \widehat{\rm SE}=\sqrt{\hat\Omega_B/T}.
+\end{aligned}
+\end{equation}
+\bi{For 250 dates, mean 0.015, $B=2$ and autocovariances $(0.010,0.004,0.001)$, $\hat\Omega_B=0.010+2(2\cdot0.004/3+0.001/3)=0.016$. The standard error rises from 0.00632 to 0.0080. The statistic falls from 2.37 to 1.88. Report sensitivity to bandwidth. Consistency needs weak dependence, sufficient moments and appropriate bandwidth growth.}{取 250 期、均值 0.015、$B=2$、自协方差 $(0.010,0.004,0.001)$，得到 $\hat\Omega_B=0.010+2(2\cdot0.004/3+0.001/3)=0.016$。标准误由 0.00632 升至 0.0080，统计量从 2.37 降至 1.88。应报告结果对带宽的敏感性。一致性需要弱依赖、足够的矩和适当的带宽增长速度。}
+\subsection*{\bi{A time-series IC is a ratio}{时序 IC 是一个比值}}
+\bi{For one time-series IC, return to the standardized pair and replace unknown moments in $\psi_t$ by sample moments. Apply HAC to $\hat\psi_t$. The expansion above has a remainder $o_p(T^{-1/2})$, negligible after multiplication by $\sqrt T$. Using the product alone drops the denominator's sampling error when $\rho\ne0$.}{若估计的是单个时序 IC，回到前面的标准化变量对，用样本矩替换 $\psi_t$ 的未知总体矩，再对 $\hat\psi_t$ 做 HAC。前述展开的余项为 $o_p(T^{-1/2})$，乘 $\sqrt T$ 后依概率趋于零。若 $\rho\ne0$，只使用乘积会漏掉分母的抽样误差。}
+
+\bi{One sufficient case is a strictly stationary $m$-dependent sequence of pairs with fixed $m$ (sets separated by more than $m$ dates are independent), finite eighth moments, positive marginal variances and positive long-run variance of $\psi_t$. For lag $k$, the product $\psi_t\psi_{t-k}$ can depend only on products starting within $m$ dates of $t$ or $t\pm k$. The count of potentially dependent terms per start stays bounded uniformly in $k$. Eighth moments bound the product variances. Each lag average consequently has variance $O(1/T)$.}{一组充分条件是样本对严格平稳且为固定的 $m$ 依赖过程（相隔超过 $m$ 期的两组观测独立），八阶矩有限，边际方差及 $\psi_t$ 的长期方差为正。对滞后 $k$，乘积 $\psi_t\psi_{t-k}$ 只可能与起点位于 $t$ 或 $t\pm k$ 的 $m$ 期邻域内的同类乘积相关。每个起点可能相关的项数有与 $k$ 无关的上界。八阶矩保证乘积方差有界，所以每个滞后均值的方差为 $O(1/T)$。}
+
+\bi{Summing absolute estimation errors up to $B$ costs $O_p(B/\sqrt T)$. Smoothness in the plug-in moments and Cauchy--Schwarz give the same bound after standardization. Taking $B\to\infty$ and $B=o(\sqrt T)$ removes that error. Only finitely many nonzero population lags remain and their taper weights tend to one.}{把前 $B$ 阶估计误差的绝对值相加，得到 $O_p(B/\sqrt T)$。由代入矩的光滑性和柯西不等式，标准化后仍有相同的界。令 $B\to\infty$ 且 $B=o(\sqrt T)$，估计误差消失。总体自协方差只有有限个非零滞后，对应权重均趋向一。}
+
+\bi{Alternatively, under suitable weak dependence, resample contiguous blocks of $(x_t,y_t)$ together and recompute the statistic, including ranks, on each draw. Keep common time blocks across instruments. Block length should grow while remaining small relative to $T$. This holds the fitted forecasting rule fixed. To include fitting or selection uncertainty, repeat that procedure within each resample.}{在适当弱依赖下，也可对连续时间块中的 $(x_t,y_t)$ 联合重抽样，每次重新计算统计量，包括排名。各资产共用时间块。块长应逐渐增长，同时相对于 $T$ 足够小。这里固定的是已拟合的预测规则。若要纳入拟合或筛选的不确定性，每次重抽样都要重做相应流程。}

@@ -1,0 +1,66 @@
+\section{\bi{Portfolio sorting and quantile returns}{组合排序与分位数组合收益}}\label{sec:06}
+
+\bi{Can we forecast a decile spread from an IC? Section~4 showed why a single correlation cannot describe an arbitrary response curve. Here we supply two extra pieces of information, a distribution for the score and a shape for its conditional payoff. The result is a population benchmark for the finite sorts of Section~5.}
+{能否从 IC 推算十分组收益差？第 4 节说明了单个相关系数为何无法刻画任意响应曲线。现在增加两条信息，即得分的分布和条件收益的函数形式。所得总体结果可以作为第 5 节有限样本排序的比较基准。}
+
+\subsection*{\bi{A conditional mean in the upper tail}{上尾的条件均值}}
+\bi{Take $X$ to be a standard normal score. Let $Y$ be the forward return with mean $\mu_Y$, standard deviation $0<\sigma_Y<\infty$ and correlation $\rho=\operatorname{Corr}(X,Y)$. Assume a linear conditional mean. Its intercept must be $\mu_Y$ because $\mathbb E[X]=0$. Its slope must be $\operatorname{Cov}(X,Y)/\operatorname{Var}(X)=\rho\sigma_Y$, so}
+{设得分 $X$ 服从标准正态分布，未来收益 $Y$ 的均值为 $\mu_Y$，标准差为 $0<\sigma_Y<\infty$，相关系数为 $\rho=\operatorname{Corr}(X,Y)$。假设条件均值是线性的。由于 $\mathbb E[X]=0$，截距必为 $\mu_Y$。斜率必为 $\operatorname{Cov}(X,Y)/\operatorname{Var}(X)=\rho\sigma_Y$，所以}
+\begin{equation}
+ \mathbb E[Y\mid X]=\mu_Y+\rho\sigma_Y X.
+\end{equation}
+\bi{Joint normality suffices. In that case $e=Y-\mu_Y-\rho\sigma_Y X$ is jointly Gaussian with $X$ and $\operatorname{Cov}(e,X)=\rho\sigma_Y-\rho\sigma_Y=0$. Hence $e$ is independent of $X$ and has conditional mean zero. Merely knowing that $X$ is normal would leave the response curve unspecified.}
+{联合正态性是充分条件。此时 $e=Y-\mu_Y-\rho\sigma_Y X$ 与 $X$ 联合正态，且 $\operatorname{Cov}(e,X)=\rho\sigma_Y-\rho\sigma_Y=0$。因此 $e$ 与 $X$ 独立，条件均值为零。若只知道 $X$ 为正态，仍无法确定响应曲线。}
+
+\bi{Let $\phi$ and $\Phi$ denote the standard normal density and distribution function. Select probability mass $q$ in each tail, with $0<q\leq1/2$. The upper cutoff is $z=\Phi^{-1}(1-q)$. Since $\phi'(x)=-x\phi(x)$,}
+{记标准正态密度和分布函数为 $\phi$ 与 $\Phi$。每侧尾部选取概率质量 $q$，其中 $0<q\leq1/2$。上尾分界点为 $z=\Phi^{-1}(1-q)$。利用 $\phi'(x)=-x\phi(x)$，}
+\begin{equation}
+ \mathbb E[X\mid X>z]
+ =\frac{\int_z^\infty x\phi(x)\,dx}{\Pr(X>z)}
+ =\frac{[-\phi(x)]_z^\infty}{q}=\frac{\phi(z)}q .
+\end{equation}
+\bi{Symmetry gives the negative value in the other tail. Average the conditional mean over each region and subtract. The common return cancels in the population spread $\Delta_q$.}
+{由对称性，下尾得分均值恰好相反。分别在两个区域对条件均值取平均，随后相减，公共收益便从总体收益差 $\Delta_q$ 中抵消。}
+\begin{equation}
+ \begin{aligned}
+ \Delta_q&=\mathbb E[Y\mid X>z]-\mathbb E[Y\mid X<-z]\\
+ &=\left(\mu_Y+\rho\sigma_Y\frac{\phi(z)}q\right)
+ -\left(\mu_Y-\rho\sigma_Y\frac{\phi(z)}q\right)
+ =\frac{2\phi(z)}q\rho\sigma_Y .
+ \end{aligned}
+\end{equation}
+\bi{For any interior interval $a<X\leq b$, use the finite limits $a,b$ in the same integral. This yields the entire predicted sorting curve.}
+{任取内部区间 $a<X\leq b$，将同一积分的上下限换为 $a,b$，就能推算完整的分组曲线。}
+\begin{equation}
+ \mathbb E[Y\mid a<X\leq b]
+ =\mu_Y+\rho\sigma_Y\frac{\phi(a)-\phi(b)}{\Phi(b)-\Phi(a)} .
+\end{equation}
+\bi{Recurring departures from this curve suggest checking both the score distribution and conditional mean. A daily or monthly realized spread also varies with sampling noise. In particular, empirical quantiles move from date to date.}
+{若实测曲线持续偏离这一结果，应同时检查得分分布和条件均值。日度或月度的实现收益差还会受到抽样波动的影响，尤其是经验分位点本身也会逐期变化。}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\bi{Mass per tail}{每侧占比} $q$&\bi{Cutoff}{分界点} $z$&\bi{Spread multiplier}{收益差倍数} $2\phi(z)/q$&$2\phi(z)$\\
+\midrule
+50\%&0.000&1.596&0.798\\
+30\%&0.524&2.318&0.695\\
+20\%&0.842&2.800&0.560\\
+10\%&1.282&3.510&0.351\\
+5\%&1.645&4.125&0.206\\
+1\%&2.326&5.330&0.053\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{For $\rho=0.05$ and $\sigma_Y=2\%$, the predicted decile spread before costs is $3.510(0.05)(2\%)=35.1$ bp, or $17.55$ bp per unit gross. The last column multiplies the spread multiplier by $q$. In a timing experiment we take one long unit on an upper-tail observation, one short unit in the lower tail and zero otherwise. The mean per opportunity becomes $q\Delta_q$. Section~13 returns to the cost of waiting for a more extreme reading.}
+{当 $\rho=0.05$、$\sigma_Y=2\%$ 时，预测的成本前十分组收益差为 $3.510(0.05)(2\%)=35.1$ bp，单位总敞口为 $17.55$ bp。最后一列将收益差倍数乘以 $q$。在择时实验中，落入上尾时做多一单位，落入下尾时做空一单位，其余时间空仓。每次机会的平均收益变为 $q\Delta_q$。第 13 节将继续讨论等待极端信号的代价。}
+
+\subsection*{\bi{What concentration costs in residual risk}{集中持仓的残差风险代价}}
+\bi{Suppose $nq$ is an integer and each leg holds exactly $nq$ names. Conditional on all scores, suppose the residuals have common variance $\sigma_e^2$ and zero pairwise covariances. Each position has absolute weight $1/(nq)$. The residual contribution $S_e$ to the spread has conditional variance}
+{假设 $nq$ 为整数，每侧恰好持有 $nq$ 只股票。给定全部得分后，各残差方差均为 $\sigma_e^2$ 且两两协方差为零。每只股票仓位的绝对值为 $1/(nq)$，因此残差对收益差的贡献 $S_e$ 的条件方差为}
+\begin{equation}
+ \operatorname{Var}(S_e\mid\text{\bi{scores}{全部得分}})
+ =2nq\left(\frac1{nq}\right)^2\sigma_e^2=\frac{2\sigma_e^2}{nq}.
+\end{equation}
+\bi{Moving from $10\%$ to $1\%$ raises this standard deviation by $\sqrt{10}$ while the expected spread rises by only $5.330/3.510\simeq1.52$. A shared industry exposure would add covariance terms. We therefore need to ask how much of the score's return remains when such exposures are controlled.}
+{从每侧 $10\%$ 缩至 $1\%$，残差标准差变为原来的 $\sqrt{10}$ 倍，而预期收益差只增至 $5.330/3.510\simeq1.52$ 倍。若还存在共同的行业敞口，就要加入协方差项。于是下一个问题是，控制这些敞口后，得分对应的收益还能保留多少？}

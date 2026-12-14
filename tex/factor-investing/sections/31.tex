@@ -1,0 +1,29 @@
+\section{\bi{Overlapping forward returns}{重叠的未来收益}}\label{sec:31}
+\bi{Suppose a prediction is issued every bar but judged over $h$ bars. Let $r_t$ be independent one-bar returns with common finite variance $\sigma_r^2>0$. Define the arithmetic label $Y_t^{(h)}=\sum_{j=1}^h r_{t+j}$. At lag $k\ge0$ expand both sums before taking covariance.}{假设每期产生一次预测，却用未来 $h$ 期收益评价。设 $r_t$ 是相互独立的单期收益，具有相同的有限方差 $\sigma_r^2>0$。定义算术收益标签 $Y_t^{(h)}=\sum_{j=1}^h r_{t+j}$。对滞后 $k\ge0$，先展开两个求和，再计算协方差。}
+\begin{equation}
+\begin{aligned}
+ \operatorname{Cov}(Y_t^{(h)},Y_{t+k}^{(h)})
+ &=\sum_{j=1}^h\sum_{\ell=1}^h
+ \operatorname{Cov}(r_{t+j},r_{t+k+\ell})\\
+ &=\sigma_r^2\sum_{\ell=1}^h\mathbf1_{\{k+\ell\le h\}}
+ =(h-k)_+\sigma_r^2 .
+\end{aligned}
+\end{equation}
+\bi{Here $x_+=\max(x,0)$. Only the pairs $j=k+\ell$ use the same increment. At $k=0$ the variance is $h\sigma_r^2$, hence the label autocorrelation is $\rho_Y(k)=(1-k/h)_+$. With $h=30$ even independent increments produce lag-one correlation $29/30$.}{记 $x_+=\max(x,0)$。只有 $j=k+\ell$ 的配对使用同一个增量。令 $k=0$ 得方差 $h\sigma_r^2$，因此标签自相关为 $\rho_Y(k)=(1-k/h)_+$。当 $h=30$ 时，即使增量独立，一阶相关仍高达 $29/30$。}
+\plotfig{12}{\bi{Three five-bar labels. Adjacent rows share three returns. The highlighted fifth increment enters all three labels.}{三个五期标签，相邻两行共享三期收益。橙色的第五个增量同时进入三个标签。}}
+\clearpage
+\subsection*{\bi{How a test changes at the same observed IC}{同一观测 IC 的检验结果如何改变}}
+\bi{Take an independent AR(1) score with coefficient $\phi$ and the process-independence null of \S30. Define the variance multiplier $D=T/T_{\rm eff}$. For $T\ge h$ the first-order calculation truncates exactly where overlap ends.}{沿用第 30 节的过程独立原假设，令信号服从系数为 $\phi$ 的一阶自回归。定义方差放大倍数 $D=T/T_{\rm eff}$。当 $T\ge h$，一阶近似的求和恰好截断在重叠结束处。}
+\begin{equation}
+ D=1+2\sum_{k=1}^{h-1}(1-k/T)\phi^k(1-k/h),
+ \qquad z=\hat\rho\sqrt{T/D}.
+\end{equation}
+\begin{center}\small\begin{tabular}{rrrrr}\toprule
+$h$&$\phi$&$D$&$T_{\rm eff}$&$z$\\\midrule
+1&.90&1.00&2,000&2.24\\30&0&1.00&2,000&2.24\\30&.50&2.86&698&1.32\\30&.90&13.22&151&.62\\30&.99&27.07&74&.43\\\bottomrule
+\end{tabular}\end{center}
+\bi{Every row uses $T=2{,}000$, $\hat\rho=0.05$. At $\phi=0.90$ the longer label divides the original statistic by $\sqrt{13.22}$. With a white score, overlap alone does not inflate this first-order null variance. Automatically dividing sample size by $h$ would miss that distinction.}{所有行均取 $T=2{,}000$、$\hat\rho=0.05$。当 $\phi=0.90$ 时，使用长标签使原统计量除以 $\sqrt{13.22}$。若信号为白噪声，单纯标签重叠不会放大这一原假设下的一阶方差。机械地将样本量除以 $h$ 会忽略这一区别。}
+
+\bi{As a diagnostic, sample every $h$th date for each possible starting offset and recompute IC. Compare the results across offsets without treating them as independent replications. For the full sample inspect dependence through at least the overlap length. Vary HAC lags or bootstrap block lengths. At $B=h-1$ Bartlett already discounts lag one and gives lag $h-1$ only weight $1/h$, so a bandwidth that covers the overlap can still understate uncertainty.}{可从各个起始偏移量出发，每隔 $h$ 期抽取一次样本并重算 IC。比较不同起点的结果时要注意它们仍共享数据。对全样本，至少检查覆盖重叠区间的依赖，并改变 HAC 滞后阶数或自助法块长。当 $B=h-1$ 时，Bartlett 权重已对第一阶打折，第 $h-1$ 阶仅获 $1/h$ 权重，所以即使带宽覆盖了重叠区间，仍可能低估不确定性。}
+
+\bi{Reporting the offset that works best would create an additional selection problem. The next section counts those choices.}{若只报告表现最好的起点，就又引入了筛选问题。下一节将这些选择纳入检验。}

@@ -1,0 +1,50 @@
+\section{\bi{Autocorrelation and factor half-life}{自相关与因子半衰期}}\label{sec:14}
+
+\bi{A slowly moving score may save turnover while keeping stale forecasts in the book. Separate three questions. How similar are two signals? What can we earn after waiting? What can we earn by holding from the first opportunity? For a score $x_t$, one-bar returns $r_{t+j}$, delay $k\ge0$ and horizon $h\ge1$, define}{变化缓慢的分数可以降低换手，也可能让过时预测继续影响仓位。需要区分三个问题：两次信号多相似？延迟入场后还剩多少机会？从最早可交易时点连续持有能捕捉多少机会？对信号 $x_t$、单期收益 $r_{t+j}$、延迟 $k\ge0$ 和期限 $h\ge1$，定义}
+\begin{equation}
+\begin{aligned}
+ A(k)&=\operatorname{Corr}(x_t,x_{t+k}),\\
+ D(k)&=\operatorname{Corr}(x_t,r_{t+k+1}),\\
+ C(h)&=\operatorname{Corr}\left(x_t,\sum_{j=1}^{h} r_{t+j}\right).
+\end{aligned}
+\end{equation}
+\bi{All variances entering correlations must be positive. The signal autocorrelation function (ACF) $A$ uses no returns. The delayed IC $D$ uses only one future return. The cumulative IC $C$ includes all returns through bar $h$. At $h=1$, $C(1)=D(0)$. At $h=2$, $C(2)$ still includes the first return, which a trader waiting one bar misses.}{相关系数涉及的方差都必须为正。信号自相关函数（ACF）$A$ 完全不使用收益，延迟 IC $D$ 只使用一段未来收益，累计 IC $C$ 则涵盖直到第 $h$ 期的全部收益。当 $h=1$ 时，$C(1)=D(0)$。到了 $h=2$，$C(2)$ 仍包含第一段收益，而晚一期入场的交易员无法获得它。}
+
+\plotfig{5}{\bi{The five-period score in Figure 6. Autocorrelation first falls below half at lag 5, delayed IC at lag 6. Cumulative IC still rises.}{图 6 的五期信号。自相关在滞后 5 期、延迟 IC 在滞后 6 期首次跌破各自初值的一半。累计 IC 仍在上升。}}
+
+\bi{For the five-bar score from Section 17, selected points from the simulation show two different half-level crossings.}{第 17 节模拟的五期信号在两个不同位置降到各自初值的一半。以下是若干观测点。}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$k$&0&1&4&5&6&7&20\\\midrule
+$A(k)$&1.0000&.9172&.5698&.4437&.3925&.3496&.0689\\
+$D(k)$&.0682&.0653&.0456&.0420&.0335&.0285&$-.0017$\\
+$C(k+1)$&.0682&.0942&.1255&.1308&.1331&.1338&.1199\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{\bi{When a single parameter determines half-life}{何时可以用一个参数推算半衰期}}
+
+\bi{Consider a stationary first-order autoregression, AR(1), with mean $\mu$, variance $\sigma_x^2>0$ and coefficient $0<\varphi<1$. The zero-mean innovation $e_t$ is uncorrelated with the past. At lag $k\ge1$, multiply the recursion by $x_t-\mu$ and take expectations.}{考虑平稳的一阶自回归过程 AR(1)，均值为 $\mu$，方差为 $\sigma_x^2>0$，系数满足 $0<\varphi<1$。零均值的新息 $e_t$ 与过去不相关。对 $k\ge1$，将递推式两边乘以 $x_t-\mu$ 后取期望。}
+\begin{equation}
+\begin{aligned}
+ x_{t+k}-\mu &=\varphi(x_{t+k-1}-\mu)+e_{t+k},\\
+ \sigma_x^2 A(k)&=\varphi\sigma_x^2 A(k-1)+
+ \underbrace{\mathbb E[(x_t-\mu)e_{t+k}]}_{0}.
+\end{aligned}
+\end{equation}
+\bi{Stationarity supplies the same variance at each date. Cancel it and iterate from $A(0)=1$ to obtain $A(k)=\varphi^k$. Solving for the interpolated signal half-life $\tau_{1/2}$ gives}{平稳性保证各时点的方差相同。约去方差，从 $A(0)=1$ 开始递推可得 $A(k)=\varphi^k$。用连续插值求信号半衰期 $\tau_{1/2}$，得到}
+\begin{equation}
+ \varphi^{\tau_{1/2}}=\tfrac12
+ \quad\Longrightarrow\quad
+ \tau_{1/2}=\frac{\log(1/2)}{\log\varphi}.
+\end{equation}
+
+\bi{Fitting this curve to $A(1)=0.917$ suggests about eight bars. Yet the empirical ACF first falls below $0.5$ at lag five. The moving average loses its last shared observation there. A single exponential fitted to the steepness at lag one fails to capture that change.}{若用 $A(1)=0.917$ 套用公式，半衰期约为八期。然而样本自相关首次低于 $0.5$ 只需五期。此时两段移动平均刚好失去最后一个共享观测。仅按一阶自相关拟合的指数曲线无法刻画这种变化。}
+
+\subsection*{\bi{Report the curve with the crossing}{同时报告曲线与首次穿越点}}
+
+\bi{For a general signal report the first integer $k$ with $A(k)\le0.5$, along with the full curve. Give the search limit when no crossing occurs and describe sign reversals separately for oscillatory signals. For prediction, orient the signal in advance so $D(0)>0$, then look for $D(k)\le D(0)/2$. Here the threshold is about $0.0341$, reached at lag six while cumulative IC still rises. A tiny starting IC or a noisy, nonmonotone curve makes the crossing unreliable.}{对一般信号，报告第一个满足 $A(k)\le0.5$ 的整数滞后期及完整曲线。没有穿越就报告搜索上限，振荡信号还应单独描述符号反转。对预测能力，预先定好方向，使 $D(0)>0$，再寻找 $D(k)\le D(0)/2$ 的时点。本例阈值约为 $0.0341$，第六期首次跌破，此时累计 IC 仍在上升。起始 IC 太小，或曲线噪声大、缺乏单调性时，首次穿越点并不可靠。}
+
+\bi{The lag at which a signal halves does not prescribe its lookback. For that choice we need to measure how much forecast covariance an older observation adds relative to the variance it brings.}{信号减半所需时间无法直接决定回看窗口。要选窗口，需要比较旧观测增加的预测协方差与它带来的方差。}

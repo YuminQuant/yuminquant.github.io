@@ -1,0 +1,52 @@
+\section{\bi{Score transformations and information}{得分变换与信息}}\label{sec:03}
+
+\bi{A forecast can have a useful ordering, a meaningful zero and a scale that guides position size. Before transforming it, decide which of these features the portfolio uses. Hold returns and rows fixed, change only the score $x$, and assume the coefficients in the table remain defined. Let $a>0$ be a scale, $b$ a translation and $\operatorname{sgn}(x)$ the sign function applied componentwise.}
+{一个预测可以提供有用的排序、具有经济意义的零点和决定仓位大小的尺度。变换之前，先弄清组合用到了哪些性质。下表固定收益和样本行，只改变得分 $x$，并假设变换前后各系数都有定义。令 $a>0$ 为缩放系数，$b$ 为平移量，$\operatorname{sgn}(x)$ 表示逐元素取符号。}
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\bi{New score}{新得分} & Pearson IC & CosIC & RankIC\\
+\midrule
+$ax$ &\bi{Same}{不变}&\bi{Same}{不变}&\bi{Same}{不变}\\
+$x+b\mathbf1$ &\bi{Same}{不变}&\bi{May change}{可能改变}&\bi{Same}{不变}\\
+$(x-\bar x\mathbf1)/\sigma_x$ &\bi{Same}{不变}&\bi{May change}{可能改变}&\bi{Same}{不变}\\
+$\tanh(x)$&\bi{May change}{可能改变}&\bi{May change}{可能改变}&\bi{Same}{不变}\\
+$\operatorname{sgn}(x)\log(1+|x|)$&\bi{May change}{可能改变}&\bi{May change}{可能改变}&\bi{Same}{不变}\\
+\bi{Clipping to fixed bounds}{按固定上下限截尾}&\bi{May change}{可能改变}&\bi{May change}{可能改变}&\bi{May change}{可能改变}\\
+$\operatorname{sgn}(x)$&\bi{May change}{可能改变}&\bi{May change}{可能改变}&\bi{May change}{可能改变}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bi{Three observations explain the entries. First, centering gives $M(ax+b\mathbf 1)=aMx$, so positive affine maps preserve the centered direction. Second, a translation can change the angle measured from zero. Third, every strictly increasing map preserves ranks. A weakly increasing map can collapse two different values into a tie. Taking signs of an all-positive score removes all variation. Multiplication by $a<0$ alone reverses all three coefficients, since midranks $r$ become $n+1-r$.}
+{从三个事实可以读懂整张表。第一，中心化后 $M(ax+b\mathbf 1)=aMx$，所以正斜率仿射变换保持中心化向量的方向。第二，平移会改变从原点度量的夹角。第三，严格递增变换保持秩。若只是单调不减，则不同值可能被合并为并列秩。全为正的得分取符号后完全没有变动。仅乘以 $a<0$ 时，三个系数都反号，因为平均秩 $r$ 变成了 $n+1-r$。}
+
+\subsection*{\bi{A better linear score with exactly the same ranks}{排序完全相同，线性预测可以更好}}
+\bi{Let $X$ be uniform on $[-1,1]$ and $Y=X^3+\epsilon$, with independent noise $\epsilon$ of mean zero and variance $399/7$. By symmetry all odd moments of $X$ vanish. For integer $k\geq0$, integration gives}
+{设 $X$ 在 $[-1,1]$ 上均匀分布，$Y=X^3+\epsilon$，独立噪声 $\epsilon$ 均值为零，方差为 $399/7$。由对称性，$X$ 的奇数阶矩均为零。对任意整数 $k\geq0$，积分可得}
+\begin{equation}
+ \mathbb E[X^{2k}]=\frac12\int_{-1}^1x^{2k}\,dx=\frac1{2k+1}.
+\end{equation}
+\bi{In particular $\operatorname{Var}(X)=1/3$, $\operatorname{Var}(X^3)=1/7$, and $\operatorname{Cov}(X,Y)=\mathbb E[X^4]=1/5$. Independence makes $\operatorname{Cov}(X^3,\epsilon)=0$, so $\operatorname{Var}(Y)=1/7+399/7=400/7$. Compare}
+{因此 $\operatorname{Var}(X)=1/3$，$\operatorname{Var}(X^3)=1/7$，$\operatorname{Cov}(X,Y)=\mathbb E[X^4]=1/5$。由独立性可得 $\operatorname{Cov}(X^3,\epsilon)=0$，故 $\operatorname{Var}(Y)=1/7+399/7=400/7$。比较两个结果，}
+\begin{equation}
+ \operatorname{IC}(X,Y)=\frac{1/5}{\sqrt{(1/3)(400/7)}}\simeq0.0458,
+ \qquad
+ \operatorname{IC}(X^3,Y)=\sqrt{\frac{1/7}{400/7}}=0.0500.
+\end{equation}
+\bi{Only $1/400$ of return variance comes from the conditional mean. Cubing reaches the best possible IC, as Section~4 will prove. It preserves every rank and decile. A stock with score $0.5$ receives half the relative weight of one with score $1$ under the original population rule, and one eighth after cubing. The improvement comes entirely from the way the strategy sizes the same ordered opportunities.}
+{收益方差中只有 $1/400$ 来自条件均值。立方变换达到了可实现的最高 IC，第 4 节将给出证明。所有名次和十分组归属都保持原样。在总体均值为零的原规则下，得分 $0.5$ 的股票相对得分 $1$ 的股票持仓为一半，立方之后仅为八分之一。收益预测的改善完全来自同一排序下的仓位分配。}
+
+\bi{}{\clearpage}
+\subsection*{\bi{When to cap a score}{何时限制极端得分}}
+\bi{Winsorization replaces extreme values by boundary values. For a symmetric cap $c>0$, set $g_c(x)=\max(-c,\min(x,c))$. Compare two hypothetical conditional means with slope parameter $\beta>0$.}
+{缩尾处理将极端观测替换为边界值。采用对称边界 $c>0$ 时，令 $g_c(x)=\max(-c,\min(x,c))$。比较两种假设的条件均值，其中斜率参数 $\beta>0$。}
+\begin{equation}
+ m_1(x)=\beta x,\qquad m_2(x)=\beta g_c(x).
+\end{equation}
+\bi{Under $m_1$, moving from $c$ to $2c$ doubles the expected return. A cap treats these positions alike and can lower linear IC. Under $m_2$ the extra exposure receives no extra expected payoff. The cap then reproduces the true saturation. If every observation falls within the bounds, the two rules coincide.}
+{在 $m_1$ 下，得分从 $c$ 增至 $2c$，预期收益翻倍。缩尾把两者视作相同，可能降低线性 IC。在 $m_2$ 下，增加敞口没有带来额外预期收益，缩尾恰好反映了真实的饱和效应。若所有观测都在边界以内，两个规则完全相同。}
+
+\bi{Choose thresholds on training data. On identical future observations, compare IC, the number of ties, changes in tail positions and turnover. If fitting a map can improve Pearson IC even with unchanged ranks, how much improvement is mathematically possible? The next section establishes a bound that depends only on the information available at entry.}
+{阈值在训练集确定。用相同的未来样本比较 IC、并列秩数量、尾部仓位和换手的变化。既然排序不变也能提高皮尔逊 IC，那么提升空间究竟有多大？下一节给出一个只依赖开仓时可用信息的上界。}

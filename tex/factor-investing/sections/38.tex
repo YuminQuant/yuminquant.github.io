@@ -1,0 +1,64 @@
+\section{\bi{When does a second factor help?}{第二个因子何时有用？}}\label{sec:38}
+
+\bi{A screen rejects every candidate more than \(0.9\) correlated with the strongest signal. What could it discard? Conversely, if two signals have nearly zero correlation, is an equal split justified? Section 19 gives the matrix solution to an unconstrained linear problem. Two dimensions let us see exactly what is gained and which weight constraints can prevent us from earning it.}{一条筛选规则剔除所有与最强信号相关系数高于 \(0.9\) 的候选因子。这样可能错过什么？反过来，两信号几乎不相关，是否就应该等权组合？第 19 节给出了无约束线性问题的矩阵解。在二维空间中，可以直观看到增量来自哪里，以及哪些权重约束会阻止我们获得这部分增量。}
+
+\subsection*{\bi{Building a plane from two forecasts}{用两个预测构造一个平面}}
+
+\bi{Use Pearson IC throughout this part unless stated otherwise. Center and standardize the scores \(X_1,X_2\) and target \(Y\) on the same rows with the same weights. The inner product \(\langle A,B\rangle=\mathbb E[AB]\), or its weighted sample counterpart, gives all three vectors unit length. Denote their correlations by}{本部分除特别说明外均使用皮尔逊 IC。在同一组观测上，用同一组权重对得分 \(X_1,X_2\) 和目标 \(Y\) 进行中心化和标准化。内积 \(\langle A,B\rangle=\mathbb E[AB]\) 或对应的样本加权内积，使三个向量的长度均为一。记三组相关系数为}
+\begin{equation}
+ a=\langle X_1,Y\rangle,\qquad b=\langle X_2,Y\rangle,\qquad
+ \rho=\langle X_1,X_2\rangle=\cos\theta ,
+\end{equation}
+\bi{where \(\theta\in[0,\pi]\) is the angle between scores. Orient and order the scores in advance so \(1\ge a\ge b\ge0\) in the comparison model. Reversing one signal also reverses \(\rho\). Never select signs on evaluation data. First take \(a>0\) and \(|\rho|<1\).}{其中 \(\theta\in[0,\pi]\) 为得分向量间的夹角。在比较模型中，预先选好信号方向与顺序，使 \(1\ge a\ge b\ge0\)。翻转一个信号的符号也会翻转 \(\rho\) 的符号。不可用评价样本选取方向。先考虑 \(a>0\)、\(|\rho|<1\)。}
+
+\bi{Regress \(X_2\) on \(X_1\). Its slope is \(\rho/1=\rho\). The residual is orthogonal to \(X_1\) and has squared length \(1-2\rho^2+\rho^2=1-\rho^2\). Normalize it to form the second axis \(U\).}{将 \(X_2\) 对 \(X_1\) 回归，斜率为 \(\rho/1=\rho\)。残差与 \(X_1\) 正交，长度平方为 \(1-2\rho^2+\rho^2=1-\rho^2\)。将其标准化，得到第二条坐标轴 \(U\)。}
+\begin{equation}
+ U=\frac{X_2-\rho X_1}{\sqrt{1-\rho^2}},\qquad
+ \langle U,X_1\rangle=0,\qquad \|U\|=1,\qquad
+ X_2=\cos\theta\,X_1+\sin\theta\,U .
+\end{equation}
+
+\bi{The only new linear forecast available from \(X_2\) is a multiple of \(U\). Its correlation with the target is \(\delta\), found by taking the inner product of \(U\) with \(Y\). Let \(Y_\parallel\) be the projection of \(Y\) into the plane and \(Y_\perp\) the remainder.}{从 \(X_2\) 中能新增的线性预测只有 \(U\) 的倍数。对 \(U\) 与 \(Y\) 取内积，得到该方向与目标的相关系数 \(\delta\)。以 \(Y_\parallel\) 表示 \(Y\) 在平面上的投影，以 \(Y_\perp\) 表示剩余部分。}
+\begin{equation}
+ \delta=\langle U,Y\rangle=\frac{b-\rho a}{\sqrt{1-\rho^2}},\qquad
+ Y=\underbrace{aX_1+\delta U}_{Y_\parallel}+Y_\perp .
+\end{equation}
+
+\bi{Subtracting the two coordinates leaves \(Y_\perp\) orthogonal to both axes. For any unit linear blend \(S\), Cauchy--Schwarz therefore gives}{从目标中减去这两个坐标对应的分量，得到与两轴都正交的 \(Y_\perp\)。对任意单位长度的线性组合 \(S\)，由柯西不等式得}
+\begin{equation}
+ \langle S,Y\rangle=\langle S,Y_\parallel\rangle
+ \le\|Y_\parallel\|=\sqrt{a^2+\delta^2}.
+\end{equation}
+\bi{Allowing either sign on factor weights, choose \(S=Y_\parallel/\|Y_\parallel\|\) to attain equality. Calling the maximum \(\mathrm{IC}_*\), multiply its gain over \(a\) by the conjugate to get}{若因子系数可正可负，取 \(S=Y_\parallel/\|Y_\parallel\|\) 即可取等号。记最大值为 \(\mathrm{IC}_*\)，对相对 \(a\) 的增量作有理化，得到}
+\begin{equation}
+ \mathrm{IC}_*^2=a^2+\delta^2,\qquad
+ \mathrm{IC}_*-a=\frac{\mathrm{IC}_*^2-a^2}{\mathrm{IC}_*+a}
+ =\frac{\delta^2}{\sqrt{a^2+\delta^2}+a}.
+\end{equation}
+\bi{The increase in squared IC is exactly \(\delta^2\). It vanishes precisely when \(b=\rho a\). A long residual vector can still be perpendicular to the target. For small \(|\delta|/a\), the gain in IC itself is approximately \(\delta^2/(2a)\), so a detectable new direction may offer only a small gain.}{IC 平方的增量恰为 \(\delta^2\)，且仅在 \(b=\rho a\) 时为零。残差向量即使很长，也可能与目标垂直。当 \(|\delta|/a\) 很小时，IC 本身的增量约为 \(\delta^2/(2a)\)。因此，即使能辨认出新方向，IC 的提高也可能很小。}
+
+\bi{For \(a<1\), residualizing the target on \(X_1\) leaves variance \(1-a^2\). Standardizing that residual as well gives the partial correlation}{当 \(a<1\) 时，将目标对 \(X_1\) 回归后，剩余方差为 \(1-a^2\)。再将目标残差标准化，得到偏相关系数}
+\begin{equation}
+ \operatorname{Corr}(X_2,Y\mid X_1)_{\rm partial}
+ =\left\langle U,\frac{Y-aX_1}{\sqrt{1-a^2}}\right\rangle
+ =\frac{\delta}{\sqrt{1-a^2}}.
+\end{equation}
+\bi{Its square is the fraction of previously unexplained variance removed by adding \(X_2\). Here partial correlation refers to linear residualization. Conditioning on every possible value of \(X_1\) is a different operation.}{其平方表示加入 \(X_2\) 后解释了原来剩余方差中的多大比例。这里的偏相关是通过线性残差化定义的，与逐一给定 \(X_1\) 的取值求条件相关有所区别。}
+
+\subsection*{\bi{Three geometries at the same factor correlation}{相同因子相关性下的三种几何关系}}
+
+\bi{Fix \(\theta=60^\circ\), hence \(\rho=0.5\), and \(a=0.060\). Vary only \(\delta\). Recover the candidate's IC from \(b=\rho a+\sqrt{1-\rho^2}\,\delta\). The sector between the two scores contains all directions available with nonnegative coefficients. The projection shows the visible part of the target. The component perpendicular to the page is omitted.}{固定 \(\theta=60^\circ\)，即 \(\rho=0.5\)，并令 \(a=0.060\)。只改变 \(\delta\)，用 \(b=\rho a+\sqrt{1-\rho^2}\,\delta\) 还原候选因子的 IC。两个得分之间的扇形包含非负系数所能达到的全部方向。投影显示目标在平面上可见的部分，图中略去垂直于纸面的分量。}
+\plotfig{17}{\bi{Score correlation is 0.5 in every panel. Orange shows the projected return at ten times its length. Shading marks nonnegative combinations.}{各图得分相关均为 0.5。橙色收益投影放大十倍，阴影表示非负组合。}}
+\begin{itemize}
+\item \bi{At \(\delta=0.030\), \(b\approx0.0560\). A positive weight turns the blend toward \(Y_\parallel\), raising the best IC to \(\sqrt{0.060^2+0.030^2}\approx0.0671\).}{当 \(\delta=0.030\) 时，\(b\approx0.0560\)。加入正权重使组合转向 \(Y_\parallel\)，最优 IC 提高至 \(\sqrt{0.060^2+0.030^2}\approx0.0671\)。}
+\item \bi{At \(\delta=0\), \(b=0.0300\) is fully explained by alignment with \(X_1\). Either direction of rotation reduces IC.}{当 \(\delta=0\) 时，\(b=0.0300\) 全部来自与 \(X_1\) 重合的部分。向任一方向旋转都会降低 IC。}
+\item \bi{At \(\delta=-0.030\), \(b\approx0.0040\) remains positive. The target projects below the first axis. Subtracting some \(X_2\) again reaches \(0.0671\), while nonnegative weights select \(X_1\) alone.}{当 \(\delta=-0.030\) 时，\(b\approx0.0040\) 仍为正。目标投影落在第一条轴下方。减去部分 \(X_2\) 同样可达到 \(0.0671\)，但非负权重下最优方案是只保留 \(X_1\)。}
+\end{itemize}
+
+\subsection*{\bi{Can the proposed correlations coexist?}{三组相关系数能否同时成立？}}
+
+\bi{The unused squared length is \(\|Y_\perp\|^2=1-a^2-\delta^2\ge0\). Substituting for \(\delta\) gives the feasibility condition}{剩余长度的平方为 \(\|Y_\perp\|^2=1-a^2-\delta^2\ge0\)。代入 \(\delta\) 的表达式得到可行性条件}
+\begin{equation}
+ |b-\rho a|\le\sqrt{(1-\rho^2)(1-a^2)}.
+\end{equation}
+\bi{If a third orthogonal unit direction exists, assigning the unused length to it constructs a target and proves sufficiency. At \(\rho=\pm1\) the scores are collinear and \(b=\pm a\) with the matching sign. There is no new direction. If \(a=b=0\), every nonconstant linear blend has zero IC, though a nonlinear relation can survive as in Section 4. Section 39 asks how much of the feasible gain each weighting rule can capture.}{若存在第三个正交单位方向，把剩余长度分配给它就能构造出目标，证明条件充分。当 \(\rho=\pm1\) 时，两得分共线，\(b=\pm a\) 取对应符号，没有新方向。若 \(a=b=0\)，所有非常数线性组合的 IC 均为零，但第 4 节讨论的非线性关系仍可能存在。第 39 节将考察各种权重规则能够获得多少潜在增量。}

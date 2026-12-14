@@ -1,0 +1,153 @@
+\clearpage
+\markboth{\bi{Formula index}{公式索引}}{}
+\section*{\bi{Formula index}{公式索引}}
+\phantomsection\addcontentsline{toc}{part}{\bi{Formula index}{公式索引}}
+\bi{The page number links to the start of the section that defines the symbols and states the assumptions. Each row uses its own section's notation.}{页码链接到相应小节的起始页，便于查阅符号定义、成立条件和推导。每行沿用所在小节的记号。}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.32}
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+\bi{Question}{问题}&\bi{Expression}{表达式}&\bi{Page}{页码}\\\midrule
+\bi{Centered cosine}{中心化余弦}&\(\mathrm{IC}(x,y)=\mathrm{CosIC}(Mx,My)\)&\pageref{sec:01}\\
+\bi{Gaussian rank IC}{高斯秩相关}&\(\rho_S=(6/\pi)\arcsin(\rho/2)\)&\pageref{sec:02}\\
+\bi{Best transformed IC}{最优变换的 IC}&\(\eta^2=\operatorname{Var}(\mathbb E[Y\mid X])/\operatorname{Var}(Y)\)&\pageref{sec:04}\\
+\bi{Normal-score spread}{正态得分尾部收益差}&\(\Delta_q=2\phi(z)\rho\sigma_Y/q\)&\pageref{sec:06}\\
+\bi{Average slope}{平均斜率}&\(\bar b=T^{-1}\sum_{t=1}^T\hat b_t\)&\pageref{sec:07}\\
+\bi{Standardized regression}{标准化回归}&\(\hat\beta_f=w^\top R=\mathrm{IC}\,\sigma_R\)&\pageref{sec:08}\\
+\bi{Neutral position}{中性持仓}&\(w=MF/(F^\top MF)\)&\pageref{sec:09}\\
+\bi{Directional exposure}{保留原方向的敞口}&\(Q=(\sigma_xP+\bar x\bar y)/\operatorname{RMS}(x)\)&\pageref{sec:12}\\
+\bi{AR(1) half-life}{一阶自回归半衰期}&\(\tau_{1/2}=\log(1/2)/\log\varphi\)&\pageref{sec:14}\\
+\bi{Rolling score IC}{滚动得分 IC}&\(\mathrm{IC}_L=\sum_{j=0}^{L-1}D(j)/\sqrt{V_L}\)&\pageref{sec:15}\\
+\bi{Cumulative IC}{累计收益 IC}&\(C(h)=\sigma_r\sum_{j=0}^{h-1}D(j)/\sigma_y(h)\)&\pageref{sec:16}\\
+\bi{Best linear IC}{最优线性 IC}&\(\mathrm{IC}_*^2=c^\top\Sigma^{-1}c\)&\pageref{sec:19}\\
+\bi{Incremental fit}{新增解释度}&\(\Delta R^2=\operatorname{Corr}(U,Y)^2\)&\pageref{sec:20}\\
+\bi{Gaussian sign accuracy}{高斯方向胜率}&\(p=1/2+\arcsin(\rho)/\pi\)&\pageref{sec:23}\\
+\bi{Gaussian linear Sharpe}{高斯线性夏普比率}&\(\mathrm{SR}_P=\rho/\sqrt{1+\rho^2}\)&\pageref{sec:24}\\
+\bi{Correlated breadth}{相关机会的有效广度}&\(B_{\rm eff}=B/[1+(B-1)c]\)&\pageref{sec:25}\\
+\bi{Gaussian linear costs}{高斯线性仓位成本}&\(\mathbb E[\operatorname{cost}]=2c\sqrt{(1-a)/\pi}\)&\pageref{sec:26}\\
+\bi{Hold existing position}{维持当前持仓}&\(|\alpha-\lambda u|\le c\)&\pageref{sec:27}\\
+\bi{Gaussian null test}{高斯零相关检验}&\(t=\hat\rho\sqrt{(T-2)/(1-\hat\rho^2)}\)&\pageref{sec:29}\\
+\bi{Overlapping labels}{重叠标签}&\(\rho_Y(k)=(1-k/h)_+,\quad k\ge0\)&\pageref{sec:31}\\
+\bi{Asset covariance}{资产协方差}&\(V=XFX^\top+D\)&\pageref{sec:35}\\
+\bi{Residual label scale}{残差标签尺度}&\(\sigma_e=\sigma_y\sqrt{1-R_y^2}\)&\pageref{sec:36}\\
+\bi{Neutral score payoff}{中性得分收益}&\(\mathrm{IC}_W(z,y)\sigma_y=\mathrm{IC}_W(z,e)\sigma_e\)&\pageref{sec:36}\\
+\bi{New forecast direction}{新预测方向}&\(\delta=(b-\rho a)/\sqrt{1-\rho^2}\)&\pageref{sec:38}\\
+\bi{Positive blend improves}{正权重可改善}&\(b>\rho a\quad(a\ge b\ge0,\ a>0,\ |\rho|<1)\)&\pageref{sec:39}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\endgroup
+
+\clearpage
+\markboth{\bi{Notation}{符号索引}}{}
+\section*{\bi{Notation by context}{按研究场景查阅符号}}
+\phantomsection\addcontentsline{toc}{part}{\bi{Notation by context}{符号索引}}
+\bi{Each calculation starts with a choice of observations. Read \(n\) rows as stocks on one date in a cross-section and \(T\) rows as decisions through time in a timing problem. A hat denotes an estimate, a bar an average and \(\top\) transposition.}{先确定观测单位。截面问题中，\(n\) 行代表同一天的股票。择时问题中，\(T\) 行代表不同时间的决策。上方的帽形符号表示估计值，横线表示均值，\(\top\) 表示转置。}
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{center}
+\begin{tabular}{@{}p{.23\linewidth}p{.62\linewidth}r@{}}
+\toprule
+\bi{Symbols}{符号}&\bi{Local meaning}{局部含义}&\bi{Sections}{节}\\\midrule
+\(x,y,w\)&\bi{Score, forward return and position vectors.}{得分、未来收益与持仓向量。}&1--2\\
+\(\sigma_x,\operatorname{RMS}(x)\)&\bi{Standard deviation about the mean and root mean square about zero.}{相对均值的标准差与相对零点的均方根。}&1--2\\
+\(\rho,\rho_S\)&\bi{Pearson and Spearman correlations.}{皮尔逊相关系数与斯皮尔曼秩相关系数。}&2\\
+\(m(X),\eta\)&\bi{Conditional mean and maximal correlation with a function of \(X\) for a fixed target.}{条件均值，以及固定目标与 \(X\) 的函数之间的最大相关系数。}&4\\
+\(F,f,R\)&\bi{Raw and standardized cross-sectional scores, then realized stock returns.}{原始与标准化的截面得分，以及已实现个股收益。}&5--9\\
+\(q,z,\phi,\Phi\)&\bi{One tail's mass, upper cutoff, standard normal density and distribution function.}{单侧尾部概率、上尾阈值、标准正态密度与分布函数。}&6\\
+\(Z,P,M\)&\bi{Control matrix, fitted projection and residual map \(I-P\).}{控制矩阵、拟合投影与残差算子 \(I-P\)。}&9, 34\\
+\(P,Q\)&\bi{Mean payoffs for centered and uncentered positions.}{中心化仓位与未中心化仓位的平均收益。}&12\\
+\(A(k),D(k),C(h)\)&\bi{Signal autocorrelation, delayed one-step IC and cumulative return IC.}{信号自相关、滞后单期 IC 与累计收益 IC。}&14--16\\
+\(L,h\)&\bi{Lookback length and forward horizon in bars.}{回看长度和预测期限，以观测周期计。}&15--17\\
+\(F,\Sigma,c\)&\bi{Standardized score vector, score covariance matrix and IC vector.}{标准化得分向量、得分协方差矩阵和 IC 向量。}&18--20\\
+\(U,\Delta R^2\)&\bi{Residual candidate and increase in explained variance fraction.}{候选因子的残差与解释方差比例的增量。}&20\\
+\(B,B_{\rm eff}\)&\bi{Count of opportunities and effective breadth.}{机会个数与有效广度。}&25\\
+\(c,u,\lambda\)&\bi{One-way unit cost, current position and quadratic risk penalty coefficient.}{单边单位成本、当前头寸和二次风险惩罚系数。}&26--27\\
+\(\hat\rho,T_{\rm eff}\)&\bi{Sample correlation and effective sample size.}{样本相关系数和有效样本量。}&29--31\\
+\(X,f,u\)&\bi{Exposure matrix, common returns and specific shocks.}{暴露矩阵、共同收益与特异冲击。}&34--35\\
+\(F,D,V\)&\bi{Factor, specific and total asset covariance matrices.}{因子、特异冲击与资产总收益的协方差矩阵。}&34--35\\
+\(W,z,e\)&\bi{Observation weights, neutral score and residual label.}{观测权重矩阵、中性得分和残差标签。}&36--37\\
+\(a,b,\rho,\delta\)&\bi{Two ICs, correlation between scores and IC of the second score's new direction.}{两个得分的 IC、得分间相关系数、第二个得分新增方向的 IC。}&38--40\\
+\bottomrule
+\end{tabular}
+\end{center}
+\endgroup
+
+\clearpage
+\markboth{\bi{Reproducibility}{复现说明}}{}
+\section*{\bi{Reproducing the examples}{如何复现数值示例}}
+\phantomsection\addcontentsline{toc}{part}{\bi{Reproducing the examples}{复现说明}}
+\bi{Use Python 3.8 or later with NumPy. The script generates its own observations. From the repository root run}{使用 Python 3.8 或更新版本，并安装 NumPy。脚本自行产生模拟观测值。在仓库根目录执行以下命令。}
+\begin{quote}\small\ttfamily python3 assets/factors/factor\_examples.py\end{quote}
+\bi{The script prints numerical inputs and checks analytic benchmarks. Tables and figures are included in the typesetting project. The PDFs can be compiled without rerunning the simulations.}{脚本输出示例数值并核对解析基准。排版工程已包含表格和图形，编译 PDF 无需重新运行模拟。}
+
+\subsection*{\bi{Experiments and checks}{实验与核对方法}}
+\begin{enumerate}[leftmargin=*,itemsep=4pt]
+\item \bi{\textbf{Stock panel.} Seed \(1973\). On each of 120 dates simulate 200 stocks and form ten equally sized groups. Check the standardized slope identity and calculate heteroskedasticity and autocorrelation consistent (HAC) standard errors with four lags for the four series in Section 7.}{\textbf{股票面板。} 随机种子为 \(1973\)。在 120 个日期分别模拟 200 只股票，等分为十组。验证标准化斜率恒等式，并对第 7 节的四条序列计算滞后四期的异方差与自相关一致（HAC）标准误。}
+\item \bi{\textbf{Timing grid.} Seed \(2026\). Draw the initial state from the standard normal distribution. Evaluate decisions 2,000 through 21,999 inclusive. Calibrate the five-bar score's tail boundaries on observations 30 through 1,999. Check both payoff identities in all 16 cells.}{\textbf{择时网格。} 随机种子为 \(2026\)。初始状态来自标准正态分布。评估索引 2,000 至 21,999 的决策，两端均包含。用索引 30 至 1,999 的观测确定五期得分的尾部分界点。对全部 16 个单元格验证两种收益恒等式。}
+\item \bi{\textbf{Population grid.} Sum state covariances directly and compare with the closed form. This calculation uses known parameters. A single simulated path need not reproduce the population grid.}{\textbf{总体网格。} 对状态协方差直接求和，并与闭式结果比较。总体计算使用已知参数，单条模拟路径的估计网格可能与之不同。}
+\item \bi{\textbf{Trading costs.} Enumerate integer lookbacks from 1 through 30. Compute mean traded value from the variance of the difference between incoming and outgoing observations.}{\textbf{交易成本。} 枚举 1 至 30 的整数回看窗口。通过新进入窗口和移出窗口的观测值之差的方差计算平均交易量。}
+\item \bi{\textbf{Equity risk.} Rebuild the factor and asset covariance matrices, check all three portfolio variances, and compare the four score--label combinations in Part VII.}{\textbf{股票风险。} 重建因子与资产协方差矩阵，核对三个组合的方差，并比较第七部分的四种得分与标签组合。}
+\item \bi{\textbf{Two-factor blends.} Compare the three weighting rules with direct vector projections. Verify the loss incurred by estimating the wrong direction.}{\textbf{双因子组合。} 将三种权重规则与直接向量投影对照，验证方向估计偏差造成的损失。}
+\end{enumerate}
+
+\subsection*{\bi{Conventions that affect the numbers}{影响数值的计算口径}}
+\bi{Equal-weight identities use the row count as divisor. Replacing \(n\) by \(n-1\) in the score standard deviation also changes the position normalization required to recover the slope. Arithmetic payoffs share a reference capital. Express fees and payoffs in the same units before subtracting them. One basis point equals \(0.01\%\). Round only after calculation.}{等权恒等式使用行数作为分母。若得分标准差的分母从 \(n\) 改为 \(n-1\)，为了恢复回归斜率，持仓归一化方式也需改变。算术收益使用相同的参考本金。扣除成本前须统一成本与收益的单位。一个基点等于 \(0.01\%\)。仅在计算完成后舍入。}
+
+\clearpage
+\markboth{\bi{Further reading}{延伸阅读}}{}
+\section*{\bi{Further reading by question}{按问题查阅文献}}
+\phantomsection\addcontentsline{toc}{part}{\bi{Further reading by question}{按问题查阅文献}}
+\begingroup
+\small
+\subsection*{\bi{How do transformations change a forecast?}{变换会如何改变预测？}}
+\bi{For the normal copula see \href{https://cran.r-project.org/web/packages/rmgarch/vignettes/The_rmgarch_models.pdf}{Ghalanos, \emph{The rmgarch Models}}. For conditional expectation see \href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Durrett, Section 4.1}.}{正态联结函数参见 \href{https://cran.r-project.org/web/packages/rmgarch/vignettes/The_rmgarch_models.pdf}{Ghalanos 的 \emph{The rmgarch Models}}。条件期望参见 \href{https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf}{Durrett 第 4.1 节}。}
+
+\subsection*{\bi{What do cross-sectional slopes measure?}{截面斜率衡量什么？}}
+\href{https://doi.org/10.1086/260061}{Fama \bi{and}{和} MacBeth (1973)}
+\bi{study the relation between risk and return.}{研究风险与收益之间的关系。}
+\href{https://doi.org/10.1111/j.1540-6261.1992.tb04398.x}{Fama \bi{and}{和} French (1992)}
+\bi{examine the cross-section of expected stock returns.}{考察股票预期收益的截面差异。}
+
+\subsection*{\bi{How should correlated predictors be combined?}{如何组合相关预测变量？}}
+\href{https://doi.org/10.2307/2348005}{Jolliffe (1982)}
+\bi{examines principal components with small variance in regression.}{分析回归中低方差主成分的作用。}
+\href{https://homepages.math.uic.edu/~lreyzin/papers/ridge.pdf}{Hoerl \bi{and}{和} Kennard (1970)}
+\bi{develop ridge regression.}{讨论岭回归方法。}
+
+\subsection*{\bi{How do risks and constraints affect performance?}{风险与约束怎样影响绩效？}}
+\href{https://traders.studentorg.berkeley.edu/papers/The-Statistics-of-Sharpe-Ratios.pdf}{Lo (2002)}
+\bi{discusses Sharpe ratio statistics.}{讨论夏普比率的统计性质。}
+\href{https://doi.org/10.1515/9781400829408-021}{Grinold (1989)}
+\bi{relates breadth to expected active performance.}{将广度与预期主动绩效联系起来。}
+\href{https://doi.org/10.2469/faj.v58.n5.2468}{Clarke, de Silva \bi{and}{和} Thorley (2002)}
+\bi{extend the framework to constrained portfolios.}{将这一框架推广到受约束组合。}
+
+\subsection*{\bi{How reliable is the estimated advantage?}{估计出的优势有多可靠？}}
+\bi{For Fisher's transformation see}{费雪变换参见}
+\href{https://online.stat.psu.edu/stat505/Lesson05}{Penn State, STAT 505, Lesson 5}.
+\href{https://www.nber.org/papers/t0055}{Newey \bi{and}{和} West (1987)}
+\bi{develop the HAC estimator. For block resampling see the}{提出 HAC 估计量。分块重采样参见}
+\href{https://stat.ethz.ch/R-manual/R-devel/library/boot/html/tsboot.html}{R \texttt{tsboot} \bi{documentation}{文档}}.
+
+\bi{For multiple comparisons under dependence see}{相关检验下的多重比较参见}
+\href{https://www.math.tau.ac.il/~ybenja/MyPapers/benjamini_yekutieli_ANNSTAT2001.pdf}{Benjamini \bi{and}{和} Yekutieli (2001)}.
+\bi{For selection bias see}{选择偏差参见}
+\href{https://davidhbailey.com/dhbpapers/deflated-sharpe.pdf}{Bailey \bi{and}{和} López de Prado, \emph{The Deflated Sharpe Ratio}}.
+\bi{For rolling forecast origins see}{滚动预测起点的评价方法参见}
+\href{https://otexts.com/fpptr/tscv.html}{\bi{time-series cross-validation}{时间序列交叉验证}}.
+
+\subsection*{\bi{How are common and specific risks estimated?}{如何估计共同风险与特异风险？}}
+\bi{For equity model structure compare the MSCI overviews of}{股票风险模型的结构可对照 MSCI 的两份概述}
+\href{https://www.msci.com/documents/10199/242721/Barra_China_Equity_Model_CNE5.pdf/2935796a-0a80-4050-934a-12966d1e2518}{CNE5}
+\bi{and}{和}
+\href{https://www.msci.com/documents/10199/242721/Barra_US_Equity_Model_USE4.pdf}{USE4}.
+\href{https://www.msci.com/research-and-insights/paper/risk-and-return-of-factor-portfolios}{Nagy \bi{and}{和} Menchero (2013)}
+\bi{discuss factor portfolios.}{讨论因子组合。}
+\href{https://www.msci.com/documents/10199/8426a871-688b-4705-ae65-aee7c4c9a0c5}{MSCI (2012)}
+\bi{examines estimation error in optimized portfolios.}{分析优化组合中的估计误差。}
+\endgroup

@@ -1,0 +1,67 @@
+\section{\bi{Factor neutralization and orthogonalization}{因子中性化与正交化}}\label{sec:09}
+
+\bi{Suppose the highest-scoring stocks are concentrated in one industry. An industry rally will reward this tilt even if the score carries little information about which stocks to buy within the industry. To isolate selection, remove the component explained by industry membership and ask which portfolio earns the remaining regression slope.}
+{假设高分股票集中在一个行业。即使得分几乎无法识别行业内部应该买入的股票，行业上涨也会让这种倾斜获利。为了单独衡量选股能力，先剔除行业归属能解释的部分，再找出可以获得剩余回归斜率的组合。}
+
+\subsection*{\bi{The portfolio behind a partial slope}{偏回归斜率对应的组合}}
+\bi{Let $F,R\in\mathbb R^n$ be the score and subsequent return. The $n\times k$ control matrix $Z$ has full column rank and its columns span the constant as well as the controls. For industries one may use all indicators without another intercept, since they already sum to $\mathbf1$. Let $P$ project onto the control space and $M$ remove that projection. Write $u$ for the score residual.}
+{令 $F,R\in\mathbb R^n$ 分别表示得分和随后收益。控制矩阵 $Z$ 的维度为 $n\times k$，列满秩，列空间包含常数向量和各控制变量。控制行业时可保留全部行业指示变量而不再加入截距，因为它们之和已经等于 $\mathbf1$。用 $P$ 表示向控制空间的投影，$M$ 表示剔除该投影的算子，$u$ 表示得分残差。}
+\begin{equation}
+ P=Z(Z^\top Z)^{-1}Z^\top,\qquad M=I-P,\qquad u=MF.
+\end{equation}
+\bi{Multiplying out gives $P^2=P=P^\top$, hence $M^2=M=M^\top$ and $Z^\top M=0$. Section~1 used the special case $Z=\mathbf1$. To regress $R$ on $F$ and $Z$, hold a trial slope $b$ fixed. The best control coefficients solve $Z^\top Z\gamma=Z^\top(R-bF)$, leaving residual}
+{直接相乘得 $P^2=P=P^\top$，进而 $M^2=M=M^\top$ 且 $Z^\top M=0$。第 1 节对应特例 $Z=\mathbf1$。要将 $R$ 对 $F$ 和 $Z$ 回归，先固定待选斜率 $b$。最优控制系数满足 $Z^\top Z\gamma=Z^\top(R-bF)$，剩余残差为}
+\begin{equation}
+ R-bF-Z\gamma=M(R-bF)=MR-bu.
+\end{equation}
+\bi{Minimize its squared length. Differentiation gives $-2u^\top MR+2b\,u^\top u=0$. Because $Mu=u$, we have $u^\top MR=u^\top R$. If $u\ne0$,}
+{最小化其长度的平方。求导得 $-2u^\top MR+2b\,u^\top u=0$。由于 $Mu=u$，有 $u^\top MR=u^\top R$。若 $u\ne0$，}
+\begin{equation}
+ \hat b=\frac{u^\top MR}{u^\top u}
+ =\frac{u^\top R}{u^\top u}=w^\top R,\qquad w=\frac{u}{u^\top u}.
+\end{equation}
+\bi{This is the Frisch--Waugh--Lovell identity. Regressing residual returns on the residual score yields exactly the same slope as trading that score against raw returns with the stated weights. Check the constraints directly.}
+{这就是 Frisch--Waugh--Lovell 定理。将残差收益对残差得分回归，得到的斜率恰好等于用上述仓位交易原始收益所取得的回报。直接检查组合约束，}
+\begin{equation}
+ Z^\top w=0,\qquad
+ F^\top w=\frac{(PF+u)^\top u}{u^\top u}=1,\qquad
+ \|w\|=\frac1{\|u\|}.
+\end{equation}
+\bi{The final equality exposes the danger of nearly redundant signals. If $\|u\|$ is tiny, gross exposure $\sum_i|w_i|\geq\|w\|$ can be enormous. For $u=0$ the slope cannot be separately identified. Standardizing the residual to unit dispersion would change the units again, from one original score unit to one residual standard deviation.}
+{最后一个等式揭示了信号几乎冗余时的风险。若 $\|u\|$ 很小，总敞口 $\sum_i|w_i|\geq\|w\|$ 可能非常大。若 $u=0$，斜率无法单独识别。若再将残差标准化到单位离散度，计量单位又会从一个原始得分单位变为一个残差标准差。}
+
+\subsection*{\bi{Six stocks in two industries}{两个行业中的六只股票}}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\bi{Industry}{行业}&A&A&A&B&B&B\\
+\midrule
+\bi{Raw score}{原始得分} $F$&1&2&3&5&6&7\\
+\bi{Return}{收益} (bp)&58&$-116$&70&72&$-109$&70\\
+\bi{Within-industry score}{行业内得分} $u$&$-1$&0&1&$-1$&0&1\\
+\bi{Weight}{权重} $u/4$&$-0.25$&0&0.25&$-0.25$&0&0.25\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{Demeaning the score by four gives $(-3,-2,-1,1,2,3)^\top$, its squared length is $28$ and its inner product with returns is $52$ bp. The simple slope is $52/28=1.857$ bp. Industry means of the scores are two and six. Subtracting them leaves four nonzero residual entries and}
+{总体平均得分为四。仅控制截距时，中心化得分为 $(-3,-2,-1,1,2,3)^\top$，长度平方为 $28$，与收益的内积为 $52$ bp。因此简单回归斜率为 $52/28=1.857$ bp。两个行业的得分均值分别为二和六，剔除后只剩四个非零残差，故}
+\begin{equation}
+ \hat b=\frac{(70-58)+(70-72)}4=2.5\ \mathrm{bp}.
+\end{equation}
+\bi{The industry means of returns are four and eleven bp. The simple slope's numerator splits into $10$ bp of within-industry selection and $3(-2)(4)+3(2)(11)=42$ bp from the tilt. Removing that positive contribution still raises the fitted slope because the denominator falls from $28$ to $4$. Both sleeves now have zero net investment.}
+{两个行业的收益均值为四和十一基点。简单回归斜率的分子可以拆成行业内选股的 $10$ bp 和行业倾斜的 $3(-2)(4)+3(2)(11)=42$ bp。虽然剔除了一项正贡献，分母也从 $28$ 降至 $4$，使拟合斜率反而上升。此时两个行业各自的净投资都为零。}
+
+\subsection*{\bi{Neutral under which weights?}{在哪一套权重下中性？}}
+\bi{Use a positive diagonal matrix $W$ of observation weights in weighted least squares (WLS). Solving the weighted normal equations for the score projection gives}
+{在加权最小二乘法（WLS）中，以对角元为正的对角矩阵 $W$ 表示观测权重。求解得分投影的加权正规方程可得}
+\begin{equation}
+ u_W=F-Z(Z^\top W Z)^{-1}Z^\top WF,\qquad Z^\top W u_W=0 .
+\end{equation}
+\bi{Repeat the slope derivation in the weighted inner product of Section~1. Because $u_W$ is orthogonal to controls in that inner product, the fitted slope and its stock positions are}
+{在第 1 节的加权内积下重复上述斜率推导。由于 $u_W$ 在这种内积下与控制变量正交，拟合斜率及其股票仓位为}
+\begin{equation}
+ \hat b_W=\frac{u_W^\top WR}{u_W^\top Wu_W},
+ \qquad w_W=\frac{Wu_W}{u_W^\top Wu_W},\qquad Z^\top w_W=0.
+\end{equation}
+\bi{Trading $u_W$ alone omits $W$ and can restore the exposures. Reranking, clipping or trading only the tails can do the same. Check $Z^\top w$ after the last portfolio transformation. Zero industry sums ensure zero market beta for every such portfolio only when the beta vector lies in the control space. Part VII revisits these industry means to explain identification and compares raw and residual labels in a larger cross-section.}
+{直接交易 $u_W$ 会漏掉 $W$，使敞口重新出现。重新排序、缩尾或只交易尾部也可能有同样后果。组合最后一步变换完成后，要重新检查 $Z^\top w$。只有当市场贝塔向量属于控制变量的列空间时，行业权重和为零才能保证所有这类组合的市场贝塔为零。第七部分将再次使用这里的行业均值解释识别问题，并在更大截面中比较原始标签和残差标签。}

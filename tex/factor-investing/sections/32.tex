@@ -1,0 +1,69 @@
+\section{\bi{Multiple testing and false discoveries}{多重检验与错误发现}}\label{sec:32}
+\bi{Five lookbacks, four horizons and five transformations give $m=100$ trials. Suppose every null is true and each test has size $\alpha=0.05$. Let $V$ count false rejections. Writing $V$ as a sum of indicators gives $\mathbb E V=m\alpha=5$ regardless of dependence. With independent tests, the probability of no mistakes is the product of 100 non-rejection probabilities, giving}{五个回看窗口、四个预测期限和五种变换产生 $m=100$ 次试验。若所有原假设都成立，每个检验的第一类错误概率为 $\alpha=0.05$，令 $V$ 为错误拒绝数。将 $V$ 写成指示变量之和，无论是否独立均有 $\mathbb E V=m\alpha=5$。若各检验独立，一次都没犯错的概率是 100 个不拒绝概率的乘积，故}
+\begin{equation}
+ \Pr(V\ge1)=1-(1-\alpha)^m=1-0.95^{100}\approx99.4\%.
+\end{equation}
+\bi{Related lookbacks share observations, so this probability is a benchmark. Choosing a direction, universe, date range or metric after seeing results also enlarges the search. Reversing a signal because its first result was negative is a choice too.}{相近窗口共享观测，因此这个概率只用作参照。看过结果后再选方向、股票池、时间范围或评价指标也会扩大搜索范围。因为首次结果为负而把信号反向，同样是一种选择。}
+\subsection*{\bi{One headline or a shortlist?}{要一个主结论，还是一份候选名单？}}
+\bi{For a single highlighted discovery, control the family-wise error rate $\Pr(V\ge1)$. If $I_0$ denotes true nulls with valid $p$-values, Bonferroni's union bound gives}{若要突出一项发现，可控制族错误率 $\Pr(V\ge1)$。设 $I_0$ 为真原假设集合，且各自的 $p$ 值有效。由并集上界，Bonferroni 方法给出}
+\begin{equation}
+ \Pr\Big(\bigcup_{i\in I_0}\{p_i\le\alpha/m\}\Big)
+ \le\sum_{i\in I_0}\Pr(p_i\le\alpha/m)\le |I_0|\alpha/m\le\alpha .
+\end{equation}
+\bi{No independence is needed. The earlier $p=0.025$ fails the cutoff $0.0005$. For a list of $R$ rejections, a different target is the false discovery rate $\mathrm{FDR}=\mathbb E[V/\max(R,1)]$. If nothing is selected the fraction is zero.}{这里无需独立性。前面的 $p=0.025$ 无法通过 $0.0005$ 的门槛。若要形成包含 $R$ 个拒绝结果的名单，另一个目标是错误发现率 $\mathrm{FDR}=\mathbb E[V/\max(R,1)]$。未选出任何结果时，错误比例记为零。}
+
+\bi{Under independence or appropriate positive dependence, sort $p_{(1)}\le\cdots\le p_{(m)}$ and apply Benjamini--Hochberg at target $q$. Find the last passing rank,}{在独立或满足特定正依赖条件时，按 $p_{(1)}\le\cdots\le p_{(m)}$ 排序，以 $q$ 为目标执行 Benjamini--Hochberg 方法。找到最后一个达标名次，}
+\begin{equation}
+ k^*=\max\{i:p_{(i)}\le iq/m\}.
+\end{equation}
+\bi{Reject all ranks through $k^*$, or none if the set is empty. Under arbitrary dependence Benjamini--Yekutieli replaces $q$ by $q/(\sum_{j=1}^m1/j)$.}{拒绝从第一名至 $k^*$ 的全部原假设，若集合为空则全部保留。任意依赖下，Benjamini--Yekutieli 方法把 $q$ 替换为 $q/(\sum_{j=1}^m1/j)$。}
+\subsection*{\bi{Why the step-up rule works under independence}{独立时递增检验为何有效}}
+\bi{Fix the family in advance and assume independent $p$-values with $\Pr(p_i\le u)\le u$ for every true null and $u\in[0,1]$. Replace just $p_i$ by zero and call the resulting rejection count $R_i$. This quantity depends only on the other tests, so it is independent of $p_i$. If $i$ was rejected, moving it earlier changes none of the ordered values above rank $R$, and rank $R$ still passes. Hence $R_i=R$ on that event.}{事先固定检验族，假设各 $p$ 值独立，对每个真原假设及 $u\in[0,1]$ 均有 $\Pr(p_i\le u)\le u$。仅将 $p_i$ 置零，记重算后的拒绝数为 $R_i$。该数量只依赖其他检验，与 $p_i$ 独立。若第 $i$ 项原已被拒绝，将它前移不会改变排在第 $R$ 名之后的任何数值，第 $R$ 名仍达标。因此在此事件上 $R_i=R$。}
+\begin{equation}
+\begin{aligned}
+ \mathbb E\frac{\mathbf1_{\{i\ {\rm rejected}\}}}{\max(R,1)}
+ &=\sum_{r=1}^m\frac{\Pr(i\ {\rm rejected},R=r)}r\\
+ &\le\sum_{r=1}^m\frac{\Pr(R_i=r)\Pr(p_i\le rq/m)}r\\
+ &\le\frac qm\sum_{r=1}^m\Pr(R_i=r)\le q/m .
+\end{aligned}
+\end{equation}
+\bi{Sum over at most $m$ true nulls to get $\mathrm{FDR}\le q$. In the table, the third rank passes and neither later rank does. The first three survive, whereas Bonferroni at 5\% keeps only the first.}{对至多 $m$ 个真原假设求和得到 $\mathrm{FDR}\le q$。下表中第三名达标，后两名均未达标，因此保留前三项发现。5\% 水平的 Bonferroni 方法仅选出第一项。}
+\begin{center}\small\begin{tabular}{lrrrrr}\toprule
+$i$&1&2&3&4&5\\\midrule
+$p_{(i)}$&.004&.017&.026&.080&.310\\
+$iq/m$ ($q=.05$)&.010&.020&.030&.040&.050\\\bottomrule
+\end{tabular}\end{center}
+\bi{The bound concerns an expectation over repeated studies. It gives no exact error count for this list. Keep the full search record and confirm the frozen selection rule on fresh data.}{这里控制的是重复研究中的期望，不能推断这份名单中错误的确切个数。应保留全部尝试记录，并在新数据上验证冻结的选择规则。}
+\subsection*{\bi{Selecting the highest Sharpe ratio}{选择最高夏普比率}}
+\bi{Let $\hat S$ be the winning per-period Sharpe ratio from $T$ net excess returns. Model the $m$ trial estimates under zero skill as independent normal draws with mean zero and across-trial standard deviation $s$. Their maximum $M$ is at most $z$ exactly when all draws are at most $z$. Thus $\Pr(M\le z)=\Phi(z/s)^m$, where $\Phi$ is the standard normal distribution function. Even pure noise now has a positive expected winner for $m>1$.}{设 $\hat S$ 是根据 $T$ 期净超额收益选出的最高单期夏普比率。零预测能力下，把 $m$ 个试验估计值建模为独立正态变量，均值为零，跨试验标准差为 $s$。最大值 $M$ 不超过 $z$ 当且仅当每次结果都不超过 $z$。因此 $\Pr(M\le z)=\Phi(z/s)^m$，其中 $\Phi$ 为标准正态分布函数。即使只有噪声，$m>1$ 时冠军期望值也为正。}
+
+\bi{For moderately large $m$, Bailey and López de Prado approximate this expected maximum by $S^*$ using the inverse normal distribution $\Phi^{-1}$, Euler's constant $\gamma\simeq0.5772$ and the natural base $e$. Use zero for one prespecified trial.}{当 $m$ 较大时，Bailey 与 López de Prado 用标准正态分位数函数 $\Phi^{-1}$、欧拉常数 $\gamma\simeq0.5772$ 和自然常数 $e$ 构造以下期望最大值近似 $S^*$。对一个预先指定的试验，基准为零。}
+\begin{equation}
+ S^*\approx s\left[(1-\gamma)\Phi^{-1}(1-1/m)
+       +\gamma\Phi^{-1}(1-1/(em))\right].
+\end{equation}
+\clearpage
+\subsection*{\bi{Deriving the deflated Sharpe ratio}{推导去膨胀夏普比率}}
+\bi{Let $S$ denote the population Sharpe ratio, $z$ a population-standardized excess return, $\kappa_j=\mathbb E[z^j]$ its $j$th moment. Assume independent, identically distributed returns with finite fourth moments and positive variance. Express the sample mean and standard deviation in units of population volatility. Using divisor $T$ and the expansion of \S29,}{记 $S$ 为总体夏普比率，$z$ 为按总体矩标准化的超额收益，$\kappa_j=\mathbb E[z^j]$ 为其 $j$ 阶矩。设收益独立同分布，四阶矩有限且方差为正。以总体波动率为单位表示样本均值和标准差，使用分母 $T$ 及第 29 节的展开，}
+\begin{equation}
+ \hat S=\frac{S+\bar z}{\sqrt{\overline{z^2}-\bar z^2}}
+ = S+\bar z-\frac S2(\overline{z^2}-1)+O_p(T^{-1}).
+\end{equation}
+\bi{The contribution of one return is $z-S(z^2-1)/2$. Using $\operatorname{Cov}(z,z^2-1)=\kappa_3$ and $\operatorname{Var}(z^2-1)=\kappa_4-1$, its variance is}{单期贡献为 $z-S(z^2-1)/2$。利用 $\operatorname{Cov}(z,z^2-1)=\kappa_3$ 与 $\operatorname{Var}(z^2-1)=\kappa_4-1$，其方差为}
+\begin{equation}
+ 1-S\kappa_3+\tfrac14 S^2(\kappa_4-1).
+\end{equation}
+\bi{Plug in sample skewness $g_3$ and ordinary kurtosis $g_4$ (normal value three). Evaluating the probabilistic Sharpe ratio at the higher benchmark gives the deflated Sharpe ratio (DSR). The $T-1$ convention has the same first-order limit.}{代入样本偏度 $g_3$ 和普通峰度 $g_4$（正态总体为三）。在调高后的基准上计算概率夏普比率，得到去膨胀夏普比率（DSR）。采用 $T-1$ 的惯例不改变一阶极限。}
+\begin{equation}
+ \mathrm{DSR}=\Phi\left(
+ \frac{(\hat S-S^*)\sqrt{T-1}}
+ {\sqrt{1-g_3\hat S+(g_4-1)\hat S^2/4}}\right).
+\end{equation}
+\begin{center}\small\begin{tabular}{lrrrrr}\toprule
+\bi{Independent trials}{独立试验数}&1&10&50&100&1,000\\\midrule
+$S^*$&0&.050&.073&.081&.104\\
+DSR&.999&.936&.798&.720&.449\\\bottomrule
+\end{tabular}\end{center}
+\bi{Fix $\hat S=0.10$, $T=1{,}000$, $s=0.032$, $g_3=-0.5$, $g_4=6$. Every Sharpe ratio uses the observation period. Combining annualized ratios with a daily count distorts the comparison. After 1,000 trials even 0.10 falls below the model's expected winner.}{固定 $\hat S=0.10$、$T=1{,}000$、$s=0.032$、$g_3=-0.5$、$g_4=6$。所有夏普比率均按观测频率计算。将年化夏普与日样本数混用会扭曲比较。经过 1,000 次试验，连 0.10 也低于模型给出的冠军期望。}
+
+\bi{This approximation cannot validate a search by itself. For correlated strategies, vary the independent trial count or simulate a null search preserving their correlations. For dependent returns resample joint time blocks. In either case reserve unseen dates for the actual selection procedure.}{这一近似本身无法验证搜索流程。若策略间相关，应改变假设的独立试验数，或在保留相关结构的零假设下模拟整个搜索。若收益存在序列依赖，使用联合时间块重抽样。无论哪种情况，都要给实际选择流程预留未见日期。}

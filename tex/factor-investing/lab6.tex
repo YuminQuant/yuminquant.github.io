@@ -1,0 +1,47 @@
+\labstart{VI}{\bi{What would justify a new rule?}{什么证据足以支持新规则？}}
+
+\subsection*{\bi{1. Two labels with different release times}{1. 两种标签的发布时间不同}}
+
+\bi{\textbf{Problem.} At the opening of session 201 a research team must choose between two forecasting models. Both predict the same five-session stock return. The raw label for start \(i\) arrives at the close of session \(i+5\). A vendor publishes a risk-adjusted version two sessions later. The model is frozen at the preceding close, including data released at that close. Which observations may enter a comparison on a common training set? How should the answer change for the next test block beginning at session 221?}{\textbf{问题。} 研究团队要在第 201 个交易日开盘时，从两个预测模型中选择一个。两个模型都预测同一段五日个股收益。起点为 \(i\) 的原始标签在第 \(i+5\) 日收盘时到达，供应商再过两个交易日发布风险调整后的标签。模型在测试前一日收盘时冻结，可用当时刚发布的数据。若两种模型使用共同的训练样本，哪些观测可以纳入？下一测试段从第 221 日开始时，答案怎样变化？}
+
+\subsection*{\bi{Solution. Date the information, then the trade}{解答　先标注信息到达时间，再安排交易}}
+
+\bi{Let \(s\) denote the first test session. The cutoff is the close of \(s-1\). Raw labels require \(i+5\le s-1\), adjusted labels require \(i+7\le s-1\). The common sample ends at the earlier of the two last eligible starts.}{令 \(s\) 为首个测试日。信息截止至第 \(s-1\) 日收盘。原始标签要求 \(i+5\le s-1\)，调整标签要求 \(i+7\le s-1\)。两者最后可用的起点中取较早者，即得到共同样本的终点。}
+\[
+ i_{\max}^{\rm common}=\min(s-6,s-8)=s-8.
+\]
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\bi{Test start}{测试起点}&\bi{Cutoff}{信息截止}&\bi{Last raw}{原始末期}&\bi{Last adjusted}{调整末期}&\bi{Last common}{共同末期}\\\midrule
+201&200&195&193&193\\
+221&220&215&213&213\\\bottomrule
+\end{tabular}\end{center}
+\bi{Start 194 is the first tempting mistake. The raw outcome arrives at 199, but its adjustment arrives at 201, too late for the first fit. At the next freeze, outcomes for earlier test starts 201 through 213 can enter training because they have matured. Keep the predictions originally issued for those starts when scoring the first block.}{起点 194 最容易被误纳。原始结果在第 199 日到达，调整值却要等到第 201 日，赶不上第一次拟合。下一次冻结时，先前测试段中起点 201 到 213 的标签已经到期，可以进入训练。评价第一段时，仍须保留当时实际发出的预测。}
+
+\bi{\textbf{Decision.} To study the label itself, train both models through 193. To compare deployable procedures, separately test a version that lets the raw model exploit the two extra dates. That second comparison measures the value of faster delivery as well as target choice. Freeze both protocols before observing outer results.}{\textbf{决策。} 若想研究标签本身，两模型都训练至 193。若想比较实际可部署的流程，可另测一种允许原始模型使用额外两个日期的方案。第二种比较同时反映信息交付速度和目标选择的价值。两套流程都要在看到外层结果前确定。}
+
+\clearpage
+\subsection*{\bi{2. A statistically positive result and an operating hurdle}{2. 统计显著与运营门槛}}
+
+\bi{\textbf{Problem.} A candidate replaces a baseline strategy on the same 400 unseen dates. The daily difference \(d_t\) in net returns averages \(0.24\) bp. A new data feed costs another \(0.10\) bp per day at the proposed capital level. The fee is constant. Before testing, the team selected a Bartlett bandwidth of two. The sample autocovariances at lags zero, one and two are \(1.44,\ 0.72,\ 0.24\) in squared bp. Does the candidate clear the fee at the one-sided \(5\%\) level?}{\textbf{问题。} 在相同的 400 个留出日期比较候选策略和基准策略，每日净收益差 \(d_t\) 的均值为 \(0.24\) bp。按计划资金规模折算，新增数据源每天还要支付固定费用 \(0.10\) bp。团队事先选定 Bartlett 带宽为二。零阶、一阶、二阶样本自协方差分别为 \(1.44,\ 0.72,\ 0.24\)，单位为 \(\mathrm{bp}^2\)。按单侧 \(5\%\) 显著性水平，是否有足够证据说明候选策略能覆盖数据费？}
+
+\subsection*{\bi{Solution. Keep the benchmark in the numerator}{解答　把经济门槛放入分子}}
+
+\bi{The relevant null is \(H_0:\mathbb E[d_t]\le0.10\). Subtracting a constant from every observation leaves all centered observations and hence the standard error unchanged. Under the weak-dependence approximation of Section 29, the long-run variance estimate and standard error are}{相关原假设是 \(H_0:\mathbb E[d_t]\le0.10\)。从每个观测值中减去同一常数，中心化后的序列不变，因而标准误不变。采用第 29 节的弱依赖近似，长期方差估计和标准误为}
+\[
+ \hat\Omega=1.44+2\left(\tfrac23\cdot0.72+\tfrac13\cdot0.24\right)
+ =2.56,\qquad \widehat{\mathrm{SE}}=\sqrt{2.56/400}=0.08\ \mathrm{bp}.
+\]
+\bi{Compare three calculations. In the last row, suppose the vendor also requires \(0.02\) bp daily for redistribution rights.}{比较三种情形。最后一行假设供应商还要求每天支付 \(0.02\) bp 的数据分发许可费。}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\bi{Question}{问题}&\bi{Hurdle (bp)}{门槛（bp）}&\bi{Excess (bp)}{超出门槛（bp）}&\bi{Statistic}{统计量}\\\midrule
+\bi{Gross of data fees}{未扣数据费}&0.00&0.24&3.00\\
+\bi{Feed alone}{仅数据源}&0.10&0.14&1.75\\
+\bi{Feed and rights}{含分发许可}&0.12&0.12&1.50\\\bottomrule
+\end{tabular}\end{center}
+\bi{With the one-sided normal critical value \(1.645\), the estimated lower confidence bound for the mean advantage before data fees is \(0.24-1.645(0.08)=0.1084\) bp. The base fee clears the threshold by just \(0.0084\) bp. The combined fee exceeds it. Ignoring dependence would instead give a standard error of \(0.06\) bp and make both contracts appear supported.}{使用单侧正态临界值 \(1.645\)，未扣数据费的平均优势置信下限为 \(0.24-1.645(0.08)=0.1084\) bp。扣除基础费用后仅多出 \(0.0084\) bp。合并费用已超过下限。忽略序列依赖会得到 \(0.06\) bp 的标准误，使两份合约看起来都有足够证据支持。}
+
+\bi{\textbf{Decision.} The prespecified calculation supports the feed alone, with little margin. Check bandwidth sensitivity and whether the capital needed to attain the quoted unit fee is feasible. If the candidate was chosen on the same 400 dates, this single-test calculation no longer describes the search.}{\textbf{决策。} 预先指定的计算支持只购买数据源，余量很小。还需检查结果对带宽的敏感性，以及能否达到所报单位费率要求的资金规模。若候选策略本身是根据这 400 日选出的，单次检验就无法描述整个搜索过程。}

@@ -1,0 +1,57 @@
+\section{\bi{Cross-sectional turnover}{截面换手率}}\label{sec:10}
+
+\bi{Two portfolios can have the same expected gross return but require very different trades to maintain. The score at $t$ determines a target. Today's order must also account for what the portfolio already owns after price changes.}
+{两个组合可能有相同的预期成本前收益，维持它们所需的交易量却大不相同。时点 $t$ 的得分决定目标仓位，而今天的订单还要考虑价格变化后实际持有的仓位。}
+
+\subsection*{\bi{Count both sides of the trade}{买卖两侧都要计量}}
+\bi{Let $w^-_{i,t}$ be the pre-trade weight and $w_{i,t}$ the target, measured against the same reference capital. Let $c$ be proportional cost per unit bought or sold. Over the union of old and new holdings, set missing positions to zero to capture entries and exits. The absolute traded value $D_t$ per unit of capital and net return are}
+{用同一基准资金衡量交易前权重 $w^-_{i,t}$ 和目标权重 $w_{i,t}$。每买入或卖出一单位的比例成本为 $c$。对新旧持仓的并集求和，未持有的仓位设为零，才能计入新开仓和平仓。每单位资金的交易金额 $D_t$ 和净收益为}
+\begin{equation}
+ D_t=\sum_i|w_{i,t}-w^-_{i,t}|,\qquad
+ R^{\rm net}_{p,t+1}=R^{\rm gross}_{p,t+1}-cD_t .
+\end{equation}
+\bi{Only proportional trading costs are deducted here. If turnover is quoted as half the traded value, $\operatorname{TO}_t=D_t/2$, cost is $2c\operatorname{TO}_t$. Selling $5\%$ of capital in one stock and buying $5\%$ in another gives $D_t=0.10$ and $\operatorname{TO}_t=0.05$. At $10$ bp per unit, the rebalance costs one bp of capital.}
+{此处只扣除比例交易成本。若换手率按交易金额的一半报告，即 $\operatorname{TO}_t=D_t/2$，则成本为 $2c\operatorname{TO}_t$。卖出占资金 $5\%$ 的一只股票，同时买入占资金 $5\%$ 的另一只股票，得到 $D_t=0.10$、$\operatorname{TO}_t=0.05$。每单位交易收费 $10$ bp 时，这次调仓消耗资金的一个基点。}
+
+\subsection*{\bi{What persistence determines exactly}{持续性究竟能确定什么}}
+\bi{Keep a fixed universe of $n$ names and approximate pre-trade weights by the previous targets, ignoring drift. Use $w_{i,t}=f_{i,t}/n$ where $f_t$ is standardized each date. Define $\Delta f_{i,t}=f_{i,t}-f_{i,t-1}$ and denote the cross-sectional Pearson correlation between successive vectors by $\rho_t^{\rm CS}=f_t^\top f_{t-1}/n$. The resulting traded value proxy is}
+{固定 $n$ 只股票，忽略权重漂移，用上期目标权重近似本期交易前权重。设 $w_{i,t}=f_{i,t}/n$，其中 $f_t$ 逐日截面标准化。定义 $\Delta f_{i,t}=f_{i,t}-f_{i,t-1}$，记相邻两期向量的截面皮尔逊相关系数为 $\rho_t^{\rm CS}=f_t^\top f_{t-1}/n$。此时交易金额的近似量为}
+\begin{equation}
+ D_t^*=\frac1n\sum_i|\Delta f_{i,t}|.
+\end{equation}
+\bi{Each score vector has squared length $n$. Expand the squared distance and apply Cauchy--Schwarz to the absolute changes and the vector of ones.}
+{每个得分向量的长度平方均为 $n$。展开距离的平方，再对绝对变化量和全一向量使用柯西与施瓦茨不等式，}
+\begin{equation}
+ \begin{aligned}
+ \frac1n\sum_i(\Delta f_{i,t})^2
+ &=\frac{\|f_t\|^2+\|f_{t-1}\|^2-2f_t^\top f_{t-1}}n
+ =2(1-\rho_t^{\rm CS}),\\
+ D_t^*&\leq\sqrt{\frac1n\sum_i(\Delta f_{i,t})^2}
+ =\sqrt{2(1-\rho_t^{\rm CS})}.
+ \end{aligned}
+\end{equation}
+\bi{Correlation fixes the mean squared change. A small number of large revisions can have the same squared change as many small revisions and a different trading bill. At $\rho_t^{\rm CS}=1$ the proxy vanishes, yet price drift alone can still require rebalancing.}
+{相关性确定了平均平方变化量。少数大幅调整与许多小幅调整可能具有相同的平均平方变化量，交易金额却不同。当 $\rho_t^{\rm CS}=1$ 时近似量为零，实际中仅价格漂移就可能需要再平衡。}
+
+\subsection*{\bi{A Gaussian approximation for expected trading}{用高斯模型近似预期交易量}}
+\bi{Approximate a representative asset's successive scores by a jointly Gaussian pair with zero means, unit variances and correlation $\rho$. This is a marginal model for a large universe. Exact finite-sample standardization constrains the joint vector. Under the approximation $\Delta f\sim\mathcal N(0,2(1-\rho))$. For a standard normal $Z$ with density $\phi$, symmetry and the integral from Section~6 give}
+{在大股票池中，用均值为零、方差为一、相关系数为 $\rho$ 的联合高斯变量对近似一只代表性股票相邻两期的得分。这是边际模型，有限截面的精确标准化会对整体向量施加约束。在此近似下，$\Delta f\sim\mathcal N(0,2(1-\rho))$。对密度为 $\phi$ 的标准正态变量 $Z$，利用对称性和第 6 节的积分，}
+\begin{equation}
+ \begin{aligned}
+ \mathbb E|Z|&=2\int_0^\infty z\phi(z)\,dz=2\phi(0)=\sqrt{2/\pi},\\
+ \mathbb E|\Delta f|&=\sqrt{2(1-\rho)}\,\mathbb E|Z|
+ =\frac{2}{\sqrt\pi}\sqrt{1-\rho}.
+ \end{aligned}
+\end{equation}
+\bi{If every asset follows the same marginal pair model, linearity of expectation gives $\mathbb E D_t^*=\mathbb E|\Delta f|$. This step needs no independence across assets. Combining it with Section~8 gives}
+{若每只资产都遵循相同的边际变量对模型，由期望的线性性，$\mathbb E D_t^*=\mathbb E|\Delta f|$。这一步无需股票彼此独立。结合第 8 节得到}
+\begin{equation}
+ \mathbb E[R^{\rm net}_{p,t+1}]
+ \simeq\mathbb E[\operatorname{IC}_t\sigma_{R,t+1}]
+ -\frac{2c}{\sqrt\pi}\sqrt{1-\rho}.
+\end{equation}
+\bi{At $\rho=0.90$ the expected traded value is about $35.7\%$ of capital. At $10$ bp per unit the cost is $3.57$ bp per rebalance. An expected gross payoff of $4.41$ bp at that turnover would leave only about $0.84$ bp. This comparison is illustrative. The independent draws in Section~7 do not have $0.90$ persistence.}
+{若 $\rho=0.90$，预期交易金额约为资金的 $35.7\%$。每单位交易成本为 $10$ bp 时，每次调仓要扣除 $3.57$ bp。若某策略在这种换手下的预期毛收益为 $4.41$ bp，就只剩约 $0.84$ bp。这里仅作量级比较，第 7 节独立抽样的模拟并不具有 $0.90$ 的持续性。}
+
+\bi{When holdings drift, names enter or leave, or gross exposure is rescaled, compute trades directly from pre-trade and target weights. Part III changes the rows from stocks to dates. Part V will use the same absolute-change calculation to study how smoothing a single instrument's signal changes its best trading horizon.}
+{若持仓漂移、股票进出投资范围或组合重新调整总敞口，应直接根据交易前权重和目标权重计算交易量。第三部分将把观测行从股票换成日期。第五部分会再次利用绝对变化量，考察平滑单个品种的信号如何改变最优交易窗口。}

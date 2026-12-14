@@ -1,0 +1,135 @@
+\section{\bi{Conditional means and optimal scores}{条件均值与最优得分}}\label{sec:04}
+
+\bi{Suppose $X$ denotes all information observed at entry, possibly a vector, and $Y$ is the later payoff. Keep $Y$ fixed in economic units. Among all measurable scores $g(X)$ with positive finite variance, which has the highest population correlation with $Y$? Assume $0<\operatorname{Var}(Y)<\infty$ and that at least one admissible score exists. Changing the payoff itself would define another problem.}
+{设 $X$ 为开仓时观察到的全部信息，可以是向量，$Y$ 为随后实现的收益，保持其经济计量单位不变。在所有方差有限且为正的可测得分 $g(X)$ 中，哪个与 $Y$ 的总体相关系数最高？假设 $0<\operatorname{Var}(Y)<\infty$ 且至少有一个合格得分。若连收益本身也一起变换，研究问题就变了。}
+
+\subsection*{\bi{Projection onto the available information}{向已有信息投影}}
+\bi{Define the conditional mean $m(X)=\mathbb E[Y\mid X]$ and residual $e=Y-m(X)$. Conditional Jensen's inequality gives $m(X)^2\leq\mathbb E[Y^2\mid X]$, so taking expectations shows $\mathbb E[m^2]\leq\mathbb E[Y^2]$. Both $m$ and $e$ have finite second moments. For every square-integrable function $a(X)$, Cauchy--Schwarz ensures $\mathbb E|ae|<\infty$. Now condition on $X$.}
+{定义条件均值 $m(X)=\mathbb E[Y\mid X]$ 和残差 $e=Y-m(X)$。条件詹森不等式给出 $m(X)^2\leq\mathbb E[Y^2\mid X]$，两边取期望得 $\mathbb E[m^2]\leq\mathbb E[Y^2]$。所以 $m$ 和 $e$ 的二阶矩都有限。对任意平方可积函数 $a(X)$，柯西与施瓦茨不等式保证 $\mathbb E|ae|<\infty$。接下来对 $X$ 取条件期望。}
+\begin{equation}
+ \mathbb E[e\mid X]=m(X)-m(X)=0,\qquad
+ \mathbb E[ae]=\mathbb E[a(X)\mathbb E[e\mid X]]=0.
+\end{equation}
+\bi{Orthogonality means that no position formed from $X$ alone has a nonzero expected payoff against $e$. Choosing $a=g-\mathbb E[g]$ shows $\operatorname{Cov}(g,Y)=\operatorname{Cov}(g,m)$. Bound the remaining covariance by the product of standard deviations.}
+{正交性意味着，只根据 $X$ 确定的任何平方可积仓位，对残差 $e$ 的期望收益均为零。取 $a=g-\mathbb E[g]$，得到 $\operatorname{Cov}(g,Y)=\operatorname{Cov}(g,m)$。再用标准差之积给协方差的绝对值定界，}
+\begin{equation}
+ |\operatorname{Corr}(g,Y)|
+ =\frac{|\operatorname{Cov}(g,m)|}{\sqrt{\operatorname{Var}(g)\operatorname{Var}(Y)}}
+ \leq\frac{\sqrt{\operatorname{Var}(g)\operatorname{Var}(m)}}
+ {\sqrt{\operatorname{Var}(g)\operatorname{Var}(Y)}} .
+\end{equation}
+\bi{For nonconstant $m$, the upper bound on signed IC is achieved precisely when the two centered variables are positively proportional, equivalently $g=a+bm$ almost surely for constants $a$ and $b>0$. Setting $g=m$ attains the correlation ratio}
+{若 $m$ 非常量，带符号 IC 取到上界的充要条件是两个中心化变量成正比，即存在常数 $a$ 与 $b>0$ 使得 $g=a+bm$ 几乎处处成立。取 $g=m$ 即可达到相关比}
+\begin{equation}
+ \eta(Y\mid X)=\max_g\operatorname{Corr}(g(X),Y)
+ =\sqrt{\frac{\operatorname{Var}(\mathbb E[Y\mid X])}{\operatorname{Var}(Y)}}.
+\end{equation}
+\bi{When $m$ is constant every admissible score has zero IC. A signal may still predict risk, as we will see below.}
+{若 $m$ 为常量，所有合格得分的 IC 都为零。后面将看到，此时信号仍然可能预测风险。}
+
+\subsection*{\bi{Why squared error singles out one scale}{平方误差为什么确定了唯一尺度}}
+\bi{For any square-integrable forecast $g$, write $Y-g=e+(m-g)$. Orthogonality with $a=m-g$ removes the cross term. The remaining residual variance is the average conditional variance because $\mathbb E[e\mid X]=0$.}
+{对任意平方可积预测 $g$，将误差写成 $Y-g=e+(m-g)$。取 $a=m-g$，由正交性消去交叉项。又因 $\mathbb E[e\mid X]=0$，残差方差等于条件方差的期望。}
+\begin{equation}
+ \begin{aligned}
+ \mathbb E[(Y-g)^2]&=\mathbb E[e^2]+2\mathbb E[e(m-g)]+\mathbb E[(m-g)^2]\\
+ &=\mathbb E[\operatorname{Var}(Y\mid X)]+\mathbb E[(m-g)^2].
+ \end{aligned}
+\end{equation}
+\bi{Only $g=m$ almost surely eliminates the second term. Taking $g=\mathbb E[Y]$ gives $\operatorname{Var}(Y)=\mathbb E[\operatorname{Var}(Y\mid X)]+\operatorname{Var}(m)$. The proportional reduction in mean squared error from replacing the constant forecast by $m$ is exactly $\eta^2$.}
+{只有 $g=m$ 几乎处处成立时，第二项才为零。取 $g=\mathbb E[Y]$ 得 $\operatorname{Var}(Y)=\mathbb E[\operatorname{Var}(Y\mid X)]+\operatorname{Var}(m)$。因此用 $m$ 替代常数均值预测，均方误差的相对降幅恰好是 $\eta^2$。}
+
+\bi{The population bound is unknown. With distinct training inputs, a flexible map can memorize their realized returns and obtain sample IC one even under independence. Fit on earlier data and inspect calibration, correlation and trading payoff on a later block. Durrett, Section~4.1, develops the conditional expectation used here.}
+{总体上界通常未知。训练集中的输入若互不相同，灵活的函数可以记住每一笔实现收益，即使 $X$ 和 $Y$ 独立，也能让样本内 IC 达到一。应在较早数据上拟合，在较晚的独立评估区间检查校准、相关性与交易收益。条件期望的理论可参阅 Durrett 第 4.1 节。}
+
+\subsection*{\bi{A predictable payoff with zero linear IC}{线性 IC 为零，收益仍然可预测}}
+\bi{Let $X$ be uniform on $[-1,1]$ and let independent noise $\epsilon$ have mean zero and variance $399(4/45)$. In arbitrary return units, set}
+{设 $X$ 在 $[-1,1]$ 上均匀分布，独立噪声 $\epsilon$ 的均值为零，方差为 $399(4/45)$。采用任意统一的收益单位，令}
+\begin{equation}
+ Y=X^2-\tfrac13+\epsilon,\qquad m(x)=x^2-\tfrac13 .
+\end{equation}
+\bi{Both means vanish. By symmetry $\mathbb E[X^3]=0$, so $\operatorname{Cov}(X,Y)=0$. The best linear fit with intercept is flat. The conditional mean is positive for $|x|>1/\sqrt3$ and negative in the middle. A position proportional to it buys both tails.}
+{两个变量均值均为零。由对称性 $\mathbb E[X^3]=0$，故 $\operatorname{Cov}(X,Y)=0$。含截距的最佳线性拟合是一条水平线。条件均值在 $|x|>1/\sqrt3$ 时为正，中间为负。按条件均值建仓会同时买入两端。}
+\plotfig{2}{\bi{The linear fit is flat. A conditional-mean position buys both extremes and shorts the middle.}{线性拟合为水平线。按条件均值建仓，同时买入两端、做空中间。}}
+\begin{equation}
+ \begin{aligned}
+ \operatorname{Var}(m)&=\mathbb E[X^4]-(\mathbb E[X^2])^2
+ =\tfrac15-\tfrac19=\tfrac4{45},\\
+ \operatorname{IC}(X,Y)&=0,\qquad
+ \operatorname{IC}(X^2,Y)=\sqrt{\frac{4/45}{400(4/45)}}=0.0500 .
+ \end{aligned}
+\end{equation}
+\bi{Again only one part in 400 of variance is predictable. The outer deciles are mirror images. In the upper decile, $\mathbb E[X^2\mid X>0.8]=(1-0.8^3)/(3\cdot0.2)$, so the expected payoff is $0.48$. The lower decile also earns $0.48$ in expectation. Their difference vanishes. Pooling by $|X|$ reveals the structure. Plot every group mean with uncertainty before choosing a linear, absolute-value or signed nonlinear score. If the shape suggested the map, reserve fresh data to validate it.}
+{可预测方差占比仍只有 $1/400$。两个极端十分组互为镜像。最高组中 $\mathbb E[X^2\mid X>0.8]=(1-0.8^3)/(3\cdot0.2)$，所以期望收益为 $0.48$。最低组期望收益也是 $0.48$，两者之差为零。按 $|X|$ 重新分组就能识别这种结构。选择线性、绝对值或保留符号的非线性得分之前，应画出各组均值及其不确定性。若变换来自观察到的曲线形状，就要留出新数据验证。}
+
+\subsection*{\bi{The information cost of grouping}{分组损失了多少预测信息}}
+\bi{Let $Z=g(X)$ represent a decile, a capped signal or a binary trade direction. Set $m_X=\mathbb E[Y\mid X]$ and $m_Z=\mathbb E[Y\mid Z]$. Knowing $X$ determines $Z$, hence $\mathbb E[m_X\mid Z]=m_Z$. Apply the squared-error decomposition to predicting $m_X$ from $Z$.}
+{令 $Z=g(X)$ 代表十分组标签、缩尾信号或二元交易方向。设 $m_X=\mathbb E[Y\mid X]$，$m_Z=\mathbb E[Y\mid Z]$。给定 $X$ 就能确定 $Z$，由迭代期望得到 $\mathbb E[m_X\mid Z]=m_Z$。把平方误差分解用于根据 $Z$ 预测 $m_X$，得到}
+\begin{equation}
+ \begin{aligned}
+ \operatorname{Var}(m_X)&=\operatorname{Var}(m_Z)+\mathbb E[(m_X-m_Z)^2],\\
+ \eta^2(Y\mid X)-\eta^2(Y\mid Z)&=
+ \frac{\mathbb E[(m_X-m_Z)^2]}{\operatorname{Var}(Y)}\geq0.
+ \end{aligned}
+\end{equation}
+\bi{Define $\eta=0$ for a constant input. Equality holds exactly when $m_X$ is recoverable from $Z$ almost surely. A one-to-one map with measurable inverse is lossless, as is grouping when the true mean is constant inside each group. An observed IC gain after compression can come from a better functional form or a more stable finite-sample estimate.}
+{若输入为常量，约定 $\eta=0$。等号成立当且仅当可以从 $Z$ 几乎处处恢复 $m_X$。若变换一一对应且逆函数可测，就没有损失。若真实条件均值在每组内部恒定，分组也无损。压缩后观测 IC 提高，可能源于函数形式更加合适，也可能源于有限样本估计更加稳定。}
+
+\bi{To quantify the loss, take $X$ uniform on $[-1,1]$ and $Y=bX+\epsilon$ with $b\neq0$, $\mathbb E[\epsilon\mid X]=0$ and finite noise variance. Divide the range into $K$ equal intervals. Inside any interval, variance equals squared width divided by twelve.}
+{为量化损失，设 $X$ 在 $[-1,1]$ 上均匀分布，$Y=bX+\epsilon$，其中 $b\ne0$，$\mathbb E[\epsilon\mid X]=0$，噪声方差有限。将取值范围等分为 $K$ 个区间。每个区间内的方差等于区间宽度平方除以十二。}
+\begin{equation}
+ \begin{aligned}
+ \operatorname{Var}(X\mid Z)&=(2/K)^2/12=1/(3K^2),\\
+ \operatorname{Var}(m_Z)&=b^2\bigl(\tfrac13-\tfrac1{3K^2}\bigr),\\
+ \eta^2(Y\mid Z)&=\eta^2(Y\mid X)(1-1/K^2).
+ \end{aligned}
+\end{equation}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\bi{Groups}{组数} $K$&2&5&10&20\\
+\midrule
+\bi{Predictable variance retained}{可预测方差保留比例}&75\%&96\%&99\%&99.75\%\\
+\bi{Best IC retained}{最高 IC 保留比例}&86.60\%&97.98\%&99.50\%&99.87\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{These fractions use every group mean. Trading only the two outer groups imposes another restriction. The fractions also depend on the score distribution and response curve. Section~6 gives the calculation for normal scores and a tail-only rule.}
+{这些比例利用了所有分组的均值。只交易两端会增加一层限制。保留比例也取决于得分分布和响应曲线。第 6 节将计算正态得分下只交易尾部的情形。}
+
+\bi{A flat mean can coexist with useful dependence. Take $Y=s(X)\epsilon$ with $s$ bounded, positive and nonconstant, and independent noise of mean zero and variance one. Then $\mathbb E[Y\mid X]=0$ but $\mathbb E[Y^2\mid X]=s(X)^2$. Evaluate this signal against a volatility target or use it to size a direction supplied by another forecast.}
+{条件均值恒定时，依赖关系仍可能有用。设 $Y=s(X)\epsilon$，其中 $s$ 有界、为正且非常量，独立噪声均值为零、方差为一。于是 $\mathbb E[Y\mid X]=0$，但 $\mathbb E[Y^2\mid X]=s(X)^2$。可以用波动率目标评价这个信号，也可以让另一个预测决定方向，由它决定仓位。}
+
+\subsection*{\bi{Calibration and position size}{校准与仓位大小}}
+\bi{A forecast $F$ in return units is mean-calibrated if $\mathbb E[Y\mid F]=F$. Start with the weaker question of whether its intercept and scale are correct. Let $\mu_F,\mu_Y$ be the means, $\sigma_F,\sigma_Y$ the positive finite standard deviations and $\rho=\operatorname{Corr}(F,Y)$. Complete the square.}
+{若以收益为单位的预测 $F$ 满足 $\mathbb E[Y\mid F]=F$，称其通过了均值校准。先考察一个更弱的问题，即截距与尺度是否正确。记均值为 $\mu_F,\mu_Y$，有限正标准差为 $\sigma_F,\sigma_Y$，令 $\rho=\operatorname{Corr}(F,Y)$。对均方误差配方可得}
+\begin{equation}
+ \begin{aligned}
+ \mathbb E[(Y-F)^2]
+ &=(\mu_Y-\mu_F)^2+\sigma_F^2+\sigma_Y^2-2\rho\sigma_F\sigma_Y\\
+ &=(\mu_Y-\mu_F)^2+(\sigma_F-\rho\sigma_Y)^2+\sigma_Y^2(1-\rho^2).
+ \end{aligned}
+\end{equation}
+\bi{The terms are squared mean bias, scale mismatch and the best attainable affine error. To verify the last claim, fit $a+bF$. First choose $a=\mu_Y-b\mu_F$ to remove the first term. The remaining quadratic $b^2\sigma_F^2-2b\rho\sigma_F\sigma_Y+\sigma_Y^2$ has derivative $2b\sigma_F^2-2\rho\sigma_F\sigma_Y$. Equating it to zero gives}
+{三项依次对应均值偏差的平方、尺度失配和仿射校准能达到的最低误差。为验证最后一项，拟合 $a+bF$。先令 $a=\mu_Y-b\mu_F$ 消去第一项，余下的二次式 $b^2\sigma_F^2-2b\rho\sigma_F\sigma_Y+\sigma_Y^2$ 导数为 $2b\sigma_F^2-2\rho\sigma_F\sigma_Y$。令其为零可得}
+\begin{equation}
+ F^*=\mu_Y+\rho\frac{\sigma_Y}{\sigma_F}(F-\mu_F).
+\end{equation}
+\bi{If $\rho>0$ this leaves IC unchanged. Mean calibration implies $\mathbb E[FY]=\mathbb E[F\mathbb E(Y\mid F)]=\mathbb E[F^2]$ and equal means. Thus $\operatorname{Cov}(F,Y)=\operatorname{Var}(F)$, requiring $\sigma_F=\rho\sigma_Y$. These moment conditions alone cannot rule out a nonlinear calibration error.}
+{若 $\rho>0$，此变换保持 IC 不变。均值校准意味着 $\mathbb E[FY]=\mathbb E[F\mathbb E(Y\mid F)]=\mathbb E[F^2]$，并且两者均值相等。故 $\operatorname{Cov}(F,Y)=\operatorname{Var}(F)$，要求 $\sigma_F=\rho\sigma_Y$。仅靠这些矩条件还无法排除非线性校准误差。}
+
+\bi{Let both means be zero, $\sigma_Y=100$ bp, $\sigma_F=30$ bp and $\rho=0.10$. The fitted slope is $1/3$. Compare any forecast $G$ with the population mean using $R^2_{\rm pred}=1-\mathbb E[(Y-G)^2]/\operatorname{Var}(Y)$.}
+{设两者均值均为零，$\sigma_Y=100$ bp，$\sigma_F=30$ bp，$\rho=0.10$。拟合斜率为 $1/3$。用 $R^2_{\rm pred}=1-\mathbb E[(Y-G)^2]/\operatorname{Var}(Y)$ 比较任意预测 $G$ 与总体均值基准。}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\bi{Forecast}{预测} & IC & \bi{Mean squared error}{均方误差} (bp$^2$) & $R^2_{\rm pred}$\\
+\midrule
+\bi{Constant zero}{常数零}&\bi{Undefined}{无定义}&10,000&0\%\\
+\bi{Raw}{原始} $F$&0.10&10,300&$-3\%$\\
+\bi{Recalibrated}{校准后} $F/3$&0.10&9,900&1\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{The distinction matters even more when the forecast sets a position. Suppose a single payoff has conditional mean $m$ and variance $v>0$. For unrestricted position $w$ and risk penalty $\lambda>0$, maximize $wm-\lambda w^2v/2$. The first derivative $m-\lambda wv$ vanishes at $w^*=m/(\lambda v)$ and the second derivative $-\lambda v$ is negative. A forecast three times too large triples the exposure at fixed variance. Estimate calibration and the benchmark mean using prior data. In Part II the same distinction between a direction and a position will determine the return on a stock portfolio.}
+{当预测决定仓位时，差别更直观。设单一资产的条件均值为 $m$，方差为 $v>0$。对无约束仓位 $w$ 和风险惩罚参数 $\lambda>0$，最大化 $wm-\lambda w^2v/2$。一阶导数 $m-\lambda wv$ 在 $w^*=m/(\lambda v)$ 处为零，二阶导数 $-\lambda v$ 为负。在方差不变时，把预测值高估为真实值的三倍，会使敞口也变成三倍。校准参数和基准均值都应在过去的数据上估计。第二部分将看到，区分预测方向与实际仓位，同样决定着如何计算股票组合收益。}

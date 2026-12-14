@@ -1,0 +1,66 @@
+\section{\bi{Tail returns and directional accuracy}{尾部收益与方向胜率}}\label{sec:13}
+
+\bi{A cross-sectional sort can buy the highest-ranked stocks and sell the lowest-ranked stocks on the same date. A timing sort compares different dates for one instrument. Its score cannot be in both tails at once. To turn a difference between two conditional means into an average payoff, specify how often each side trades.}{截面排序可以在同一天买入排名最高的一组股票、卖出排名最低的一组。时序排序比较同一品种在不同日期的信号，一个时点的分数不可能同时落入两端。要把两端的条件均值之差换成平均盈亏，必须知道每一端的交易频率。}
+
+\subsection*{\bi{Assign dates with earlier thresholds}{用历史阈值分组}}
+
+\bi{For a score $x_t$, estimate the nine quantiles at probabilities $0.1,\ldots,0.9$ in a calibration window. Freeze them for the next evaluation block. Assign a score equal to a boundary to the higher group. For group interval $D_d$ with $d=1,\ldots,10$, let $I_{d,t}$ indicate membership, $N_d$ count observations, $m_d$ average the forward labels $y_t$ and $\pi_d$ measure frequency over $T$ dates.}{对分数 $x_t$，在校准期估计概率为 $0.1,\ldots,0.9$ 的九个分位点，在下一个评估区间固定这些分界值。等于边界的分数归入较高组。对第 $d$ 个区间 $D_d$，$d=1,\ldots,10$，用指示变量 $I_{d,t}$ 标记是否入组，$N_d$ 表示观测数，$m_d$ 表示未来收益标签 $y_t$ 的组内均值，$\pi_d$ 表示在 $T$ 个时点中的出现频率。}
+\begin{equation}
+ I_{d,t}=\mathbf 1\{x_t\in D_d\},\quad N_d=\sum_t I_{d,t},\quad
+ m_d=\frac{\sum_t I_{d,t}y_t}{N_d},\quad \pi_d=\frac{N_d}{T}.
+\end{equation}
+\bi{Report an empty group's mean as missing. Ties and distribution shifts can move frequencies well away from $10\%$. In Section 17's simulation a five-bar moving average of a noisy observable predicts a five-bar additive return. We calibrate with 1,970 earlier scores, then evaluate 20,000 forecasts.}{空组的均值记为缺失。并列值和分布漂移会使各组频率明显偏离 $10\%$。第 17 节的模拟用带噪观测值的五期移动平均预测未来五期的可加收益。先用 1,970 个历史分数校准，再评估后续 20,000 次预测。}
+
+\plotfig{4}{\bi{Five-period scores and returns. Cutoffs use 1,970 earlier observations. Among 20,000 later decisions, D1 has 1,811 and D10 has 2,198.}{五期信号与五期收益。用前 1,970 个观测确定分界点。随后 20,000 次决策中，第一组有 1,811 次，第十组有 2,198 次。}}
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+\bi{Group}{分组}&1&2&3&4&5&6&7&8&9&10\\\midrule
+$N_d$&1811&1355&1375&2013&2254&2457&2078&2186&2273&2198\\
+$m_d$ (bp)&$-3.79$&$-1.73$&$-0.84$&0.15&1.30&1.39&2.90&3.83&4.72&6.26\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\subsection*{\bi{From a spread to a position}{从组间差到实际仓位}}
+
+\bi{The high-minus-low spread $m_{10}-m_1$ is $10.05$ bp. A unit long earns $6.26$ bp when active and a unit short earns $3.79$ bp when active. The rule $w_t=I_{10,t}-I_{1,t}$ is flat on the other dates. Expand its average across all forecast starts.}{高低组之差 $m_{10}-m_1$ 为 $10.05$ bp。单位多头在做多时平均赚 $6.26$ bp，单位空头在做空时平均赚 $3.79$ bp。规则 $w_t=I_{10,t}-I_{1,t}$ 在其余日期空仓。对全部预测起点求平均，得到}
+\begin{equation}
+\begin{aligned}
+ \overline{wy}
+ &=\frac{N_{10}m_{10}-N_1m_1}{T}
+ =\pi_{10}m_{10}-\pi_1m_1\\
+ &\simeq0.1099(6.26)-0.09055(-3.79)=1.03\ \mathrm{bp}.
+\end{aligned}
+\end{equation}
+\bi{This is per opportunity before allocating across overlapping trades. The same observations earn roughly $1.03/(0.1099+0.09055)=5.14$ bp per active start. The three numbers answer different questions. Report uncertainty for each tail separately. A few long spells can generate hundreds of adjacent observations.}{这是每个预测机会的收益，尚未在重叠交易间分配资本。若只看有仓位的预测起点，同一批数据平均赚约 $1.03/(0.1099+0.09055)=5.14$ bp。三个数字回答了不同的问题。应分别报告两端的不确定性，少数持续很久的行情就可能产生数百个相邻观测值。}
+
+\subsection*{\bi{What does the hit rate explain?}{胜率能解释多少收益？}}
+
+\bi{Within an active group let $U=y$ on a long and $U=-y$ on a short. Define $p_+=\Pr(U>0)$, $p_-=\Pr(U<0)$, $G=\mathbb E[U\mid U>0]$ and $B=-\mathbb E[U\mid U<0]$. If both signs occur, conditioning on wins, losses and flat outcomes gives}{在交易组内，多头令 $U=y$，空头令 $U=-y$。定义获利概率 $p_+=\Pr(U>0)$、亏损概率 $p_-=\Pr(U<0)$、平均盈利 $G=\mathbb E[U\mid U>0]$ 和平均亏损幅度 $B=-\mathbb E[U\mid U<0]$。若两种符号都出现，按盈利、亏损和持平分解，得到}
+\begin{equation}
+ \mathbb E[U]=p_+G-p_-B+\Pr(U=0)\cdot0.
+\end{equation}
+\bi{Without ties $p_-=1-p_+$, so break-even before costs requires $p_+=B/(G+B)$. Winning $60\%$ at $2$ bp and losing $40\%$ at $4$ bp gives $-0.4$ bp. Winning just $40\%$ at $5$ bp and losing $60\%$ at $2$ bp gives $0.8$ bp.}{没有持平时，$p_-=1-p_+$，费前保本胜率为 $B/(G+B)$。以 $60\%$ 的概率赚 $2$ bp、$40\%$ 的概率亏 $4$ bp，期望为 $-0.4$ bp。若仅以 $40\%$ 的概率赚 $5$ bp、$60\%$ 的概率亏 $2$ bp，期望却为 $0.8$ bp。}
+
+\subsection*{\bi{Conditional accuracy in a Gaussian model}{高斯模型下的条件胜率}}
+
+\bi{Let $X,Z$ be independent standard normals. Construct a return $Y$ with mean $\mu$, standard deviation $\sigma>0$ and score correlation $|\rho|<1$ by setting $Y=\mu+\sigma(\rho X+\sqrt{1-\rho^2}\,Z)$. Denote the standard normal density and distribution by $\phi$ and $\Phi$. For fixed $X=x$, only $Z$ remains random, hence}{令 $X,Z$ 为独立标准正态变量，构造均值为 $\mu$、标准差为 $\sigma>0$、与分数的相关系数为 $\rho$（$|\rho|<1$）的收益 $Y=\mu+\sigma(\rho X+\sqrt{1-\rho^2}\,Z)$。标准正态密度和分布函数分别记为 $\phi$ 和 $\Phi$。固定 $X=x$ 后，仅 $Z$ 仍具有随机性，因此}
+\begin{equation}
+ \Pr(Y>0\mid X=x)
+ =\Pr\left(Z>-\frac{\mu/\sigma+\rho x}{\sqrt{1-\rho^2}}\right)
+ =\Phi\left(\frac{\mu/\sigma+\rho x}{\sqrt{1-\rho^2}}\right).
+\end{equation}
+\bi{For a cutoff $z\ge0$, each tail has probability $q=1-\Phi(z)$. Average over the triggering scores with density $\phi(x)/q$. In the lower tail write $X=-x$ and require $Y<0$.}{给定阈值 $z\ge0$，每一端的概率都为 $q=1-\Phi(z)$。对触发交易的分数，按条件密度 $\phi(x)/q$ 积分。左尾令 $X=-x$，空头获利要求 $Y<0$。}
+\begin{equation}
+\begin{aligned}
+ p_{\mathrm{long}}(z)&=\frac1q\int_z^\infty
+ \Phi\left(\frac{\mu/\sigma+\rho x}{\sqrt{1-\rho^2}}\right)\phi(x)\,dx,\\
+ p_{\mathrm{short}}(z)&=\frac1q\int_z^\infty
+ \Phi\left(\frac{-\mu/\sigma+\rho x}{\sqrt{1-\rho^2}}\right)\phi(x)\,dx.
+\end{aligned}
+\end{equation}
+\bi{Positive drift raises long accuracy and lowers short accuracy. At zero drift and $\rho>0$, a higher cutoff excludes the lowest conditional win probabilities, raising accuracy while participation $2q$ falls. Section 23 gives the closed form at zero cutoff and zero drift. Section 27 adds costs.}{正漂移提高多头胜率并降低空头胜率。在零漂移、$\rho>0$ 时，提高阈值会剔除条件胜率最低的一批观测，使胜率上升，同时参与率 $2q$ 下降。第 23 节给出零阈值、零漂移时的闭式解，第 27 节引入成本。}
+
+\bi{An episode starts when the score enters a tail and ends when it leaves. Counting dates gives a ten-bar episode ten times the weight of a one-bar episode. An entry-only rule counts each once. Define executable entries before computing returns, excluding further signals while a position is open if the mandate requires it. To see why such clusters arise, next measure signal persistence.}{信号进入某一尾部到离开该尾部构成一次连续事件。按日期统计时，持续十期的事件权重是单期事件的十倍。只在进入时交易则每次只计一次。计算收益前应先定义可执行的入场点，若持仓期间禁止再开仓，就要剔除这段时间内的新信号。要理解这种成簇现象，需要考察信号持续性。}

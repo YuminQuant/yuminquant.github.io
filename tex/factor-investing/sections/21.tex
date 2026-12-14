@@ -1,0 +1,52 @@
+\section{\bi{Factor redundancy and collinearity}{因子冗余与共线性}}\label{sec:21}
+
+\bi{Section 20 measures what the whole library can reproduce. A pairwise correlation filter cannot answer this question. Suppose $F_1,F_2$ are independent standardized scores and add $F_3=(F_1+F_2)/\sqrt2$. Both new correlations are only $1/\sqrt2\simeq0.707$, yet the three scores contain just two linearly independent directions.}{第 20 节衡量的是整个因子库能复现多少信息。逐对相关性筛选无法回答这个问题。假设 $F_1,F_2$ 为独立的标准化信号，加入 $F_3=(F_1+F_2)/\sqrt2$。新增的两个相关系数都只有 $1/\sqrt2\simeq0.707$，但三个信号仍然只有两个线性独立方向。}
+\begin{equation}
+ \Sigma=
+ \begin{pmatrix}1&0&1/\sqrt2\\0&1&1/\sqrt2\\1/\sqrt2&1/\sqrt2&1\end{pmatrix},
+ \qquad
+ \Sigma\begin{pmatrix}1\\1\\-\sqrt2\end{pmatrix}=0.
+\end{equation}
+
+\subsection*{\bi{Exact duplicates and unidentified coefficients}{完全重复与系数不可识别}}
+
+\bi{For the centered score vector $F$, suppose the covariance matrix $\Sigma$ is singular. If a vector $v$ lies in its null space, $\Sigma v=0$ and $\operatorname{Var}(v^\top F)=v^\top\Sigma v=0$. A centered random variable with zero variance vanishes almost surely. It follows that}{对中心化信号向量 $F$，假设其协方差矩阵 $\Sigma$ 奇异。若向量 $v$ 属于零空间，则 $\Sigma v=0$，且 $\operatorname{Var}(v^\top F)=v^\top\Sigma v=0$。零方差的中心化随机变量几乎必然等于零，因此}
+\begin{equation}
+ v^\top c=\mathbb E[(v^\top F)Y]=0,\qquad
+ (b+v)^\top F=b^\top F\quad\text{\bi{almost surely}{几乎必然成立}}.
+\end{equation}
+\bi{Here $c=\mathbb E[FY]$ as before. Adding $v$ changes the coefficients but leaves the forecast unchanged. Reporting coefficient magnitudes alone can make a redundant score look indispensable.}{这里仍取 $c=\mathbb E[FY]$。加入 $v$ 会改变系数，却不改变预测。若只看系数大小，一个冗余因子也可能看起来不可或缺。}
+
+\bi{Write $\Sigma=V\Lambda V^\top$, where $V$ contains orthonormal eigenvectors $v_j$ and $\Lambda$ is diagonal with eigenvalues $\lambda_j\ge0$. Projecting the normal equations $\Sigma b=c$ onto each eigenvector gives}{写出特征分解 $\Sigma=V\Lambda V^\top$。矩阵 $V$ 的列为标准正交特征向量 $v_j$，对角矩阵 $\Lambda$ 的对角元为特征值 $\lambda_j\ge0$。把正规方程 $\Sigma b=c$ 投影到各特征向量，得到}
+\begin{equation}
+ \lambda_j v_j^\top b=v_j^\top c.
+\end{equation}
+\bi{Each positive eigenvalue fixes its coefficient. For $\lambda_j=0$, both sides are zero regardless of $v_j^\top b$. Since $\|b\|^2=\sum_j(v_j^\top b)^2$, setting all free coefficients to zero minimizes the norm. This defines the solution via the Moore--Penrose inverse $\Sigma^+$.}{每个正特征值对应一个确定的系数。当 $\lambda_j=0$ 时，无论 $v_j^\top b$ 取何值，方程两边都为零。由 $\|b\|^2=\sum_j(v_j^\top b)^2$，把全部自由系数设为零可使范数最小。这就得到使用 Moore--Penrose 广义逆 $\Sigma^+$ 的解。}
+\begin{equation}
+ b_{\min}=\Sigma^+c=\sum_{j:\lambda_j>0}\frac{v_j^\top c}{\lambda_j}v_j.
+\end{equation}
+\bi{In numerical work use a rank-revealing factorization of the design matrix, such as singular value decomposition, and record the tolerance used to discard near-zero directions. A cutoff can change which forecasts the model is allowed to use.}{数值计算时，可对设计矩阵使用奇异值分解等能够识别秩的分解方法，并记录舍弃接近零的方向时使用的容差。阈值的选取会改变模型允许使用的预测方向。}
+
+\subsection*{\bi{Which principal components predict the target?}{哪些主成分可以预测目标？}}
+
+\bi{For every $\lambda_j>0$, standardize the principal component as $Z_j=v_j^\top F/\sqrt{\lambda_j}$. Since $v_i^\top\Sigma v_j=\lambda_j v_i^\top v_j$, these variables have unit variance and zero pairwise covariance. Using Section 19 in this basis, the best squared IC is}{对每个 $\lambda_j>0$，将主成分标准化为 $Z_j=v_j^\top F/\sqrt{\lambda_j}$。由于 $v_i^\top\Sigma v_j=\lambda_j v_i^\top v_j$，这些变量的方差为一，且两两协方差为零。将第 19 节的结果应用于此坐标系，最优 IC 的平方为}
+\begin{equation}
+ \mathrm{IC}_*^2=\sum_{j:\lambda_j>0}\operatorname{Corr}(Z_j,Y)^2
+ =\sum_{j:\lambda_j>0}\frac{(v_j^\top c)^2}{\lambda_j}.
+\end{equation}
+\bi{Principal component analysis (PCA) ranks directions by score variance $\lambda_j$. The terms in this sum rank contributions to explained target variance. They can disagree even with two signals.}{主成分分析（PCA）按信号方差 $\lambda_j$ 排序。上式各项衡量的是对目标方差解释量的贡献。即使只有两个信号，两种排序也可能相反。}
+
+\bi{Let their correlation be $\rho=0.98$ and $c=(0.01,-0.01)^\top$. The unit-length sum and difference directions have eigenvalues $1+\rho$ and $1-\rho$. The sum has zero covariance with $Y$, while the difference has IC $(0.01+0.01)/\sqrt{2(1-\rho)}=0.10$.}{设相关系数 $\rho=0.98$，$c=(0.01,-0.01)^\top$。单位长度的和、差两个方向的特征值分别为 $1+\rho$ 和 $1-\rho$。和方向与 $Y$ 的协方差为零，差方向的 IC 为 $(0.01+0.01)/\sqrt{2(1-\rho)}=0.10$。}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\bi{Direction before scaling}{标准化前的方向}&\bi{Eigenvalue}{特征值}&\bi{Score variance share}{信号方差占比}&IC\\\midrule
+$(F_1+F_2)/\sqrt2$&1.98&99\%&0\\
+$(F_1-F_2)/\sqrt2$&0.02&1\%&0.10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bi{Keeping $99\%$ of signal variance would erase the entire forecast. Yet the difference is fragile. An error in $v_j^\top c$ enters the coefficient divided by $\lambda_j$. The same absolute error is amplified $1.98/0.02=99$ times as much in the difference as in the sum. Section 22 examines the trade-off between losing real information and reducing estimation error.}{保留 $99\%$ 的信号方差会丢掉全部预测能力。但差方向也很脆弱，$v_j^\top c$ 的误差要除以 $\lambda_j$ 才进入系数。相同的绝对误差在差方向上的放大程度是和方向的 $1.98/0.02=99$ 倍。第 22 节讨论损失真实信息与降低估计误差之间的权衡。}
+
+\bi{For the predictive role of small components, see Jolliffe (1982), \emph{A Note on the Use of Principal Components in Regression}.}{关于小主成分的预测作用，参见 Jolliffe（1982），\emph{A Note on the Use of Principal Components in Regression}。}

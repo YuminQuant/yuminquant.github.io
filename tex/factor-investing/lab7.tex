@@ -1,0 +1,45 @@
+\labstart{VII}{\bi{Can the desk trade the residual?}{残差收益能否落实为交易？}}
+
+\subsection*{\bi{1. Recover the hedge from unequal regression weights}{1. 从不等权回归还原对冲交易}}
+
+\bi{\textbf{Problem.} Stocks one and two belong to industry A, stocks three and four to B. Fit the two industry indicators by weighted least squares with observation weights proportional to \(2,1,1,3\). A portfolio has weights \(w=(0.4,0.1,-0.2,-0.3)^\top\). The realized returns in bp are \(y=(50,20,-50,-10)^\top\). Recover the position that actually earns \(w^\top e\), where \(e\) is the residual return vector. How costly would it be to move from \(w\) to that position?}{\textbf{问题。} 前两只股票属于行业 A，后两只属于行业 B。用两个行业指示变量做加权最小二乘回归，观测权重之比为 \(2,1,1,3\)。原组合权重为 \(w=(0.4,0.1,-0.2,-0.3)^\top\)，已实现收益为 \(y=(50,20,-50,-10)^\top\) bp。以 \(e\) 表示残差收益向量，求在真实收益上能够赚取 \(w^\top e\) 的持仓。从 \(w\) 调整到这一持仓要付出多少成本？}
+
+\subsection*{\bi{Solution. Allocate the industry exposure back to stocks}{解答　把行业敞口分摊到个股}}
+
+\bi{The weighted industry means are \(40\) and \(-20\) bp. Subtracting each stock's industry mean gives \(e=(10,-20,-30,10)^\top\) bp. The portfolio has industry exposures \(+0.5\) and \(-0.5\), so its realized gross return splits as}{行业加权均值为 \(40\) 和 \(-20\) bp。各股减去所在行业的均值，得到 \(e=(10,-20,-30,10)^\top\) bp。原组合的两个行业暴露分别是 \(+0.5\) 和 \(-0.5\)，实际毛收益分解为}
+\[
+ w^\top y=20+2+10+3=35,\qquad
+ w^\top e=35-\big[0.5(40)-0.5(-20)\big]=5\ \mathrm{bp}.
+\]
+\bi{Let \(P\) copy each weighted industry mean to its members, and \(M=I-P\). Transposing \(P\) allocates the industry's net weight to its members in the regression proportions. In fractions,}{令 \(P\) 把行业加权均值复制给组内各股，\(M=I-P\)。转置后，\(P^\top\) 按回归权重比例将行业净头寸分配给行业内各股。用分数表示，}
+\[
+ P^\top w=(1/3,1/6,-1/8,-3/8)^\top,\qquad
+ v=M^\top w=(1/15,-1/15,-3/40,3/40)^\top.
+\]
+\bi{Each industry sums to zero. Directly, \(v^\top y=(50-20)/15+3(50-10)/40=5\) bp. In contrast \(Mw=(0.1,-0.2,0.075,-0.025)^\top\) leaves industry exposures \(-0.1,0.05\). This is why Section 36 transposes the projection when mapping holdings.}{每个行业内的持仓和均为零。直接计算得 \(v^\top y=(50-20)/15+3(50-10)/40=5\) bp。若使用 \(Mw=(0.1,-0.2,0.075,-0.025)^\top\)，仍有 \(-0.1,0.05\) 的行业敞口。这就是第 36 节变换持仓时使用转置矩阵的原因。}
+
+\bi{\textbf{Decision.} The order size \(\sum_i|v_i-w_i|=1\) costs \(2\) bp at a one-way rate of \(2\) bp. If switched before this interval, the hedge would have delivered \(3\) bp net of that transition alone. Its gross exposure is just \(17/60\), versus one originally. Scaling it back to one changes the payoff and requires repricing the orders. All hedge inputs must have been known before the returns arrived.}{\textbf{决策。} 调仓量为 \(\sum_i|v_i-w_i|=1\)，单边费率为 \(2\) bp 时，成本为 \(2\) bp。若期初完成切换，只扣这笔调仓成本，净收益为 \(3\) bp。新组合总绝对权重仅为 \(17/60\)，原组合为一。若重新放大至一，收益会变化，订单成本也须重算。确定对冲所用的信息必须在收益实现前已知。}
+
+\clearpage
+\subsection*{\bi{2. Two neutral portfolios, one missing risk}{2. 两个中性组合与一个遗漏风险}}
+
+\bi{\textbf{Problem.} Keep the same industries but consider a new decision. Two portfolios have unit gross exposure and zero net investment in each industry. Their weights are}{\textbf{问题。} 保留相同的行业划分，考虑一次新决策。两个组合的总绝对权重均为一，在每个行业内净投资为零。权重为}
+\[
+ w=(1,-1,1,-1)^\top/4,\qquad
+ v=(1,-1,-1,1)^\top/4.
+\]
+\bi{Individual specific volatilities are all \(5\) bp and specific shocks are mutually uncorrelated. Apart from industries, the only common risk is a style with loading \(g=(1,-1,1,-1)^\top\), volatility \(3\) bp and zero covariance with specific shocks. The tracking-error limit is \(3\) bp per period. Forecast active returns before costs are \(0.60\) bp for \(w\) and \(0.50\) bp for \(v\). The desk can scale either portfolio down, with unused capital held in cash at zero excess return. Which scaled portfolio has the higher feasible expected payoff?}{个股特异波动率均为 \(5\) bp，特异冲击互不相关。除行业外，唯一的共同风险是一项风格因子，载荷为 \(g=(1,-1,1,-1)^\top\)，波动率为 \(3\) bp，与特异冲击的协方差为零。每期跟踪误差上限为 \(3\) bp。\(w\) 和 \(v\) 的预测主动毛收益分别为 \(0.60\) 和 \(0.50\) bp。可按比例缩小任一组合，剩余资金持有超额收益为零的现金。两种方案中，哪一个缩放后的可行预期收益更高？}
+
+\subsection*{\bi{Solution. Price the common direction before scaling}{解答　缩放前先计算共同方向的风险}}
+
+\bi{For either weight vector \(p\), the specific contribution to variance is \(25\sum_i p_i^2=25(4/16)=6.25\) squared bp. The industry contribution vanishes. The remaining term is \(9(g^\top p)^2\). Since \(g^\top w=1\) and \(g^\top v=0\), the two forecasts differ sharply.}{对任一权重向量 \(p\)，特异方差贡献为 \(25\sum_i p_i^2=25(4/16)=6.25\)，单位为 \(\mathrm{bp}^2\)。行业贡献为零。剩余项是 \(9(g^\top p)^2\)。由于 \(g^\top w=1\) 而 \(g^\top v=0\)，两组风险预测明显不同。}
+\[
+ \sigma_w=\sqrt{6.25+9}\approx3.905\ \mathrm{bp},\qquad
+ \sigma_v=\sqrt{6.25}=2.5\ \mathrm{bp}.
+\]
+\bi{A scale \(s\in[0,1]\) multiplies both expected return and volatility by \(s\). With positive expected payoffs, the best feasible scale for portfolio \(p\) is \(s_p=\min(1,3/\sigma_p)\) when \(\sigma_p\) is in bp.}{缩放因子 \(s\in[0,1]\) 同时将预期收益和波动率乘以 \(s\)。预期收益为正，且 \(\sigma_p\) 以 bp 计量时，组合 \(p\) 的最优可行规模为 \(s_p=\min(1,3/\sigma_p)\)。}
+\[
+ 0.60\,s_w=\frac{1.80}{\sqrt{15.25}}\approx0.461\ \mathrm{bp}
+ \quad<\quad0.50\,s_v=0.50\ \mathrm{bp}.
+\]
+\bi{\textbf{Decision.} Among these two choices \(v\) wins. Omitting style risk would make both portfolios look safe at full scale and reverse the ranking. A useful sensitivity check replaces \(3\) bp of style volatility by an unknown \(\sigma_g\). The two feasible means tie when \(\sqrt{6.25+\sigma_g^2}=1.80/0.50=3.6\), or \(\sigma_g\approx2.59\) bp. Report that break-even value with the risk forecast. Allowing mixtures of the two portfolios would define a larger optimization problem.}{\textbf{决策。} 两个选项中应选 \(v\)。若遗漏风格风险，两者看起来都能按原规模持有，排序就会反过来。做敏感性分析时，用未知的 \(\sigma_g\) 替换 \(3\) bp 的风格波动率。两组可行收益相等要求 \(\sqrt{6.25+\sigma_g^2}=1.80/0.50=3.6\)，即 \(\sigma_g\approx2.59\) bp。报告风险预测时可以一并给出该临界值。若还允许混合两个组合，则需在更大的可行集合上重新优化。}

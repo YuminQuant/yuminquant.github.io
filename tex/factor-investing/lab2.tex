@@ -1,0 +1,77 @@
+\labstart{II}{\bi{Which portfolio did the test measure?}{检验衡量的是哪个组合？}}
+
+\subsection*{\bi{1. The same IC with opposite tail returns}{1. IC 相同，尾部收益方向相反}}
+
+\bi{\textbf{Problem.} Six stocks have a centered score vector $x$. A return shock $q$ is orthogonal to this score. Consider two possible return vectors $y_+=2x+12q$ and $y_-=2x-12q$ in basis points. Compare the Pearson ICs, the standardized linear portfolios from Section~8 and the spreads from trading the outermost one or two names on each side.}
+{\textbf{问题。}六只股票的中心化得分向量为 $x$，收益冲击方向 $q$ 与得分正交。考虑两种可能的收益向量 $y_+=2x+12q$ 和 $y_-=2x-12q$，单位为基点。分别比较皮尔逊 IC、第 8 节的标准化线性组合收益，以及每侧交易最外面一只或两只股票时的收益差。}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\bi{Stock}{股票}&A&B&C&D&E&F\\\midrule
+$x$&$-5$&$-3$&$-1$&1&3&5\\
+$q$&1&$-2$&1&$-1$&2&$-1$\\
+$y_+$ (bp)&2&$-30$&10&$-10$&30&$-2$\\
+$y_-$ (bp)&$-22$&18&$-14$&14&$-18$&22\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bi{\textbf{Solution.} The sums of $x$ and $q$ are zero. Multiplication gives $x^\top q=-5+6-1-1+6-5=0$, $x^\top x=70$ and $q^\top q=12$. Reversing the shock preserves both the numerator and denominator of correlation.}
+{\textbf{解答。}$x$ 与 $q$ 的元素和都为零。逐项相乘可得 $x^\top q=-5+6-1-1+6-5=0$、$x^\top x=70$、$q^\top q=12$。冲击方向反转时，相关系数的分子和分母都保持不变。}
+\[
+ \begin{aligned}
+ x^\top y_\pm &=2(70)\pm12(0)=140,\\
+ \|y_\pm\|^2&=4(70)+144(12)=2008,\\
+ \operatorname{IC}(x,y_\pm)&=\frac{140}{\sqrt{70\cdot2008}}\simeq0.3734.
+ \end{aligned}
+\]
+\bi{With $\sigma_x=\sqrt{70/6}$, the linear position $w=x/(6\sigma_x)$ earns $140/(6\sigma_x)\simeq6.83$ bp in either case. To compare strategies at the same gross exposure, scale the linear book to $x/18$, since $\sum_i|x_i|=18$. Each tail spread has one unit on each side, so halve it to obtain unit gross exposure.}
+{取 $\sigma_x=\sqrt{70/6}$，线性仓位 $w=x/(6\sigma_x)$ 在两种情形下都赚取 $140/(6\sigma_x)\simeq6.83$ bp。为了在相同总敞口下比较策略，利用 $\sum_i|x_i|=18$，将线性仓位调整为 $x/18$。两端收益差对应每侧一单位仓位，因此还需除以二才得到单位总敞口的收益。}
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\bi{Payoff at unit gross exposure (bp)}{单位总敞口下的收益（基点）}&$y_+$&$y_-$\\\midrule
+\bi{Linear}{线性组合} $x/18$&7.78&7.78\\
+$\bigl(R_F-R_A\bigr)/2$&$-2$&22\\
+$\bigl(R_E+R_F-R_A-R_B\bigr)/4$&14&$-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bi{Here $R_i$ is stock $i$'s return in the indicated scenario. Each sort has a different exposure to $q$. A linear IC and dispersion pin down one portfolio return while leaving the P\&L of other portfolios uncertain. Test the intended tail width directly.}
+{这里 $R_i$ 为相应情形下股票 $i$ 的收益。不同排序组合对 $q$ 的敞口不同。线性 IC 和离散度可以确定一个特定组合的收益，其他组合的盈亏仍有不确定性。因此应直接检验实际计划采用的尾部宽度。}
+
+\clearpage
+\subsection*{\bi{2. Restoring neutrality after a position limit}{2. 限仓后如何恢复中性}}
+
+\bi{\textbf{Problem.} Two industries each contain three stocks. The desired positions $v$ sum to zero within each industry, but a desk rule limits every absolute weight to $0.20$. A trader caps the names one by one. Calculate the remaining industry exposures and their combined payoff if industry A rises $80$ bp and B falls $50$ bp, with no stock-specific moves. Then find the closest feasible portfolio by squared distance to the original targets.}
+{\textbf{问题。}两个行业各有三只股票。目标仓位 $v$ 在各行业内均加总为零，但交易规则限制单只股票的权重绝对值不得超过 $0.20$。交易员对每只股票单独限仓。计算剩余的行业敞口。若行业 A 上涨 $80$ bp，行业 B 下跌 $50$ bp，所有股票均无特异变动，组合收益是多少？再以相对原始目标的平方距离最小为准则，求最近的可行组合。}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\bi{Industry}{行业}&A&A&A&B&B&B\\\midrule
+$v$&.40&$-.15$&$-.25$&$-.30$&.10&.20\\
+\bi{Capped}{逐只限仓}&.20&$-.15$&$-.20$&$-.20$&.10&.20\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bi{\textbf{Solution.} Capping leaves industry positions of $-0.15$ and $0.10$. The portfolio has become net short $0.05$. The common moves contribute $(-0.15)(80)+(0.10)(-50)=-17$ bp. Multiplying all weights by a nonzero constant cannot eliminate these exposures.}
+{\textbf{解答。}逐只限仓后，两个行业的仓位分别为 $-0.15$ 和 $0.10$，组合净空头为 $0.05$。行业共同变动贡献 $(-0.15)(80)+(0.10)(-50)=-17$ bp。给所有权重统一乘以一个非零常数，无法消除这些敞口。}
+
+\bi{Solve the problem separately within each industry. For its three weights $w_i$, minimize $\sum_i(w_i-v_i)^2/2$ subject to $\sum_i w_i=0$ and $|w_i|\le0.20$. Add $\nu\sum_iw_i$ to the objective with multiplier $\nu$. Completing the square leaves each term proportional to $(w_i-(v_i-\nu))^2$ plus a constant independent of $w_i$. Therefore}
+{两个行业可以分别求解。对行业内的三个权重 $w_i$，在 $\sum_i w_i=0$ 且 $|w_i|\le0.20$ 下最小化 $\sum_i(w_i-v_i)^2/2$。在目标中加入乘子项 $\nu\sum_iw_i$。逐项配方后，除去与 $w_i$ 无关的常数，每项都正比于 $(w_i-(v_i-\nu))^2$。因此}
+\[
+ w_i(\nu)=\max\{-0.20,\min\{v_i-\nu,0.20\}\}.
+\]
+\bi{Choose $\nu$ so the three weights sum to zero. For A, keep the first name at $0.20$ and solve $0.20-0.15-\nu-0.25-\nu=0$. This gives $\nu=-0.10$. For B, keep the first name at $-0.20$ and solve $-0.20+0.10-\nu+0.20-\nu=0$, giving $\nu=0.05$. Substitution verifies both assumed caps.}
+{选择 $\nu$ 使三个权重之和为零。行业 A 的第一只股票限制在 $0.20$，求解 $0.20-0.15-\nu-0.25-\nu=0$ 得 $\nu=-0.10$。行业 B 的第一只股票限制在 $-0.20$，求解 $-0.20+0.10-\nu+0.20-\nu=0$ 得 $\nu=0.05$。代回后可以验证两处限仓的假设。}
+\[
+ w_A=(0.20,-0.05,-0.15)^\top,\qquad
+ w_B=(-0.20,0.05,0.15)^\top .
+\]
+\bi{The multiplier terms vanish on every neutral portfolio, so these feasible minimizers also minimize the original loss. Strict convexity gives uniqueness. Industry P\&L is now zero. Gross exposure is only $0.80$. In any neutral three-stock group at least one side has at most one name, hence each side can hold at most $0.20$. The two groups together cannot reach unit gross without changing a constraint or adding names.}
+{对任何中性组合，乘子项都为零，因此上述可行解也使原损失最小。严格凸性保证解唯一。行业盈亏现为零，总敞口只有 $0.80$。任一中性的三只股票组合中，多空至少一侧至多只有一只股票，所以每侧最多持有 $0.20$。若不放宽约束或增加股票数量，两个行业合起来也达不到一单位总敞口。}

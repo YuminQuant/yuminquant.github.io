@@ -1,0 +1,64 @@
+\section{\bi{Incremental predictive information}{增量预测信息}}\label{sec:20}
+
+\bi{A researcher offers a score with zero IC. Rejecting it on that evidence alone can be expensive. The existing library might contain a valuable forecast mixed with a nuisance exposure. A new score that identifies the nuisance could improve the forecast even though it cannot predict returns on its own.}{研究员提交了一个 IC 为零的信号。仅凭这一点将它淘汰，可能代价很大。已有信号也许把有效预测与无关敞口混在了一起。一个能识别这份无关敞口的新信号，即使单独无法预测收益，仍可能改善组合。}
+
+\subsection*{\bi{Residualize the candidate}{将候选因子残差化}}
+
+\bi{Keep Section 19's positive definite library correlation matrix $\Sigma$, standardized scores $F$, standardized target $Y$ and vector $c$ of existing ICs. Let $G$ be a standardized candidate. Define its $p$ correlations with the library by $d=\mathbb E[FG]$ and its standalone IC by $a=\mathbb E[GY]$. Regress $G$ on $F$. The normal equations are the same as in Section 19 with $d$ in place of $c$.}{沿用第 19 节的正定相关矩阵 $\Sigma$、标准化信号 $F$、标准化目标 $Y$ 及已有 IC 向量 $c$。设 $G$ 是一个标准化候选因子。用 $d=\mathbb E[FG]$ 表示它与因子库的 $p$ 个相关系数，用 $a=\mathbb E[GY]$ 表示其单独 IC。将 $G$ 对 $F$ 回归，正规方程与第 19 节相同，只需用 $d$ 替换 $c$。}
+\begin{equation}
+ \widehat G=d^\top\Sigma^{-1}F,\qquad U=G-\widehat G,\qquad
+ \mathbb E[FU]=d-\Sigma\Sigma^{-1}d=0.
+\end{equation}
+\bi{The fitted part $\widehat G$ lies in the old span. Only the residual $U$ can supply a new linear direction. Because $\widehat G$ and $U$ are orthogonal, the residual variance $v$ and its covariance with $Y$ are}{拟合部分 $\widehat G$ 落在原有线性空间中，只有残差 $U$ 可以提供新方向。由 $\widehat G$ 与 $U$ 正交，残差方差 $v$ 及其与 $Y$ 的协方差为}
+\begin{equation}
+\begin{aligned}
+ v&=\operatorname{Var}(G)-\operatorname{Var}(\widehat G)
+ =1-d^\top\Sigma^{-1}\Sigma\Sigma^{-1}d=1-d^\top\Sigma^{-1}d,\\
+ \operatorname{Cov}(U,Y)&=\mathbb E[GY]-d^\top\Sigma^{-1}\mathbb E[FY]
+ =a-d^\top\Sigma^{-1}c.
+\end{aligned}
+\end{equation}
+\bi{If $v=0$, the centered residual vanishes almost surely. An additional coefficient can change how we write the fit but cannot change the forecast. Otherwise standardize $u=U/\sqrt v$. The signed incremental correlation is}{若 $v=0$，中心化后的残差几乎必然为零。多一个系数只能改变拟合的写法，无法改变预测。否则令 $u=U/\sqrt v$，带符号的增量相关系数为}
+\begin{equation}
+ \delta=\operatorname{Corr}(u,Y)
+ =\frac{a-d^\top\Sigma^{-1}c}{\sqrt v}.
+\end{equation}
+
+\subsection*{\bi{From the new direction to the gain in fit}{从新方向到拟合改善}}
+
+\bi{Write the old least-squares forecast as $\widehat Y_{\mathrm{old}}=b_*^\top F$, with $b_*=\Sigma^{-1}c$. In the basis $(F,u)$, fitting a coefficient $\gamma$ on $u$ does not alter the old coefficients because $u$ is orthogonal to $F$. The new squared loss is}{记原最小二乘预测为 $\widehat Y_{\mathrm{old}}=b_*^\top F$，其中 $b_*=\Sigma^{-1}c$。在 $(F,u)$ 坐标下，$u$ 与 $F$ 正交，故在 $u$ 上增加系数 $\gamma$ 不会改变原系数。新的平方损失为}
+\begin{equation}
+ \mathbb E[(Y-\widehat Y_{\mathrm{old}}-\gamma u)^2]
+ =1-R_{\mathrm{old}}^2-2\gamma\delta+\gamma^2.
+\end{equation}
+\bi{Minimizing gives $\gamma=\delta$. Equivalently, add the variances of the two orthogonal fitted components.}{极小化得到 $\gamma=\delta$。等价地，直接相加两个正交拟合分量的方差，可得}
+\begin{equation}
+ \widehat Y_{\mathrm{new}}=\widehat Y_{\mathrm{old}}+\delta u,\qquad
+ R_{\mathrm{new}}^2=R_{\mathrm{old}}^2+\delta^2.
+\end{equation}
+\bi{The increment is in squared IC. Retain the sign of $\delta$ to decide whether to add or subtract. In the original coordinates the coefficient on $G$ is $\delta/\sqrt v$ and the old coefficients become $b_*-(\delta/\sqrt v)\Sigma^{-1}d$. This is the residual regression logic of the Frisch--Waugh--Lovell theorem in Section 9. A small $v$ can turn a modest increment into large offsetting coefficients.}{增量体现为 IC 的平方增加。决定加还是减仍须保留 $\delta$ 的符号。换回原始坐标，$G$ 的系数为 $\delta/\sqrt v$，原系数变成 $b_*-(\delta/\sqrt v)\Sigma^{-1}d$。这正是第 9 节 Frisch--Waugh--Lovell 定理的残差回归逻辑。$v$ 很小时，适度的增量也可能对应一组相互抵销的巨大系数。}
+
+\subsection*{\bi{Partial and semipartial correlation}{偏相关与半偏相关}}
+
+\bi{Residualizing only $G$ gives the semipartial correlation $\delta$. Partial correlation also removes the fitted component of $Y$. Since $\operatorname{Cov}(u,\widehat Y_{\mathrm{old}})=0$, the numerator stays the same. For $R_{\mathrm{old}}^2<1$ the target residual has standard deviation $\sqrt{1-R_{\mathrm{old}}^2}$, giving}{仅将 $G$ 残差化，得到半偏相关系数 $\delta$。偏相关还剔除 $Y$ 中已被解释的部分。由于 $\operatorname{Cov}(u,\widehat Y_{\mathrm{old}})=0$，分子保持不变。若 $R_{\mathrm{old}}^2<1$，目标残差标准差为 $\sqrt{1-R_{\mathrm{old}}^2}$，于是}
+\begin{equation}
+ \operatorname{Corr}(u,Y-\widehat Y_{\mathrm{old}})
+ =\frac{\delta}{\sqrt{1-R_{\mathrm{old}}^2}}.
+\end{equation}
+\bi{Its square measures the fraction of the remaining target variance explained by adding $G$. When the old fit is perfect there is no remaining variation for that comparison.}{其平方衡量新增 $G$ 解释了剩余目标方差中的多大比例。若原模型已完全拟合，就没有剩余波动可供比较。}
+
+\subsection*{\bi{Four candidates assessed separately}{逐一考察四个候选信号}}
+
+\bi{With one existing IC of $0.05$, $d$ is a scalar and $\delta=(a-0.05d)/\sqrt{1-d^2}$. Each row adds only that candidate to the original score.}{若仅有一个 IC 为 $0.05$ 的原信号，$d$ 为标量，$\delta=(a-0.05d)/\sqrt{1-d^2}$。下表每行只在原信号上增加该行候选项。}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\bi{Candidate}{候选项}&\bi{Standalone IC}{单独 IC} $a$&\bi{Overlap}{相关系数} $d$&$\delta$&\bi{New best IC}{新最优 IC}\\\midrule
+A&.045&.90&.0000&.0500\\
+B&.020&.00&.0200&.0539\\
+C&.010&$-.50$&.0404&.0643\\
+D&.000&.80&$-.0667$&.0833\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{Candidate A has the highest standalone IC but its entire linear association is already explained. D gives $\delta=-0.04/0.6$, allowing the fit to cancel shared noise. The gains assume unrestricted linear coefficients. Refit and test the full library on later data before attributing value. If two candidates explain the same residual, adding their separate gains double counts it.}{A 的单独 IC 最高，但与目标的线性联系已被完全解释。D 的 $\delta=-0.04/0.6$，可用来抵销共享噪声。这些增益假定线性系数不受约束。给候选因子归因之前，应重新拟合整个因子库并用后续数据检验。若两个候选因子解释同一残差，简单相加各自的增益就会重复计量。}

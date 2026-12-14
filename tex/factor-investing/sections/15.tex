@@ -1,0 +1,54 @@
+\section{\bi{Signal smoothing and lookback windows}{信号平滑与回看窗口}}\label{sec:15}
+
+\bi{A moving average gives each past reading one vote. If readings largely repeat one another, the extra vote offers little independent information. Suppose one-bar scores $x_t$ and returns $r_t$ are jointly covariance-stationary, with positive standard deviations $\sigma_x,\sigma_r$. Use the autocorrelation $A(k)$ and delayed IC $D(j)$ of Section 14. Shifting both time indices gives}{移动平均给每个历史读数同样的权重。若各次读数高度重复，增加一次观测提供的独立信息就很有限。假设单期信号 $x_t$ 与收益 $r_t$ 联合协方差平稳，标准差 $\sigma_x,\sigma_r$ 均为正。沿用第 14 节的自相关 $A(k)$ 和延迟 IC $D(j)$。同时平移两个时间下标，得到}
+\begin{equation}
+ D(j)=\operatorname{Corr}(x_{t-j},r_{t+1})
+     =\operatorname{Corr}(x_t,r_{t+j+1}).
+\end{equation}
+\bi{Let $S_L=\sum_{j=0}^{L-1}x_{t-j}$ be a rolling sum of length $L$. Its correlation with the next return equals that of the moving average $S_L/L$ because positive rescaling cancels.}{令 $S_L=\sum_{j=0}^{L-1}x_{t-j}$ 表示长度为 $L$ 的滚动和。正比例缩放在相关系数中约去，因此它与下期收益的相关系数等于移动平均 $S_L/L$ 的相关系数。}
+
+\subsection*{\bi{Count pairs in the variance}{方差中的配对计数}}
+
+\bi{Every score contributes one covariance with the same next return. To calculate variance, however, each score must be paired with every other score, including itself.}{每个分数都与同一笔下期收益贡献一项协方差。计算方差时，每个分数则要与窗口内的所有分数配对，也包括与自身配对。}
+\begin{equation}
+\begin{aligned}
+ \operatorname{Cov}(S_L,r_{t+1})
+ &=\sigma_x\sigma_r\sum_{j=0}^{L-1}D(j)=\sigma_x\sigma_r B_L,\\
+ \operatorname{Var}(S_L)
+ &=\sigma_x^2\sum_{i=0}^{L-1}\sum_{j=0}^{L-1}A(|i-j|)
+ =\sigma_x^2 V_L.
+\end{aligned}
+\end{equation}
+\bi{Here $B_L$ sums delayed correlations and $V_L$ is the variance in units of $\sigma_x^2$. For $L=3$, the matrix of correlations illustrates the count.}{其中 $B_L$ 是延迟相关系数之和，$V_L$ 是以 $\sigma_x^2$ 为单位的方差。看 $L=3$ 时的相关矩阵即可理解计数方法。}
+\begin{equation}
+ \begin{pmatrix}1&A(1)&A(2)\\A(1)&1&A(1)\\A(2)&A(1)&1\end{pmatrix}
+ \quad\Longrightarrow\quad V_3=3+4A(1)+2A(2).
+\end{equation}
+\bi{In general there are $L$ diagonal entries and $L-k$ pairs at distance $k$ on each side. For $V_L>0$, dividing by both standard deviations gives}{一般情况下有 $L$ 个对角元，距对角线 $k$ 格的两侧各有 $L-k$ 对。若 $V_L>0$，除以两者的标准差可得}
+\begin{equation}
+ V_L=L+2\sum_{k=1}^{L-1}(L-k)A(k),\qquad
+ \mathrm{IC}_L=\frac{B_L}{\sqrt{V_L}}
+ =\frac{\sum_{j=0}^{L-1}D(j)}{\sqrt{L+2\sum_{k=1}^{L-1}(L-k)A(k)}}.
+\end{equation}
+
+\subsection*{\bi{Should we include one more lag?}{值得再多看一期吗？}}
+
+\bi{The additional score contributes its own variance and two covariances with each earlier member of the sum. Thus $V_{L+1}=V_L+1+2\sum_{k=1}^L A(k)$. With both variances positive, compare the two signed ICs by multiplying through, without squaring.}{新增读数贡献自身方差，同时与原窗口中每一项贡献两项协方差，故 $V_{L+1}=V_L+1+2\sum_{k=1}^L A(k)$。两项方差都为正时，直接交叉相乘比较带符号的 IC，无须平方。}
+\begin{equation}
+\begin{aligned}
+ \mathrm{IC}_{L+1}>\mathrm{IC}_L
+ &\iff \frac{B_L+D(L)}{\sqrt{V_{L+1}}}>\frac{B_L}{\sqrt{V_L}}\\
+ &\iff D(L)>B_L\left(\sqrt{V_{L+1}/V_L}-1\right).
+\end{aligned}
+\end{equation}
+\bi{For $D(0)=0.10$ and $A(1)=0.80$, $V_2=3.6$, so the second reading must contribute more than $0.10(\sqrt{3.6}-1)\simeq0.0897$. With $D(1)=0.06$, the two-bar IC falls to $0.16/\sqrt{3.6}=0.0843$. The older observation helps in isolation but its equal weight is too large relative to its contribution.}{令 $D(0)=0.10$、$A(1)=0.80$，则 $V_2=3.6$。第二个读数须贡献超过 $0.10(\sqrt{3.6}-1)\simeq0.0897$ 才能提高 IC。若 $D(1)=0.06$，两期 IC 降为 $0.16/\sqrt{3.6}=0.0843$。旧观测单独看有预测力，但等权赋予它的权重相对于其贡献偏大。}
+
+\subsection*{\bi{Unequal weights turn lags into factors}{不等权使滞后项成为多个因子}}
+
+\bi{For $0\le i,j<L$, define the $L\times L$ correlation matrix $K_{ij}=A(|i-j|)$ and the vector $d_j=D(j)$. With nonzero lag weights $a\in\mathbb R^L$ and positive definite $K$, the same covariance calculation gives}{对 $0\le i,j<L$，定义 $L\times L$ 相关矩阵 $K_{ij}=A(|i-j|)$ 及向量 $d_j=D(j)$。若滞后权重 $a\in\mathbb R^L$ 非零且 $K$ 正定，相同的协方差计算给出}
+\begin{equation}
+ \mathrm{IC}(a)=\frac{a^\top d}{\sqrt{a^\top Ka}}
+ =\frac{(K^{1/2}a)^\top K^{-1/2}d}{\|K^{1/2}a\|}
+ \le \sqrt{d^\top K^{-1}d}.
+\end{equation}
+\bi{Cauchy--Schwarz gives equality for a positive multiple of $K^{-1}d$ when $d\ne0$. An exponential average restricts $a_j$ to weights proportional to $\lambda^j$ for one decay parameter $0<\lambda<1$. Part IV studies the flexibility and instability of estimating a full inverse. First, keep the score fixed and vary the return window.}{当 $d\ne0$ 时，按柯西不等式的等号条件，取 $a$ 为 $K^{-1}d$ 的正倍数即可达到上界。指数平均将权重限制为 $a_j$ 正比于 $\lambda^j$，仅有一个衰减参数 $0<\lambda<1$。第四部分将研究估计整个逆矩阵带来的灵活性和不稳定性。接下来先固定信号，改变收益窗口。}

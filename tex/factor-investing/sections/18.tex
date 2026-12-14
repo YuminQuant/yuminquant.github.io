@@ -1,0 +1,70 @@
+\section{\bi{Factor combination}{因子组合}}\label{sec:18}
+
+\bi{Two research teams each report a signal with IC $0.05$. Would averaging them give $0.05$, $0.07$ or $0.10$? All three are possible to the precision shown. The missing input is how much the signals move together.}{两个研究团队各自报告了一个 IC 为 $0.05$ 的信号。把它们平均，结果是 $0.05$、$0.07$ 还是 $0.10$？按此精度，三种结果都可能。缺少的输入是两个信号之间的相关性。}
+
+\subsection*{\bi{Compare forecasts on a common sample}{在共同样本上比较预测}}
+
+\bi{Let $F=(F_1,\ldots,F_p)^\top$ contain $p$ centered, unit-variance scores, and $Y$ a similarly standardized forward return. Take moments across assets on one date or across dates for one asset. If using empirical moments, use the same rows and weights throughout. Define the $p\times p$ score correlation matrix $\Sigma$ and the $p$-vector $c$ of individual ICs.}{设 $F=(F_1,\ldots,F_p)^\top$ 包含 $p$ 个零均值、单位方差的分数，$Y$ 为同样标准化后的未来收益。可以在一个日期跨资产取矩，也可以对单个资产跨日期取矩。使用样本矩时，整个计算须保持相同的样本行和权重。定义 $p\times p$ 的分数相关矩阵 $\Sigma$ 和由各因子 IC 组成的 $p$ 维向量 $c$。}
+\begin{equation}
+ \Sigma=\mathbb E[FF^\top],\qquad c=\mathbb E[FY],\qquad
+ c_j=\operatorname{Corr}(F_j,Y).
+\end{equation}
+\bi{For fixed coefficients $w\in\mathbb R^p$, form $S=w^\top F$. Since $\mathbb ES=\mathbb EY=0$ and $\operatorname{Var}(Y)=1$, a positive-variance composite satisfies}{对固定系数 $w\in\mathbb R^p$，构造 $S=w^\top F$。由于 $\mathbb ES=\mathbb EY=0$ 且 $\operatorname{Var}(Y)=1$，方差为正的组合信号满足}
+\begin{equation}
+\begin{aligned}
+ \operatorname{Cov}(S,Y)&=\mathbb E[w^\top FY]=w^\top c,\\
+ \operatorname{Var}(S)&=\mathbb E[w^\top FF^\top w]=w^\top\Sigma w,\\
+ \mathrm{IC}(w)&=\frac{w^\top c}{\sqrt{w^\top\Sigma w}}.
+\end{aligned}
+\end{equation}
+\bi{A positive rescaling multiplies numerator and denominator equally. The entries of $w$ weight forecasts. Turning the composite into asset holdings still requires a separate rule, such as a cross-sectional linear position or a time-series threshold.}{乘以正数时分子、分母同比例变化。$w$ 的元素是预测信号的权重。组合分数如何变成资产仓位，仍需另行指定规则，例如截面线性仓位或时序阈值策略。}
+
+\subsection*{\bi{Two equally weighted forecasts}{两个等权预测}}
+
+\bi{Set $S=(F_1+F_2)/2$ and let $\rho=\operatorname{Corr}(F_1,F_2)>-1$. The cross term in the variance is $2\rho$. For $c_1=c_2=0.05$, the factors of one half cancel.}{令 $S=(F_1+F_2)/2$，并设 $\rho=\operatorname{Corr}(F_1,F_2)>-1$。方差展开时交叉项贡献 $2\rho$。取 $c_1=c_2=0.05$，约去分子、分母中的二分之一，得到}
+\begin{equation}
+ \operatorname{Corr}(S,Y)=\frac{(c_1+c_2)/2}{\sqrt{(2+2\rho)/4}}
+ =\frac{0.10}{\sqrt{2+2\rho}}.
+\end{equation}
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\bi{Score correlation}{分数相关系数} $\rho$&$-0.50$&0&0.25&0.50&1.00\\
+\bi{Combined IC}{组合 IC}&0.1000&0.0707&0.0632&0.0577&0.0500\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bi{Since a correlation cannot exceed one in absolute value, $(c_1+c_2)^2\le2+2\rho$. At $\rho=-1$, the sum vanishes and both scores cannot have positive ICs with the same target. More generally the joint correlation matrix of scores and target must be positive semidefinite. Pairwise deletion can mix different samples into an impossible set of individually plausible correlations.}{因为相关系数的绝对值不能超过一，必须有 $(c_1+c_2)^2\le2+2\rho$。若 $\rho=-1$，两者之和为零，不可能都与同一目标正相关。更一般地，信号与目标组成的联合相关矩阵必须半正定。逐对删除缺失值可能混用不同样本，得到每项看似合理、合在一起却无法成立的相关系数。}
+
+\subsection*{\bi{How many distinct forecasts are in a library?}{因子库中有多少个有效预测？}}
+
+\bi{Suppose each standardized score has the same IC $c_0>0$ and each pair shares correlation $\rho$. Let $\bar F=p^{-1}\sum_{j=1}^p F_j$. Its covariance with $Y$ remains $c_0$. Its variance includes $p$ diagonal terms and $p(p-1)$ ordered off-diagonal terms.}{假设各标准化分数的 IC 都为 $c_0>0$，任意两个分数的相关系数都为 $\rho$。令 $\bar F=p^{-1}\sum_{j=1}^p F_j$。它与 $Y$ 的协方差仍为 $c_0$，方差则包含 $p$ 个对角项和 $p(p-1)$ 个有序的非对角项。}
+\begin{equation}
+\begin{aligned}
+ \operatorname{Var}(\bar F)&=\frac{p+p(p-1)\rho}{p^2}
+ =\frac{1+(p-1)\rho}{p},\\
+ \operatorname{Corr}(\bar F,Y)&=c_0\sqrt{p_{\mathrm{eff}}},\qquad
+ p_{\mathrm{eff}}=\frac{p}{1+(p-1)\rho}.
+\end{aligned}
+\end{equation}
+\bi{The effective count $p_{\mathrm{eff}}$ is the number of equally predictive uncorrelated scores giving the same IC. This comparison requires a positive denominator and $c_0^2p_{\mathrm{eff}}\le1$.}{有效个数 $p_{\mathrm{eff}}$ 表示要达到相同组合 IC，需要多少个预测能力相同且互不相关的分数。该比较要求分母为正，且 $c_0^2p_{\mathrm{eff}}\le1$。}
+
+\plotfig{7}{\bi{Each point adds one equally weighted signal with individual IC 0.03. Shared variation limits the benefit.}{每一点增加一个等权信号，单个 IC 为 0.03。共同波动限制了增益。}}
+
+\bi{With $c_0=0.03$ and $\rho=0.5$, even 25 signals give $p_{\mathrm{eff}}=25/13\simeq1.92$ and IC $0.0416$. For fixed $\rho>0$, dividing top and bottom by $p$ shows the effective count approaches $1/\rho$ if the joint model remains feasible. Many windows of one indicator can therefore provide little diversification.}{若 $c_0=0.03$、$\rho=0.5$，即使有 25 个信号，$p_{\mathrm{eff}}=25/13\simeq1.92$，IC 仅为 $0.0416$。固定 $\rho>0$，分子分母同除以 $p$ 可见，只要联合模型仍然可行，有效个数就趋于 $1/\rho$。因此，同一指标的大量窗口版本可能只提供很有限的分散化。}
+
+\bi{For $p>1$ write $\Sigma=(1-\rho)I+\rho\mathbf1\mathbf1^\top$, where $I$ is the identity matrix and $\mathbf1$ is the vector of ones. Multiplying by $\mathbf1$ gives eigenvalue $1+(p-1)\rho$. For any contrast $v$ with $\mathbf1^\top v=0$, the second term vanishes, giving eigenvalue $1-\rho$. Both must be nonnegative, so}{当 $p>1$ 时，写成 $\Sigma=(1-\rho)I+\rho\mathbf1\mathbf1^\top$，其中 $I$ 为单位矩阵，$\mathbf1$ 为全一向量。乘以 $\mathbf1$ 得到特征值 $1+(p-1)\rho$。对任意满足 $\mathbf1^\top v=0$ 的对比方向 $v$，第二项消失，特征值为 $1-\rho$。两者均须非负，故}
+\begin{equation}
+ -\frac1{p-1}\le\rho\le1.
+\end{equation}
+\bi{At the lower endpoint the centered average has zero variance and vanishes almost surely, ruling out $c_0>0$.}{在下端点，中心化均值的方差为零，几乎必然等于零，与 $c_0>0$ 矛盾。}
+
+\subsection*{\bi{When equal weighting dilutes a strong signal}{等权何时会稀释强信号}}
+
+\bi{Return to two scores with $c_1>0$, $\rho>-1$. Multiplying the comparison by the positive denominator gives}{回到两个信号，设 $c_1>0$、$\rho>-1$。在比较式两边乘以正分母，得到}
+\begin{equation}
+ \frac{c_1+c_2}{\sqrt{2+2\rho}}>c_1
+ \iff c_2>c_1\big(\sqrt{2+2\rho}-1\big).
+\end{equation}
+\bi{At $\rho=0.8$, $c_1=0.05$ the cutoff is about $0.0449$. A second IC of $0.02$ lowers the blend to $0.0369$. Section 19 shows why subtracting some of that second signal can help. Part VIII compares the exact boundaries for equal, nonnegative and signed combinations.}{若 $\rho=0.8$、$c_1=0.05$，门槛约为 $0.0449$。第二个 IC 仅为 $0.02$ 时，组合 IC 降至 $0.0369$。第 19 节将解释为何减去部分第二信号反而能改善预测。第八部分会比较等权、非负权和允许负权三种规则的精确边界。}

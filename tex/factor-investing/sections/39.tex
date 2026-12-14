@@ -1,0 +1,84 @@
+\section{\bi{Equal, nonnegative and signed blends}{等权、非负权重与可正可负的组合}}\label{sec:39}
+
+\bi{Keep the ordering \(a\ge b\ge0\), \(a>0\), \(|\rho|<1\) from Section 38. The benchmark is the stronger score's IC \(a\). A sign restriction here applies to the coefficients of the two scores. The stock portfolio can still contain long and short positions.}{沿用第 38 节的排序 \(a\ge b\ge0\)、\(a>0\)、\(|\rho|<1\)。比较基准是较强得分的 IC，即 \(a\)。这里的符号约束施加在两个得分的组合系数上，最终股票组合仍可同时包含多头和空头。}
+
+\subsection*{\bi{How much of the second score should enter?}{第二个得分应加入多少？}}
+
+\bi{For \(t\ge0\) use \(X_1+tX_2\). Dividing by \(1+t\) leaves IC unchanged and gives the second score a convex weight \(t/(1+t)\). The limit \(t\to\infty\) covers \(X_2\) alone. The variance of the unscaled blend is \(D(t)=1+2\rho t+t^2=(t+\rho)^2+1-\rho^2>0\), and covariance with the standardized target is \(a+bt\). Differentiate the resulting IC \(I(t)\).}{对 \(t\ge0\)，考虑 \(X_1+tX_2\)。除以 \(1+t\) 不改变 IC，得到第二个得分在凸组合中的权重 \(t/(1+t)\)。令 \(t\to\infty\) 即得到单独使用 \(X_2\) 的情形。未经缩放的组合方差为 \(D(t)=1+2\rho t+t^2=(t+\rho)^2+1-\rho^2>0\)，与标准化目标的协方差为 \(a+bt\)。对组合 IC \(I(t)\) 求导。}
+\begin{equation}
+\begin{aligned}
+ I(t)&=(a+bt)D(t)^{-1/2},\\
+ I'(t)&=bD(t)^{-1/2}-(a+bt)(\rho+t)D(t)^{-3/2}\\
+ &=\frac{b(1+2\rho t+t^2)-(a+bt)(\rho+t)}{D(t)^{3/2}}\\
+ &=\frac{(b-\rho a)-(a-\rho b)t}{(1+2\rho t+t^2)^{3/2}}.
+\end{aligned}
+\end{equation}
+
+\bi{Since \(a-\rho b>0\), the numerator decreases strictly with \(t\). At the starting point \(I'(0)=b-\rho a\). If \(b\le\rho a\), the best nonnegative blend excludes \(X_2\). Otherwise the derivative changes from positive to negative at}{因为 \(a-\rho b>0\)，分子随 \(t\) 严格递减。起点处 \(I'(0)=b-\rho a\)。若 \(b\le\rho a\)，最优非负组合不含 \(X_2\)。否则，导数由正变负的位置为}
+\begin{equation}
+ t_*=\frac{b-\rho a}{a-\rho b}.
+\end{equation}
+\bi{When negative coefficients are permitted, the same ratio applies even if its numerator is negative. Indeed, insert \(U=(X_2-\rho X_1)/\sqrt{1-\rho^2}\) into the target projection to recover the two coefficients.}{允许负系数时，即使分子为负，同一比值仍然适用。将 \(U=(X_2-\rho X_1)/\sqrt{1-\rho^2}\) 代入目标投影即可还原两个系数。}
+\begin{equation}
+\begin{aligned}
+ Y_\parallel&=aX_1+\frac{b-\rho a}{1-\rho^2}(X_2-\rho X_1)\\
+ &=\frac{a-\rho b}{1-\rho^2}X_1+
+   \frac{b-\rho a}{1-\rho^2}X_2 .
+\end{aligned}
+\end{equation}
+\bi{This is the two-factor form of the inverse correlation matrix applied to the vector of ICs. The first coefficient is positive and the ratio of the second to the first equals \(t_*\).}{这正是相关矩阵的逆乘以 IC 向量在双因子情形下的形式。第一项系数为正，第二项系数与第一项之比为 \(t_*\)。}
+
+\subsection*{\bi{Three thresholds}{三种门槛}}
+
+\bi{An equal split sets \(t=1\). Since \(I(1)=(a+b)/\sqrt{2+2\rho}\), requiring \(I(1)>a\) gives the first row. The other two rows follow from the derivative and projection.}{等权组合对应 \(t=1\)。由于 \(I(1)=(a+b)/\sqrt{2+2\rho}\)，要求 \(I(1)>a\) 即得第一行。其余两行分别来自导数和投影。}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\bi{Rule}{规则}&\bi{Strictly beats}{严格超过} \(a\)&\bi{Equals}{等于} \(a\)\\\midrule
+\bi{Equal weights}{等权}&\(b>a(\sqrt{2+2\rho}-1)\)&\(b=a(\sqrt{2+2\rho}-1)\)\\
+\bi{Best nonnegative}{最优非负权重}&\(b>\rho a\)&\(b\le\rho a\)\\
+\bi{Best signed}{允许正负权重的最优解}&\(b\ne\rho a\)&\(b=\rho a\)\\
+\bottomrule
+\end{tabular}\end{center}
+\bi{The equal-weight threshold is higher because \(2+2\rho-(1+\rho)^2=1-\rho^2>0\) and \(1+\rho>0\). Between thresholds a small positive allocation helps while an equal split hurts.}{由于 \(2+2\rho-(1+\rho)^2=1-\rho^2>0\) 且 \(1+\rho>0\)，等权组合的门槛更高。位于两个门槛之间时，少量正权重有利，等权却有害。}
+
+\bi{\textbf{How much is too much?} For \(a>b\) and \(t>0\), both sides of \(I(t)>a\) are nonnegative. Square, cancel \(a^2\) and divide by \(t\).}{\textbf{加入多少算过量？} 若 \(a>b\) 且 \(t>0\)，则 \(I(t)>a\) 的两边均非负。平方后消去 \(a^2\)，再除以 \(t\)。}
+\begin{equation}
+\begin{aligned}
+ I(t)>a
+ &\iff 2a(b-\rho a)t-(a^2-b^2)t^2>0\\
+ &\iff 0<t<\frac{2a(b-\rho a)}{a^2-b^2}.
+\end{aligned}
+\end{equation}
+\bi{A nonpositive upper limit means the interval is empty. At \(a=b>0\) the quadratic term vanishes and every finite positive \(t\) improves IC under \(|\rho|<1\).}{上界非正时区间为空。当 \(a=b>0\) 时，二次项消失，若 \(|\rho|<1\)，所有有限的正 \(t\) 都能提高 IC。}
+
+\bi{\textbf{A ceiling for similar scores.} For \(t\ge0\), replacing \(b\) by \(a\) cannot reduce \(I(t)\). The resulting expression peaks at \(t=1\) by the derivative above. Correlation also cannot exceed one, so}{\textbf{相似得分的增益上限。} 对 \(t\ge0\)，将 \(b\) 替换为 \(a\) 不会降低 \(I(t)\)。根据前面的导数，替换后的表达式在 \(t=1\) 达到最大值。相关系数也不能超过一，因此}
+\begin{equation}
+ \mathrm{IC}_{\rm nonnegative}
+ \le\min\left\{1,\frac{2a}{\sqrt{2+2\rho}}\right\}
+ =\min\left\{1,a\sqrt{\frac{2}{1+\rho}}\right\}.
+\end{equation}
+\bi{At \(\rho=0.99\), the best nonnegative relative gain is at most \(0.251\%\). Subtraction can escape this bound because the replacement argument requires \(t\ge0\).}{当 \(\rho=0.99\) 时，最优非负组合的相对增益至多为 \(0.251\%\)。减去另一个得分可以突破这个上限，因为上述替换论证要求 \(t\ge0\)。}
+
+\subsection*{\bi{A decision map for two positive signals}{两个正向信号的决策图}}
+
+\bi{Fix \(a=0.05\) and put \(q=b/a\). All points shown for \(0\le\rho\le0.98\), \(0\le q\le1\) satisfy the feasibility condition of Section 38. The boundaries are \(q=\rho\) and \(q=\sqrt{2+2\rho}-1\). On the lower line the candidate adds no linear information.}{固定 \(a=0.05\)，记 \(q=b/a\)。图中 \(0\le\rho\le0.98\)、\(0\le q\le1\) 范围内的点都满足第 38 节的可行性条件。两条边界为 \(q=\rho\) 和 \(q=\sqrt{2+2\rho}-1\)。在下方直线上，候选信号不提供新增线性信息。}
+\plotfig{18}{\bi{Above the solid curve an equal split improves IC. Between the curves a small positive weight helps. Below the dashed line improvement requires subtraction.}{实线上方等权组合可提高 IC。两线之间，小幅正权重有效。虚线下方需要负权重才能改善。}}
+\bi{}{\clearpage}
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(\rho\)&\(b\)&\bi{Equal}{等权}&\bi{Best nonnegative}{最优非负}&\bi{Best signed}{最优正负}&\(\delta\)\\\midrule
+.99&.0500&.05013&.05013&.05013&.00354\\
+.99&.0495&.04987&.05000&.05000&.00000\\
+.99&.0400&.04511&.05000&.08388&\(-.06734\)\\
+.05&.0100&.04140&.05056&.05056&.00751\\
+.05&.0025&.03623&.05000&.05000&.00000\\
+.00&.0400&.06364&.06403&.06403&.04000\\
+.00&.0000&.03536&.05000&.05000&.00000\\
+\bottomrule
+\end{tabular}\end{center}
+
+\bi{In the first row the gain is only \(0.00013\). In row three the difference direction predicts returns. Here \(t_*=(0.0400-0.0495)/(0.0500-0.0396)\approx-0.9135\). The signed optimum subtracts most of \(X_2\) from \(X_1\), so small differences in scores matter greatly.}{第一行只提高了 \(0.00013\)。第三行中，两个得分的差异方向能预测收益。此时 \(t_*=(0.0400-0.0495)/(0.0500-0.0396)\approx-0.9135\)。最优正负权重组合从 \(X_1\) 中减去了大部分 \(X_2\)，因而得分之间的微小差异会产生很大影响。}
+
+\bi{In row four, \(\rho=0.05\) permits a small positive weight, but an equal split reduces IC to \(0.04140\). The optimal ratio is \(0.0075/0.0495\approx0.152\), equivalent to \(13.2\%\) of total weight on \(X_2\). These population optima use known moments. Before adopting any rule, Section 40 checks which correlations enter the calculation and what happens when they are estimated.}{第四行中，\(\rho=0.05\) 时适合加入少量正权重，但等权会将 IC 降至 \(0.04140\)。最优比值为 \(0.0075/0.0495\approx0.152\)，即 \(X_2\) 占总权重的 \(13.2\%\)。这些总体最优解假设各个矩已知。采用任何规则之前，第 40 节将考察应使用哪种相关系数，以及估计误差会造成什么后果。}

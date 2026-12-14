@@ -1,0 +1,84 @@
+\section{\bi{Correlation, cosine and ranks}{相关系数、余弦与秩}}\label{sec:02}
+
+\bi{A research report might describe a signal by its stock ordering, the size of its bets or its ability to choose long versus short. Each question discards different information. Fix a date $t$ and use the same $n$ stocks throughout. Let $F$ be the vector of scores and $R$ the vector of subsequent returns. Write $x_c=x-\bar x\mathbf1$ for any centered column and $f=F_c/\sigma_F$ for the standardized score, using divisor $n$ throughout.}
+{研究报告可以评价信号的股票排序、下注大小，也可以评价它判断多空方向的能力。三类问题会舍弃不同的信息。固定日期 $t$，所有计算使用相同的 $n$ 只股票。用 $F$ 表示得分向量，$R$ 表示随后的收益向量。对任意列向量，记 $x_c=x-\bar x\mathbf1$ 为中心化结果，$f=F_c/\sigma_F$ 为标准化得分，各阶矩均用 $n$ 作分母。}
+
+\subsection*{\bi{What happens to the zero point?}{零点如何影响结果？}}
+\bi{Pearson correlation measures linear association around the two means. The raw cosine measures alignment relative to zero. Section~1 gives both expressions by decomposing a column into its mean and centered components.}
+{皮尔逊相关系数衡量两列数据相对各自均值的线性关联，原始余弦衡量相对零点的方向一致性。第 1 节把列向量分解为均值部分和中心化部分，由此可得}
+\begin{equation}
+ \begin{aligned}
+ \operatorname{IC}_t&=\operatorname{Corr}_n(F,R)
+ =\frac{F_c^\top R_c}{\|F_c\|\|R_c\|},\\
+ \operatorname{CosIC}(F,R)&=\frac{F^\top R}{\|F\|\|R\|}
+ =\frac{\operatorname{Cov}_n(F,R)+\bar F\bar R}
+ {\sqrt{\sigma_F^2+\bar F^2}\sqrt{\sigma_R^2+\bar R^2}} .
+ \end{aligned}
+\end{equation}
+\bi{Shifting either input by a constant or scaling it by a positive number leaves Pearson IC unchanged. An unusually large return on a high-conviction position can move IC and portfolio profit materially. In the raw cosine the product of means can outweigh covariance. For positions $F_i/n$ the numerator in the final fraction is precisely the return including net exposure.}
+{给任一列加上常数或乘以正常数，皮尔逊 IC 都不变。若重仓股票出现极端收益，IC 和组合盈亏都可能大幅变化。原始余弦中的均值乘积可能超过协方差的影响。当仓位为 $F_i/n$ 时，最后一个分式的分子恰好是包含净敞口贡献的收益。}
+
+\bi{Center both columns and the two measures coincide. Center and standardize just the score, however, and the denominator still contains the common return. Indeed $\|f\|=\sqrt n$ and $f^\top R=n\operatorname{IC}_t\sigma_R$, so}
+{若两列都中心化，两个指标相同。若只对得分进行中心化和标准化，分母仍含有共同收益。利用 $\|f\|=\sqrt n$ 和 $f^\top R=n\operatorname{IC}_t\sigma_R$，得到}
+\begin{equation}
+ \operatorname{CosIC}(f,R)
+ =\operatorname{IC}_t\frac{\sigma_R}{\sqrt{\sigma_R^2+\bar R^2}} .
+\end{equation}
+\bi{For example, raising the mean from zero to one cross-sectional standard deviation while holding dispersion fixed multiplies this cosine by $1/\sqrt2$. The trade $f_i/n$ earns exactly the same amount. Separate changes in a metric's normalization from changes in cash flow.}
+{例如，在离散度不变的情况下，把收益均值从零提高到一个截面标准差，这个余弦就会变为原来的 $1/\sqrt2$，而仓位 $f_i/n$ 的收益完全不变。分析指标变化时，需要分清变化来自归一化尺度还是现金流。}
+
+\subsection*{\bi{What happens to magnitude?}{幅度信息去了哪里？}}
+\bi{Assign ranks in ascending order, giving ties the average of the ranks they occupy. Spearman's rank correlation is}
+{按从小到大赋秩，并列值使用所占名次的平均值。斯皮尔曼秩相关系数为}
+\begin{equation}
+ \operatorname{RankIC}_t
+ =\operatorname{Corr}_n\bigl(\operatorname{rank}(F),\operatorname{rank}(R)\bigr).
+\end{equation}
+\bi{Strictly increasing transformations preserve ranks. Once the order is fixed, even a disastrous loss on the worst stock can be invisible to RankIC. For a portfolio trading standardized score ranks $z_i$ with weights $z_i/n$, the return from Section~1 is $\operatorname{Corr}_n(\operatorname{rank}(F),R)\sigma_R$. Ranking the returns too removes their economic magnitudes. Section~8 follows a six-stock portfolio through precisely such a loss.}
+{严格递增变换保持秩不变。只要顺序没变，表现最差的股票再大幅下跌，RankIC 也可能毫无反应。若用标准化后的得分秩 $z_i$ 按 $z_i/n$ 建仓，第 1 节的恒等式给出收益 $\operatorname{Corr}_n(\operatorname{rank}(F),R)\sigma_R$。若再给收益赋秩，就会丢掉收益的实际大小。第 8 节将用六只股票展示这种亏损。}
+
+\bi{IC and RankIC require variation in both columns. CosIC needs two nonzero lengths and can therefore accept a nonzero constant vector. Record undefined observations as missing and disclose the valid date count for each measure. Substituting zero treats the absence of a direction as measured orthogonality.}
+{IC 和 RankIC 要求两列都有变动。CosIC 只要求两列长度非零，因此允许非零常量向量。无定义的结果应记为缺失，并报告各指标的有效日期数。填零等于把没有方向的情形当成已经测得两个方向正交。}
+
+\subsection*{\bi{Population ranks in a Gaussian model}{高斯模型中的总体秩相关}}
+\bi{How close should rank and linear correlations be? For continuous random variables $X,Y$ with distribution functions $F_X,F_Y$, their percentiles $U=F_X(X)$ and $V=F_Y(Y)$ each have a uniform distribution on $[0,1]$. Their means are $1/2$ and variances $1/12$. Thus population Spearman correlation is}
+{秩相关与线性相关通常有多接近？设连续随机变量 $X,Y$ 的分布函数为 $F_X,F_Y$，各自的分位位置 $U=F_X(X)$ 和 $V=F_Y(Y)$ 均服从 $[0,1]$ 上的均匀分布，均值都是 $1/2$，方差都是 $1/12$。因而总体斯皮尔曼相关系数为}
+\begin{equation}
+ \rho_S=\operatorname{Corr}(U,V)
+ =\frac{\mathbb E[UV]-1/4}{1/12}=12\mathbb E[UV]-3 .
+\end{equation}
+\bi{Kendall's $\tau$ compares two independent draws of the pair. It equals the probability that the ordering agrees on both axes minus the probability that it disagrees. A single quadrant calculation gives both population coefficients for a standard bivariate normal pair with Pearson correlation $\rho$. Write}
+{肯德尔系数 $\tau$ 比较从同一联合分布独立抽取的两对观测，等于两坐标上的排序一致概率减去排序相反概率。若 $(X,Y)$ 服从边际标准化、皮尔逊相关系数为 $\rho$ 的二元正态分布，只需计算一次象限概率，就能导出这两个总体秩相关系数。令}
+\begin{equation}
+ X=Z_1,\qquad Y=\rho Z_1+\sqrt{1-\rho^2}\,Z_2 ,
+\end{equation}
+\bi{where $Z_1,Z_2$ are independent standard normals. Their joint density depends only on radius, so direction is uniform on the circle. The two positive half-planes have unit normals $(1,0)$ and $(\rho,\sqrt{1-\rho^2})$. Their inner product is $\rho$, hence their separation is $\arccos\rho$. The overlap spans $\pi-\arccos\rho$. Define its probability as}
+{其中 $Z_1,Z_2$ 为独立标准正态变量。联合密度只取决于半径，因此方向在圆周上均匀分布。两个正半平面的单位法向量为 $(1,0)$ 与 $(\rho,\sqrt{1-\rho^2})$。内积为 $\rho$，夹角为 $\arccos\rho$，两半平面的重叠角度为 $\pi-\arccos\rho$。记重叠区域的概率为}
+\begin{equation}
+ Q(\rho)=\Pr(X>0,Y>0)
+ =\frac{\pi-\arccos\rho}{2\pi}
+ =\frac14+\frac{\arcsin\rho}{2\pi}.
+\end{equation}
+
+\bi{\textbf{Two observations.} For an independent copy $(X',Y')$, both differences $X-X',Y-Y'$ have variance two and their covariance is $2\rho$. The correlation stays $\rho$. Equal signs mean agreement, so symmetry gives agreement probability $2Q(\rho)$ and disagreement probability $1-2Q(\rho)$.}
+{\textbf{两对观测。}取独立同分布的副本 $(X',Y')$，差值 $X-X',Y-Y'$ 的方差均为二，协方差为 $2\rho$，所以相关系数仍为 $\rho$。差值同号表示排序一致，根据对称性，一致概率为 $2Q(\rho)$，相反概率为 $1-2Q(\rho)$。}
+\begin{equation}
+ \tau=4Q(\rho)-1=\frac{2}{\pi}\arcsin\rho .
+\end{equation}
+\bi{\textbf{Two independent thresholds.} Take independent standard normals $A,B$ independent of $(X,Y)$. Given $X,Y$, the probability of $A<X,B<Y$ is $\Phi(X)\Phi(Y)$, with $\Phi$ the standard normal distribution function. The differences $X-A,Y-B$ again have variance two. Now only the original pair contributes covariance, giving correlation $\rho/2$. Thus}
+{\textbf{两个独立阈值。}取相互独立且独立于 $(X,Y)$ 的标准正态变量 $A,B$。给定 $X,Y$，事件 $A<X,B<Y$ 的概率为 $\Phi(X)\Phi(Y)$，其中 $\Phi$ 是标准正态分布函数。差值 $X-A,Y-B$ 的方差仍为二，但只有原变量对贡献协方差，所以相关系数为 $\rho/2$。于是}
+\begin{equation}
+ \mathbb E[UV]=\Pr(X-A>0,Y-B>0)=Q(\rho/2),
+ \qquad \rho_S=\frac6\pi\arcsin(\rho/2).
+\end{equation}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Pearson $\rho$ &0.01&0.03&0.05&0.10&0.15\\
+Spearman $\rho_S$&0.0095&0.0286&0.0478&0.0955&0.1434\\
+Kendall $\tau$&0.0064&0.0191&0.0318&0.0638&0.0959\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{Near zero, $\arcsin x=x+O(x^3)$ yields $\rho_S=(3/\pi)\rho+O(\rho^3)$. This is a population benchmark for Gaussian pairs. Sampling noise, ties and nonlinear changes to marginal distributions can separate observed coefficients from the table. For the normal copula see Ghalanos, \emph{The rmgarch Models}. Section~3 changes just the score to isolate the effect of such a transformation.}
+{在零附近，$\arcsin x=x+O(x^3)$ 给出 $\rho_S=(3/\pi)\rho+O(\rho^3)$。这是高斯变量对的总体基准。抽样波动、并列秩以及边际分布的非线性变换都可能让实测系数偏离表中数值。正态联结函数可参阅 Ghalanos 的 \emph{The rmgarch Models}。第 3 节将只改变得分，单独考察变换带来的影响。}

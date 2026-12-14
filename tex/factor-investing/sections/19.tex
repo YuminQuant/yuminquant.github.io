@@ -1,0 +1,86 @@
+\section{\bi{Optimal factor weighting}{最优因子权重}}\label{sec:19}
+
+\bi{Keep Section 18's standardized score vector $F$, target $Y$, correlation matrix $\Sigma$ and IC vector $c$. Suppose $\Sigma$ is positive definite and $c\ne0$. We want the linear forecast with greatest correlation with $Y$. Its magnitude is arbitrary, so we may require variance one.}{沿用第 18 节的标准化信号向量 $F$、目标 $Y$、相关矩阵 $\Sigma$ 及 IC 向量 $c$。设 $\Sigma$ 正定且 $c\ne0$。目标是找到与 $Y$ 相关性最大的线性预测。预测的尺度可以任意选取，因此可要求方差为一。}
+
+\subsection*{\bi{Find the best linear direction}{求最优线性方向}}
+
+\bi{Let $\Sigma^{1/2}$ be the symmetric positive square root and $\Sigma^{-1/2}$ its inverse. The transformed scores $\Sigma^{-1/2}F$ have identity covariance. This operation is called whitening. To express the same forecast in these coordinates, transform its coefficients in the opposite direction.}{令 $\Sigma^{1/2}$ 为对称正定平方根，$\Sigma^{-1/2}$ 为其逆。变换后的分数 $\Sigma^{-1/2}F$ 的协方差矩阵为单位矩阵，这个操作称为白化。要在新坐标中表达相同的预测，需要对系数作相反方向的变换。}
+\begin{equation}
+ w^\top F=(\Sigma^{1/2}w)^\top(\Sigma^{-1/2}F).
+\end{equation}
+\bi{Define $u=\Sigma^{1/2}w$ and $v=\Sigma^{-1/2}c$. Then $\|u\|^2=w^\top\Sigma w$ and $u^\top v=w^\top c$. Cauchy--Schwarz bounds the numerator by $\|u\|\|v\|$, giving}{定义 $u=\Sigma^{1/2}w$、$v=\Sigma^{-1/2}c$。则 $\|u\|^2=w^\top\Sigma w$ 且 $u^\top v=w^\top c$。由柯西不等式，分子不超过 $\|u\|\|v\|$，所以}
+\begin{equation}
+ \mathrm{IC}(w)=\frac{u^\top v}{\|u\|}\le\|v\|=\sqrt{c^\top\Sigma^{-1}c}.
+\end{equation}
+\bi{Equality at the maximum requires $u=k v$ with $k>0$. Multiplying by $\Sigma^{-1/2}$ gives $w=k\Sigma^{-1}c$. Setting $w^\top\Sigma w=k^2 c^\top\Sigma^{-1}c=1$ fixes the scale.}{最大值处的等号要求 $u=k v$，其中 $k>0$。左乘 $\Sigma^{-1/2}$ 可得 $w=k\Sigma^{-1}c$。再令 $w^\top\Sigma w=k^2 c^\top\Sigma^{-1}c=1$，即可固定尺度。}
+\begin{equation}
+ w_*=\frac{\Sigma^{-1}c}{\sqrt{c^\top\Sigma^{-1}c}},
+ \qquad \mathrm{IC}_*=\sqrt{c^\top\Sigma^{-1}c}.
+\end{equation}
+\bi{If $c=0$, every admissible composite has zero IC. When $\Sigma=I$ and $c\ne0$, weighting by individual ICs is optimal. Equal weights also work if the ICs are equal and positive and every row of $\Sigma$ has the same sum. Then $\Sigma\mathbf1$ is proportional to $c$, so $\Sigma^{-1}c$ points along $\mathbf1$.}{若 $c=0$，所有可行组合的 IC 都为零。若 $\Sigma=I$ 且 $c\ne0$，按各自 IC 加权即为最优。若各 IC 相等且为正，且 $\Sigma$ 各行之和相同，等权也最优。这时 $\Sigma\mathbf1$ 与 $c$ 成比例，故 $\Sigma^{-1}c$ 沿全一向量方向。}
+
+\subsection*{\bi{Least squares also selects the scale}{最小二乘还决定预测尺度}}
+
+\bi{For coefficients $b$, expand the mean squared error $M(b)$ using $\mathbb E Y^2=1$. The derivative of the quadratic term is $2\Sigma b$ because $\Sigma$ is symmetric.}{对系数 $b$，利用 $\mathbb E Y^2=1$ 展开均方误差 $M(b)$。由于 $\Sigma$ 对称，二次项的导数为 $2\Sigma b$。}
+\begin{equation}
+\begin{aligned}
+ M(b)&=\mathbb E[(Y-b^\top F)^2]=1-2b^\top c+b^\top\Sigma b,\\
+ \nabla M(b)&=2(\Sigma b-c)=0
+ \quad\Longrightarrow\quad b_*=\Sigma^{-1}c.
+\end{aligned}
+\end{equation}
+\bi{The Hessian $2\Sigma$ is positive definite. The residual is orthogonal to every signal since $\mathbb E[F(Y-b_*^\top F)]=c-\Sigma b_*=0$. Substituting the solution gives}{海森矩阵 $2\Sigma$ 正定。由 $\mathbb E[F(Y-b_*^\top F)]=c-\Sigma b_*=0$，残差与每个信号正交。代回解得}
+\begin{equation}
+ M(b_*)=1-b_*^\top c=1-c^\top\Sigma^{-1}c,\qquad
+ R^2=1-M(b_*)=\mathrm{IC}_*^2.
+\end{equation}
+\bi{Here $R^2$ is the fraction of target variance explained by the linear fit. Correlation determines direction. Least squares calibrates the forecast to the target's scale through $b_*=\mathrm{IC}_* w_*$. Treating a unit-variance score as a predicted standardized return would overstate its magnitude when IC is small.}{这里 $R^2$ 是线性拟合解释的目标方差比例。相关系数决定方向，最小二乘还按目标尺度校准预测，即 $b_*=\mathrm{IC}_* w_*$。IC 较小时，直接把单位方差信号当作标准化收益预测，会高估预测幅度。}
+
+\subsection*{\bi{Why a positive IC can receive a negative weight}{为何正 IC 也会得到负权重}}
+
+\bi{In Section 18's example $c=(0.05,0.02)^\top$ and $\rho=0.8$. Solve $b_1+\rho b_2=c_1$ and $\rho b_1+b_2=c_2$. Subtract $\rho$ times the first equation from the second to isolate $b_2$, then substitute back.}{第 18 节的例子中，$c=(0.05,0.02)^\top$，$\rho=0.8$。联立 $b_1+\rho b_2=c_1$ 与 $\rho b_1+b_2=c_2$。第二式减去第一式的 $\rho$ 倍，先解出 $b_2$，再回代。}
+\begin{equation}
+ b_*=\frac1{1-\rho^2}\begin{pmatrix}c_1-\rho c_2\\ c_2-\rho c_1\end{pmatrix}
+ \simeq\begin{pmatrix}0.0944\\-0.0556\end{pmatrix}.
+\end{equation}
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\bi{Rule}{规则}&\bi{First only}{仅第一项}&\bi{Equal}{等权}&\bi{IC weights}{IC 加权}&\bi{Linear optimum}{线性最优}\\\midrule
+\bi{Combined IC}{组合 IC}&.0500&.0369&.0432&.0601\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{The second score's overlap with the first predicts covariance $\rho c_1=0.04$, twice its actual $0.02$. Its remaining component has negative covariance with the target. Subtracting some of the score removes variation that dilutes the first forecast. These are known-moment calculations. Estimation error can reverse the sign.}{第二个分数与第一个分数的重合部分贡献协方差 $\rho c_1=0.04$，是其实际总协方差 $0.02$ 的两倍。剩余部分与目标的协方差为负。减去一部分第二信号，可以消除稀释第一项预测的波动。以上计算假设已知真实矩，估计误差可能改变系数符号。}
+
+\bi{Maximizing mean excess return per unit volatility across strategy returns uses similar algebra, but requires expected excess returns and a covariance matrix of realized strategy returns. Different instruments, trading rules or costs can make these inputs quite different from $c$ and $\Sigma$.}{在多个策略间最大化单位波动的平均超额收益，代数形式相近，但输入是预期超额收益向量和实际策略收益的协方差矩阵。交易品种、仓位规则或成本的差异会使这些输入与 $c$ 和 $\Sigma$ 相差很大。}
+
+\subsection*{\bi{How much IC survives a neutrality constraint?}{中性约束保留了多少 IC？}}
+
+\bi{Let $Z$ contain $m<p$ centered risk variables such as size and market beta. Set $A=\mathbb E[FZ^\top]$, a $p\times m$ matrix with independent columns. Zero covariance between the composite and each risk variable means $A^\top w=0$. To impose this restriction, introduce multipliers $\nu\in\mathbb R^m$ and minimize $M(b)+2\nu^\top A^\top b$ in $b$ at the enforcing multipliers.}{设 $Z$ 包含 $m<p$ 个中心化风险变量，例如市值和市场贝塔。令 $A=\mathbb E[FZ^\top]$ 为列满秩的 $p\times m$ 矩阵。组合分数与各风险变量的协方差为零，即 $A^\top w=0$。引入乘子 $\nu\in\mathbb R^m$，在满足约束的乘子取值下对 $b$ 极小化 $M(b)+2\nu^\top A^\top b$。}
+\begin{equation}
+\begin{aligned}
+ \Sigma b_{\mathrm c}&=c-A\nu,\qquad A^\top b_{\mathrm c}=0,\\
+ 0&=A^\top\Sigma^{-1}c-A^\top\Sigma^{-1}A\nu,\\
+ \nu&=(A^\top\Sigma^{-1}A)^{-1}A^\top\Sigma^{-1}c.
+\end{aligned}
+\end{equation}
+\bi{For any feasible $w$, $w^\top A\nu=0$, so $w^\top c=w^\top\Sigma b_{\mathrm c}$. Apply Cauchy--Schwarz in the covariance inner product.}{对任意可行 $w$，有 $w^\top A\nu=0$，故 $w^\top c=w^\top\Sigma b_{\mathrm c}$。在协方差内积下应用柯西不等式，得到}
+\begin{equation}
+ \frac{w^\top c}{\sqrt{w^\top\Sigma w}}
+ \le\sqrt{b_{\mathrm c}^\top\Sigma b_{\mathrm c}}
+ =\sqrt{b_{\mathrm c}^\top c}.
+\end{equation}
+\bi{Choose $w=b_{\mathrm c}$ when nonzero. If $b_{\mathrm c}=0$, every feasible positive-variance score has zero IC. Substitution gives the precise reduction in explained variance.}{若 $b_{\mathrm c}\ne0$，取 $w=b_{\mathrm c}$ 即可达到上界。若 $b_{\mathrm c}=0$，所有正方差的可行信号 IC 均为零。代入便得到可解释方差的精确损失。}
+\begin{equation}
+ \mathrm{IC}_{\mathrm c}^2
+ =\mathrm{IC}_*^2-
+ (A^\top\Sigma^{-1}c)^\top
+ (A^\top\Sigma^{-1}A)^{-1}(A^\top\Sigma^{-1}c).
+\end{equation}
+\bi{The subtracted term is nonnegative and vanishes when the unrestricted fit is already neutral. With independent standardized scores, $c=(0.06,0.08)^\top$ and $A=(1,0)^\top$, neutrality removes the first direction. IC falls from $0.10$ to $0.08$, costing $0.10^2-0.08^2=0.0036$ in explained variance. The diagonal coefficient vector projects onto the vertical axis. Correlated scores have the same right-angle geometry after whitening.}{减去的项非负。若无约束解本就中性，该项为零。以独立标准化信号、$c=(0.06,0.08)^\top$、$A=(1,0)^\top$ 为例，中性约束排除第一方向。IC 从 $0.10$ 降至 $0.08$，损失的解释方差为 $0.10^2-0.08^2=0.0036$。对角线上的系数向量投影到纵轴上。相关信号白化后也有相同的直角几何解释。}
+
+\bi{}{\clearpage}
+\plotfig{8}{\bi{In orthonormal coordinates the neutral fit is the vertical projection. With correlated inputs, whiten them before drawing this right angle.}{在标准正交坐标中，中性预测是纵轴上的投影。若输入相关，要先白化才能使用直角投影。}}
+
+\bi{A sign restriction requires another fit. For the earlier $\rho=0.8$ example, $b=(0.05,0)^\top$ minimizes $M$ under $b\ge0$. The derivative in $b_1$ is zero and the derivative in $b_2$ is $2(0.8\cdot0.05-0.02)>0$. At the boundary only increases in $b_2$ are feasible. Convexity makes these conditions sufficient. Nonnegative forecast coefficients still allow short asset positions when scores are negative.}{符号约束需要另求解。在此前 $\rho=0.8$ 的例子中，要求 $b\ge0$ 时，$b=(0.05,0)^\top$ 使 $M$ 最小。此处 $b_1$ 方向导数为零，$b_2$ 的偏导数为 $2(0.8\cdot0.05-0.02)>0$。在边界上，$b_2$ 只能增大。凸性保证这些条件充分。即便预测系数非负，分数为负时仍可持有资产空头。}

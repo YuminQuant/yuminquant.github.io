@@ -1,0 +1,65 @@
+\labstart{I}{\bi{What survives a change of score?}{改变得分后还剩下哪些信息？}}
+
+\subsection*{\bi{1. When a cap improves RankIC}{1. 缩尾为什么能提高 RankIC？}}
+
+\bi{\textbf{Problem.} A desk has fixed a score cap of two in advance. On the next date six stocks produce the following scores $x$, capped scores $g(x)=\max(-2,\min(x,2))$ and subsequent returns $y$ in basis points. Use equal weights. Calculate Pearson IC and RankIC before and after capping. Then calculate the return of a portfolio that assigns each stock its score divided by the sum of absolute scores. Does the rise in both correlations establish a trading improvement?}
+{\textbf{问题。}研究团队事先决定将得分限制在正负二之间。下一交易日，六只股票的原始得分 $x$、缩尾得分 $g(x)=\max(-2,\min(x,2))$ 和随后实现的收益 $y$ 如下，收益以基点计。采用等权观测，计算缩尾前后的皮尔逊 IC 和 RankIC。再将每只股票的得分除以全部得分绝对值之和作为仓位，计算组合收益。两个相关系数都上升，能否据此认定交易结果更好？}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\bi{Stock}{股票}&A&B&C&D&E&F\\\midrule
+$x$&$-9$&$-2$&$-1$&1&2&9\\
+$g(x)$&$-2$&$-2$&$-1$&1&2&2\\
+$y$ (bp)&$-2$&$-2$&$-1$&1&2&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bi{\textbf{Solution.} All three rows are centered. The original squared lengths are $x^\top x=172$ and $y^\top y=18$. Their inner product is $2(18+4+1)=46$. For ranks, the tied stocks occupy places one and two, then five and six. Give them midranks $1.5$ and $5.5$ respectively. Subtracting the common rank mean $3.5$ gives}
+{\textbf{解答。}三行均值都为零。原始向量的长度平方为 $x^\top x=172$ 和 $y^\top y=18$，内积为 $2(18+4+1)=46$。计算收益秩时，两个并列组分别占据第一、二名和第五、六名，故赋予平均秩 $1.5$ 和 $5.5$。减去共同秩均值 $3.5$ 得}
+\[
+ r_x=(-2.5,-1.5,-0.5,0.5,1.5,2.5)^\top,\qquad
+ r_y=(-2,-2,-0.5,0.5,2,2)^\top .
+\]
+\bi{The rank inner product is $16.5$, equal to $r_y^\top r_y$, and $r_x^\top r_x=17.5$. Thus}
+{秩向量的内积为 $16.5$，等于 $r_y^\top r_y$，另有 $r_x^\top r_x=17.5$。所以}
+\[
+ \operatorname{IC}(x,y)=\frac{46}{\sqrt{172\cdot18}}\simeq0.8267,\qquad
+ \operatorname{RankIC}(x,y)=\sqrt{\frac{16.5}{17.5}}\simeq0.9710 .
+\]
+\bi{Both coefficients become one after clipping because $g(x)=y$ numerically. No pair has reversed order. A change in the tie structure explains the rise in RankIC. Now impose the same unit gross exposure in both trades.}
+{由于 $g(x)$ 与 $y$ 数值完全一致，缩尾后两个相关系数都变成一。没有任何一对股票的顺序反转，RankIC 的上升来自并列关系的改变。现在让两个组合都持有一单位总敞口。}
+\[
+ R_{\rm raw}=\frac{46}{24}\simeq1.9167\ \mathrm{bp},
+ \qquad R_{\rm capped}=\frac{18}{10}=1.8\ \mathrm{bp}.
+\]
+\bi{The cap reduces the combined absolute weight on A and F from $18/24$ to $4/10$. Some capital goes to C and D, which earn just one bp per unit on the correct side. The better fit earned less on this date. A decision to keep the cap needs later dates and the associated risk and trading costs.}
+{缩尾将 A 与 F 合计的绝对权重从 $18/24$ 降至 $4/10$，部分资金转向了 C 和 D。即使方向正确，这两只股票每单位也只赚一个基点。当天拟合更好的组合收益反而更低。要决定是否保留缩尾规则，仍需检验后续日期的收益、风险和交易成本。}
+
+\clearpage
+\subsection*{\bi{2. A useful score whose sign depends on the regime}{2. 得分方向取决于市场状态}}
+
+\bi{\textbf{Problem.} A signal $X$ and a market regime $Z$ independently take values $-1$ and $1$ with equal probability. The subsequent return in bp is $Y=4XZ+\epsilon$, where independent noise $\epsilon$ has mean zero and variance $84$ in squared bp. Calculate the best attainable Pearson IC using $X$ alone, then using both $X$ and $Z$.}
+{\textbf{问题。}信号 $X$ 与市场状态 $Z$ 相互独立，分别等概率取 $-1$ 和 $1$。随后收益为 $Y=4XZ+\epsilon$，以基点计。独立噪声 $\epsilon$ 的均值为零，方差为 $84$ 平方基点。分别计算仅使用 $X$ 和同时使用 $X,Z$ 时可以达到的最高皮尔逊 IC。}
+
+\bi{In production the true state is available only after the close. At entry the trader observes $P=ZB$, where $B$ is independent of everything else and equals $1$ with probability $0.75$ and $-1$ otherwise. What forecast in bp should replace the one based on the true state? What IC is feasible?}
+{实际交易时，真实状态要在收盘后才能确认。开仓时只能观察到 $P=ZB$，其中 $B$ 与其他变量独立，以 $0.75$ 的概率为 $1$，否则为 $-1$。此时应怎样替换依赖真实状态的基点预测？可实现的 IC 是多少？}
+
+\bi{\textbf{Solution.} The product $XZ$ is a balanced sign. Thus $\mathbb E[Y]=0$ and $\operatorname{Var}(Y)=4^2+84=100$. Independence gives $\mathbb E[Y\mid X]=4X\mathbb E[Z]=0$. Every admissible transformation of $X$ alone has zero IC by Section~4. The same is true for $Z$ alone, so an additive linear combination offers no improvement either.}
+{\textbf{解答。}乘积 $XZ$ 等概率取正负一。故 $\mathbb E[Y]=0$，$\operatorname{Var}(Y)=4^2+84=100$。独立性给出 $\mathbb E[Y\mid X]=4X\mathbb E[Z]=0$。由第 4 节，只使用 $X$ 的任何合格变换，其 IC 都为零。仅使用 $Z$ 也一样，所以把两者线性相加同样无益。}
+
+\bi{With both variables the interaction determines the conditional mean, $m_{\rm full}=4XZ$. Its standard deviation is four bp and the maximum IC is $4/10=0.40$. This is a benchmark using information that arrives too late. To obtain the entry forecast we need the reverse conditional probability. For either observed sign $p$,}
+{同时观察两者时，交互项决定条件均值 $m_{\rm full}=4XZ$，其标准差为四个基点，最高 IC 为 $4/10=0.40$。这个基准用到了交易后才到达的信息。为了得到开仓时的预测，需要反推条件概率。对于观测到的任一符号 $p$，}
+\[
+ \Pr(Z=p\mid P=p)
+ =\frac{(1/2)(3/4)}{(1/2)(3/4)+(1/2)(1/4)}=\frac34 .
+\]
+\bi{Consequently $\mathbb E[Z\mid P=p]=(3/4)p-(1/4)p=p/2$. Independence of $X$ from the regime measurement then yields}
+{因此 $\mathbb E[Z\mid P=p]=(3/4)p-(1/4)p=p/2$。又因为 $X$ 独立于状态测量过程，得到}
+\[
+ m_{\rm entry}=\mathbb E[Y\mid X,P]=2XP,\qquad
+ \eta(Y\mid X,P)=\frac2{10}=0.20 .
+\]
+\bi{Using $4XP$ would also produce IC $0.20$, but would double the calibrated forecast. Its extra mean squared error is $\mathbb E[(4XP-2XP)^2]=4$ squared bp. The full-information, entry-information and oversized forecasts therefore have mean squared errors of $84$, $96$ and $100$, respectively. A point-in-time test must rebuild the proxy that was actually available at entry.}
+{若使用 $4XP$，IC 同样为 $0.20$，但预测幅度变成了校准值的两倍。额外均方误差为 $\mathbb E[(4XP-2XP)^2]=4$ 平方基点。因此，已知真实状态、按开仓信息校准、过度放大这三种预测的均方误差依次为 $84$、$96$ 和 $100$。按真实时间顺序检验时，必须还原开仓时实际可用的状态代理变量。}

@@ -1,0 +1,87 @@
+\section{\bi{Which correlation belongs in the blend?}{组合应使用哪一种相关系数？}}\label{sec:40}
+
+\bi{Two stock scores look redundant before industry neutralization. If the portfolio must be neutral, the relevant question is whether the directions that survive the constraint predict the return component the portfolio can earn. Hold the date, universe, observation weights and risk model fixed throughout this comparison.}{两个股票得分在行业中性化之前看起来高度重复。如果投资组合必须保持行业中性，真正需要考察的是约束后保留下来的方向能否预测组合可以赚取的收益成分。比较时固定日期、股票池、观测权重和风险模型。}
+
+\subsection*{\bi{An exact construction with four stocks}{四只股票的精确构造}}
+
+\bi{Use equal weights and divisor four. The following centered vectors have unit variance and pairwise inner products of zero. For example \(x^\top y/4=(1-1-1+1)/4=0\).}{采用等权，分母取四。以下三个中心化向量的方差均为一，两两内积均为零。例如 \(x^\top y/4=(1-1-1+1)/4=0\)。}
+\begin{equation}
+ x=(1,1,-1,-1)^\top,\quad y=(1,-1,1,-1)^\top,\quad
+ z=(1,-1,-1,1)^\top .
+\end{equation}
+\bi{Let \(z\) be an industry contrast. Set \(F_1=3z+x\), \(F_2=3z+y\). Only the shared \(3z\) term contributes to covariance, while each score also carries one unit of idiosyncratic score variance. Thus}{令 \(z\) 表示两个行业间的对比，取 \(F_1=3z+x\)、\(F_2=3z+y\)。只有共同的 \(3z\) 项贡献协方差，而每个得分各有一个单位的独有方差。因此}
+\begin{equation}
+ \operatorname{Corr}(F_1,F_2)=\frac{9}{\sqrt{(9+1)(9+1)}}=0.90.
+\end{equation}
+\bi{Project both scores off \((\mathbf1,z)\). Section 36 gives residual scores \(x,y\) whose correlation is zero. For the reverse example take \(G_1=x+z\) and \(G_2=x-z\). Their covariance is \(1-1=0\), but removing \(z\) leaves two copies of \(x\). The second score supplies no new direction for a neutral portfolio.}{将两个得分对 \((\mathbf1,z)\) 做回归，按第 36 节取残差得到 \(x,y\)，相关系数为零。反过来，令 \(G_1=x+z\)、\(G_2=x-z\)。两者协方差为 \(1-1=0\)，去掉 \(z\) 后却都只剩 \(x\)，第二个得分没有给中性组合提供任何新方向。}
+
+\bi{\textbf{Adding return noise.} Split each original stock into two equally weighted names with identical scores. Give the pair residual returns \(R_{i,\pm}=4(x_i+y_i)\pm\sqrt{9968}\) bp. The shocks cancel within each pair, hence are orthogonal to all repeated scores. Since \(\operatorname{Var}(x+y)=2\),}{\textbf{加入收益噪声。} 将每只股票拆成两只得分相同、权重相等的股票。每对的残差收益设为 \(R_{i,\pm}=4(x_i+y_i)\pm\sqrt{9968}\) bp。冲击在配对内部相互抵消，因此与重复后的各得分正交。由于 \(\operatorname{Var}(x+y)=2\)，}
+\begin{equation}
+\begin{aligned}
+ \operatorname{Var}(R)&=4^2\cdot2+9968=10000\ \mathrm{bp}^2,\\
+ \operatorname{Corr}(x,R)&=\operatorname{Corr}(y,R)=4/100=0.04,\\
+ \operatorname{Corr}(x+y,R)&=\frac{8}{100\sqrt2}=0.04\sqrt2\approx0.0566 .
+\end{aligned}
+\end{equation}
+\bi{The first pair of scores therefore supports a useful equal blend after hedging, despite the large raw correlation. The second pair illustrates how an apparently independent raw candidate can disappear under the same hedge.}{第一对得分虽然原始相关系数很高，对冲后却能从等权组合中获益。第二对说明，看似独立的原始信号经过相同对冲后也可能完全重复。}
+
+\subsection*{\bi{Score correlation and portfolio return correlation}{得分相关性与组合收益相关性}}
+
+\bi{Return to the original four stocks. Form portfolios \(w=x/4\), \(v=y/4\). Given the time-\(t\) conditional covariance matrix \(V\) of future returns \(r\), and strictly positive portfolio variances,}{回到原来的四只股票，构造组合 \(w=x/4\)、\(v=y/4\)。给定时点 \(t\) 对未来收益 \(r\) 的条件协方差矩阵 \(V\)，且两个组合方差都严格为正，则}
+\begin{equation}
+ \operatorname{Corr}_t(w^\top r,v^\top r)
+ =\frac{w^\top Vv}{\sqrt{(w^\top Vw)(v^\top Vv)}} .
+\end{equation}
+\bi{Since \(w^\top Vv=(V^{1/2}w)^\top(V^{1/2}v)\), this is the cosine between risk-transformed weights. For \(V=I\) it equals zero here. Introduce a different shared risk \(g=(x+y)/2\) and set \(V=I+4gg^\top\) in squared return units. Both portfolios have exposure \(1/2\) to \(g\). Then}{由于 \(w^\top Vv=(V^{1/2}w)^\top(V^{1/2}v)\)，上式是按风险变换后的权重向量夹角的余弦。若 \(V=I\)，本例结果为零。再引入另一项共同风险 \(g=(x+y)/2\)，取 \(V=I+4gg^\top\)，单位为收益的平方。两个组合对 \(g\) 的暴露均为 \(1/2\)。于是}
+\begin{equation}
+\begin{aligned}
+ w^\top Vw=v^\top Vv&=\tfrac14+4(\tfrac12)^2=1.25,\\
+ w^\top Vv&=0+4(\tfrac12)(\tfrac12)=1,\qquad
+ \operatorname{Corr}_t(w^\top r,v^\top r)=1/1.25=0.8 .
+\end{aligned}
+\end{equation}
+\bi{Two orthogonal scores can thus produce highly correlated returns. Use score covariance when maximizing signal IC, payoff covariance when allocating risk across implemented strategies, and the time-series correlation of daily ICs when studying whether accuracy rises and falls together. Each answers a different question.}{两个正交得分也能形成收益高度相关的组合。最大化预测 IC 时使用得分协方差，给实际策略分配风险时使用收益协方差，研究预测能力是否同步变化时则使用每日 IC 序列的时间序列相关系数。三者回答不同问题。}
+
+\bi{\textbf{What changes with Rank IC?} The projection argument applies if the inputs and target are standardized ranks and the final statistic is Pearson correlation between a linear blend of those ranks and the ranked target. Rank IC of the blend ranks the blend again. That nonlinear step can leave the original plane. Recompute ranks after combination and evaluate the implemented rule directly.}{\textbf{秩相关系数有何不同？} 若输入与目标都是标准化的秩，最后计算输入秩的线性组合与目标秩之间的皮尔逊相关系数，则投影论证仍然成立。计算组合的 Rank IC 时，还要对组合重新排序。这一步非线性操作可能使结果离开原平面。应在组合后重新计算排名，直接评价实际使用的规则。}
+
+\subsection*{\bi{How much estimation error can a small gain tolerate?}{微小增益能承受多大的估计误差？}}
+
+\bi{Return to the \((X_1,U)\) plane of Section 38. Suppose \(a>0\) and the basis are known, but an estimate \(d\) replaces \(\delta\). The fitted unit score points along \((a,d)\), while the true target projection is \((a,\delta)\). Taking their inner product after normalizing the fitted direction gives its population test IC.}{回到第 38 节的 \((X_1,U)\) 平面。假定 \(a>0\) 和坐标基已知，用估计值 \(d\) 替代 \(\delta\)。拟合得分沿 \((a,d)\) 方向，实际目标投影为 \((a,\delta)\)。先将拟合方向标准化，再与真实投影取内积，即得该方向的总体测试 IC。}
+\begin{equation}
+ S_d=\frac{aX_1+dU}{\sqrt{a^2+d^2}},\qquad
+ I_{\rm test}(d)=\frac{a^2+d\delta}{\sqrt{a^2+d^2}}.
+\end{equation}
+\bi{Let \(\phi=\arctan(\delta/a)\) be the true angle and \(\hat\phi=\arctan(d/a)\) its estimate. The angle between the two directions is \(|\hat\phi-\phi|\). The same inner product can be written as}{令 \(\phi=\arctan(\delta/a)\) 表示真实角度，\(\hat\phi=\arctan(d/a)\) 为估计角度。两个方向间的夹角为 \(|\hat\phi-\phi|\)。同一内积可写为}
+\begin{equation}
+ I_{\rm test}=\sqrt{a^2+\delta^2}\cos(\hat\phi-\phi),\qquad
+ a=\sqrt{a^2+\delta^2}\cos\phi .
+\end{equation}
+\bi{Both angles lie in \((-\pi/2,\pi/2)\). Cosine is even and strictly decreasing on \([0,\pi]\), giving the exact criterion}{两个角度均位于 \((-\pi/2,\pi/2)\) 内。余弦函数是偶函数，且在 \([0,\pi]\) 上严格递减，故有精确判据}
+\begin{equation}
+ I_{\rm test}>a\quad\Longleftrightarrow\quad
+ |\hat\phi-\phi|<|\phi|.
+\end{equation}
+\bi{The estimated direction must be closer to the true projection than the first score is. A wrong sign moves away from the target. A sufficiently large overshoot also loses the improvement, even with the correct sign.}{估计方向必须比第一个得分更接近真实投影。方向估错会远离目标。即使符号正确，旋转过度也会丢掉理论增益。}
+
+\bi{}{\clearpage}
+\subsection*{\bi{Near duplicates magnify errors}{近乎重复的得分会放大误差}}
+
+\bi{In the first row of Section 39's numerical table, \(\rho=0.99\), \(a=b=0.05\), \(\delta\approx0.00354\) and \(\phi\approx4.05^\circ\). For an estimate \(\hat b\) of \(b\), hold \(a,\rho\) fixed. Then}{第 39 节数值表的第一行取 \(\rho=0.99\)、\(a=b=0.05\)，得到 \(\delta\approx0.00354\)、\(\phi\approx4.05^\circ\)。对 \(b\) 的估计值 \(\hat b\)，固定 \(a,\rho\) 后有}
+\begin{equation}
+ d=\frac{\hat b-\rho a}{\sqrt{1-\rho^2}},\qquad
+ d-\delta=\frac{\hat b-b}{\sqrt{1-\rho^2}}\approx7.09(\hat b-b).
+\end{equation}
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\bi{Estimated}{估计值} \(\hat b\)&\bi{Fitted}{拟合值} \(d\)&\bi{Rotation}{旋转角} \(\hat\phi\)&\bi{True IC of fitted blend}{拟合组合的真实 IC}\\\midrule
+.0490&\(-.00354\)&\(-4.05^\circ\)&.04962\\
+.0495&.00000&\(0.00^\circ\)&.05000\\
+.0500&.00354&\(4.05^\circ\)&.05013\\
+.0510&.01063&\(12.01^\circ\)&.04964\\
+\bottomrule
+\end{tabular}\end{center}
+
+\bi{An error of \(0.001\) in either direction more than erases the theoretical gain. This experiment isolates one input. In practice \(a\), \(\rho\) and the risk exposures are also estimated. Compare the first score, an equal blend and a regularized blend as in Section 22 on common held-out dates using Section 33's time-ordered design. Report paired IC differences and changes in net returns under identical risk limits.}{估计值向任一方向偏离 \(0.001\) 就足以使组合表现低于原信号。该实验只改变一个输入。实际研究中，\(a\)、\(\rho\) 和风险暴露也需要估计。可按第 22 节构造正则化组合，与第一得分及等权组合一起，采用第 33 节的时间顺序设计在相同留出日期上比较。报告配对 IC 差异，以及相同风险限制下净收益的变化。}
+
+\bi{We began by asking how much an IC of \(0.05\) earns. The answer still requires a position. Here it also requires identifying which part of the second score survives hedging, how precisely that part can be estimated, and what it costs to trade the resulting difference.}{全书从一个问题开始：IC 为 \(0.05\) 能赚多少钱？回答仍然需要写出头寸。到了双因子组合，还要辨明对冲后第二个得分保留了什么、这部分信息的估计精度如何，以及交易两者差异需要支付多少成本。}

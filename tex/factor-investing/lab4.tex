@@ -1,0 +1,59 @@
+\labstart{IV}{\bi{Checking a signal library}{检查因子库}}
+
+\subsection*{\bi{1. Can these three correlations coexist?}{1. 三个相关系数能同时成立吗？}}
+
+\bi{Two groups report ICs $a=0.07$ and $b=-0.05$ for their respective standardized scores $F_1,F_2$ against the same standardized return $Y$. An analyst finds a score correlation of $\rho=0.995$ and proposes trading their difference. Each number was computed on the dates available for its own pair.}{两组研究员分别报告，标准化信号 $F_1,F_2$ 与同一标准化收益 $Y$ 的 IC 为 $a=0.07$ 和 $b=-0.05$。分析师发现两个信号的相关系数为 $\rho=0.995$，于是建议交易它们的差。三个数值各自使用了相应变量对都能观测到的日期。}
+
+\bi{Before estimating any weights, test whether these moments could come from one common sample. If the two ICs are held fixed, what is the largest feasible correlation between scores?}{在估计权重之前，先检验这些矩能否来自同一个样本。固定两个 IC 后，信号之间可行的相关系数最大是多少？}
+
+\subsection*{\bi{Solution. Bound the contrast before inverting anything}{解答　求逆之前先检查差方向}}
+
+\bi{The difference $S=F_1-F_2$ would have variance $2-2\rho=0.01$. Its covariance with $Y$ would be $a-b=0.12$. The implied correlation is}{差值 $S=F_1-F_2$ 的方差应为 $2-2\rho=0.01$，与 $Y$ 的协方差应为 $a-b=0.12$。据此算出的相关系数为}
+\[
+ \frac{a-b}{\sqrt{2-2\rho}}=\frac{0.12}{0.10}=1.20.
+\]
+\bi{This already rules out a common sample. The exact limit follows by removing $Y$ from both scores. Set $U=F_1-aY$ and $V=F_2-bY$. Their variances are $1-a^2$ and $1-b^2$. Expanding the cross-product gives}{这已经排除了共同样本的可能。要得到精确上界，可以从两个信号中分别剔除 $Y$。令 $U=F_1-aY$、$V=F_2-bY$。两者的方差为 $1-a^2$ 和 $1-b^2$。展开交叉乘积得}
+\[
+ \mathbb E[UV]=\rho-b\,\mathbb E[F_1Y]-a\,\mathbb E[F_2Y]+ab=\rho-ab.
+\]
+\bi{Cauchy--Schwarz bounds the residual covariance.}{由柯西不等式可得残差协方差的界。}
+\[
+ \begin{aligned}
+ |\rho-ab|&\le\sqrt{(1-a^2)(1-b^2)},\\
+ \rho_{\max}&=ab+\sqrt{(1-a^2)(1-b^2)}
+ =-0.0035+\sqrt{0.9951\cdot0.9975}\simeq0.9928.
+ \end{aligned}
+\]
+\bi{To attain the upper bound, take a centered unit-variance variable $Z$ orthogonal to $Y$. Set $F_1=aY+\sqrt{1-a^2}Z$ and $F_2=bY+\sqrt{1-b^2}Z$. Both residuals then point in the same direction. This construction proves feasibility at the boundary. It is purely a check on moments, since the future return is unavailable when forecasting.}{要达到上界，取与 $Y$ 正交、均值为零且方差为一的变量 $Z$。令 $F_1=aY+\sqrt{1-a^2}Z$ 和 $F_2=bY+\sqrt{1-b^2}Z$。此时两个残差同向，证明边界确实可达。这种构造仅用于检验矩的可行性，实际预测时无法使用未来收益。}
+
+\bi{Re-estimate the full three-variable matrix on common dates with identical weights. Clipping the impossible $1.20$ to one would leave the original sample mismatch unresolved.}{应统一日期和权重，重新估计完整的三变量矩阵。把不可能的 $1.20$ 截到一，仍然没有解决原来的样本错位。}
+
+\clearpage
+\subsection*{\bi{2. Should a copied column change a ridge forecast?}{2. 复制一列会改变岭回归预测吗？}}
+
+\bi{Two standardized, uncorrelated scores $F_1,F_2$ each have IC $c_0=0.04$ with a standardized target $Y$. Fit the ridge objective of Section 22 with penalty $\alpha=1$ on the mean squared error scale. A database update inadvertently includes a second copy of $F_1$ under a new name. The underlying observations stay fixed.}{两个标准化信号 $F_1,F_2$ 互不相关，与标准化目标 $Y$ 的 IC 都是 $c_0=0.04$。按照第 22 节的均方误差口径拟合岭回归，设惩罚强度 $\alpha=1$。数据库更新时，误把 $F_1$ 用新名称再加入了一次。底层观测没有变化。}
+
+\bi{Find the fitted weights before and after the update. Compare the ICs on the same population moments. If the database must retain both copies, how can the penalty preserve the original forecast?}{分别求更新前后的拟合权重，用同一组总体矩比较 IC。若数据库必须保留两个副本，怎样调整惩罚项才能保留原预测？}
+
+\subsection*{\bi{Solution. Express the penalty in terms of total exposure}{解答　用合计敞口改写惩罚项}}
+
+\bi{Originally, $\Sigma=I$ and the two coefficients both equal $c_0/(1+\alpha)=0.02$. With two copies, write their coefficients as $u,v$ and the coefficient of $F_2$ as $d$. Predictions depend only on $s=u+v$ and $d$. For a given $s$, the penalty on the copies is smallest at $u=v=s/2$ because}{原来 $\Sigma=I$，两个系数均为 $c_0/(1+\alpha)=0.02$。复制后，记两个副本的系数为 $u,v$，另一个信号 $F_2$ 的系数为 $d$。预测只取决于 $s=u+v$ 和 $d$。给定 $s$ 时，在 $u=v=s/2$ 处两个副本的惩罚最小，因为}
+\[
+ u^2+v^2=\frac{(u+v)^2+(u-v)^2}{2}\ge\frac{s^2}{2}.
+\]
+\bi{After this split the objective in the two effective coefficients becomes}{按此方式拆分后，两个有效系数对应的目标函数为}
+\[
+ 1-2c_0(s+d)+s^2+d^2+\alpha(s^2/2+d^2).
+\]
+\bi{The squared error still treats the two directions symmetrically, but the penalty on the first has halved. Setting the derivatives to zero gives}{平方误差仍对称地处理两个方向，但第一方向的有效惩罚减半。令偏导数为零，得到}
+\[
+ s=\frac{c_0}{1+\alpha/2}=0.026\overline6,\qquad
+ d=\frac{c_0}{1+\alpha}=0.02,\qquad u=v=0.013\overline3.
+\]
+\bi{The ratio of the two signal exposures moves from $1:1$ to $4:3$. Since correlation ignores positive scale, use those ratios directly.}{两个信号的敞口比例从 $1:1$ 变成 $4:3$。相关系数不受正比例缩放影响，可以直接使用这两组比例计算。}
+\[
+ \mathrm{IC}_{\mathrm{before}}=\frac{2c_0}{\sqrt2}\simeq0.05657,\qquad
+ \mathrm{IC}_{\mathrm{after}}=\frac{7c_0}{\sqrt{4^2+3^2}}=0.05600.
+\]
+
+\bi{Doubling each copy's penalty restores the minimum $2(u^2+v^2)=s^2$ for a fixed total, so the original forecast returns. More generally, $m$ exact copies split a fixed exposure equally and cut its effective penalty by a factor of $m$. A useful regression test deliberately duplicates one column and checks the combined exposure after applying the chosen correction.}{对两个副本分别施加双倍惩罚，给定总敞口时的最小值就恢复到 $2(u^2+v^2)=s^2$，原预测随之恢复。一般而言，$m$ 个完全相同的副本会均分给定敞口，使有效惩罚降至原来的 $1/m$。可在程序回归测试中有意复制一列，实施修正后核查其合计敞口。}

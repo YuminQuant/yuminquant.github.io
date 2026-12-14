@@ -1,0 +1,84 @@
+\section{\bi{What does a Barra model explain?}{Barra 模型能解释什么？}}\label{sec:34}
+\bi{The estimator here is a teaching example. Vendor implementations can use different definitions, data filters and weighting conventions.}{本节估计方法用于教学。商业模型的实际实现可能使用不同的定义、数据筛选和权重约定。}
+
+\bi{A portfolio outperformed its benchmark yesterday. Did the manager pick good stocks within industries, or simply own more of an industry that rallied? To attribute yesterday's return we can use yesterday's closing prices. To set today's risk budget we need a forecast. Both calculations start from the same description of the stocks.}{昨天组合跑赢了基准。是因为在行业内部选对了股票，还是因为超配了恰好上涨的行业？对昨天的收益做归因，可以用昨天的收盘价。为今天的交易分配风险预算，则需要预测。两项工作都从描述股票的共同特征开始。}
+
+\subsection*{\bi{What is observed at entry?}{建立头寸时能看到什么？}}
+
+\bi{Barra is a family of risk models from MSCI. In fundamental equity models, firms share market, industry and style exposures. For example, the Barra China Equity Model (CNE5) distinguishes market and industry effects and includes styles such as size and earnings yield. We use a teaching model with explicit assumptions. Its parameters and estimators serve to illustrate the mathematics.}{Barra 是 MSCI 的一系列风险模型。基本面股票模型从市场、行业和风格三个角度描述股票的共同暴露。例如，Barra 中国股票模型（CNE5）区分市场与行业效应，并纳入规模、盈利收益率等风格。下面采用假设明确的教学模型，参数和估计方法均用于说明原理，不复刻商业模型。}
+
+\bi{At decision time \(t\), take \(n\) stocks and \(K\) sources of common risk. Let \(r_{t+1}\in\mathbb R^n\) collect their returns over the next holding interval, in consistent units and relative to the same financing convention. Write}{在决策时点 \(t\)，考虑 \(n\) 只股票和 \(K\) 个共同风险来源。令 \(r_{t+1}\in\mathbb R^n\) 为下一持有期的个股收益向量，所有股票采用相同的收益单位和融资口径。写成}
+\begin{equation}
+ r_{t+1}=X_t f_{t+1}+u_{t+1},\qquad
+ r_{i,t+1}=\sum_{j=1}^K X_{ij,t} f_{j,t+1}+u_{i,t+1}.
+\end{equation}
+
+\begin{center}
+\begin{tabular}{@{}llp{.66\linewidth}@{}}
+\toprule
+\bi{Object}{对象}&\bi{Shape}{维度}&\bi{Interpretation}{含义}\\
+\midrule
+\(X_t\)&\(n\times K\)&\bi{Exposures known at entry. Rows describe stocks, columns describe risks.}{建仓时已知的暴露。每行对应一只股票，每列对应一个风险来源。}\\
+\(f_{t+1}\)&\(K\times1\)&\bi{Common returns per unit of exposure. Their realizations are unknown at \(t\).}{每单位暴露对应的共同收益，在 \(t\) 时尚未实现。}\\
+\(u_{t+1}\)&\(n\times1\)&\bi{Stock-specific shocks under this model. Regression residuals estimate them with error.}{模型下的个股特异冲击。回归残差是有误差的估计量。}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\bi{A stock with a size loading of \(1.5\) receives a fitted contribution of \(6\) basis points (bp) if the estimated return to one unit of size is \(4\) bp. The loading describes a characteristic. The factor return prices that characteristic over a given period. Changing the units of the loading requires an inverse change in the units of its return.}{一只股票的规模暴露为 \(1.5\)，若当期每单位规模暴露的估计收益为 \(4\) 个基点（bp），则规模对该股票的拟合贡献为 \(6\) bp。暴露描述股票特征，因子收益给出这一特征在该期对应的收益。暴露的计量单位改变时，因子收益的单位也要反向调整。}
+
+\subsection*{\bi{One exposure matrix, three questions}{一张暴露矩阵，三个问题}}
+
+\bi{\textbf{Attribution.} Let \(w_t\in\mathbb R^n\) be fixed stock weights. For index enhancement use portfolio weights minus benchmark weights. Fit common returns \(\hat f_{t+1}\) after the period and set \(\hat u_{t+1}=r_{t+1}-X_t\hat f_{t+1}\). Multiplying the fit by \(w_t^\top\) gives}{\textbf{收益归因。} 令 \(w_t\in\mathbb R^n\) 为期初确定的股票权重。做指数增强时，用投资组合权重减去基准权重。期末拟合共同收益 \(\hat f_{t+1}\)，定义 \(\hat u_{t+1}=r_{t+1}-X_t\hat f_{t+1}\)。用 \(w_t^\top\) 左乘拟合分解，得到}
+\begin{equation}
+ w_t^\top r_{t+1}=(X_t^\top w_t)^\top\hat f_{t+1}
+                      + w_t^\top\hat u_{t+1}.
+\end{equation}
+\bi{The vector \(X_t^\top w_t\) gives the portfolio's exposure to each factor. A zero entry eliminates that factor's direct contribution for every realization. The decomposition is exact for the fitted values. A residual contribution can still reflect an omitted common risk.}{向量 \(X_t^\top w_t\) 给出组合对各因子的暴露。某一项为零时，无论其因子收益如何，该项的直接贡献都为零。就拟合值而言，分解完全成立。剩余贡献仍可能来自模型遗漏的共同风险。}
+
+\bi{\textbf{Risk.} Write \(\operatorname{Cov}_t\) for covariance conditional on information at \(t\). Define \(F_t=\operatorname{Cov}_t(f_{t+1})\), \(D_t=\operatorname{Cov}_t(u_{t+1})\) and \(J_t=\operatorname{Cov}_t(f_{t+1},u_{t+1})\), of dimensions \(K\times K\), \(n\times n\) and \(K\times n\), respectively. Holding \(X_t\) fixed and using bilinearity,}{\textbf{风险预测。} 以 \(\operatorname{Cov}_t\) 表示给定 \(t\) 时信息的条件协方差。定义 \(F_t=\operatorname{Cov}_t(f_{t+1})\)、\(D_t=\operatorname{Cov}_t(u_{t+1})\) 和 \(J_t=\operatorname{Cov}_t(f_{t+1},u_{t+1})\)，维度分别为 \(K\times K\)、\(n\times n\) 和 \(K\times n\)。给定 \(X_t\)，利用协方差的双线性，有}
+\begin{equation}
+ V_t=\operatorname{Cov}_t(r_{t+1})
+    = X_tF_tX_t^\top + D_t + X_tJ_t + J_t^\top X_t^\top.
+\end{equation}
+\bi{Under the assumption \(J_t=0\), only the first two terms remain. Over the chosen horizon the forecast tracking error of active weights is \(\sqrt{w_t^\top V_t w_t}\). Section 35 examines how to estimate these two terms and where errors enter.}{若假设 \(J_t=0\)，则只剩前两项。给定持有期内，主动权重的预测跟踪误差为 \(\sqrt{w_t^\top V_t w_t}\)。第 35 节将研究这两项如何估计、误差从何而来。}
+
+\bi{\textbf{Prediction.} A factor with a zero expected return can still account for much of the variation in realized returns. Removing it changes what a forecasting model learns. To evaluate that change we first need a precise definition of a fitted return.}{\textbf{收益预测。} 期望收益为零的风险因子仍能解释大量已实现收益的波动。剔除它会改变预测模型学习的目标。要评估这种改变，先要精确定义拟合收益。}
+
+\subsection*{\bi{Estimating factor returns on one date}{单个截面上的因子收益估计}}
+
+\bi{Suppress the date and observe \(r\). Let \(W\) be an \(n\times n\) diagonal matrix of strictly positive observation weights. A candidate factor return vector \(b\in\mathbb R^K\) must obey \(m\) independent linear restrictions, collected in a \(K\times m\) matrix \(C\) of full column rank. The constrained weighted least squares (WLS) problem is}{暂略时间下标，设已观测到 \(r\)。令 \(W\) 为 \(n\times n\) 对角矩阵，对角线上是严格为正的观测权重。候选因子收益向量 \(b\in\mathbb R^K\) 须满足 \(m\) 个独立线性约束，用列满秩的 \(K\times m\) 矩阵 \(C\) 表示。带约束的加权最小二乘（WLS）问题为}
+\begin{equation}
+ \min_b \ \tfrac12(r-Xb)^\top W(r-Xb)
+ \quad\text{\bi{subject to}{满足}}\quad C^\top b=0.
+\end{equation}
+\bi{Add \(\nu^\top C^\top b\) to the objective, where \(\nu\in\mathbb R^m\) contains the Lagrange multipliers. The derivative with respect to \(b\) is \(-X^\top W(r-Xb)+C\nu\). Setting it to zero and imposing feasibility gives}{在目标函数中加入 \(\nu^\top C^\top b\)，其中 \(\nu\in\mathbb R^m\) 为拉格朗日乘子。对 \(b\) 求导得到 \(-X^\top W(r-Xb)+C\nu\)。令导数为零，并列出可行性条件，得到}
+\begin{equation}
+ \begin{pmatrix}X^\top WX&C\\C^\top&0\end{pmatrix}
+ \binom{\hat f}{\nu}=\binom{X^\top Wr}{0}.
+\end{equation}
+
+\bi{When are the coefficients unique? A nonzero shift \(d\) with \(Xd=0\) and \(C^\top d=0\) leaves both the fitted values and every constraint unchanged. Thus uniqueness requires \(\ker X\cap\ker C^\top=\{0\}\). This condition also suffices. To see this, choose a matrix \(B\) whose columns form a basis of \(\ker C^\top\). Every admissible \(b\) can be written uniquely as \(B\theta\). Set \(Z=XB\). If \(Zv=0\), then \(Bv\) belongs to both kernels. Hence \(Bv=0\), and column independence gives \(v=0\).}{什么时候系数是唯一的？若存在非零向量 \(d\) 满足 \(Xd=0\) 且 \(C^\top d=0\)，则系数沿 \(d\) 平移时，拟合值和约束都不变。因此唯一性要求 \(\ker X\cap\ker C^\top=\{0\}\)。这也是充分条件。取矩阵 \(B\)，其列构成 \(\ker C^\top\) 的一组基。每个可行的 \(b\) 都能唯一写成 \(B\theta\)。令 \(Z=XB\)。若 \(Zv=0\)，则 \(Bv\) 同时属于两个零空间，因此 \(Bv=0\)。由 \(B\) 的列线性无关可知 \(v=0\)。}
+
+\bi{Consequently \(Z\) has full column rank and \(v^\top Z^\top WZv>0\) for \(v\ne0\). Solving the ordinary WLS normal equations in that basis yields the coefficients, the projection \(P\) onto fitted returns and the residual \(e\). Here \(I\) denotes an identity matrix of the required dimension.}{因此 \(Z\) 列满秩，且对 \(v\ne0\) 有 \(v^\top Z^\top WZv>0\)。在该基下求解通常的加权最小二乘正规方程，可得系数、投向拟合收益空间的投影矩阵 \(P\) 和残差 \(e\)。\(I\) 表示相应维度的单位矩阵。}
+\begin{equation}
+\begin{aligned}
+ \hat\theta&=(Z^\top WZ)^{-1} Z^\top Wr,& \hat f&=B\hat\theta,\\
+ P&=Z(Z^\top WZ)^{-1}Z^\top W,& e&=r-X\hat f=(I-P)r .
+\end{aligned}
+\end{equation}
+\bi{Without restrictions take \(B=I\) and require \(X\) to have full column rank. In numerical work multiply row \(i\) of both \(Z\) and \(r\) by \(\sqrt{W_{ii}}\), then solve by QR or singular value decomposition. The square root produces the intended \(W_{ii}\) after squaring the error. The rows of the map from \(r\) to \(\hat f\) also give portfolios that replicate the factor returns. Changing \(W\) can change those portfolios, as discussed by Nagy and Menchero (2013).}{没有约束时取 \(B=I\)，并要求 \(X\) 列满秩。数值计算时，将 \(Z\) 与 \(r\) 的第 \(i\) 行同时乘以 \(\sqrt{W_{ii}}\)，再用 QR 分解或奇异值分解求解。取平方根是为了使误差平方后的权重恰为 \(W_{ii}\)。从 \(r\) 映射到 \(\hat f\) 的矩阵每一行也给出了一个复制因子收益的组合。改变 \(W\) 可能改变这些复制组合，Nagy 和 Menchero（2013）讨论了这一问题。}
+
+\subsection*{\bi{Why impose an industry constraint?}{为什么要对行业收益施加约束？}}
+
+\bi{With one market column \(\mathbf1\) and \(J\) industry indicators \(G_j\) assigning every stock to exactly one industry, \(\sum_{j=1}^J G_j=\mathbf1\). Add \(d\) to the market coefficient \(f_M\) and subtract \(d\) from every industry return \(f_j^{\rm ind}\). Fitted stock returns stay unchanged. Fix industry shares \(q_j\ge0\) summing to one and impose \(\sum_j q_jf_j^{\rm ind}=0\). If this shift is the only redundancy, the constraint selects a decomposition without changing the fitted space.}{设市场列为全一向量 \(\mathbf1\)，每只股票恰好属于 \(J\) 个行业之一，故行业指示列 \(G_j\) 满足 \(\sum_{j=1}^J G_j=\mathbf1\)。给市场系数 \(f_M\) 加上 \(d\)，再从每个行业收益 \(f_j^{\rm ind}\) 中减去 \(d\)，所有个股的拟合收益都不变。固定一组和为一的行业权重 \(q_j\ge0\)，要求 \(\sum_j q_jf_j^{\rm ind}=0\)。若上述平移是唯一的冗余方向，该约束就能在保持拟合空间不变的前提下选定唯一分解。}
+
+\bi{With equal stock weights and no styles, minimizing squared errors within each group gives the industry mean \(m_j\). Since \(m_j=f_M+f_j^{\rm ind}\), weighting these equations by \(q_j\) gives \(f_M=\sum_j q_j m_j\). For two industries with means of \(4\) and \(11\) bp, the arithmetic is}{个股等权且没有风格列时，各组内平方误差最小的拟合值为行业均值 \(m_j\)。将 \(m_j=f_M+f_j^{\rm ind}\) 按 \(q_j\) 加权求和，得到 \(f_M=\sum_j q_j m_j\)。两个行业的均值分别为 \(4\) 和 \(11\) bp 时，结果如下。}
+\begin{equation}
+\begin{array}{c|r|rr|rr}
+(q_1,q_2)& f_M & f_1^{\rm ind} & f_2^{\rm ind} &m_1&m_2\\\hline
+(0.5,0.5)&7.5&-3.5&3.5&4&11\\
+(0.8,0.2)&5.4&-1.4&5.6&4&11
+\end{array}
+\end{equation}
+\bi{The shares \(q\) identify the coefficients. The weights \(W\) determine which observations drive the fit. Both decompositions above leave the same residuals. A restriction that reduces the fitted space can change \(e\), and the normal equations guarantee only \(Z^\top We=0\). Before stacking a history of fitted coefficients, check that a change of definition has not been recorded as a change in returns.}{行业权重 \(q\) 决定如何识别系数，观测权重 \(W\) 决定哪些股票对拟合影响更大。表中两种分解的残差相同。如果约束缩小了拟合空间，\(e\) 也可能变化，正规方程仅保证 \(Z^\top We=0\)。在把多期拟合系数拼成历史序列之前，须先排查因子定义的变化，以免将其误读为收益波动。}

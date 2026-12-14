@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[total={155mm,238mm},top=29mm,headheight=24pt,headsep=9mm,footskip=13mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,graphicx,xcolor,fontspec,enumitem,fancyhdr,titlesec,needspace,tikz}
+\usepackage{xeCJK}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=.93]
+\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolHei-Bold.otf,ItalicFont=FandolKai-Regular.otf]
+\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]
+\setCJKmonofont{FandolFang-Regular.otf}
+\definecolor{ink}{HTML}{172F45}
+\definecolor{sea}{HTML}{006D69}
+\definecolor{rust}{HTML}{B44D2A}
+\definecolor{fog}{HTML}{D2E8E4}
+\definecolor{slate}{HTML}{476071}
+\usepackage[colorlinks,allcolors=sea,bookmarksnumbered,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+\def\bookname{\bi{The Mathematics of Factor Investing}{因子投资的数学原理}}
+\hypersetup{pdftitle={\bookname},pdfauthor={Yumin Wu}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{slate}\bookname}
+\rhead{\small\sffamily\color{sea}\nouppercase{\leftmark}}
+\lfoot{\small\sffamily\color{slate}Yumin Wu \quad / \quad YuminQuant}
+\rfoot{\sffamily\bfseries\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{fog}\leaders\hrule height .7pt\hfill}}
+\renewcommand{\sectionmark}[1]{}
+\renewcommand{\subsectionmark}[1]{}
+\titleformat{\section}{\sffamily\bfseries\color{ink}\LARGE}{\textcolor{rust}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{sea}\large}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{13pt}
+\titlespacing*{\subsection}{0pt}{13pt plus 2pt minus 3pt}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\linespread{\bi{1.13}{1.23}}
+\renewcommand{\arraystretch}{1.19}
+\raggedbottom\setlength{\emergencystretch}{2em}
+\widowpenalty=8000\clubpenalty=8000
+\allowdisplaybreaks[2]
+\newcommand{\chapterstart}[3]{\clearpage\markboth{#2}{}\phantomsection
+\addcontentsline{toc}{part}{#1\space #2}
+{\sffamily\bfseries\large\color{rust} PART #1\par}
+{\sffamily\bfseries\huge\color{ink}#2\par}
+{\color{sea}\rule{20mm}{2pt}\par}
+{\large\color{slate}#3\par}\vspace{6pt}}
+\newcommand{\readsection}[1]{\input{sections/#1.tex}}
+\newcommand{\plotfig}[2]{\par\begin{center}\begin{minipage}{.97\linewidth}
+\centering\def\plotpath{figures/#1.pdf}\bi{}{\IfFileExists{figures/#1-zh.pdf}{\def\plotpath{figures/#1-zh.pdf}}{}}\includegraphics[width=.95\linewidth]{\plotpath}\par
+\small\raggedright\color{slate}\textbf{\color{sea}\bi{Figure}{图} #1.\enspace}#2\end{minipage}\end{center}}
+\newcommand{\nextsec}[1]{\clearpage\readsection{#1}}
+\newcommand{\labstart}[2]{\clearpage\phantomsection
+\addcontentsline{toc}{section}{\bi{Practice}{练习} #1\space #2}
+{\color{rust}\sffamily\bfseries\bi{WORKED EXAMPLES}{应用练习}\quad / \quad #1\par}
+{\LARGE\sffamily\bfseries\color{ink}#2\par}\vspace{6pt}}
+\numberwithin{equation}{section}
+\makeatletter
+\renewcommand{\l@section}{\@dottedtocline{1}{1em}{2em}}
+\renewcommand{\l@part}[2]{\par\addvspace{7pt}\noindent{\sffamily\bfseries\color{ink}#1\hfill #2\par}}
+\makeatother
+\begin{document}
+\color{ink}
+\input{front}
+\renewcommand{\contentsname}{\bi{Contents}{目录}}
+\markboth{\contentsname}{}{\setlength{\parskip}{1pt}\linespread{1.05}\selectfont\tableofcontents}
+\input{parts}
+\input{back}
+\end{document}

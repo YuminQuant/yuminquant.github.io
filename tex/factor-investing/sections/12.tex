@@ -1,0 +1,73 @@
+\section{\bi{IC-based factor return proxies}{用 IC 构造因子收益代理量}}\label{sec:12}
+
+\bi{A correlation is unitless. To express it in basis points (bp), first specify how many units of exposure a score buys. Fix $L,h$ and use $T$ common decision dates. For any series $v$, an overbar averages the expression below it. Define its sample variance and root mean square (RMS) by}{相关系数没有量纲。要把它写成基点（bp），先要确定给定分数对应多少仓位。固定 $L,h$，使用 $T$ 个共同决策日期。对任意序列 $v$，上横线表示对其下方整个表达式取样本均值。定义样本方差和均方根（RMS）为}
+\begin{equation}
+ \bar v=\frac1T\sum_{t=1}^T v_t,\qquad
+ \sigma_v^2=\overline{(v-\bar v)^2},\qquad
+ \operatorname{RMS}(v)=\sqrt{\overline{v^2}}=\sqrt{\sigma_v^2+\bar v^2}.
+\end{equation}
+\bi{The last equality follows by expanding about the mean. The cross term averages to zero. For $y$, the two scales correspond to \texttt{y\_std} with divisor $T$ and \texttt{y\_RMS}. Keep observations fixed and require positive denominators throughout.}{最后一个等号来自围绕均值展开，交叉项的平均值为零。对 $y$ 而言，两种尺度分别对应除数为 $T$ 的 \texttt{y\_std} 和 \texttt{y\_RMS}。以下始终保持样本一致，并要求分母为正。}
+
+\subsection*{\bi{A centered position isolates timing}{中心化仓位分离择时贡献}}
+
+\bi{Set $p_t=(x_t-\bar x)/\sigma_x$. Its mean is zero and its RMS is one. Adding the same constant to every return changes the average payoff by that constant times $\bar p=0$. Hence we can subtract $\bar y$ without changing the result. Writing $\operatorname{Cov}_T$ for sample covariance with divisor $T$, the mean gross payoff per forecast is}{令 $p_t=(x_t-\bar x)/\sigma_x$，则其均值为零，均方根为一。给每笔收益都加上同一常数，平均盈亏的改变量是该常数乘以 $\bar p=0$，因此减去 $\bar y$ 也不影响结果。用 $\operatorname{Cov}_T$ 表示除数为 $T$ 的样本协方差，则每次预测的平均毛收益为}
+\begin{equation}
+\begin{aligned}
+ P=\overline{py}
+ &=\overline{p(y-\bar y)}
+ =\frac{\overline{(x-\bar x)(y-\bar y)}}{\sigma_x}\\
+ &=\frac{\operatorname{Cov}_T(x,y)}{\sigma_x\sigma_y}\sigma_y
+ =\mathrm{IC}(x,y)\sigma_y.
+\end{aligned}
+\end{equation}
+\bi{A regression of $y$ on $p$ with an intercept gives the same slope since $\operatorname{Cov}_T(p,y)=P$ and $\sigma_p^2=1$. The zero position occurs at $x_t=\bar x$. If $\bar x$ is positive, even a positive score below this level calls for a short.}{带截距回归 $y$ 对 $p$ 的斜率同样为 $P$，因为 $\operatorname{Cov}_T(p,y)=P$ 且 $\sigma_p^2=1$。空仓对应 $x_t=\bar x$。当 $\bar x$ 为正时，低于这一均值的正分数也对应空头。}
+
+\subsection*{\bi{A zero-based position preserves the sign}{以零为基准的仓位保留方向}}
+
+\bi{Set $q_t=x_t/\operatorname{RMS}(x)$. A score of zero stays flat. The position again has unit RMS but may have nonzero mean. Its mean gross payoff $Q$ equals the slope through the origin, since $\overline{q^2}=1$.}{令 $q_t=x_t/\operatorname{RMS}(x)$，零分仍为空仓。该仓位的均方根也是一，但均值未必为零。由于 $\overline{q^2}=1$，其平均毛收益 $Q$ 等于过原点回归的斜率。}
+\begin{equation}
+ Q=\overline{qy}
+ =\frac{\overline{xy}}{\operatorname{RMS}(x)}
+ =\frac{\overline{xy}}{\operatorname{RMS}(x)\operatorname{RMS}(y)}
+      \operatorname{RMS}(y)
+ =\mathrm{CosIC}(x,y)\operatorname{RMS}(y).
+\end{equation}
+\bi{Substituting $x_t=\bar x+\sigma_x p_t$ separates the two sources of payoff.}{代入 $x_t=\bar x+\sigma_x p_t$，便能把两种收益来源分开。}
+\begin{equation}
+ Q=
+ \underbrace{\frac{\sigma_x}{\operatorname{RMS}(x)}P}_{\text{\bi{scaled timing}{缩放后的择时贡献}}}
+ +\underbrace{\frac{\bar x}{\operatorname{RMS}(x)}\bar y}_{\text{\bi{average exposure}{平均敞口贡献}}}.
+\end{equation}
+\bi{For $L=h=5$ in Section 17, $\bar x=0.611$, $\sigma_x=1.123$, $\operatorname{RMS}(x)=1.279$ and $\bar y=1.759$ bp. The centered $2.89$ bp becomes $2.54+0.84=3.38$ bp. The larger number includes a long bias, while the timing contribution actually shrinks. A reversal of the return drift can turn that extra exposure into a cost.}{第 17 节中，当 $L=h=5$ 时，$\bar x=0.611$、$\sigma_x=1.123$、$\operatorname{RMS}(x)=1.279$、$\bar y=1.759$ bp。中心化的 $2.89$ bp 变成 $2.54+0.84=3.38$ bp。增加的收益中包含净多头敞口，而择时部分反而缩小。收益漂移反向时，这份额外敞口也可能造成损失。}
+
+\subsection*{\bi{How far is a tradable position from the diagnostic?}{可执行仓位与统计代理相差多远？}}
+
+\bi{Each observation helps set its own full-sample scale and center, including data unavailable at entry. Let $w_t$ instead use only information known at entry. Define the discrepancy $d_t=w_t-p_t$ on common dates. Subtracting the two payoffs and applying Cauchy--Schwarz to the vectors $d,y$ yields}{每次观测都参与决定自身的全样本尺度与中心，其中包含入场时尚未知晓的数据。现在改用仅依赖当时已知信息的仓位 $w_t$，在共同日期上定义偏差 $d_t=w_t-p_t$。两项盈亏相减，并对向量 $d,y$ 应用柯西不等式，得到}
+\begin{equation}
+\begin{aligned}
+ \overline{wy}-P&=\overline{dy}=\operatorname{Cov}_T(d,y)+\bar d\,\bar y,\\
+ |\overline{wy}-P|
+ &\le\frac{\sqrt{\sum_t d_t^2}\sqrt{\sum_t y_t^2}}{T}
+ =\operatorname{RMS}(d)\operatorname{RMS}(y).
+\end{aligned}
+\end{equation}
+\bi{The bound separates the position discrepancy from the return scale. Replacing $p_t$ with $q_t$ gives the bound for $Q$. A small discrepancy in a volatile instrument may still matter. Calculate the realized payoff directly. Neither proxy includes trading costs.}{上界把仓位偏差与收益尺度分开。将 $p_t$ 换成 $q_t$ 就得到针对 $Q$ 的界。对高波动品种，微小仓位差也可能很重要。应直接计算实际盈亏，两种代理量均未扣除交易成本。}
+
+\bi{Suppose an earlier calibration sample supplied a frozen mean $m_0$ and scale $s_0>0$. The rule $w_t=(x_t-m_0)/s_0$ needs no future observations. Re-express it after the evaluation block closes.}{假设先前的校准期给出固定均值 $m_0$ 和尺度 $s_0>0$。规则 $w_t=(x_t-m_0)/s_0$ 无须使用未来数据。在评估期结束后，可把它改写为}
+\begin{equation}
+ w_t=\frac{\sigma_x}{s_0}p_t+\frac{\bar x-m_0}{s_0}
+ \quad\Longrightarrow\quad
+ \overline{wy}=\frac{\sigma_x}{s_0}P+\frac{\bar x-m_0}{s_0}\bar y.
+\end{equation}
+\bi{With preset $m_0=0.4$, $s_0=1$ in the five-bar example, this gives $1.123(2.886)+(0.611-0.4)(1.759)\simeq3.61$ bp. The second term prices the shift in the mean score. With rolling estimates $m_t,s_t$, the coefficients vary and cannot be taken outside the average. Specify in advance what to do with a missing or zero scale, for example stay flat until the estimate becomes usable.}{在五期的例子中，预设 $m_0=0.4$、$s_0=1$，得到 $1.123(2.886)+(0.611-0.4)(1.759)\simeq3.61$ bp。第二项衡量信号均值漂移的贡献。若滚动估计 $m_t,s_t$，系数会随时间变化，无法提到平均号外。尺度缺失或为零时如何处理应事先规定，例如在估计恢复可用之前保持空仓。}
+
+\subsection*{\bi{Overlapping trades and the unit of account}{重叠持仓与收益计量单位}}
+
+\bi{Take $T$ consecutive decisions and extend $w_t$ by zero outside $1,\ldots,T$. Allocate $1/h$ of capital to each new $h$-bar trade. For additive labels, decision $t$ contributes $w_t r_{t+j+1}/h$ at offset $j=0,\ldots,h-1$. Set $s=t+j$. Each pair appears once, even during the final run-off.}{连续决策 $T$ 次，在 $1,\ldots,T$ 以外令 $w_t=0$。每次新开一笔持有 $h$ 期的交易，分配本金的 $1/h$。在可加标签下，决策 $t$ 在偏移量 $j=0,\ldots,h-1$ 处贡献 $w_t r_{t+j+1}/h$。令 $s=t+j$，每一对索引恰好出现一次，最后一笔交易逐步到期的时段也包含在内。}
+\begin{equation}
+ \frac1h\sum_{t=1}^{T}w_t y_t^{(h)}
+ =\frac1h\sum_{t=1}^{T}\sum_{j=0}^{h-1}w_t r_{t+j+1}
+ =\sum_{s=1}^{T+h-1}r_{s+1}
+ \underbrace{\frac1h\sum_{j=0}^{h-1}w_{s-j}}_{e_s}.
+\end{equation}
+\bi{Here $e_s$ is aggregate exposure over interval $s+1$. Thus the mean gross payoff per elapsed bar is $T\overline{wy}/[h(T+h-1)]$, about $0.7224$ bp in the frozen example with $T=20{,}000$. If orders can be netted, turnover uses $|e_s-e_{s-1}|=|w_s-w_{s-h}|/h$, including final liquidation. Charging each trade separately assumes another execution policy. The same accounting will matter for a rule that trades only at the extremes.}{其中 $e_s$ 是区间 $s+1$ 的合计敞口。按实际经过的期数计算的每期平均毛收益为 $T\overline{wy}/[h(T+h-1)]$。在刚才的固定参数示例中，$T=20{,}000$，结果约为 $0.7224$ bp。若允许订单抵销，换手量应按 $|e_s-e_{s-1}|=|w_s-w_{s-h}|/h$ 计算，并计入最终平仓。对每笔交易单独计费对应另一种执行方式。只在极端信号下入场时，也要遵守相同的核算原则。}
