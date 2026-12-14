@@ -55,12 +55,32 @@ Pearson IC&0.0439&0.0071&6.23\\
 \bi{The controlled slope is within one standard error of $2$ bp. The raw score benefits from loading on $z$. Whether to retain that exposure depends on the mandate. A stock-selection test with industry limits and an unconstrained return forecast have different targets.}
 {控制后的斜率与 $2$ bp 之差不到一个标准误。原始得分从对 $z$ 的暴露中获益。是否保留这种暴露取决于组合目标。受行业约束的选股检验与无约束的收益预测关注的目标不同。}
 
-\subsection*{\bi{Two passes when exposures must be estimated}{风险暴露需要估计时的两步回归}}
+\subsection*{\bi{The classic two-pass Fama--MacBeth test}{补充：经典的 Fama--MacBeth 两阶段回归}}
+\bi{Do average returns vary with a stock's valuation or with its sensitivity to a value portfolio? The first question uses the stock's book-to-market ratio directly. The second requires an estimate of its sensitivity to portfolio returns. This is why the pricing test adds a regression.}
+{股票的平均收益与自身估值有关，还是与它对价值组合收益的敏感程度有关？前一个问题可以直接用股票的账面市值比做截面回归。后一个问题需要先估计敏感程度，这就是定价检验多做一次回归的原因。}
+
+\bi{Fama and MacBeth (1973) estimated market betas from historical returns and ran monthly cross-sectional regressions on portfolios. They also tested for nonlinearity in beta and a role for residual risk. We illustrate the same two passes with the later Fama--French three-factor model.}
+{Fama 和 MacBeth（1973）先用历史收益估计市场贝塔，再以投资组合为观测单位，逐月做截面回归。他们还检验了收益与贝塔之间的非线性关系以及残差风险的作用。下面用后来提出的 Fama--French 三因子模型说明这两步。}
+
+\guideheading{\bi{First pass: hold the stock fixed and vary the date}{第一阶段：固定一只股票，沿时间估计风险暴露}}
+\bi{At each historical date $s$ the inputs are already portfolio returns or return spreads. In the \href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors.html}{Fama--French construction}, MKT is the market return less the risk-free rate, SMB is small minus big, and HML is high minus low book-to-market. All stocks use the same three return series.}
+{每个历史时点 $s$ 的三个输入都已经是组合收益或收益差。按 \href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors.html}{Fama--French 的构造方法}，MKT 为市场组合收益减无风险利率，SMB 为小盘组合减大盘组合的收益差，HML 为高账面市值比组合减低账面市值比组合的收益差。所有股票共用这三条时间序列。}
+
 \bi{An asset-pricing test may first need to estimate risk loadings. Write $R^e_{i,s}$ for an asset's excess return at date $s$ and $g_s$ for a $K$-vector of factor returns. On date $t$, choose a historical window $\mathcal H_t$ containing only data available by $t$. Fit for each asset a time-series intercept $a_i$ and loading vector $b_i$ by}
 {资产定价检验可能需要先估计风险暴露。用 $R^e_{i,s}$ 表示资产在日期 $s$ 的超额收益，$g_s$ 表示 $K$ 维因子收益向量。到日期 $t$，选取只包含届时可用数据的历史窗口 $\mathcal H_t$，对每只资产分别估计时间序列截距 $a_i$ 和暴露向量 $b_i$，}
 \begin{equation}
  R^e_{i,s}=a_i+b_i^\top g_s+\epsilon_{i,s},\qquad s\in\mathcal H_t .
 \end{equation}
+\bi{Here $g_s=(\mathrm{MKT}_s,\mathrm{SMB}_s,\mathrm{HML}_s)^\top$. The entries of $b_i$ are the stock's betas. An HML beta of 0.6 means that a one percentage point increase in HML raises the fitted excess return by 0.6 percentage points, holding the other factors fixed.}
+{本例中 $g_s=(\mathrm{MKT}_s,\mathrm{SMB}_s,\mathrm{HML}_s)^\top$，$b_i$ 的三个分量就是这只股票的贝塔。若 HML 贝塔为 0.6，在另外两个因子不变时，HML 收益每增加 1 个百分点，股票的拟合超额收益就增加 0.6 个百分点。}
+
+\guideheading{\bi{Second pass: hold the date fixed and vary the stock}{第二阶段：固定一个日期，跨股票估计风险价格}}
+\bi{At $t+1$ each stock supplies one observation. Use the betas estimated through $t$ as regressors. The intercept $\lambda_{0,t+1}$ is common to all stocks, $\lambda_{t+1}$ is the vector of prices per unit of exposure and $u_{i,t+1}$ is the residual.}
+{在 $t+1$ 期，每只股票提供一个观测，解释变量换成截至 $t$ 期估计的各股贝塔。$\lambda_{0,t+1}$ 为共同截距，$\lambda_{t+1}$ 为各因子每单位暴露的风险价格向量，$u_{i,t+1}$ 为残差。}
+\[
+ R^e_{i,t+1}=\lambda_{0,t+1}+\hat b_{i,t}^{\top}\lambda_{t+1}+u_{i,t+1}.
+\]
+
 \bi{Stack $\hat b_{i,t}^\top$ as rows of an $n_t\times K$ matrix $\hat B_t$. In the second pass regress the vector $R^e_{t+1}$ across assets on these rows with an intercept. For any trial price vector $\lambda$, the fitted intercept is the mean of $R^e_{t+1}-\hat B_t\lambda$. Thus $M_t=I-\mathbf1\mathbf1^\top/n_t$ removes the intercept. The remaining normal equations are}
 {将 $\hat b_{i,t}^\top$ 按行堆为 $n_t\times K$ 矩阵 $\hat B_t$。第二步按资产截面，将超额收益向量 $R^e_{t+1}$ 对这些暴露与截距进行回归。给定任意风险价格向量 $\lambda$，拟合截距等于 $R^e_{t+1}-\hat B_t\lambda$ 的均值，故 $M_t=I-\mathbf1\mathbf1^\top/n_t$ 可以消去截距。剩余正规方程为}
 \begin{equation}
@@ -72,9 +92,13 @@ Pearson IC&0.0439&0.0071&6.23\\
  \hat\lambda_{t+1}=(\hat B_t^\top M_t\hat B_t)^{-1}
  \hat B_t^\top M_t R^e_{t+1}.
 \end{equation}
+\bi{Repeat over $T$ dates and test the mean $\bar\lambda=T^{-1}\sum_t\hat\lambda_{t+1}$ using the slope inference above. For example, at an average HML price of 2 bp per period, a beta difference of 0.5 implies a fitted spread of 1 bp for otherwise equal exposures. The 2 bp is an estimated price per unit of beta. It need not match the realized HML return in any given period.}
+{逐期重复，再按前面检验平均斜率的方法检验 $\bar\lambda=T^{-1}\sum_t\hat\lambda_{t+1}$。例如，若 HML 的平均风险价格为每期 2 bp，其他暴露相同的两只股票，HML 贝塔相差 0.5，对应的平均拟合收益差就是 $0.5\times2=1$ bp。这里的 2 bp 是每单位贝塔的估计补偿，不必等于某一期 HML 组合的实际收益。}
+
 \bi{The earlier characteristic test starts from observed scores, omits the first fit and by itself cannot establish that a risk exposure earns a premium. The price test has a further source of uncertainty because the regressors are estimated.}
 {前面的特征检验直接从可观测得分开始，省去第一步拟合，仅凭该检验还无法证明某个风险暴露具有风险溢价。风险价格检验另有一层不确定性，因为解释变量本身来自估计。}
 
+\bi{\clearpage}{}
 \subsection*{\bi{Why measurement error can shrink a slope}{测量误差为何可能压低斜率}}
 \bi{For one exposure suppose the population cross-sectional model is $R^e=\alpha+\lambda b+e$ but the available loading is $\tilde b=b+u$. Assume $b,u,e$ are pairwise uncorrelated with finite second moments and $\operatorname{Var}(b)>0$. The population slope with an intercept becomes}
 {考虑单一暴露的总体截面模型 $R^e=\alpha+\lambda b+e$，实际可用的暴露估计为 $\tilde b=b+u$。假设 $b,u,e$ 两两不相关、二阶矩有限，且 $\operatorname{Var}(b)>0$。含截距时，总体回归斜率为}
