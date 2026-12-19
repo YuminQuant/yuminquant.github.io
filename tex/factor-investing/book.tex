@@ -56,10 +56,11 @@
 \renewcommand{\l@part}[2]{\par\addvspace{7pt}\noindent{\sffamily\bfseries\color{ink}#1\hfill #2\par}}
 \makeatother
 \begin{document}
+\special{pdf:minorversion 7}
 \color{ink}
 \input{front}
 \renewcommand{\contentsname}{\bi{Contents}{目录}}
-\markboth{\contentsname}{}{\setlength{\parskip}{1pt}\linespread{1.05}\selectfont\tableofcontents}
+\markboth{\contentsname}{}{\setlength{\parskip}{1pt}\linespread{.98}\selectfont\tableofcontents}
 \input{parts}
 \input{back}
 \end{document}

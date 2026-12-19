@@ -1,0 +1,84 @@
+\labstart{IX}{\bi{A hedge with zero IC and a binding style limit}{零 IC 的对冲因子与触及边界的风格暴露}}
+
+\subsection*{\bi{1. Why divide by the square root of ten?}{1. 为什么要除以根号十？}}
+\bi{Let \(S\) and \(x\) be centered, mutually orthogonal, unit-SD scores. A residual label \(e\) has SD \(\sigma_e>0\), \(\mathrm{IC}(S,e)=0.05\) and \(\mathrm{IC}(x,e)=0\). To test the screening rule in Section 20, a researcher keeps \(F_1=S+3x\) but proposes dropping \(F_2=x\). Compute both ICs and the effect of removing the second signal from the library.}{设 \(S,x\) 均已中心化，彼此正交，标准差均为一。残差标签 \(e\) 的标准差 \(\sigma_e>0\)，且 \(\mathrm{IC}(S,e)=0.05\)、\(\mathrm{IC}(x,e)=0\)。沿用第 20 节的筛选问题，研究员保留 \(F_1=S+3x\)，打算删除 \(F_2=x\)。求两个 IC，并判断删掉第二个信号的后果。}
+
+\bi{\textbf{Solution.} Multiply each correlation by the two standard deviations. This gives \(\operatorname{Cov}(S,e)=0.05\sigma_e\) and \(\operatorname{Cov}(x,e)=0\). By bilinearity,}{\textbf{解答。} 将相关系数乘以两侧的标准差，得到 \(\operatorname{Cov}(S,e)=0.05\sigma_e\) 和 \(\operatorname{Cov}(x,e)=0\)。利用协方差的双线性，}
+\[
+\begin{aligned}
+ \operatorname{Var}(F_1)&=\operatorname{Var}(S)+6\operatorname{Cov}(S,x)+9\operatorname{Var}(x)
+ =1+0+9=10,\\
+ \operatorname{Cov}(F_1,e)&=\operatorname{Cov}(S,e)+3\operatorname{Cov}(x,e)=0.05\sigma_e,\\
+ \mathrm{IC}(F_1,e)&=\frac{0.05\sigma_e}{\sqrt{10}\,\sigma_e}
+ =\frac{0.05}{\sqrt{10}}\approx0.0158,\qquad \mathrm{IC}(F_2,e)=0,\\
+ \operatorname{Corr}(F_1,F_2)&=\frac{\operatorname{Cov}(S,x)+3\operatorname{Var}(x)}
+ {\sqrt{10}\cdot1}=\frac3{\sqrt{10}}\approx0.9487 .
+\end{aligned}
+\]
+\begin{center}
+\begin{minipage}{.38\linewidth}
+\centering
+\begin{tikzpicture}[x=1.18cm,y=1.18cm,>=stealth]
+\draw[->,ink] (0,0)--(1.8,0) node[right] {\(S\)};
+\draw[->,ink] (0,0)--(0,3.5) node[above] {\(x\)};
+\draw[sea,thick,dashed] (0,3)--(1,3)--(1,0);
+\draw[ink] (.87,0)--(.87,.13)--(1,.13);
+\draw[rust,very thick,->] (0,0)--(1,3) node[right]{\(F_1\)};
+\node[left] at (0,3){\(3\)};
+\node[below] at (1,0){\(1\)};
+\node[fill=white,text=rust,inner sep=1pt] at (.54,1.62){\(\sqrt{10}\)};
+\end{tikzpicture}
+\end{minipage}
+\begin{minipage}{.57\linewidth}
+\centering\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\(k\)&\(R^2=k^2/(1+k^2)\)&\(\mathrm{IC}(S+kx,e)\)\\\midrule
+0&0.0000&0.0500\\
+0.5&0.2000&0.0447\\
+1&0.5000&0.0354\\
+2&0.8000&0.0224\\
+3&0.9000&0.0158\\
+5&0.9615&0.0098\\
+10&0.9901&0.0050\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+\par\small\color{slate}\textbf{\color{sea}\bi{Figure}{图} 20.\enspace}\bi{In the covariance inner product the length is the standard deviation. Only the component of the normalized score \(1/\sqrt{10}\) along \(S\) contributes to IC.}{在协方差内积下，长度就是标准差。单位向量沿 \(S\) 的投影为 \(1/\sqrt{10}\)，只有这一部分贡献 IC。}
+\end{center}
+
+\bi{Replacing 3 by \(k\) gives variance \(1+k^2\) and unchanged covariance with \(e\). The fitted style component \(kx\) has variance \(k^2\). Hence the fraction of IC retained is \(1/\sqrt{1+k^2}=\sqrt{1-R^2}\). With signed coefficients, \(F_1-tF_2=S+(3-t)x\) has IC \(0.05/\sqrt{1+(3-t)^2}\), maximized at \(t=3\). If only these two raw columns are available, dropping \(F_2\) loses that hedge. If \(x\) is already available for projection, dropping the duplicate costs nothing.}{将 3 换成 \(k\)，方差变为 \(1+k^2\)，与 \(e\) 的协方差不变。拟合风格分量 \(kx\) 的方差为 \(k^2\)，故 IC 保留比例为 \(1/\sqrt{1+k^2}=\sqrt{1-R^2}\)。允许负系数时，\(F_1-tF_2=S+(3-t)x\) 的 IC 为 \(0.05/\sqrt{1+(3-t)^2}\)，在 \(t=3\) 时最大。若仅有这两个原始列，删除 \(F_2\) 就失去了对冲工具。若已有 \(x\) 可供投影，删除重复列没有损失。}
+
+\clearpage
+\subsection*{\bi{2. What does a binding band cost?}{2. 风格触限的代价是多少？}}
+\bi{Return to Section 45. Limit the absolute exposure to the raw \(x\) to \(q\). Find the optimal trade and the value of an extra unit of slack. To use a standardized band \(\delta\), substitute \(q=\sqrt{2/3}\,\delta\).}{回到第 45 节。对原始 \(x\) 的绝对暴露设置上限 \(q\)。求最优交易和多一单位限额的价值。若使用标准化限额 \(\delta\)，代入 \(q=\sqrt{2/3}\,\delta\)。}
+
+\bi{\textbf{Solution.} Write \(m=h_1+h_3\), \(d=h_3-h_1\). Addition and subtraction recover \(h_3=(m+d)/2\), \(h_1=(m-d)/2\) and the budget gives \(h_2=-m\). Put \(a=10^4/600=50/3\).}{\textbf{解答。} 令 \(m=h_1+h_3\)、\(d=h_3-h_1\)。两式相加相减得 \(h_3=(m+d)/2\)、\(h_1=(m-d)/2\)，资金约束给出 \(h_2=-m\)。记 \(a=10^4/600=50/3\)。}
+\[
+\begin{aligned}
+ \alpha^\top h&=m+2m=3m,\\
+ h_1^2+h_2^2+4h_3^2&=(m-d)^2/4+m^2+(m+d)^2=(9m^2+6md+5d^2)/4,\\
+ J(m,d)&=3m-\tfrac a8(9m^2+6md+5d^2),\\
+ 0=\partial_m J&=3-\tfrac a8(18m+6d)
+ \quad\Longrightarrow\quad m_*=\tfrac4{3a}-\tfrac d3=0.08-d/3 .
+\end{aligned}
+\]
+\bi{The second derivative is \(-9a/4<0\). Use \(9m^2+6md+5d^2=(3m+d)^2+4d^2\) and \(3m_*+d=4/a\) to substitute.}{二阶导数为 \(-9a/4<0\)。利用 \(9m^2+6md+5d^2=(3m+d)^2+4d^2\) 以及 \(3m_*+d=4/a\) 代入。}
+\[
+ J(m_*,d)=4/a-d-\tfrac a8(16/a^2+4d^2)
+ =0.12-d-\tfrac a2 d^2=0.15-\tfrac a2(d+0.06)^2 .
+\]
+\bi{The closest feasible point to \(-0.06\) is \(d_*=-\min(q,0.06)\). All weights remain long. For \(0<q<0.06\), \(v(q)=0.12+q-aq^2/2\), giving \(v'(q)=1-aq\). Beyond that point the value stays at 0.15 bp.}{区间内距 \(-0.06\) 最近的点为 \(d_*=-\min(q,0.06)\)。所有最终持仓都为正。当 \(0<q<0.06\) 时，\(v(q)=0.12+q-aq^2/2\)，故 \(v'(q)=1-aq\)。此后目标值保持在 0.15 bp。}
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(q\)&\(h_1\)&\(h_2\)&\(h_3\)&\(v(q)\) (bp)&\(v'_+(q)\)\\\midrule
+0&0.040&$-0.080$&0.040&0.1200&1.00\\
+0.03&0.060&$-0.090$&0.030&0.1425&0.50\\
+0.06&0.080&$-0.100$&0.020&0.1500&0.00\\
+0.10&0.080&$-0.100$&0.020&0.1500&0.00\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{At \(q=0.06\) the limit binds at zero marginal value. For a contrasting linear case take equal benchmark weights on four stocks, \(x=(-1,-1,1,1)^\top\), \(\alpha=(2,-2,1,-1)^\top\) bp. Both \(\mathbf1^\top\alpha\) and \(x^\top\alpha\) vanish. In a fully invested long-only portfolio with no other limits or costs, let \(p\) be the weight in the first pair. Put each pair's entire allocation in its better stock. Equal weights give \(x^\top b=\alpha^\top b=0\), so \(x^\top h=-p+(1-p)=1-2p\). The objective becomes \(2p+(1-p)=1+p\) bp. Since \(|1-2p|\le0.30\), the best \(p=0.65\) hits the lower style limit exactly.}{在 \(q=0.06\) 处约束生效，边际价值却为零。对照一个线性例子。四只股票基准等权，\(x=(-1,-1,1,1)^\top\)，\(\alpha=(2,-2,1,-1)^\top\) bp，\(\mathbf1^\top\alpha=x^\top\alpha=0\)。满仓只做多，除风格约束外无其他限制与成本。设前两只合计权重为 \(p\)，每组全部投向预测较高者。基准等权，故 \(x^\top b=\alpha^\top b=0\)，从而 \(x^\top h=-p+(1-p)=1-2p\)。目标为 \(2p+(1-p)=1+p\) bp。因 \(|1-2p|\le0.30\)，最优 \(p=0.65\) 恰好触及风格下限。}

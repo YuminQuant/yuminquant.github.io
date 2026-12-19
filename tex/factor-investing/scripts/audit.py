@@ -32,9 +32,9 @@ if original:
     assert len(original)==78 and len(urls(original))==19
     assert len(sections(original))==40
 for lang,d in (("en",en),("zh",zh)):
-    assert [int(t.split()[0]) for t,p in sections(d)] == list(range(1,41))
-    assert [n for n,p in captions(d)]==list(range(1,19))
-    assert len([t for _,t,_ in d.get_toc() if t.startswith(("Practice","练习"))])==8
+    assert [int(t.split()[0]) for t,p in sections(d)] == list(range(1,51))
+    assert [n for n,p in captions(d)]==list(range(1,21))
+    assert len([t for _,t,_ in d.get_toc() if t.startswith(("Practice","练习"))])==9
     assert len(urls(d))>=19
     if original:
         assert not (urls(original)-urls(d))
@@ -50,8 +50,8 @@ for lang,d in (("en",en),("zh",zh)):
         page.get_pixmap(matrix=fitz.Matrix(.5,.5))
     print(lang, len(d),"pages,",len(links),"internal links,",len(urls(d)),"sources")
 expected=[]
-for i in range(1,41):
-    source=(root / "sections" / f"{i:02}.tex").read_text()
+for i in range(1,51):
+    source=(root / "sections" / f"{i:02}.tex").read_text(encoding="utf-8")
     for j in range(1,source.count(r"\begin{equation}")+1):
         expected.append(f"({i}.{j})")
 for d in (en,zh):
@@ -69,7 +69,7 @@ for (i,p),(j,q) in zip(captions(en),captions(zh)):
     lines.append(f"|{i}|{p}|{q}|")
 lines+=["","## Front and back matter / 前后附录","",
         "- Overview and reading guide / 导读与阅读指南 (2–3)",
-        "- Contents / 目录 (4–5)"]
+        f"- Contents / 目录 (EN 4–{sections(en)[0][1]-1}, 中文 4–{sections(zh)[0][1]-1})"]
 for (_,a,p),(_,b,q) in zip(en.get_toc()[-4:],zh.get_toc()[-4:]):
     lines.append(f"- {a} (EN {p}) / {b} (中文 {q})")
 (root/"COVERAGE.md").write_text("\n".join(lines)+"\n",encoding="utf-8")

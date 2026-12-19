@@ -1,0 +1,26 @@
+\section{\bi{What is a wider band worth?}{放宽风格限额值多少？}}\label{sec:48}
+
+\bi{Keep the other limits fixed in a nonempty compact convex set \(\mathcal H\). Let \(J(h)\) be the continuous concave objective of Section 47, \(d=X^\top h\), and \(v(\delta)\) the maximum with \(|d|\le\delta\). Assume strong duality and attained multipliers, for example under relative strict feasibility with positive bands.}{把其他限制固定为非空紧凸集 \(\mathcal H\)。记第 47 节连续凹目标为 \(J(h)\)，风格偏离为 \(d=X^\top h\)，在 \(|d|\le\delta\) 下的最优值为 \(v(\delta)\)。假设强对偶成立且最优乘子存在，例如在正限额下存在满足相对严格可行条件的点。}
+
+\subsection*{\bi{Derive the marginal value}{推导边际价值}}
+\bi{Let \(\mu^+,\mu^-\ge0\) price the upper and lower constraints. For a maximization problem add nonnegative multiples of the slacks. Collecting terms gives}{令 \(\mu^+,\mu^-\ge0\) 分别为上下限乘子。对最大化问题，将松弛量乘以非负乘子后加到目标中，合并同类项得}
+\begin{equation}
+\begin{aligned}
+ L(h,\mu;\delta)&=J(h)+(\mu^+)^\top(\delta-d)+(\mu^-)^\top(\delta+d)\\
+ &=J(h)-(\mu^+-\mu^-)^\top X^\top h+(\mu^++\mu^-)^\top\delta .
+\end{aligned}
+\end{equation}
+\bi{For any feasible \(h\), \(J(h)\le L(h,\mu;\delta)\). Maximizing the latter over \(\mathcal H\) supplies an upper bound. At the optimal multipliers for \(\delta\) this bound equals \(v(\delta)\). Keep those multipliers when the band changes to \(\delta'\). Only the constant term changes.}{对任意可行 \(h\)，有 \(J(h)\le L(h,\mu;\delta)\)。在 \(\mathcal H\) 上最大化后者得到上界。在 \(\delta\) 的最优乘子处，上界等于 \(v(\delta)\)。将限额换成 \(\delta'\) 并保持乘子不变，只有常数项改变。}
+\begin{equation}
+ v(\delta')\le v(\delta)+(\mu^++\mu^-)^\top(\delta'-\delta).
+\end{equation}
+\bi{Set \(\delta'=\delta+t e_j\) with \(e_j\) the \(j\)-th coordinate vector. Divide by \(t>0\) for an upper bound on the right slope and by \(t<0\) for a lower bound on the left slope. If the two limits coincide at an interior point,}{取 \(\delta'=\delta+t e_j\)，其中 \(e_j\) 是第 \(j\) 个坐标向量。除以 \(t>0\) 得右侧斜率的上界，除以 \(t<0\) 得左侧斜率的下界。若内点处两个极限相同，则}
+\begin{equation}
+ \frac{\partial v}{\partial\delta_j}=\mu_j^++\mu_j^- .
+\end{equation}
+
+\bi{At the primal optimum the sum of multiplier times slack must vanish, since \(J(h^*)\le L(h^*,\mu;\delta)\le v(\delta)=J(h^*)\). Every term is nonnegative, so each is zero. A slack limit has zero price. A binding limit can also have zero price. At a kink use one-sided reoptimization.}{在原问题最优点，因 \(J(h^*)\le L(h^*,\mu;\delta)\le v(\delta)=J(h^*)\)，乘子与松弛量的乘积之和必为零。各项非负，故逐项为零。未触及的限额价格为零，触及限额时价格也可能为零。若出现折点，可单侧扰动后重新优化。}
+
+\bi{With a linear objective on a bounded polytope some vertex maximizes it. Indeed every feasible point is a convex combination of vertices and its value is the same average of their values. Stock caps alone may define the winning vertex. Scaling a linear objective by a positive constant leaves its ranking unchanged. A larger signal scale relative to fixed risk and cost penalties changes the trade-off.}{对有界多面体上的线性目标，至少有一个顶点达到最大值。因为每个可行点都是顶点的凸组合，目标值也是相同权重的平均。最优顶点可能仅由个股限制确定。将整个线性目标乘以正常数不改变排序，若只放大信号并保持风险和成本惩罚不变，权衡就会变化。}
+
+\bi{If the objective is in bp, a shadow price of 0.50 bp per exposure unit implies a first-order gain of \(0.50(0.01)=0.005\) bp for a 0.01 increase. This is a change in optimized utility. Future realized excess return remains unknown.}{若目标以 bp 计，每单位暴露的影子价格为 0.50 bp，则限额放宽 0.01 的一阶收益为 \(0.50(0.01)=0.005\) bp。这里变化的是优化目标值，未来实际超额收益仍然未知。}

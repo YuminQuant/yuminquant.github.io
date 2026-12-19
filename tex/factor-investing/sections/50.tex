@@ -1,0 +1,29 @@
+\section{\bi{Style timing or stock selection?}{风格择时还是个股选择？}}\label{sec:50}
+
+\bi{A style can change the usefulness of a signal even if the style earns nothing on average. Let \(x\) and \(s\) be independent centered unit-variance variables. Suppose \(e=(\beta_0+\beta_1x)s+\epsilon\) with \(\mathbb E[\epsilon\mid x,s]=0\) and finite second moments. Conditioning on \(x\) gives}{即使某风格平均收益为零，它也可能改变信号的有效性。设 \(x,s\) 相互独立，均值为零、方差为一。令 \(e=(\beta_0+\beta_1x)s+\epsilon\)，其中 \(\mathbb E[\epsilon\mid x,s]=0\)，且二阶矩有限。给定 \(x\) 求条件期望得}
+\begin{equation}
+\begin{aligned}
+ \mathbb E[e\mid x]&=(\beta_0+\beta_1x)\mathbb E[s]+\mathbb E[\epsilon\mid x]=0,\\
+ \mathbb E[se\mid x]&=(\beta_0+\beta_1x)\mathbb E[s^2]+\mathbb E[s\epsilon\mid x]
+ =\beta_0+\beta_1x,\\
+ \mathbb E[xe]&=\mathbb E[x\,\mathbb E[e\mid x]]=0,\quad
+ \mathbb E[xse]=\beta_0\mathbb E[x]+\beta_1\mathbb E[x^2]=\beta_1 .
+\end{aligned}
+\end{equation}
+\bi{The noise terms vanish by first conditioning on both inputs. At \(\beta_0=0\), even \(s\) alone has zero covariance with \(e\). A model supplied with size and momentum can still learn that momentum works differently across sizes. This is a population illustration. Check exact sample exposures separately.}{噪声项先对两个输入取条件期望即为零。当 \(\beta_0=0\) 时，连 \(s\) 单独与 \(e\) 的协方差也为零。输入市值与动量的模型仍可能学到动量在不同市值区间的差异。这里用的是总体矩，实际截面暴露需另行检查。}
+
+\subsection*{\bi{Separate the two forecasts}{分开预测两类收益}}
+\bi{At entry freeze \(Z_t,W_t,h_t\). When returns mature, regress them on \(Z_t\) to obtain \(y_{t+1}=Z_tf_{t+1}+e_{t+1}\). Let hats denote conditional means given entry information. Linearity and known positions imply}{建仓时固定 \(Z_t,W_t,h_t\)。收益到期后，将其对 \(Z_t\) 回归，得到 \(y_{t+1}=Z_tf_{t+1}+e_{t+1}\)。用帽号表示给定建仓信息的条件均值。由期望的线性及持仓已知，}
+\begin{equation}
+ \mathbb E_t[h_t^\top y_{t+1}]
+ =h_t^\top(Z_t\hat f_t+\hat e_t)
+ =(Z_t^\top h_t)^\top\hat f_t+h_t^\top\hat e_t .
+\end{equation}
+\bi{Since \(Z_t^\top W_te_{t+1}=0\), taking conditional expectations gives \(Z_t^\top W_t\hat e_t=0\). An estimated model can violate that identity. Project its selection forecast before adding a separately estimated style forecast to avoid double counting. Use the realized decomposition for attribution and deduct costs once.}{因 \(Z_t^\top W_te_{t+1}=0\)，取条件期望得 \(Z_t^\top W_t\hat e_t=0\)。估计模型可能偏离这一恒等式。可先投影选股预测，再加入单独估计的风格预测，避免重复计入。归因使用已实现的分解，成本只扣一次。}
+
+\subsection*{\bi{A matched experiment}{配对检验}}
+\bi{Run the four training rows of Section 42 and add a fifth model using \([A,X]\) to predict \(e\) with interactions. For each fitted signal compare no projection, ordinary projection and inverse-specific-variance projection. Calibrate to bp on training dates only. Hold the risk model, benchmark, initial portfolio, fees and tradability fixed.}{运行第 42 节的四组训练方案，再加一组允许交互的 \([A,X]\) 预测 \(e\)。对每组得分分别保留原值、做普通中性化及按特异方差倒数中性化。仅用训练期校准到 bp。固定风险模型、基准、初始持仓、费率与可交易条件。}
+
+\bi{Try bands \(0,0.05,0.10,0.15,0.20,0.30,0.50\). Log infeasible dates, exposures, binding rates, shadow prices, turnover, style and selection payoffs, net active return, tracking error and information ratio. Let each strategy carry its own trades forward. Use Section 33 for paired tests. Select settings inside the training window and retain the full trial count for Section 32.}{逐一测试 \(0,0.05,0.10,0.15,0.20,0.30,0.50\) 的限额。记录无解日期、暴露、触限频率、影子价格、换手、风格与选股收益、净超额收益、跟踪误差和信息比率。各策略从共同起点按各自成交逐期更新持仓。按第 33 节配对检验，在训练窗口内选参数，并为第 32 节保留完整试验次数。}
+
+\bi{Before optimizing, tabulate the four score--label pairs of Section 36 on common dates. Compare Pearson IC, rank IC, IC times label SD, IC stability, decile returns and the fraction of score variance explained by styles. This separates a change of measurement from a change of predictions.}{优化前，按第 36 节在共同日期列出四组得分与标签的配对结果。比较皮尔逊 IC、秩 IC、IC 乘标签标准差、IC 稳定性、十分组收益及风格对得分方差的解释比例。这样可以区分度量口径变化与预测本身变化。}

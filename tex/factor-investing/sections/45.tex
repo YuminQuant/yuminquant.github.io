@@ -1,0 +1,47 @@
+\section{\bi{A neutral score can tilt the portfolio}{中性得分为何产生风格偏离}}\label{sec:45}
+
+\bi{Section 37 imposed exact neutrality. Now impose only the budget constraint and let risk determine the exposure. Use active capital weights \(h=w-b\), a forecast \(\alpha\) in bp, positive definite return covariance \(V\) in squared bp and risk aversion \(\lambda>0\) in reciprocal bp. Subtract a budget multiplier \(\nu\) from the marginal payoff of every stock.}{第 37 节强制风格中性。现在只要求资金平衡，让风险决定最优风格暴露。主动资金权重为 \(h=w-b\)，预测 \(\alpha\) 以 bp 计，正定收益协方差 \(V\) 以平方 bp 计，风险厌恶系数 \(\lambda>0\) 以 bp 的倒数计。从每只股票的边际收益中扣除预算乘子 \(\nu\)。}
+\begin{equation}
+\begin{aligned}
+ L&=\alpha^\top h-\tfrac{\lambda}{2}h^\top Vh-\nu\mathbf1^\top h,\\
+ \nabla_h L=0&\ \Longrightarrow\ \lambda Vh=\alpha-\nu\mathbf1
+ \ \Longrightarrow\ h=\lambda^{-1}V^{-1}(\alpha-\nu\mathbf1),\\
+ 0=\lambda\mathbf1^\top h
+ &=\mathbf1^\top V^{-1}\alpha-\nu\mathbf1^\top V^{-1}\mathbf1
+ \ \Longrightarrow\ \nu=\frac{\mathbf1^\top V^{-1}\alpha}{\mathbf1^\top V^{-1}\mathbf1}.
+\end{aligned}
+\end{equation}
+\bi{The denominator is positive. The Hessian \(-\lambda V\) is negative definite, so the stationary feasible point is the unique maximum. For \(V=cI\), \(c>0\), and \(\mathbf1^\top\alpha=0\), we obtain \(\nu=0\) and \(h=\alpha/(\lambda c)\). Only in special cases like this does Euclidean neutrality transfer automatically.}{分母为正，海森矩阵 \(-\lambda V\) 负定，可行驻点就是唯一最大值点。若 \(V=cI\)、\(c>0\) 且 \(\mathbf1^\top\alpha=0\)，则 \(\nu=0\)、\(h=\alpha/(\lambda c)\)。欧氏中性仅在这类特殊条件下自动传递。}
+
+\subsection*{\bi{Equal forecasts, unequal risks}{相同预测，不同风险}}
+\bi{Use three stocks with equal benchmark weights. Set \(x=(-1,0,1)^\top\), \(\alpha=(1,-2,1)^\top\) bp, \(V=10^4\operatorname{diag}(1,1,4)\) and \(\lambda=1/600\). Then \(\mathbf1^\top\alpha=1-2+1=0\) and \(x^\top\alpha=-1+1=0\). The common scale cancels from the multiplier.}{取三只等权基准股票，令 \(x=(-1,0,1)^\top\)、\(\alpha=(1,-2,1)^\top\) bp、\(V=10^4\operatorname{diag}(1,1,4)\)、\(\lambda=1/600\)。于是 \(\mathbf1^\top\alpha=1-2+1=0\)，且 \(x^\top\alpha=-1+1=0\)。乘子分子分母中的公共尺度可以约去。}
+\begin{equation}
+\begin{aligned}
+ \nu&=\frac{1-2+1/4}{1+1+1/4}=-\frac13,\qquad
+ \alpha-\nu\mathbf1=(4/3,-5/3,4/3)^\top,\\
+ h^*&=\frac{600}{10^4}(4/3,-5/3,1/3)^\top=(0.08,-0.10,0.02)^\top,\\
+ x^\top h^*&=-0.08+0.02=-0.06 .
+\end{aligned}
+\end{equation}
+\bi{The third stock has twice the volatility of the first. The optimizer assigns it a quarter of the active weight. All final weights are positive. Here \(x\) is in raw units. Its equal-weight SD is \(\sqrt{(1+0+1)/3}\), so standardized exposure is \(-0.06/\sqrt{2/3}\approx-0.0735\). A band of \(\pm0.30\) admits this solution and leaves it unchanged.}{第三只股票的波动率是第一只的两倍，主动权重只有第一只的四分之一。三只股票的最终权重均为正。这里 \(x\) 是原始单位，等权标准差为 \(\sqrt{(1+0+1)/3}\)，故标准化暴露为 \(-0.06/\sqrt{2/3}\approx-0.0735\)。该解在 \(\pm0.30\) 区间内，加入区间约束也不会改变它。}
+
+\bi{For exact neutrality solve \(h_3=h_1=t\), \(h_2=-2t\). Substitution gives \(6t-(10^4/1200)(1+4+4)t^2=6t-75t^2\). Setting \(6-150t=0\) gives \(t=0.04\).}{严格中性时 \(h_3=h_1=t\)、\(h_2=-2t\)。代入得 \(6t-(10^4/1200)(1+4+4)t^2=6t-75t^2\)。令 \(6-150t=0\)，解得 \(t=0.04\)。}
+
+\begin{center}
+\begin{minipage}{.97\linewidth}
+\centering
+\begin{tikzpicture}[x=.51cm,y=.61cm,font=\small\sffamily]
+\foreach \i in {-10,-5,0,5,10}{
+ \draw[fog] (\i,-.55)--(\i,2.55);
+ \node[below,slate] at (\i,-.56) {\i\%};}
+\foreach \row/\stock/\exact/\loose in {2/A/4/8,1/B/-8/-10,0/C/4/2}{
+ \node[ink] at (-11.5,\row){\stock};
+ \fill[sea] (0,\row+.04) rectangle (\exact,\row+.33);
+ \fill[rust] (0,\row-.04) rectangle (\loose,\row-.33);}
+\draw[ink] (0,-.55)--(0,2.55);
+\node[text=sea,anchor=west] at (-10,3.1){\bi{Exact neutrality}{严格中性}};
+\node[text=rust,anchor=west] at (.3,3.1){\bi{Band of}{限额} \(\pm0.30\)};
+\end{tikzpicture}
+\par\small\color{slate}\textbf{\color{sea}\bi{Figure}{图} 19.\enspace}\bi{Active weights with the same forecast. Exact neutrality forces the two overweights to match.}{同一预测下的主动权重。严格中性要求两只超配股票的主动权重相同。}
+\end{minipage}
+\end{center}

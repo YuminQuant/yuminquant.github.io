@@ -45,6 +45,16 @@ Physical PDF pages, including the cover. The links open each section’s shared 
 | [38 When does a second factor help?](sections/38.tex) | 38 第二个因子何时有用？ | 117 | 105 |
 | [39 Equal, nonnegative and signed blends](sections/39.tex) | 39 等权、非负权重与可正可负的组合 | 120 | 107 |
 | [40 Which correlation belongs in the blend?](sections/40.tex) | 40 组合应使用哪一种相关系数？ | 123 | 110 |
+| [41 Three places to remove style](sections/41.tex) | 41 三个不同的中性化环节 | 128 | 115 |
+| [42 Which training problems coincide?](sections/42.tex) | 42 哪些训练问题会得到相同的解？ | 129 | 116 |
+| [43 The penalty hidden in a residual label](sections/43.tex) | 43 残差标签隐含的惩罚项 | 130 | 117 |
+| [44 How style returns to a prediction](sections/44.tex) | 44 风格如何重新进入预测值 | 131 | 118 |
+| [45 A neutral score can tilt the portfolio](sections/45.tex) | 45 中性得分为何产生风格偏离 | 132 | 119 |
+| [46 Which weights should the regression use?](sections/46.tex) | 46 中性化回归该用什么权重？ | 133 | 120 |
+| [47 Can the portfolio satisfy every limit?](sections/47.tex) | 47 组合能否同时满足所有限制？ | 134 | 121 |
+| [48 What is a wider band worth?](sections/48.tex) | 48 放宽风格限额值多少？ | 135 | 122 |
+| [49 How far can two optimizers diverge?](sections/49.tex) | 49 两种预测会让持仓相差多远？ | 136 | 123 |
+| [50 Style timing or stock selection?](sections/50.tex) | 50 风格择时还是个股选择？ | 137 | 124 |
 
 ## Figures / 图表
 
@@ -68,12 +78,14 @@ Physical PDF pages, including the cover. The links open each section’s shared 
 |16|110|99|
 |17|118|106|
 |18|121|108|
+|19|132|119|
+|20|138|125|
 
 ## Front and back matter / 前后附录
 
 - Overview and reading guide / 导读与阅读指南 (2–3)
-- Contents / 目录 (4–5)
-- Formula index (EN 128) / 公式索引 (中文 115)
-- Notation by context (EN 129) / 符号索引 (中文 116)
-- Reproducing the examples (EN 130) / 复现说明 (中文 117)
-- Further reading by question (EN 131) / 按问题查阅文献 (中文 118)
+- Contents / 目录 (EN 4–5, 中文 4–5)
+- Formula index (EN 140) / 公式索引 (中文 127)
+- Notation by context (EN 141) / 符号索引 (中文 128)
+- Reproducing the examples (EN 142) / 复现说明 (中文 129)
+- Further reading by question (EN 143) / 按问题查阅文献 (中文 130)

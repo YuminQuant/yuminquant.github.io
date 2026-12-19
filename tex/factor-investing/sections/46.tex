@@ -1,0 +1,45 @@
+\section{\bi{Which weights should the regression use?}{中性化回归该用什么权重？}}\label{sec:46}
+
+\bi{Keep the budget in Section 45. Write \(V=D+XFX^\top\), with \(D\) positive diagonal and \(F\) positive semidefinite. Assume these \(X\) cover all common risks in this model. Set \(d=X^\top h\). Risk splits as \(h^\top Vh=h^\top Dh+d^\top Fd\). Accepting style risk can reduce specific risk. Substitute in the first-order condition.}{保留第 45 节的资金约束。设 \(V=D+XFX^\top\)，其中 \(D\) 为正对角阵，\(F\) 半正定。这里假定 \(X\) 覆盖模型中的全部共同风险。令 \(d=X^\top h\)，风险分解为 \(h^\top Vh=h^\top Dh+d^\top Fd\)。承担一部分风格风险可能换来更低的特异风险。代入一阶条件得}
+\begin{equation}
+ \lambda Dh=\alpha-\nu\mathbf1-\lambda XFd,\qquad
+ \lambda h=D^{-1}(\alpha-\nu\mathbf1-\lambda XFd).
+\end{equation}
+\bi{Multiply the second equation by \(\mathbf1^\top\). Since the result is zero, divide by \(\mathbf1^\top D^{-1}\mathbf1>0\) to isolate \(\nu\). Substitute it back to eliminate the budget direction.}{第二式左乘 \(\mathbf1^\top\)，结果为零。除以正数 \(\mathbf1^\top D^{-1}\mathbf1\) 解出 \(\nu\)，再代回消去预算方向。}
+\begin{equation}
+\begin{aligned}
+ \nu&=\frac{\mathbf1^\top D^{-1}(\alpha-\lambda XFd)}
+                 {\mathbf1^\top D^{-1}\mathbf1},\\
+ K_D&=D^{-1}-\frac{D^{-1}\mathbf1\mathbf1^\top D^{-1}}
+                          {\mathbf1^\top D^{-1}\mathbf1},\qquad
+ \lambda h=K_D(\alpha-\lambda XFd),\\
+ \lambda d&=X^\top K_D\alpha-\lambda X^\top K_DXF d .
+\end{aligned}
+\end{equation}
+\bi{Put \(H=X^\top K_DX\). For \(v\ne0\), expanding the square and minimizing over \(c\) gives \(v^\top Hv=\min_c\|Xv-c\mathbf1\|_{D^{-1}}^2>0\). Equality would contradict full rank of \([\mathbf1,X]\). Thus \(I+HF=H(H^{-1}+F)\) is invertible as a product of invertible matrices. Rearranging gives}{记 \(H=X^\top K_DX\)。对 \(v\ne0\)，展开平方并对 \(c\) 最小化得到 \(v^\top Hv=\min_c\|Xv-c\mathbf1\|_{D^{-1}}^2>0\)。等于零会与 \([\mathbf1,X]\) 列满秩矛盾。故 \(I+HF=H(H^{-1}+F)\) 是两个可逆矩阵的乘积，也可逆。移项得}
+\begin{equation}
+ d=\lambda^{-1}(I+HF)^{-1}X^\top K_D\alpha,\qquad
+ d=0\ \Longleftrightarrow\ X^\top K_D\alpha=0 .
+\end{equation}
+
+\bi{To check the minimum explicitly, put \(u=Xv\), \(b=\mathbf1^\top D^{-1}u\) and \(s=\mathbf1^\top D^{-1}\mathbf1\). Completing the square yields}{为核对上述最小值，令 \(u=Xv\)、\(b=\mathbf1^\top D^{-1}u\)、\(s=\mathbf1^\top D^{-1}\mathbf1\)。配方得}
+\begin{equation}
+ \|u-c\mathbf1\|_{D^{-1}}^2
+ =u^\top D^{-1}u-2bc+sc^2
+ =u^\top K_Du+s(c-b/s)^2 .
+\end{equation}
+
+\subsection*{\bi{A sufficient preprocessing rule}{一条充分的预处理规则}}
+\bi{Regress a forecast \(s\) on \(Z\) using inverse specific variances. The normal equations give \(Z^\top D^{-1}Zc=Z^\top D^{-1}s\). For \(\alpha=s-Zc\), both \(X^\top D^{-1}\alpha\) and \(\mathbf1^\top D^{-1}\alpha\) vanish. Substituting in \(K_D\) leaves \(K_D\alpha=D^{-1}\alpha\), so \(d=0\).}{以特异方差的倒数为权重，将预测 \(s\) 对 \(Z\) 回归。正规方程为 \(Z^\top D^{-1}Zc=Z^\top D^{-1}s\)。取 \(\alpha=s-Zc\)，则 \(X^\top D^{-1}\alpha\) 与 \(\mathbf1^\top D^{-1}\alpha\) 都为零。代入 \(K_D\) 得 \(K_D\alpha=D^{-1}\alpha\)，故 \(d=0\)。}
+
+\bi{If the budget is absent, omit \(\nu\) and replace \(K_D\) by \(D^{-1}\) throughout. A binding stock cap, a cost on trades or an omitted common risk can change stationarity. Test the implemented holdings directly.}{若无资金约束，去掉 \(\nu\) 并将所有 \(K_D\) 换成 \(D^{-1}\)。生效的个股上限、交易成本或遗漏的共同风险都可能改变驻点条件。最终应直接检验实际持仓。}
+
+\bi{For a check without the budget, apply the Woodbury identity directly. Write \(L=D^{-1}\), \(U=X^\top LX\), \(R=(I+FU)^{-1}F\). The inverse exists since \(I+FU=(U^{-1}+F)U\) with \(U\succ0\). Multiplication verifies the formula even for singular \(F\).}{取消预算约束后，还可用伍德伯里恒等式核对。记 \(L=D^{-1}\)、\(U=X^\top LX\)、\(R=(I+FU)^{-1}F\)。因 \(U\succ0\)，且 \(I+FU=(U^{-1}+F)U\)，故逆存在。直接相乘即可验证，即使 \(F\) 奇异也成立。}
+\begin{equation}
+\begin{aligned}
+ V(L-LXRX^\top L)&=I+X[F-R-FUR]X^\top L=I,\\
+ X^\top V^{-1}&=(I-UR)X^\top L,\\
+ (I+UF)(I-UR)&=I+U[F-(I+FU)R]=I .
+\end{aligned}
+\end{equation}
+\bi{Thus \(X^\top h=(I+UF)^{-1}X^\top L\alpha/\lambda\), as above.}{因此 \(X^\top h=(I+UF)^{-1}X^\top L\alpha/\lambda\)，与上式一致。}

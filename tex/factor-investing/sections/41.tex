@@ -1,0 +1,25 @@
+\section{\bi{Three places to remove style}{三个不同的中性化环节}}\label{sec:41}
+
+\bi{Suppose a CSI 1000 enhancement strategy removes every modeled style from its final score. The optimizer may deviate from each benchmark exposure by up to 0.30 standardized units. Should it choose zero? To answer, follow one date from the training matrix to the order list. All numbers in this part are synthetic.}{假设一个中证 1000 指数增强策略已经从最终得分中剔除了全部建模风格。优化器允许每项风格偏离基准最多 0.30 个标准化单位。它会选择零偏离吗？沿着一个截面，从训练矩阵一直追踪到订单，就能看清问题出在哪里。本部分数值均为合成示例。}
+
+\bi{Use the weighted projection of Section 36. For \(n\) stocks let \(A\) contain \(p\) candidate signals, \(y\) the subsequent returns, \(X\) the \(K\) style columns and \(Z=[\mathbf1,X]\) a full-rank control matrix. Drop redundant columns first. Normalize positive diagonal observation weights \(W\) to sum to one.}{沿用第 36 节的加权投影。在 \(n\) 只股票上，\(A\) 有 \(p\) 列候选信号，\(y\) 是未来收益，\(X\) 有 \(K\) 列风格暴露。先去掉冗余列，使控制矩阵 \(Z=[\mathbf1,X]\) 列满秩。正对角观测权重矩阵 \(W\) 的对角元之和为一。}
+\begin{equation}
+ P=Z(Z^\top WZ)^{-1}Z^\top W,\quad M=I-P,\quad
+ B=MA,\quad G=PA,\quad e=My,\quad g=Py .
+\end{equation}
+\bi{Multiplying out gives \(P^2=P\), \(P^\top W=WP\), and \(Z^\top WM=Z^\top W-Z^\top W=0\). Thus \(B^\top WG=0\) and \(B^\top Wg=0\). The same calculation applies to a final score \(s\).}{直接相乘得 \(P^2=P\)、\(P^\top W=WP\)，且 \(Z^\top WM=Z^\top W-Z^\top W=0\)。所以 \(B^\top WG=0\)、\(B^\top Wg=0\)。对最终得分 \(s\) 同理。}
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\bi{Step}{环节}&\bi{Operation}{操作}&\bi{What vanishes}{归零的量}\\\midrule
+\bi{Features}{输入特征}&\(A\mapsto B\)&\(Z^\top WB\)\\
+\bi{Labels}{训练标签}&\(y\mapsto e\)&\(Z^\top We\)\\
+\bi{Portfolio}{投资组合}&\(h=w-b\)&\(X^\top h\quad\bi{\text{under exact neutrality}}{\text{严格中性时}}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi{Here \(w\) and \(b\) are portfolio and benchmark capital weights. For a nonzero residual score \(r=Ms\), choosing \(h=cWr\) gives \(Z^\top h=cZ^\top Wr=0\). Choosing \(h=cr\) instead omits \(W\). Even this simple change can break neutrality. In practice the map also depends on risk, tradability and yesterday's holdings.}{这里的 \(w,b\) 分别是组合与基准的资金权重。对非零残差得分 \(r=Ms\)，取 \(h=cWr\) 就有 \(Z^\top h=cZ^\top Wr=0\)。若直接取 \(h=cr\)，便漏掉了 \(W\)，仅此一处变化就可能破坏中性。实际权重还取决于风险、可交易性及昨日持仓。}
+
+\subsection*{\bi{Locate the first exposure}{找出暴露首次出现的环节}}
+\bi{Save \(Z^\top WB\), \(Z^\top Ws\) and \(Z^\top h\) on the same date. If a linear predictor uses precisely \(s=B\beta\), associativity gives \(Z^\top Ws=(Z^\top WB)\beta=0\). A nonzero second reading then points to a change of weights, sample or transformation. If the first two readings vanish, inspect the portfolio map. The label affects training, but never enters this exposure identity.}{在同一天保存 \(Z^\top WB\)、\(Z^\top Ws\) 和 \(Z^\top h\)。若线性预测恰为 \(s=B\beta\)，由结合律得 \(Z^\top Ws=(Z^\top WB)\beta=0\)。此时第二项非零，应核查权重、样本或变换是否发生变化。若前两项都为零，则检查从得分到持仓的映射。标签会影响训练，但不出现在这条暴露恒等式中。}

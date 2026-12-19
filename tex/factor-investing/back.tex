@@ -35,6 +35,9 @@
 \bi{Neutral score payoff}{中性得分收益}&\(\mathrm{IC}_W(z,y)\sigma_y=\mathrm{IC}_W(z,e)\sigma_e\)&\pageref{sec:36}\\
 \bi{New forecast direction}{新预测方向}&\(\delta=(b-\rho a)/\sqrt{1-\rho^2}\)&\pageref{sec:38}\\
 \bi{Positive blend improves}{正权重可改善}&\(b>\rho a\quad(a\ge b\ge0,\ a>0,\ |\rho|<1)\)&\pageref{sec:39}\\
+\bi{Residual target penalty}{残差目标惩罚}&\(\|PA\beta\|_W^2=\beta^\top G^\top WG\beta\)&\pageref{sec:43}\\
+\bi{Style shadow price}{风格影子价格}&\(\partial v/\partial\delta_j=\mu_j^++\mu_j^-\)&\pageref{sec:48}\\
+\bi{Portfolio distance}{组合距离}&\(\|h_\alpha-h_r\|_V\le2\sqrt{B_\delta/\lambda}\)&\pageref{sec:49}\\
 \bottomrule
 \end{tabular*}
 \end{center}
@@ -72,6 +75,8 @@
 \(F,D,V\)&\bi{Factor, specific and total asset covariance matrices.}{因子、特异冲击与资产总收益的协方差矩阵。}&34--35\\
 \(W,z,e\)&\bi{Observation weights, neutral score and residual label.}{观测权重矩阵、中性得分和残差标签。}&36--37\\
 \(a,b,\rho,\delta\)&\bi{Two ICs, correlation between scores and IC of the second score's new direction.}{两个得分的 IC、得分间相关系数、第二个得分新增方向的 IC。}&38--40\\
+\(B,G,e\)&\bi{Residual features, fitted features and residual returns.}{残差特征、拟合特征与残差收益。}&41--44\\
+\(h,d,\delta\)&\bi{Active weights, active style exposure and band widths.}{主动权重、主动风格暴露与限额。}&45--50\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -93,6 +98,7 @@
 \item \bi{\textbf{Trading costs.} Enumerate integer lookbacks from 1 through 30. Compute mean traded value from the variance of the difference between incoming and outgoing observations.}{\textbf{交易成本。} 枚举 1 至 30 的整数回看窗口。通过新进入窗口和移出窗口的观测值之差的方差计算平均交易量。}
 \item \bi{\textbf{Equity risk.} Rebuild the factor and asset covariance matrices, check all three portfolio variances, and compare the four score--label combinations in Part VII.}{\textbf{股票风险。} 重建因子与资产协方差矩阵，核对三个组合的方差，并比较第七部分的四种得分与标签组合。}
 \item \bi{\textbf{Two-factor blends.} Compare the three weighting rules with direct vector projections. Verify the loss incurred by estimating the wrong direction.}{\textbf{双因子组合。} 将三种权重规则与直接向量投影对照，验证方向估计偏差造成的损失。}
+\item \bi{\textbf{Index enhancement.} Check the four losses, the hedge in Practice IX and the exposure path against a direct constrained solve.}{\textbf{指数增强。} 核验四种损失及练习九的对冲例子，并对照直接约束求解的风格暴露路径。}
 \end{enumerate}
 
 \subsection*{\bi{Conventions that affect the numbers}{影响数值的计算口径}}
@@ -150,4 +156,9 @@
 \bi{discuss factor portfolios.}{讨论因子组合。}
 \href{https://www.msci.com/documents/10199/8426a871-688b-4705-ae65-aee7c4c9a0c5}{MSCI (2012)}
 \bi{examines estimation error in optimized portfolios.}{分析优化组合中的估计误差。}
+
+\subsection*{\bi{What does a style constraint cost?}{风格约束的边际代价是多少？}}
+\href{https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf}{Boyd \bi{and}{和} Vandenberghe, \emph{Convex Optimization}, \S5.6}
+\bi{derive sensitivity bounds. For active weights and tracking error see the}{推导了灵敏度界。主动权重与跟踪误差的定义见}
+\href{https://docs.mosek.com/MOSEKPortfolioCookbook-a4paper.pdf}{MOSEK Portfolio Optimization Cookbook, \bi{Chapter 7}{第七章}}.
 \endgroup

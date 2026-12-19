@@ -1,0 +1,27 @@
+\section{\bi{How style returns to a prediction}{风格如何重新进入预测值}}\label{sec:44}
+
+\subsection*{\bi{Even a linear fit can restore exposure}{线性拟合也可能重新引入暴露}}
+\bi{Let \(Q\) project onto the columns of \(A\) in the \(W\) inner product. For full column rank, \(Q=A(A^\top WA)^{-1}A^\top W\). Otherwise use a basis of the same span. Let \(Q_B\) do the same for \(B\). Unpenalized least squares gives three fitted vectors.}{令 \(Q\) 为 \(W\) 内积下向 \(A\) 列空间的投影。列满秩时 \(Q=A(A^\top WA)^{-1}A^\top W\)，否则用同一空间的一组基。对 \(B\) 同样定义 \(Q_B\)。无惩罚最小二乘给出三种拟合值。}
+\begin{equation}
+ \underbrace{QMy}_{\bi{\text{label first}}{\text{先处理标签}}},\qquad
+ \underbrace{MQy}_{\bi{\text{score last}}{\text{最后处理得分}}},\qquad
+ \underbrace{Q_B My}_{\bi{\text{both sides}}{\text{双边处理}}}=Q_B y .
+\end{equation}
+\bi{The last equality holds because \(Q_BP=0\). For the first fit to be neutral for every \(y\) we need \(PQM=0\). Taking the weighted adjoint \(L^\dagger=W^{-1}L^\top W\) reverses the factors. Since \(P,Q,M\) are self-adjoint, \(MQP=0\) too. Expanding \(I=P+M\) gives}{最后一个等号来自 \(Q_BP=0\)。若要第一种拟合对任意 \(y\) 都中性，就需要 \(PQM=0\)。取加权伴随 \(L^\dagger=W^{-1}L^\top W\) 会反转乘积次序。因 \(P,Q,M\) 自伴，故也有 \(MQP=0\)。代入 \(I=P+M\) 得}
+\begin{equation}
+ PQ=PQP+PQM=PQP,\qquad QP=PQP+MQP=PQP .
+\end{equation}
+\bi{Conversely \(PQ=QP\) implies \(PQM=QPM=0\). Including the entire control space in the design suffices, since \(QP=P\) and hence \(PQ=P\). This guarantee concerns the fitted sample. It need not survive a penalty or a change of date.}{反之若 \(PQ=QP\)，则 \(PQM=QPM=0\)。设计空间包含全部控制方向是充分条件，因为此时 \(QP=P\)，取伴随得 \(PQ=P\)。这项保证仅针对拟合样本，加惩罚或换到下一日都可能失效。}
+
+\bi{For a concrete failure take the single feature \(a=z+v\) of Section 43. Its fitted vector is \(Qe=a(a^\top We)/(a^\top Wa)\). Applying \(P\) gives \(PQe=v\,d/(H+K)\), nonzero whenever both \(v\ne0\) and \(d\ne0\). Projecting this fit at the end gives \(z\,d/(H+K)\), whereas fitting on \(z\) gives \(z\,d/H\). Even the neutral magnitudes differ.}{以第 43 节单特征 \(a=z+v\) 为例。拟合向量为 \(Qe=a(a^\top We)/(a^\top Wa)\)。左乘 \(P\) 得 \(PQe=v\,d/(H+K)\)，当 \(v\ne0\)、\(d\ne0\) 时不为零。事后投影得到 \(z\,d/(H+K)\)，直接用 \(z\) 拟合却得到 \(z\,d/H\)。即使都已中性，幅度仍有差异。}
+
+\subsection*{\bi{A model can infer style from magnitude}{模型可以从幅度推断风格}}
+\bi{For a population example let \(U\) be standard normal and \(x=(U^2-1)/\sqrt2\) a style. The normal moments of orders one through four are \(0,1,0,3\). Therefore}{用总体矩举例。令 \(U\) 服从标准正态分布，风格 \(x=(U^2-1)/\sqrt2\)。标准正态的一至四阶原点矩依次为 \(0,1,0,3\)，因此}
+\begin{equation}
+ \mathbb E x=0,\qquad
+ \mathbb E x^2=(3-2+1)/2=1,\qquad
+ \mathbb E[Ux]=(0-0)/\sqrt2=0 .
+\end{equation}
+\bi{Regressing \(U\) on a constant and \(x\) leaves \(U\) unchanged. Squaring that residual recovers the style exactly after centering and scaling. This perfect reconstruction concerns a characteristic, not future returns. A tree can approximate the same dependence by splitting on both tails.}{将 \(U\) 对常数和 \(x\) 回归，残差仍是 \(U\)。将残差平方、中心化并缩放即可精确还原风格。这里完全可恢复的是股票特征，未对未来收益作任何假设。树模型可以通过在两端划分区间逼近这种关系。}
+
+\bi{For squared loss the gain from learning a style component depends on its conditional mean. If \(\mathbb E[g\mid B]=0\), then \(\mathbb E[y\mid B]=\mathbb E[e\mid B]+\mathbb E[g\mid B]=\mathbb E[e\mid B]\). Recovering exposures alone does not predict their payoffs. A direct test regresses the final prediction on entry exposures on each held-out date, before and after ranking.}{平方损失下，学习风格成分的价值取决于其条件均值。若 \(\mathbb E[g\mid B]=0\)，则 \(\mathbb E[y\mid B]=\mathbb E[e\mid B]+\mathbb E[g\mid B]=\mathbb E[e\mid B]\)。仅能还原暴露并不意味着能预测风格收益。可在每个样本外日期，把排序前后的最终得分分别对建仓时暴露做截面回归。}

@@ -496,6 +496,126 @@ def blend_geometry():
         print(f"{b_hat:.4f} {d:.5f} {np.degrees(angle):.2f} {test:.5f}")
 
 
+def index_enhancement():
+    """Part IX. Numerical checks on fixed synthetic cross-sections, in bp."""
+    check = np.testing.assert_allclose
+    rng = np.random.default_rng(41)
+    n = 80
+    X = rng.normal(size=(n, 3))
+    Z = np.column_stack((np.ones(n), X))
+    p = rng.uniform(.5, 2, n)
+    W = np.diag(p / p.sum())
+    P = Z @ np.linalg.solve(Z.T @ W @ Z, Z.T @ W)
+    M = np.eye(n) - P
+    A = rng.normal(size=(n, 5)) + X @ rng.normal(size=(3, 5))
+    y = 100 * rng.normal(size=n) + 4 * A[:, 0]
+    A -= p @ A / p.sum()
+    y -= p @ y / p.sum()
+    B, G, e, g = M @ A, P @ A, M @ y, P @ y
+    beta = rng.normal(size=5)
+
+    def loss(v):
+        return v @ W @ v
+
+    base = loss(e - B @ beta)
+    for features, label, extra in [(A, y, g - G @ beta), (B, y, g),
+                                   (A, e, G @ beta), (B, e, g * 0)]:
+        check(loss(label - features @ beta), base + loss(extra))
+    H, K, d = B.T @ W @ B, G.T @ W @ G, B.T @ W @ e
+    check(np.linalg.solve(H, B.T @ W @ y), np.linalg.solve(H, d))
+    fit = np.linalg.solve(H + K, d)
+    check(fit, np.linalg.solve(A.T @ W @ A, A.T @ W @ e))
+    vals, U = np.linalg.eigh(H)
+    root = (U * np.sqrt(vals)) @ U.T
+    inv = np.linalg.inv(root)
+    tau, q = np.linalg.eigh(inv @ K @ inv)
+    check(q.T @ root @ fit, (q.T @ root @ np.linalg.solve(H, d)) / (1 + tau))
+    Q = A @ np.linalg.solve(A.T @ W @ A, A.T @ W)
+    assert np.linalg.norm(P @ Q @ e) > 1e-6
+    Qfull = P + B @ np.linalg.solve(H, B.T @ W)
+    check(Qfull @ M, M @ Qfull, atol=1e-12)
+
+    # Direct budget-constrained solve, with optional additional equalities.
+    def solve(V, signal, controls, rhs, lam):
+        m = len(rhs)
+        system = np.block([[lam * V, controls],
+                           [controls.T, np.zeros((m, m))]])
+        return np.linalg.solve(system, np.r_[signal, rhs])[:len(signal)]
+
+    D = np.diag(rng.uniform(50, 150, n)**2)
+    F = np.diag([500., 1000., 0.])  # singular factor covariance is allowed
+    V = D + X @ F @ X.T
+    L = np.linalg.inv(D)
+    one = Z[:, :1]
+    KD = L - (L @ one @ one.T @ L) / L.sum()
+    alpha = A @ beta
+    h = solve(V, alpha, one, [0], .02)
+    check(X.T @ h, np.linalg.solve(np.eye(3) + X.T @ KD @ X @ F,
+                                    X.T @ KD @ alpha) / .02)
+    r = alpha - Z @ np.linalg.solve(Z.T @ L @ Z, Z.T @ L @ alpha)
+    hr = solve(V, r, one, [0], .02)
+    check(Z.T @ hr, 0, atol=1e-12)
+    check(hr, solve(V, alpha, Z, np.zeros(4), .02), atol=1e-12)
+
+    # Direct inverse identity with a singular common covariance (Section 46).
+    U = X.T @ L @ X
+    R = np.linalg.solve(np.eye(3) + F @ U, F)
+    check(V @ (L - L @ X @ R @ X.T @ L), np.eye(n), atol=1e-12)
+    # Let the band contain both budget-only optima. Check Section 49 in risk units.
+    bound = np.maximum(abs(X.T @ h), abs(X.T @ hr))
+    gamma = np.linalg.lstsq(Z, alpha - r, rcond=None)[0][1:]
+    budget = bound @ abs(gamma)
+    diff = h - hr
+    gap = alpha @ diff - .01 * (h @ V @ h - hr @ V @ hr)
+    check(gap, .01 * (diff @ V @ diff))
+    assert 0 <= gap <= 2 * budget + 1e-12
+
+    # Size alone has zero covariance, but the interaction earns a slope of 4.
+    style, signal = np.array([[1., 1, -1, -1], [1., -1, 1, -1]])
+    interaction = style * signal
+    ret = 4 * interaction
+    check([style @ ret / 4, signal @ ret / 4, interaction @ ret / 4], [0, 0, 4])
+
+    # Exact centered orthonormal directions for the zero-IC hedge.
+    draws = rng.normal(size=(n, 3))
+    s, x, noise = np.linalg.qr(draws - draws.mean(axis=0))[0].T * np.sqrt(n)
+    target = 100 * (.05 * s + np.sqrt(1 - .05**2) * noise)
+    check([corr(s + 3*x, x), corr(x, target)], [3/np.sqrt(10), 0], atol=1e-12)
+    for k in [0, .5, 1, 2, 3, 5, 10]:
+        check(corr(s + k*x, target), .05 / np.sqrt(1+k*k))
+    check(np.linalg.lstsq(np.column_stack((s + 3*x, x)), target,
+                          rcond=None)[0], [5, -15])
+
+    # Verify the analytic band by comparing feasible stationary and boundary points.
+    V = np.diag([1., 1., 4.]) * 10000
+    signal = np.array([1., -2., 1.])
+    x = np.array([-1., 0., 1.])
+    controls = np.column_stack((np.ones(3), x))
+    h0 = solve(V, signal, controls[:, :1], [0], 1/600)
+    check(h0, [.08, -.10, .02])
+    check(x @ h0 / x.std(), -.0735, atol=.00005)
+
+    def objective(h):
+        return signal @ h - h @ V @ h / 1200
+
+    def optimum(band):
+        trials = [solve(V, signal, controls, [0, side], 1/600)
+                  for side in (-band, band)]
+        if abs(x @ h0) <= band:
+            trials.append(h0)
+        return max(trials, key=objective)
+
+    for band, value, price in [(0, .12, 1), (.03, .1425, .5),
+                               (.06, .15, 0), (.10, .15, 0)]:
+        h = optimum(band)
+        check(x @ h, -min(.06, band), atol=1e-12)
+        check(objective(h), value)
+        step = 1e-6
+        check((objective(optimum(band + step)) - value) / step, price, atol=1e-5)
+        print("Raw band, active weights, objective (bp), shadow price", band, h, value, price)
+    check(1 - 2 * .65, -.30)
+
+
 if __name__ == "__main__":
     panel()
     timing()
@@ -503,3 +623,4 @@ if __name__ == "__main__":
     diagnostics()
     equity_risk()
     blend_geometry()
+    index_enhancement()
