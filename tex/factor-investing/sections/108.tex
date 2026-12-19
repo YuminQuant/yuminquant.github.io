@@ -1,0 +1,12 @@
+\section{\bi{Which vintage did the model see?}{模型看到了哪一版数据？}}\label{sec:108}
+\bi{For one reporting period keep releases $x_k$ and their distinct usable times $a_k$, including processing delays. At decision time $t$ select the most recent usable release.}{对同一报告期保存各版本 $x_k$ 和互不相同的可用时间 $a_k$，其中包括处理延迟。在决策时点 $t$ 选择最新可用版本，}
+\begin{equation}
+k(t)=\arg\max_{k:a_k\le t}a_k,\quad X=x_{k(t)},\quad X_{\rm final}=X+D .
+\end{equation}
+\bi{If the set is empty apply Section 106. A historical database overwritten with the final release adds a revision $D$. For centered quantities expand both the numerator and denominator.}{若集合为空，按第 106 节处理。被终版覆盖的历史数据库额外引入了修订量 $D$。变量中心化后分别展开分子和分母，}
+\begin{equation}
+IC_{\rm final}=\frac{E[XY]+E[DY]}{\sqrt{E[X^2]+2E[XD]+E[D^2]}\sqrt{E[Y^2]}} .
+\end{equation}
+\subsection*{\bi{Can a small edit matter?}{小修订也有影响吗？}}
+\bi{Take unit score and return variances, $E[XY]=0.03$, $E[XD]=0$, $E[D^2]=0.01$, $E[DY]=0.02$. The archive shows $0.05/\sqrt{1.01}\approx0.0498$. The revision was unavailable at entry.}{得分与收益方差均为一，设 $E[XY]=0.03$、$E[XD]=0$、$E[D^2]=0.01$、$E[DY]=0.02$。终版显示 $0.05/\sqrt{1.01}\approx0.0498$。入场时还看不到这次修订。}
+\bi{Replay identical dates twice with the same universe. First change only the release version, then restore the real coverage. This separates a revision effect from a change of membership.}{在同一股票池、同一日期上重放两遍。先只换版本，再恢复实际覆盖范围，就能区分数值修订与样本变化。}

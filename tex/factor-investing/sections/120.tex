@@ -1,0 +1,8 @@
+\section{\bi{Reweighting a changing universe}{股票池变化时如何重新加权}}\label{sec:120}
+\bi{Let group probabilities change from $p_g$ in training to $q_g$ at deployment. Assume unchanged conditional mean loss $l_g$ and positive training support wherever deployed. Expand the target by groups.}{训练组占比 $p_g$ 在上线后变为 $q_g$。假设组内平均损失 $l_g$ 不变，且上线组在训练期都有正概率。按组展开目标，}
+\begin{equation}
+E_q[L]=\sum_g q_gl_g=\sum_g p_g(q_g/p_g)l_g=E_p[w_GL],\quad w_g=q_g/p_g .
+\end{equation}
+\bi{If a costly group grows from 10 to 40 percent, its weight becomes four. The other gets $0.6/0.9=2/3$. Losses of 5 and 1 give old mean $0.1(5)+0.9=1.4$ and new mean $0.4(5)+0.6=2.6$.}{高损失组从一成增至四成，权重变四倍，另一组为 $0.6/0.9=2/3$。两组损失为 5 和 1 时，旧均值 $0.1(5)+0.9=1.4$，新均值 $0.4(5)+0.6=2.6$。}
+\subsection*{\bi{What remains after weighting?}{加权后还剩什么？}}
+\bi{If group losses also change to $l_g+d_g$, subtract the weighted training value. The remaining error is $\sum_g q_gd_g$. Track loss by liquidity bucket as well as changing coverage. Estimate future composition using only data available when selecting the model.}{若组内损失也变成 $l_g+d_g$，减去加权训练值后仍差 $\sum_g q_gd_g$。既要看流动性分组占比，也要看组内损失。选模型时只能用当时可见的数据估计未来构成。}

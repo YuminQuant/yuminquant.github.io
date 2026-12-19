@@ -1,0 +1,8 @@
+\section{\bi{Separating seasonality from a signal}{把季节效应与信号分开}}\label{sec:145}
+\bi{A score may repeatedly favor the same delivery season. Let $G$ denote the season, $X$ the score and $Y$ its label. Write $X=\mu_X(G)+x$ and $Y=\mu_Y(G)+y$ using group means. Within each season both remainders have mean zero.}{一个得分可能反复偏好同一交割季节。令 $G$ 为季节，$X$ 为得分，$Y$ 为标签。按组均值写成 $X=\mu_X(G)+x$ 与 $Y=\mu_Y(G)+y$，余项组内均值均为零。}
+\bi{Estimate the seasonal center by averaging $m$ independent past years of that season. Suppose the stable within-season variance is $v$. For a fresh year the extra estimation error is independent.}{用该季节过去 $m$ 个独立年份的均值估计季节中心。若稳定的季内方差为 $v$，新一年与估计误差独立，}
+\begin{equation}
+\operatorname{Var}(X_{\rm new}-\hat\mu_X)=v+v/m=v(1+1/m).
+\end{equation}
+\bi{If the estimation error is also independent of the new centered label, covariance stays fixed. Relative to knowing the center, IC retains $1/\sqrt{1+1/m}$. Four years retain about 89.4 percent.}{若估计误差还独立于新的中心化标签，协方差不变。相对已知中心，IC 保留 $1/\sqrt{1+1/m}$。四年约保留百分之 89.4。}
+\bi{Match delivery month and time to maturity before comparing years. Report the seasonal trade separately. Removing it can discard real returns.}{跨年比较前对齐交割月和剩余期限。季节性交易单独报告，扣除它也可能删掉真实收益。}

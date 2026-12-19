@@ -1,0 +1,10 @@
+\section{\bi{Bursts of orders and future activity}{订单簇与未来活跃度}}\label{sec:151}
+\bi{For a stationary Hawkes process with finite mean rate $\bar\lambda$ suppose conditional intensity is $\lambda_t=\mu+\sum_{t_i<t}a e^{-b(t-t_i)}$ with $\mu>0$ and $0<a<b$. Each event adds a decaying rate. Its integrated direct contribution is}{设平稳 Hawkes 过程的有限平均速率为 $\bar\lambda$，条件强度为 $\lambda_t=\mu+\sum_{t_i<t}a e^{-b(t-t_i)}$，其中 $\mu>0$、$0<a<b$。每个事件增加一段衰减强度，其直接积分贡献为}
+\begin{equation}
+\eta=\int_0^\infty a e^{-bu}\,du=a/b .
+\end{equation}
+\bi{A past interval of length $du$ contains $\bar\lambda\,du$ events in expectation. Integrate their remaining intensity over ages and use equality of mean intensity and mean event rate.}{过去长度 $du$ 的区间期望有 $\bar\lambda\,du$ 个事件。对各年龄剩余强度积分，使用平均强度等于平均事件率，}
+\begin{equation}
+\bar\lambda=\mu+\bar\lambda\int_0^\infty a e^{-bu}\,du=\mu+\eta\bar\lambda,\qquad \bar\lambda=\frac{\mu}{1-\eta}.
+\end{equation}
+\bi{If baseline rate is four per second and $\eta=0.6$, the mean rate is ten. A count model alone says nothing about direction. With independent fair signs expected signed flow remains zero. Use this forecast for activity or model buys and sells separately.}{基准每秒四笔且 $\eta=0.6$，平均每秒十笔。仅有计数模型无法推出方向。若方向独立等概率，净流量期望仍为零。可用来预测活跃度，或分别建模买卖事件。}

@@ -1,0 +1,11 @@
+\section{\bi{How far back should training go?}{训练窗口应该多长}}\label{sec:121}
+\bi{A daily coefficient estimate is $z_t=\beta_t+e_t$ with $\beta_t=\beta_{t-1}+u_t$. All shocks are independent, centered, with variances $r$ for measurement and $q>0$ for drift. Use the latest $L$ matured estimates. Each older observation omits some innovations.}{每日系数估计 $z_t=\beta_t+e_t$，其中 $\beta_t=\beta_{t-1}+u_t$。冲击相互独立、均值零，测量方差 $r$，漂移方差 $q>0$。使用最近 $L$ 个已到期估计。旧数据少包含了几次新息。}
+\begin{equation}
+\bar z_t-\beta_t=\frac1L\sum_{j=0}^{L-1}e_{t-j}-\frac1L\sum_{k=0}^{L-2}(L-1-k)u_{t-k}.
+\end{equation}
+\bi{The newest shock is absent from all but one observation. The next is absent from all but two. Square each coefficient before adding variances. Using $\sum_{j=1}^{L-1}j^2=(L-1)L(2L-1)/6$ gives}{最新冲击只有一条观测包含，前一次只有两条包含。系数平方后再加总方差。用 $\sum_{j=1}^{L-1}j^2=(L-1)L(2L-1)/6$ 得}
+\begin{equation}
+M(L)=\frac{Lr+q\sum_{j=1}^{L-1}j^2}{L^2}=\frac rL+\frac{q(L-1)(2L-1)}{6L}=\frac{r+q/6}{L}+\frac{qL}3-\frac q2 .
+\end{equation}
+\bi{For $L=3$ the drift term is $-(2u_t+u_{t-1})/3$ with variance $(4+1)q/9$. For the general sum add $(j+1)^3-j^3=3j^2+3j+1$ from 1 through $L-1$. The left side is $L^3-1$. Use $\sum j=L(L-1)/2$ and solve for $\sum j^2$.}{若 $L=3$，漂移项为 $-(2u_t+u_{t-1})/3$，方差为 $(4+1)q/9$。一般情形下把 $(j+1)^3-j^3=3j^2+3j+1$ 从 1 加到 $L-1$。左侧为 $L^3-1$，代入 $\sum j=L(L-1)/2$，移项即得 $\sum j^2$。}
+\bi{The derivative $q/3-(r+q/6)/L^2$ changes from negative to positive at $\sqrt{3r/q+1/2}$. Compare the two neighboring positive integers, respecting available history. Predicting one step ahead adds $q$ to each candidate.}{导数 $q/3-(r+q/6)/L^2$ 在 $\sqrt{3r/q+1/2}$ 处由负变正。比较两侧可用的正整数窗口。若预测下一期，每个方案同加 $q$。}

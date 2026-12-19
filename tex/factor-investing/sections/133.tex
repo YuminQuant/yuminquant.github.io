@@ -1,0 +1,11 @@
+\section{\bi{Concentration in the funding leg}{资金来源集中在哪里}}\label{sec:133}
+\bi{Suppose negative calls are all funded by the same set of index names with total weight $B>0$. Reduce each in proportion to its benchmark weight. For total sales $x\le B$, name $i$ supplies $xp_i$ with $p_i=b_i/B$.}{设所有低配来自同一组成分股，基准权重合计 $B>0$。按基准权重同比减持。总卖量 $x\le B$ 时，第 $i$ 只提供 $xp_i$，其中 $p_i=b_i/B$。}
+\bi{If residual returns are independent with common variance $v$, only squared weights enter. Match to $m$ equal contributors.}{若残差独立且方差同为 $v$，只剩权重平方项。与 $m$ 只等权比较，}
+\begin{equation}
+vx^2\sum_i p_i^2=m v(x/m)^2\quad\Rightarrow\quad m=\frac{1}{\sum_i p_i^2}.
+\end{equation}
+\bi{For shares $(0.7,0.1,0.1,0.1)$, $m=1/0.52\approx1.92$. Four equal sellers would give four. With common correlation $\rho$ the variance becomes}{占比 $(0.7,0.1,0.1,0.1)$ 时，$m=1/0.52\approx1.92$，四只均分则为四。若共同相关为 $\rho$，方差变为}
+\begin{equation}
+vx^2[(1-\rho)\sum_i p_i^2+\rho(\sum_i p_i)^2]=vx^2[(1-\rho)/m+\rho].
+\end{equation}
+\bi{This measures diversification on the sell side only. The buys can hedge or augment that risk. Counting all names in the index can overstate the actual funding choices.}{这只衡量卖出端的分散程度。买入端可能对冲，也可能叠加风险。直接数指数成分股可能高估实际资金来源。}

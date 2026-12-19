@@ -68,9 +68,9 @@ if original:
     assert len(original)==78 and len(urls(original))==19
     assert len(sections(original))==40
 for lang,d in (("en",en),("zh",zh)):
-    assert [int(t.split()[0]) for t,p in sections(d)] == list(range(1,105))
-    assert [n for n,p in captions(d)]==list(range(1,39))
-    assert len([t for _,t,_ in d.get_toc() if t.startswith(("Practice","练习"))])==18
+    assert [int(t.split()[0]) for t,p in sections(d)] == list(range(1,153))
+    assert [n for n,p in captions(d)]==list(range(1,47))
+    assert len([t for _,t,_ in d.get_toc() if t.startswith(("Practice","练习"))])==26
     assert len(urls(d))>=32
     if original:
         assert not (urls(original)-urls(d))
@@ -87,7 +87,7 @@ for lang,d in (("en",en),("zh",zh)):
     print(lang, len(d),"pages,",len(links),"internal links,",len(urls(d)),"sources")
 assert urls(en)==urls(zh)
 expected=[]
-for i in range(1,105):
+for i in range(1,153):
     source=(root / "sections" / f"{i:02}.tex").read_text(encoding="utf-8")
     for j in range(1,source.count(r"\begin{equation}")+1):
         expected.append(f"({i}.{j})")
@@ -113,5 +113,6 @@ for index,((_,a,p),(_,b,q)) in enumerate(zip(en.get_toc()[-4:],zh.get_toc()[-4:]
     if index==1:
         lines.append(f"- Decision formulas / 投资决策公式 (EN {p-1}, 中文 {q-1})")
     lines.append(f"- {a} (EN {p}) / {b} (中文 {q})")
-lines.append(f"- Decisions, trading and tail risk / 决策、交易与尾部风险 (EN {len(en)}, 中文 {len(zh)})")
+lines.append(f"- Decisions, trading and tail risk / 决策、交易与尾部风险 (EN {len(en)-1}, 中文 {len(zh)-1})")
+lines.append(f"- Reading the evidence for a factor / 如何查证因子研究的结论 (EN {len(en)}, 中文 {len(zh)})")
 (root/"COVERAGE.md").write_text("\n".join(lines)+"\n",encoding="utf-8")

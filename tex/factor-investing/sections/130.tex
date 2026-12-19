@@ -1,0 +1,18 @@
+\section{\bi{What is a correct sell call worth?}{看对一只差股票值多少}}\label{sec:130}
+\bi{Let $\alpha_i<0$. Underweight by $x$ and move that capital to stock $j$. With no other constraints $0\le x\le b_i$. The two legs must be counted together.}{若 $\alpha_i<0$，低配 $x$，转投股票 $j$。无其他限制时 $0\le x\le b_i$。两侧必须一起算，}
+\begin{equation}
+h^\top\alpha=x\alpha_j-x\alpha_i=x(\alpha_j-\alpha_i).
+\end{equation}
+\bi{For a forecast of $-50$ bp and replacement forecast zero, full exclusion gives the following contributions.}{预测为 $-50$ 基点，替代股票预测为零，完全剔除时有如下贡献。}
+\begin{center}\begin{tabular}{rrr}\toprule $b_i$&$x_{\max}$&\bi{Contribution}{贡献} (bp)\\\midrule $1\%$&0.0100&0.500\\$0.1\%$&0.0010&0.050\\$0.01\%$&0.0001&0.005\\\bottomrule\end{tabular}\end{center}
+\subsection*{\bi{How much to reallocate?}{应该挪多少资金？}}
+\bi{Let $s$ be the replacement spread after linear fees. Penalize risk by $kx^2/2$, $k>0$. The derivative $s-kx$ vanishes at $s/k$. Clip to the feasible interval.}{设扣除线性费用后替换价差为 $s$，风险惩罚 $kx^2/2$，$k>0$。导数 $s-kx$ 在 $s/k$ 为零，截到可行区间得}
+\begin{equation}
+x^*=\min\{b_i,\max(0,s/k)\}.
+\end{equation}
+\bi{Beyond the cap, revising the negative forecast changes expected attribution but leaves the order unchanged. Benchmark weights alone cannot price a training error because the replacement and risk also matter.}{触限后继续下调预测会改变预期归因，订单却不变。仅靠基准权重无法衡量训练误差代价，还要看替代股票和风险。}
+\bi{For an interior solution, a forecast error $\delta$ changes size by $\delta/k$ as long as both decisions stay inside the interval. Subtract the two values of the true objective $U(x)=sx-kx^2/2$. The linear term vanishes because $s=kx^*$.}{内点时若两次决策都未触限，预测误差 $\delta$ 使仓位变化 $\delta/k$。将真实目标函数 $U(x)=sx-kx^2/2$ 的两次取值相减。因 $s=kx^*$，一次项消失。}
+\begin{equation}
+U(x^*)-U(x^*+\delta/k)=-(s-kx^*)\delta/k+\tfrac{k}{2}(\delta/k)^2=\frac{\delta^2}{2k}.
+\end{equation}
+\bi{Two calls with identical squared errors can therefore have positive loss inside the interval and zero loss at a shared cap. Practice XXIII shows what happens when a forecast crosses the cap.}{所以两笔预测即使平方误差相同，内点可能有损失，同在上限却可能没有损失。练习二十三计算预测跨过上限的情形。}

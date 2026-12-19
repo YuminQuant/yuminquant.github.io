@@ -1,0 +1,8 @@
+\section{\bi{Choosing the hedge for a curve signal}{期限信号该配哪种对冲}}\label{sec:146}
+\bi{Take one unit of near notional and short $h$ far units. Suppose $r_i=b_i f+e_i$ with residuals orthogonal to common return $f$. Setting $b_N-hb_F=0$ gives $h_b=b_N/b_F$ when $b_F\ne0$.}{做多一单位近月名义金额，做空 $h$ 单位远月。若 $r_i=b_i f+e_i$，残差与共同收益 $f$ 正交，则令 $b_N-hb_F=0$ 得 $h_b=b_N/b_F$，要求 $b_F\ne0$。}
+\bi{Minimum variance asks a different question. Put $C=\operatorname{Cov}(r_N,r_F)$ and let $V_i$ denote variance.}{最小方差问的是另一个问题。记 $C=\operatorname{Cov}(r_N,r_F)$，$V_i$ 表示方差，}
+\begin{equation}
+V(h)=V_N-2hC+h^2V_F,\quad V'(h)=2(hV_F-C),\quad h_v=C/V_F .
+\end{equation}
+\bi{For unit loadings, common variance 4 and independent residual variances one, $h_b=1$ while $h_v=4/5$. Their variances are $5-8+5=2$ and $5-6.4+3.2=1.8$. The quieter trade keeps common exposure 0.2. Specify which trade defines the label before comparing IC.}{若载荷为一，共同方差为 4，残差互相独立且方差为一，则 $h_b=1$，而 $h_v=4/5$。方差分别为 $5-8+5=2$ 与 $5-6.4+3.2=1.8$。更平稳的组合仍有 0.2 的共同暴露。比较 IC 前先规定哪笔交易定义标签。}
+\bi{Check the covariance directly. Both legs contain the same common return, so $C=4$. Each leg adds one independent unit of variance, giving $V_N=V_F=4+1=5$. Only the far leg enters the denominator because we fixed the size of the near leg.}{直接核对协方差。两腿共享同一共同收益，所以 $C=4$。各自再加一单位独立方差，故 $V_N=V_F=4+1=5$。分母仅出现远月方差，因为近月规模已经固定。}

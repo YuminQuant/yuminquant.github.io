@@ -1,0 +1,18 @@
+\section{\bi{A lead created by stale prices}{陈旧报价制造的领先关系}}\label{sec:110}
+\bi{Two names share the same efficient return $u_t$, independent across periods with mean zero and variance $v>0$. One is marked immediately. The second updates each period with independent probability $p>0$, independently of returns. Use additive changes.}{两只股票的有效价格变化同为 $u_t$，各期独立，均值零，方差 $v>0$。第一只立即更新，第二只每期以独立概率 $p>0$ 更新，且与收益独立。使用可加变动。}
+\bi{A shock first appears in the second quote after $j$ missed updates followed by a successful one. Only its own square contributes to covariance with the observed change $B_{t+j}$.}{第二只股票连续漏报 $j$ 次后成功更新，才首次反映这笔冲击。与观测变动 $B_{t+j}$ 的协方差中只有这笔冲击的平方有贡献。}
+\begin{equation}
+\operatorname{Cov}(u_t,B_{t+j})=v(1-p)^jp,\quad \sum_{j\ge0}v(1-p)^jp=\frac{vp}{1-(1-p)}=v.
+\end{equation}
+\bi{At $p=0.8$, the contemporaneous share is 0.8 and the next share is $0.2(0.8)=0.16$. This is a decomposition of covariance across lags. A trader may be unable to buy at the stale mark.}{取 $p=0.8$，同期占 0.8，下一期占 $0.2(0.8)=0.16$。这里拆分的是协方差。即使看到领先关系，交易员也可能买不到旧报价。}
+\subsection*{\bi{An executable check}{可成交性核验}}
+\bi{Start the label at the first fresh executable quote after the decision. In this model later independent shocks have zero covariance with the signal. Record the waiting time and names lost to the filter.}{把标签起点移到决策后第一笔新鲜可成交报价。模型中其后独立冲击与信号协方差为零。同时记录等待时长和被过滤的股票。}
+\subsection*{\bi{Where did the covariance go?}{协方差去了哪里？}}
+\bi{Divide each lag's covariance by $v$. For $p=0.8$, the first three delays exhaust $0.8+0.16+0.032=0.992$. The remaining mass is the chance of missing all three updates.}{各滞后协方差除以 $v$。若 $p=0.8$，前三项共占 $0.8+0.16+0.032=0.992$。余项是连续三次错过更新的概率。}
+\begin{center}\small\begin{tabular}{rrrrr}\toprule
+$p$ & $j=0$ & $j=1$ & $j=2$ & $j\ge3$\\\midrule
+1.0&1.000&0.000&0.000&0.000\\
+0.8&0.800&0.160&0.032&0.008\\
+0.5&0.500&0.250&0.125&0.125\\\bottomrule
+\end{tabular}\end{center}
+\bi{A longer label can therefore recover covariance merely by waiting for the second price to refresh. Check this mechanism before interpreting the horizon curve in Section 16 as slow information diffusion.}{延长标签就可能收回更多协方差，原因仅仅是等到了第二只股票更新。把第 16 节的期限曲线解释为信息缓慢扩散之前，先检查这一机制。}

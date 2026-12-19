@@ -1,0 +1,14 @@
+\section{\bi{How a benchmark changes the opportunity set}{基准如何改变可交易空间}}\label{sec:129}
+\bi{Let $b$ and $w$ be fully invested long-only benchmark and portfolio weights. Move along a nonzero active direction $d$ with $\sum d_i=0$. For $w=b+td$, $t\ge0$, only negative entries constrain the step.}{基准 $b$ 与组合 $w$ 均满仓且只做多。沿非零主动方向 $d$ 移动，满足 $\sum d_i=0$。若 $w=b+td$、$t\ge0$，只有负分量约束步长。}
+\begin{equation}
+b_i+td_i\ge0\ \ (d_i<0)\ \Longleftrightarrow\ t\le b_i/(-d_i),\quad t_{\max}=\min_{d_i<0}\frac{b_i}{-d_i}.
+\end{equation}
+\bi{For $d=(1,-0.6,-0.4)$ and benchmark weights of 0.12 and 0.20 percent on the two sells, limits are $0.12/0.6=0.20$ and $0.20/0.4=0.50$ percent. The first binds. Halving the first name's index weight halves the attainable scale.}{取 $d=(1,-0.6,-0.4)$，两只卖出股票基准权重分别为百分之 0.12 和 0.20。上限分别为百分之 $0.12/0.6=0.20$ 和 $0.20/0.4=0.50$。第一只先触限。其基准权重减半，可用规模也减半。}
+\bi{Along this ray gross alpha and tracking volatility both scale with $t$. Their ratio can stay identical while cash earnings collapse. A negative position in a nonmember forces zero scale unless the direction changes.}{沿同一方向，毛超额与跟踪波动都随 $t$ 成比例变化。比率可能不变，能赚到的金额却明显缩小。若要求低配非成分股且不改变方向，规模只能为零。}
+\subsection*{\bi{Where does risk budgeting stop helping?}{提高风险预算何时失去作用？}}
+\bi{Take covariance $V$ with $d^\top Vd>0$ and tracking error ceiling $\tau$. The variance of $td$ is $t^2 d^\top Vd$. Since $t\ge0$, taking square roots gives}{设协方差为 $V$，满足 $d^\top Vd>0$，跟踪误差上限为 $\tau$。方向 $td$ 的方差为 $t^2 d^\top Vd$。因 $t\ge0$，开方得}
+\begin{equation}
+t\sqrt{d^\top Vd}\le\tau\quad\Rightarrow\quad
+t_{\rm feasible}^{\max}=\min\left(t_{\max},\frac{\tau}{\sqrt{d^\top Vd}}\right).
+\end{equation}
+\bi{At unit-direction volatility 20 percent and $t_{\max}=0.002$, the most tracking error this trade can use is $0.2(0.002)=0.0004$, or 4 bp. Raising the budget from 5 to 10 bp changes nothing along this direction. A different funding basket could still help.}{若单位方向波动率为两成且 $t_{\max}=0.002$，该交易最多使用 $0.2(0.002)=0.0004$，即 4 基点跟踪误差。预算从 5 放宽到 10 基点，对此方向没有帮助。换一组卖出股票仍可能有效。}

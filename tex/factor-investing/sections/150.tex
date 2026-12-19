@@ -1,0 +1,7 @@
+\section{\bi{Who gets more weight in event time?}{事件时钟给谁更大权重}}\label{sec:150}
+\bi{Divide the day into equal clock intervals. Interval $j$ has $n_j>0$ events and average per-event payoff $m_j$. A uniform event draw weights intervals by event count. A uniform interval followed by a uniform event weights intervals equally.}{将一天分成等长时段。时段 $j$ 含 $n_j>0$ 个事件，单事件平均收益为 $m_j$。等概率抽事件会按数量加权时段。先等概率抽时段、再抽事件则时段等权。}
+\begin{equation}
+\bar m_E-\bar m_T=\frac{\sum n_jm_j}{\sum n_j}-\bar m_T=\frac{\overline{nm}-\bar n\bar m_T}{\bar n}=\frac{\operatorname{Cov}(n,m)}{\bar n}.
+\end{equation}
+\bi{Use population divisors across intervals. Counts 10 and 90 with payoffs 0.3 and $-0.1$ ticks give time mean 0.1 and event mean $(3-9)/100=-0.06$. A strategy firing on every event sees the latter before overlapping inventory and costs.}{时段间用总体分母。计数 10 和 90，收益分别为 0.3 和 $-0.1$ 跳，等时均值 0.1，事件均值 $(3-9)/100=-0.06$。每次触发都交易时，在考虑持仓重叠与费用前对应后者。}
+\bi{Volume sampling weights each event by its size. For IC, average each raw moment under the chosen clock before standardization. A change of forward horizon from seconds to events also changes the outcome itself.}{按量采样还要按每笔大小加权。算 IC 时按所选时钟平均各原始矩，再标准化。把未来窗口从秒换成事件数，还会改变结果本身。}

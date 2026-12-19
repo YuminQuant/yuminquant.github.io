@@ -1,0 +1,7 @@
+\section{\bi{A tree leaf as a portfolio}{把树的叶节点写成组合}}\label{sec:115}
+\bi{Fit a regression tree by squared loss on past data with fixed leaves. Differentiating each leaf loss gives $2\sum_{i\in l}(c_l-Y_i)=0$, hence $c_l=\bar Y_l$ for a nonempty training leaf. A new universe puts fraction $p_l=n_l/n$ in each leaf.}{用历史数据和固定叶节点拟合平方损失回归树。逐叶求导得 $2\sum_{i\in l}(c_l-Y_i)=0$，非空训练叶取 $c_l=\bar Y_l$。新股票池中各叶占比为 $p_l=n_l/n$。}
+\bi{Center predictions on the new universe. Each stock receives $(c_l-\bar c)/n$ in score units. Sum within leaves and then across leaves.}{在新股票池中中心化，每只股票取 $(c_l-\bar c)/n$ 个得分单位。先在叶内加总，再在叶间加总，}
+\begin{equation}
+\bar c=\sum_l p_lc_l,\qquad W_l=p_l(c_l-\bar c),\qquad\sum_l W_l=\bar c-\bar c=0 .
+\end{equation}
+\bi{For two leaves with values 3 and 1, the first receives $p[3-3p-(1-p)]=2p(1-p)$. Its exposure falls from 0.50 to 0.18 as coverage moves from 50 to 90 percent. The fitted tree never changed. Reconcile leaf membership before interpreting turnover as retraining.}{两叶输出分别为 3 和 1，第一叶总仓位为 $p[3-3p-(1-p)]=2p(1-p)$。覆盖率由五成变九成，敞口从 0.50 降至 0.18，树本身没有改变。解释重训换手前先核对叶内成员。}

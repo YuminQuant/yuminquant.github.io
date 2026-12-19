@@ -1,0 +1,11 @@
+\section{\bi{How much signal survives measurement?}{测量误差吞掉多少 IC？}}\label{sec:105}
+\bi{Suppose two feeds measure the same centered signal $F$. Start with $X=F+e$ where the error is uncorrelated with both $F$ and return $Y$. All variances are finite, with positive signal and return variances. Put $r=V_e/V_F$ where $V$ denotes variance.}{两份数据测量同一个中心化信号 $F$。先看 $X=F+e$，误差与 $F$ 和收益 $Y$ 均不相关。各方差有限，信号与收益方差为正。用 $V$ 表示方差，记 $r=V_e/V_F$。}
+\begin{equation}
+\begin{aligned}\operatorname{Cov}(X,Y)&=\operatorname{Cov}(F,Y)+0,\qquad V_X=V_F+2(0)+V_e,\\ IC(X,Y)&=\frac{\operatorname{Cov}(F,Y)}{\sqrt{V_F V_Y}\sqrt{1+r}}=\frac{IC(F,Y)}{\sqrt{1+r}}.\end{aligned}
+\end{equation}
+\subsection*{\bi{Would a second feed pay?}{第二份数据值多少钱？}}
+\bi{For equally noisy feeds let error correlation be $c$. Averaging keeps the common signal intact. Expand the variance of the average error.}{两份数据的误差方差相同，相关系数为 $c$。取均值会保留共同信号。展开平均误差的方差，}
+\begin{equation}
+\operatorname{Var}((e_1+e_2)/2)=(V_e+V_e+2cV_e)/4=V_e(1+c)/2.
+\end{equation}
+\bi{With true IC 0.05 and equal signal and noise variances, one feed gives $0.05/\sqrt2=0.0354$ approximately. Independent errors raise this to $0.05/\sqrt{1.5}\approx0.0408$. Identical errors give no gain. A common stale timestamp can defeat the purchase.}{真实 IC 为 0.05，信噪方差相等时，单源约为 $0.05/\sqrt2=0.0354$。独立误差使双源均值达到 $0.05/\sqrt{1.5}\approx0.0408$。误差完全相同则没有改善。两个供应商共用过期时间戳时，多付一份钱也可能无效。}

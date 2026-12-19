@@ -1,0 +1,10 @@
+\section{\bi{What conditional permutation measures}{条件置换衡量什么}}\label{sec:112}
+\bi{Freeze a predictor $g(X,Z)$. Generate $X'$ from the law of $X$ given $Z$, independently of $(X,Y)$ within each group. Write $g'=g(X',Z)$ and $e=Y-g$. The increase in squared loss is}{固定预测器 $g(X,Z)$。在每组内按给定 $Z$ 时 $X$ 的条件分布独立于 $(X,Y)$ 重抽 $X'$。记 $g'=g(X',Z)$、$e=Y-g$。平方损失之差为}
+\begin{equation}
+(Y-g')^2-(Y-g)^2=(e+g-g')^2-e^2=(g-g')^2+2e(g-g').
+\end{equation}
+\bi{If $g$ is the true conditional mean, averaging the cross term given both inputs and the redraw gives zero. Conditional on the group the two predictions are independent copies.}{若 $g$ 为真实条件均值，给定两个输入及重抽值后交叉项均值为零。组内两次预测独立同分布，}
+\begin{equation}
+E[(g-g')^2\mid Z]=2E[g^2\mid Z]-2E[g\mid Z]^2=2\operatorname{Var}(g\mid Z).
+\end{equation}
+\bi{Refitting without $X$ instead replaces $g$ by its group mean, losing just one conditional variance. Thus even a perfect model can show a permutation cost twice the optimal removal cost. For a misspecified model retain the cross term. Unconditional reshuffling can fabricate impossible feature pairs.}{去掉 $X$ 后最优重拟合用组均值替代 $g$，只损失一份条件方差。因此完美模型的置换代价也可达删除重训代价的两倍。模型有偏时应保留交叉项。跨组乱序还可能制造不可能出现的特征组合。}

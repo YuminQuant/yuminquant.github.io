@@ -1,0 +1,7 @@
+\section{\bi{Weak identification of a premium}{风险溢价为何难以识别}}\label{sec:127}
+\bi{Even perfectly measured exposures can be nearly identical. In Section 7 take a single known exposure $b_i$, intercept and independent errors of common variance $s^2$. Set $x_i=b_i-\bar b$. Since $\sum x_i=0$,}{即使暴露完全准确，也可能彼此极近。第 7 节取单个已知暴露 $b_i$、截距和独立同方差 $s^2$ 的误差。记 $x_i=b_i-\bar b$。因 $\sum x_i=0$，}
+\begin{equation}
+\hat\lambda-\lambda=\frac{\sum_i x_i e_i}{\sum_i x_i^2},\qquad \operatorname{Var}(\hat\lambda)=\frac{s^2\sum_i x_i^2}{(\sum_i x_i^2)^2}=\frac{s^2}{\sum_i x_i^2}.
+\end{equation}
+\bi{With 1000 stocks, residual volatility 150 bp and dispersion 0.10, the daily standard error is $150/\sqrt{1000(0.1)^2}\approx47.4$ bp per exposure unit. Halving dispersion doubles the error.}{1000 只股票，残差波动 150 基点，暴露标准差 0.10，每单位暴露的日标准误为 $150/\sqrt{1000(0.1)^2}\approx47.4$ 基点。离散度减半，误差翻倍。}
+\bi{At zero dispersion a premium change can be absorbed into the intercept exactly. This identification failure precedes any first-stage estimation noise. Check variation left after projecting out other exposures.}{离散度为零时，改变溢价可由截距完全吸收。即使第一阶段没有估计噪声，识别问题仍存在。要检查剔除其他暴露后剩余的变异。}

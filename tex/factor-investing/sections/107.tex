@@ -1,0 +1,12 @@
+\section{\bi{Returns through exit}{退市前后的收益归属}}\label{sec:107}
+\bi{Freeze membership at entry. A name earns $r$ to its last quoted price and $d$ from that price to the value of the final distribution, with proceeds held at zero interest until the common horizon. Start with one unit of capital.}{按入场日冻结股票池。一只股票到最后报价的收益为 $r$，从报价到最终清偿的收益为 $d$，所得现金零息持有到统一终点。起始本金为一，}
+\begin{equation}
+1+R=(1+r)(1+d),\qquad R=r+d+rd .
+\end{equation}
+\bi{A fall of 20 percent followed by recovery of half the remaining value gives $0.8(0.5)-1=-0.6$. Adding the percentage losses would give a different answer.}{先跌两成，再收回剩余价值的一半，得到 $0.8(0.5)-1=-0.6$。直接相加两个跌幅会算错。}
+\subsection*{\bi{How much can a rare exit matter?}{少量退出影响多大？}}
+\bi{Let $p$ be the initial weight of exits in a long bucket. Renormalize survivors to one and call their return $R_S$. Write $R_D$ for the equally defined exit basket return.}{设多头组中退出股票的初始权重为 $p$。剩余股票归一化后的收益记为 $R_S$，退出股票同样归一化后的收益为 $R_D$。}
+\begin{equation}
+R_S-[(1-p)R_S+pR_D]=p(R_S-R_D).
+\end{equation}
+\bi{At $p=0.001$ with flat survivors the omission adds $0.001(0.6)=6$ bp. Reconstruct both legs separately. Where recovery is pending, show a range by inserting lower and upper recovery assumptions. A missing last quote alone proves neither a total loss nor a flat return.}{若 $p=0.001$ 且存续组持平，删掉退出股票就多出 $0.001(0.6)=6$ 基点。多空两侧分别重建。清偿未定时，用清偿上下界报告收益区间。缺少最后报价不能说明价值归零，也不能说明收益为零。}

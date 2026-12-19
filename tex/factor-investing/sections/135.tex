@@ -1,0 +1,7 @@
+\section{\bi{When one lot exceeds the target}{一手超过目标仓位时}}\label{sec:135}
+\bi{At price $P$ with $L$ shares per lot and capital $A$, the weight grid is $\delta=PL/A$. Independently rounding a target to the nearest lot gives $|e|\le\delta/2$. At price 50 and lot size 100, one million of capital gives $5000/10^6=0.005$, or 50 bp of weight.}{价格 $P$，每手 $L$ 股，资金 $A$，权重网格为 $\delta=PL/A$。单独就近取整时 $|e|\le\delta/2$。股价 50，每手 100 股，资金一百万时，最小步长为 $5000/10^6=0.005$，即 50 基点权重。}
+\bi{For $U(w)=s^\top w-w^\top H w/2$ with symmetric positive definite $H$, insert $w^*+e$ and combine the two equal cross terms.}{对 $U(w)=s^\top w-w^\top H w/2$，取对称正定 $H$。代入 $w^*+e$ 并合并两个相同交叉项，}
+\begin{equation}
+U(w^*)-U(w^*+e)=-(s-Hw^*)^\top e+e^\top H e/2 .
+\end{equation}
+\bi{At an interior optimum the gradient vanishes. At a cap, a feasible downward rounding can cost first-order alpha. With a cash budget, rounding every name up can be infeasible. Jointly check cash, limits and residual exposures before comparing utilities.}{内部最优点梯度为零。若已触及上限，向下取整即使可行也可能损失一阶收益。现金有限时同时向上取整可能不可行。应先联合核对现金、限额和剩余暴露再比较效用。}

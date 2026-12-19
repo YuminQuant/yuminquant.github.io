@@ -1,0 +1,7 @@
+\section{\bi{Testing the slope of a commodity curve}{期限斜率如何进入因子检验}}\label{sec:142}
+\bi{Observe positive near and far quotes $N_t,F_t$ with maturity gap $d$ days. Define a near-rich score $s_t=(\log N_t-\log F_t)/d$. Equal log gaps across different maturities need not mean equal daily slopes.}{近远月正报价为 $N_t,F_t$，到期相差 $d$ 日。定义近月相对强度 $s_t=(\log N_t-\log F_t)/d$。对数价差相同但期限不同，每日斜率可能不同。}
+\bi{For fixed contracts and gap, subtract yesterday's score. Let $r_N,r_F$ be the subsequent simple returns.}{固定合约和间隔，相减两次得分。令 $r_N,r_F$ 为随后实现的简单收益，}
+\begin{equation}
+d(s_{t+1}-s_t)=\log(N_{t+1}/N_t)-\log(F_{t+1}/F_t)=\log\frac{1+r_N}{1+r_F}.
+\end{equation}
+\bi{If both quotes are unchanged, the difference is zero whatever the initial slope. With 102 and 100 spaced 30 days apart, $10^4\log(1.02)/30\approx6.60$ bp per day is a feature. To test it, correlate the entry score with later returns of specified holdings. Use Section 146 for spread weights.}{若两价都不动，差分为零，与初始斜率无关。报价 102 和 100、间隔 30 日时，$10^4\log(1.02)/30\approx6.60$ 基点每天是一个特征。检验时应把入场得分与指定持仓随后的收益关联。价差权重见第 146 节。}

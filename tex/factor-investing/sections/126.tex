@@ -1,0 +1,8 @@
+\section{\bi{Building a factor replica}{如何构建经济因子的复制组合}}\label{sec:126}
+\bi{How do we find the weights above? Put $V=E[RR^\top]\succ0$ and $c=E[RZ]$. Expand the squared tracking error and differentiate each coordinate.}{怎样找到上节的权重？设 $V=E[RR^\top]\succ0$、$c=E[RZ]$。展开复制误差平方并逐项求导，}
+\begin{equation}
+\begin{aligned}E[(Z-w^\top R)^2]&=E[Z^2]-2w^\top c+w^\top Vw,\\ 0&=-2c+2Vw\quad\Rightarrow\quad w=V^{-1}c .\end{aligned}
+\end{equation}
+\bi{Now $E[R(Z-w^\top R)]=c-Vw=0$. Moving by $d$ costs $d^\top Vd$ because the cross term vanishes. The fraction captured is $c^\top V^{-1}c/E[Z^2]$.}{此时 $E[R(Z-w^\top R)]=c-Vw=0$。偏离 $d$ 多付 $d^\top Vd$，因为交叉项为零。解释比例为 $c^\top V^{-1}c/E[Z^2]$。}
+\bi{For unit shock variance, $V=\operatorname{diag}(1,4)$ and $c=(0.3,0.4)^\top$, weights are $(0.3,0.1)^\top$. The replica captures $0.09+0.04=0.13$. A unit loading on the shock would require multiplying by $1/0.13$. This magnifies costs as well. Fit on past releases only.}{冲击方差为一，$V=\operatorname{diag}(1,4)$ 且 $c=(0.3,0.4)^\top$，权重为 $(0.3,0.1)^\top$，仅解释 $0.09+0.04=0.13$。若要求相对冲击的斜率为一，须放大 $1/0.13$ 倍，费用也随之放大。只能用历史发布值拟合。}
+\bi{The slope of the replica on the shock is $\operatorname{Cov}(T,Z)/V_Z$. Since $Z=T+u$ and $E[Tu]=0$, this equals $V_T/V_Z$. That is why the captured fraction determines the scaling needed for a unit loading.}{复制组合对冲击的回归斜率为 $\operatorname{Cov}(T,Z)/V_Z$。因 $Z=T+u$ 且 $E[Tu]=0$，它等于 $V_T/V_Z$。这就是解释比例也决定单位暴露所需放大倍数的原因。}

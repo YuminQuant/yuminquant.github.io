@@ -1,0 +1,7 @@
+\section{\bi{Information without a directional trade}{有信息却没有方向收益}}\label{sec:113}
+\bi{Suppose two equally likely regimes $X$ generate returns $Y$ of $\pm50$ or $\pm150$ bp respectively, with fair signs. Every conditional mean is zero. For discrete values define mutual information in bits.}{两种等概率状态 $X$ 下收益 $Y$ 分别为 $\pm50$ 或 $\pm150$ 基点，符号等概率。各条件均值都为零。离散互信息以比特计，}
+\begin{equation}
+I(X;Y)=\sum_{x,y:p_{xy}>0}p_{xy}\log_2\frac{p_{xy}}{p_xp_y}.
+\end{equation}
+\bi{Each of four possible pairs has joint probability $1/4$ versus product $(1/2)(1/4)=1/8$. Summing gives $4(1/4)\log_2 2=1$ bit. Yet $E[w(X)Y]=E[w(X)E[Y\mid X]]=0$ for every finite position rule.}{四种组合各有联合概率 $1/4$，边际概率之积为 $(1/2)(1/4)=1/8$。求和得 $4(1/4)\log_2 2=1$ 比特。但任何有限仓位规则都满足 $E[w(X)Y]=E[w(X)E[Y\mid X]]=0$。}
+\bi{If an existing exposure must target 50 bp conditional volatility, choose weights $50/50=1$ and $50/150=1/3$. This feature belongs in sizing. Mutual information alone supplies neither a side nor a price in bp.}{若已有敞口须把条件波动控制在 50 基点，两组权重为 $50/50=1$ 和 $50/150=1/3$。这个特征适合控制规模。仅有互信息推不出方向或基点收益。}

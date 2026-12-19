@@ -1,0 +1,10 @@
+\section{\bi{Separating interactions from main effects}{分离主效应与交互效应}}\label{sec:111}
+\bi{Let $X,Z$ be independent features, $m=E[Y\mid X,Z]$, $a=E[Y]$. Subtract the mean from each one-feature forecast. The unexplained part of the joint forecast is $h$.}{设特征 $X,Z$ 独立，$m=E[Y\mid X,Z]$，$a=E[Y]$。从各单特征预测中减去总体均值，把联合预测余项记为 $h$。}
+\begin{equation}
+f=E[Y\mid X]-a,\qquad g=E[Y\mid Z]-a,\qquad h=m-a-f-g .
+\end{equation}
+\bi{Condition on $X$. Independence makes $E[g\mid X]=E[g]=0$, so $E[h\mid X]=(a+f)-a-f=0$. The same holds given $Z$. Multiplying by any square-integrable function of either input and averaging gives zero. For finite second moments all cross terms vanish.}{给定 $X$，独立性给出 $E[g\mid X]=E[g]=0$，故 $E[h\mid X]=(a+f)-a-f=0$。给定 $Z$ 同理。乘上任一单特征的平方可积函数再平均都为零。二阶矩有限时各交叉项消失，}
+\begin{equation}
+\operatorname{Var}(m)=E[f^2]+E[g^2]+E[h^2].
+\end{equation}
+\bi{For independent fair signs and $Y=5XZ+e$ bp with independent centered noise of variance 9975, each individual forecast is zero. Yet $h=5XZ$ has variance 25. Its IC is $\sqrt{25/(25+9975)}=0.05$. Screening on marginal IC discards both inputs. Correlated inputs invalidate the independence step.}{取独立等概率正负号，$Y=5XZ+e$ 基点，独立零均值噪声方差 9975。两项单独预测都为零，但 $h=5XZ$ 方差为 25，IC 为 $\sqrt{25/(25+9975)}=0.05$。单因子筛选会删掉两者。相关输入下独立性这一步失效。}

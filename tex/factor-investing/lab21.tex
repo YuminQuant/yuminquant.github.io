@@ -1,0 +1,6 @@
+\labstart{XXI}{\bi{Two clocks for one model}{一个模型的两只时钟}}
+\subsection*{\bi{1. Should we double the history?}{1. 历史长度应否翻倍？}}
+\bi{With $r=300,q=1$, the continuous optimum is $\sqrt{900.5}$. The discrete difference is $1/3-(300+1/6)/[L(L+1)]$, negative at 29 and positive at 30. Thus 30 days minimize loss. At 60 the measurement term halves, yet total error rises from about 19.51 to 24.50.}{取 $r=300,q=1$，连续最优为 $\sqrt{900.5}$。离散差分为 $1/3-(300+1/6)/[L(L+1)]$，在 29 为负，30 为正。故选 30 日。到 60 日测量误差减半，总误差却从约 19.51 升至 24.50。}
+\plotfig{41}{\bi{The two contributions to error in Section 121. A longer window averages noise while increasing exposure to drift.}{第 121 节的两项误差。窗口越长，噪声被平均得越充分，漂移影响也越大。}}
+\subsection*{\bi{2. Does a data delay change the winner?}{2. 数据延迟会改变答案吗？}}
+\bi{If the last usable observation is three days old, three unseen innovations add $3q$ to every loss. Neither minimizing window nor scheduled interval changes. If a larger model adds another two days of latency, its fit must improve by more than $2q$ before costs.}{最后可用观测滞后三天，三次未见冲击给所有方案同加 $3q$。最优窗口和重训间隔不变。若大模型再慢两天，计费前拟合误差至少要改善超过 $2q$ 才值得采用。}

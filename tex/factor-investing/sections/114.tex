@@ -1,0 +1,10 @@
+\section{\bi{Which ranking mistakes cost money?}{排错哪一对股票最贵}}\label{sec:114}
+\bi{For a pair of names let $D=Y_i-Y_j$. Predicting which wins minimizes pairwise error by choosing $i$ when $P(D>0)>1/2$ without ties. Choosing one unit long and one short instead gives payoff $D$ or $-D$. Their expected difference is $2E[D]$.}{两只股票收益差为 $D=Y_i-Y_j$。无并列时，若 $P(D>0)>1/2$，选股票 $i$ 使成对错误率最低。一多一空时两个方向分别赚 $D$ 或 $-D$，期望差为 $2E[D]$。}
+\begin{equation}
+P(D=4)=0.6,\quad P(D=-9)=0.4,\quad E[D]=0.6(4)-0.4(9)=-1.2\ \mathrm{bp}.
+\end{equation}
+\bi{The more frequent winner loses money. For an entire ranked list, two slots carry weights $a>b$. Swapping their occupants changes expected payoff by}{胜率较高的一侧却亏钱。看整张排序表，两个位置的权重为 $a>b$，交换两个名字带来的期望收益变化为}
+\begin{equation}
+(a\mu_i+b\mu_j)-(b\mu_i+a\mu_j)=(a-b)(\mu_i-\mu_j).
+\end{equation}
+\bi{Within an equal-weight bucket a swap costs zero. Across a cutoff it matters. A list objective using actual slot weights prices that difference. MSE targets conditional means, which order the slots optimally by repeated swaps when costs and risks are absent.}{等权组内换位无代价，跨过门槛却有影响。按实际位置权重计算的列表收益能反映差异。均方误差针对条件均值，无风险惩罚和费用时，反复交换逆序对即可证明按均值排序最优。}

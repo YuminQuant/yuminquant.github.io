@@ -1,0 +1,10 @@
+\section{\bi{How many observations train a model?}{训练样本到底有多少}}\label{sec:117}
+\bi{Let a loss or gradient component be $L_{it}=\mu+a_i+b_t+e_{it}$ for $N$ names and $T$ dates. All shocks are mutually independent and centered with variances $A,B,C$ respectively. A stock effect repeats $T$ times and a date effect repeats $N$ times.}{用 $L_{it}=\mu+a_i+b_t+e_{it}$ 表示一项损失或梯度，共 $N$ 只股票、$T$ 个日期。各冲击相互独立、均值零，方差分别为 $A,B,C$。股票效应重复 $T$ 次，日期效应重复 $N$ 次。}
+\begin{equation}
+\begin{aligned}\bar L-\mu&=\frac1N\sum_i a_i+\frac1T\sum_t b_t+\frac1{NT}\sum_{it}e_{it},\\ \operatorname{Var}(\bar L)&=A/N+B/T+C/(NT).\end{aligned}
+\end{equation}
+\bi{Match this variance to independent draws of variance $A+B+C$. At $N=5000,T=2000$ and variance shares $0.05,0.10,0.85$,}{令独立抽样均值有同样的方差，单次方差为 $A+B+C$。取 $N=5000,T=2000$，方差占比为 $0.05,0.10,0.85$，}
+\begin{equation}
+N_{\rm eff}=\frac{1}{0.05/5000+0.10/2000+0.85/10^7}\approx16643 .
+\end{equation}
+\bi{Even infinite coverage leaves $B/T$. This is precision for one mean. Different model gradients can have different effective sample sizes.}{即使股票无限多，仍剩 $B/T$。这个精度只对应一个均值。不同模型梯度的有效样本量可能不同。}

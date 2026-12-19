@@ -1,0 +1,8 @@
+\section{\bi{Sharing scarce trading capacity}{多个账户如何分配有限成交量}}\label{sec:140}
+\bi{Two accounts request the same stock. Assume their mandates allow a joint benefit objective with comparable units. Account $i$ earns $a_ix_i-k_ix_i^2/2$ from allocation $x_i\ge0$, with $k_i>0$. Joint size cannot exceed $Q$.}{两个账户要买同一股票。假设授权允许按可比单位最大化总收益。账户 $i$ 分得 $x_i\ge0$，收益为 $a_ix_i-k_ix_i^2/2$，其中 $k_i>0$。合计不能超过 $Q$。}
+\bi{Charge a common shadow cost $\lambda\ge0$. Each marginal surplus $a_i-k_ix_i-\lambda$ falls with size. If positive at zero, trade until it vanishes.}{引入共同影子费用 $\lambda\ge0$。边际剩余 $a_i-k_ix_i-\lambda$ 随规模下降。若零点为正，交易至它降为零，}
+\begin{equation}
+x_i=\max(0,(a_i-\lambda)/k_i),\qquad \lambda(Q-\sum_i x_i)=0 .
+\end{equation}
+\bi{For $a=(5,3)$, unit curvatures and capacity 4, unconstrained demand is 8. If both trade, $5+3-2\lambda=4$ gives $\lambda=2$ and allocations 3 and 1. Both are positive, verifying the assumed case.}{若 $a=(5,3)$，曲率都为一，容量为 4，无约束需求为 8。假设都交易，由 $5+3-2\lambda=4$ 得 $\lambda=2$，分配为 3 和 1。两项均为正，验证了假设。}
+\bi{A contractual pro rata rule would impose additional equalities. Apply allocation rules before looking at subsequent returns. The joint maximum alone supplies no fairness criterion.}{合同要求同比例分配时应另加等式。须在看到后续收益前执行分配规则。总收益最大本身不能定义公平。}

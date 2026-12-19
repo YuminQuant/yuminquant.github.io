@@ -1,0 +1,6 @@
+\labstart{XXV}{\bi{Replaying the switch}{重放换月交易}}
+\subsection*{\bi{1. Did momentum survive the switch?}{1. 换月后动量还在吗？}}
+\bi{An old contract goes from 100 to 101. Its replacement opens the holding interval at 106 and ends at 105. The raw chain gains $105/100-1=5\%$. Removing the switch gives $(101/100)(105/106)-1=5/10600$, about 4.72 bp before costs.}{旧合约从 100 涨至 101。新合约持有区间从 106 到 105。直接拼接得 $105/100-1=5\%$。剔除切换比值得 $(101/100)(105/106)-1=5/10600$，费前约 4.72 基点。}
+\plotfig{45}{\bi{Raw quotes and a linked wealth index starting at 100. Both marks at the switch are observed simultaneously. The wealth index holds constant during the switch.}{原始报价与从 100 起算的链接财富指数。切换时两笔报价同时可见，财富指数在切换瞬间不变。}}
+\subsection*{\bi{2. Why did the cash ledger show zero?}{2. 现金账为什么是零？}}
+\bi{Hold one contract each time with a common multiplier of 10. Cash changes by $10(101-100)+10(105-106)=0$. The linked calculation instead deploys 101 at price 106, so each initial price unit buys $101/106$ new units. Its gain is $1-101/106=5/106$ per 100 of starting wealth. Subtract actual fees from the appropriate ledger.}{两段都持一张，乘数同为 10。现金变化 $10(101-100)+10(105-106)=0$。链接口径在价格 106 时投入 101，每份旧单位只换 $101/106$ 份新单位。每 100 初始财富赚 $1-101/106=5/106$。费用应从对应账本中扣除。}

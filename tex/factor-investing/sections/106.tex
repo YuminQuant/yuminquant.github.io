@@ -1,0 +1,12 @@
+\section{\bi{Who disappears when a field is missing?}{删除缺失值后还在研究谁？}}\label{sec:106}
+\bi{Let $M=1$ indicate a complete record. Let $L$ be the payoff of a fixed rule on the full universe, potentially unobserved. Since $ML$ is zero on missing rows, with $p=P(M=1)>0$,}{令 $M=1$ 表示记录完整。$L$ 是固定规则在原股票池中的收益，可能无法观测。缺失行的 $ML$ 为零，设 $p=P(M=1)>0$，}
+\begin{equation}
+E[ML]=pE[L\mid M=1],\quad E[L\mid M=1]-E[L]=\frac{\operatorname{Cov}(M,L)}p .
+\end{equation}
+\bi{If 80 percent of rows earn 3 bp on average and the missing fifth would lose 7 bp, the full mean is $0.8(3)-0.2(7)=1$ bp. The last number needs an assumption about unseen outcomes.}{若完整的八成平均赚 3 基点，缺失的两成本会亏 7 基点，总体均值为 $0.8(3)-0.2(7)=1$ 基点。最后这个数依赖对未见结果的假设。}
+\subsection*{\bi{When can weighting repair this?}{何时能靠加权修复？}}
+\bi{Observe group $G$ for everyone. Assume $P(M=1\mid L,G)=p_G>0$. Holding payoff and group fixed gives}{每行都知道分组 $G$。假设 $P(M=1\mid L,G)=p_G>0$。固定收益和组别可得}
+\begin{equation}
+E[ML/p_G\mid L,G]=(L/p_G)E[M\mid L,G]=L.
+\end{equation}
+\bi{Average again. For IC, recover the five raw moments of score and return separately before centering. If nonreporting depends on unseen losses even within groups, the proof fails. A live strategy also needs a rule for names without scores.}{再取平均即可。计算 IC 要先分别恢复得分与收益的两个一阶矩、两个二阶矩及乘积均值，再中心化。若组内亏损仍影响披露，证明失效。实盘还要规定没有得分的股票如何处理。}

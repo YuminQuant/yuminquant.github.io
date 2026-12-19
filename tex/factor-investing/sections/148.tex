@@ -1,0 +1,10 @@
+\section{\bi{How long should we average prints?}{成交价平均多久合适}}\label{sec:148}
+\bi{Average $L$ recent observations $P_t=M_t+e_t$ to estimate the current efficient level. Independent centered observation errors have variance $r$ and are independent of efficient increments of variance $v$. Section 121 gives the level error variance}{把最近 $L$ 笔 $P_t=M_t+e_t$ 平均，估计当前有效价格。观测误差独立、均值零、方差 $r$，与方差 $v$ 的独立零均值有效价格增量独立。由第 121 节，水平误差方差为}
+\begin{equation}
+D_L=r/L+v(L-1)(2L-1)/(6L).
+\end{equation}
+\bi{But a factor label is often a change between two averages. Let $A_t$ denote the moving average. For a one-step change every overlapping term cancels.}{但因子标签常是两段均价之差。记移动均价为 $A_t$。一步差分中重叠项全消去，}
+\begin{equation}
+\begin{aligned}A_{t+1}-A_t&=(P_{t+1}-P_{t-L+1})/L,\\ \operatorname{Var}(A_{t+1}-A_t)&=(Lv+2r)/L^2 .\end{aligned}
+\end{equation}
+\bi{Only one of the $L$ efficient increments lies after entry. Earlier increments can create apparent prediction. In Section 147 with $L=5$, variance is $(90+2)/25=3.68$ squared ticks. Align both endpoints with the trading rule and report how much of the label was already known.}{这 $L$ 个有效增量中只有一个发生在入场后。更早的增量可能制造表面预测力。沿用第 147 节，$L=5$ 时方差为 $(90+2)/25=3.68$ 平方跳。端点应对齐交易规则，报告标签中有多少已经可见。}

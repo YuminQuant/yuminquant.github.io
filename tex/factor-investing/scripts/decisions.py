@@ -1,4 +1,4 @@
-"""Vector figures 21–38. Math labels are shared by both editions."""
+"""Vector figures 21–46. Math labels are shared by both editions."""
 from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
@@ -179,3 +179,58 @@ a.fill_between(x, x/(x+1), 1, color=pale)
 a.set(ylim=(.45, 1.05), xticks=[1, 5, 10, 15, 20])
 a.text(2.8, .925, '$1/(T+1)$', color=sea)
 save(a, 38)
+
+# Factor diagnostics and implementation, Parts XIX–XXVI.
+x = np.linspace(0, 9, 240)
+a = axes('$r$', r'$IC_X/IC_F$')
+for c in (1, 0, -.5):
+    a.plot(x, (1+x*(1+c)/2)**(-.5), label=f'$c={c}$')
+save(a, 39, 3)
+
+a = axes('$p$', r'$E\|\hat b\|^2/\sigma^2$')
+for x in (np.arange(5, 99), np.arange(102, 221)):
+    a.semilogy(x, np.minimum(x, 100)/(abs(x-100)-1), color=sea, ls='-')
+a.axvline(100, color=rust, ls=':', lw=1)
+save(a, 40)
+
+x = np.arange(6, 91)
+a = axes('$L$', '$M(L)$')
+m = 300/x
+d = (x-1)*(2*x-1)/(6*x)
+for y, label in [(m+d, '$M$'), (m, '$r/L$'), (d, '$M-r/L$')]:
+    a.plot(x, y, label=label)
+a.scatter(30, (m+d)[24], color=rust, zorder=4)
+save(a, 41, 3)
+
+x = np.arange(1, 16)
+a = axes('$n$', '$a-bnx$ (bp)')
+for c in (1, 3):
+    a.plot(x, 6*(1+c)/(x+1+c), marker='.', label=f'$c={c}$')
+save(a, 42, 2)
+
+x = np.linspace(-10, 40, 201)
+a = axes('$s$ (bp)', '$100x^*$ (%)')
+for b in (1, 2):
+    a.plot(x, np.clip(x/10, 0, b), label=fr'$b_i={b}\%$')
+save(a, 43, 2)
+
+x = np.linspace(.33, 4, 200)
+a = axes('$x$', '$D$ (bp)')
+for y, label in [(.25/x**2+np.sqrt(x), '$D$'), (.25/x**2, '$0.25/x^2$'), (np.sqrt(x), r'$\sqrt{x}$')]:
+    a.plot(x, y, label=label)
+save(a, 44, 3)
+
+a = axes('$t$', '$P, W$')
+a.plot([0,1,1,2], [100,101,106,105], label='$P$', marker='o')
+a.plot([0,1,2], [100,101,101*105/106], label='$W$', marker='.')
+a.set_xticks([0,1,2], ['$t-1$', '$t$', '$t+1$'])
+save(a, 45, 2)
+
+x = np.linspace(0, 25, 160)
+a = axes('$t$ (ms)', '$g$')
+y = 1.5*2**(-x/10)
+a.plot(x, y, label='$g(t)$')
+a.plot(x, y-1, label='$g(t)-1$')
+a.axhline(0, color=ink, lw=.7)
+a.scatter(10*np.log2(1.5), 0, color=rust, zorder=4)
+save(a, 46, 2)

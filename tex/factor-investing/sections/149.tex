@@ -1,0 +1,7 @@
+\section{\bi{Imbalance at different depths}{不同深度下的订单失衡}}\label{sec:149}
+\bi{Let $q$ be unexpected signed buying measured in lots. Assume locally that moving the midpoint by $x$ ticks releases net volume $Dx$, where depth $D>0$ is known at entry. Clearing requires $Dx=q$. For a later response posit $Y=q/D+e$ with $E[e\mid q,D]=0$.}{设意外净买量为 $q$ 手。局部假设中间价移动 $x$ 跳释放净量 $Dx$，入场时已知深度 $D>0$。平衡要求 $Dx=q$。对随后的反应假设 $Y=q/D+e$，其中 $E[e\mid q,D]=0$。}
+\bi{With centered flow the pooled slope is}{若订单流均值为零，合并斜率为}
+\begin{equation}
+b=\frac{E[qY]}{E[q^2]}=\frac{E[q^2/D]+E[qe]}{E[q^2]}=\frac{E[q^2/D]}{E[q^2]} .
+\end{equation}
+\bi{Two equally likely depths 100 and 400 with equal conditional flow second moments give $b=(1/100+1/400)/2=0.00625$. For 20 lots this predicts 0.125 ticks versus 0.20 and 0.05 conditionally. Much of the response may occur before observation. Estimate the remaining response from arrival onward.}{深度 100 和 400 等概率且条件流量二阶矩相同，则 $b=(1/100+1/400)/2=0.00625$。20 手对应合并预测 0.125 跳，分状态则为 0.20 和 0.05。反应可能大多已在观测前发生。须从订单到达起点估计剩余反应。}

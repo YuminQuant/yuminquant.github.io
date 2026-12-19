@@ -1,0 +1,17 @@
+\section{\bi{Why interpolation can produce a risk peak}{插值附近为何出现误差高峰}}\label{sec:116}
+\bi{Isolate noise fitting. An $n\times p$ design $X$ has independent standard normal entries. Labels are centered noise independent of the design, with covariance $\sigma^2 I$. A fresh independent centered feature vector has second moment $I$, so prediction variance given coefficients is their squared length.}{只研究拟合噪声。设计矩阵 $X$ 为 $n\times p$，元素独立标准正态。标签是独立于特征的零均值噪声，协方差 $\sigma^2 I$。独立新特征均值零、二阶矩阵为 $I$，给定系数的预测方差等于系数长度平方。}
+\bi{For $p\le n$ use least squares. For $p>n$ use the minimum norm solution, orthogonal to the null space. Substitution and $E[yy^\top]=\sigma^2 I$ give}{当 $p\le n$ 用最小二乘，$p>n$ 用与零空间正交的最小范数解。代入并用 $E[yy^\top]=\sigma^2 I$ 得}
+\begin{equation}
+\begin{aligned}\hat b&=(X^\top X)^{-1}X^\top y\quad\bi{\text{or}}{\text{或}}\quad X^\top(XX^\top)^{-1}y,\\ E[\|\hat b\|^2\mid X]&=\sigma^2\operatorname{tr}[(A^\top A)^{-1}],\quad A=X\ (p\le n),\ X^\top\ (p>n).\end{aligned}
+\end{equation}
+\bi{To see the trace, write $\hat b=By$. The squared length sums over the rows of $B$. With conditionally uncorrelated label errors, $E[y_i y_j\mid X]=0$ for distinct indices. Only the squares remain.}{为看清迹从何而来，写 $\hat b=By$。长度平方按 $B$ 的行相加。标签噪声独立于设计且互不相关，不同下标有 $E[y_i y_j\mid X]=0$，故只剩平方项。}
+\[
+E[\|\hat b\|^2\mid X]=\sigma^2\sum_{ij} B_{ij}^2
+=\sigma^2\operatorname{tr}(BB^\top)=\sigma^2\operatorname{tr}(B^\top B).
+\]
+\bi{Use the first trace for the tall design and the second for the wide one. In either case the middle matrix cancels one inverse.}{高矩阵用前一个迹，宽矩阵用后一个迹。两种情况都是中间的矩阵消掉一个逆。}
+\bi{Let $A$ have $d$ rows and $k$ columns. Regress column one on the others. Eliminating the other coordinates in $A^\top A v=e_1$ gives $v_1=1/\|r\|^2$ for residual $r$. Rotation leaves $d-k+1$ independent Gaussian coordinates. Practice XX integrates the reciprocal.}{令 $A$ 有 $d$ 行、$k$ 列。用其他列回归第一列。在 $A^\top A v=e_1$ 中消去其余坐标得 $v_1=1/\|r\|^2$，其中 $r$ 为该残差。旋转后剩下 $d-k+1$ 个独立高斯坐标。练习二十计算倒数期望。}
+\begin{equation}
+E\|\hat b\|^2=\sigma^2 k/(d-k-1),\qquad d>k+1 .
+\end{equation}
+\bi{The noise term has infinite expectation at $|n-p|\le1$ and falls as more features are added beyond that range. Real signal adds bias. Correlated financial panels need a different calculation.}{在 $|n-p|\le1$ 时噪声项期望发散，超过该范围后随特征增加而下降。真实信号还引入偏差。相关金融面板需要另算。}

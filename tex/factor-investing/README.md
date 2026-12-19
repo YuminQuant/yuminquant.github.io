@@ -4,7 +4,7 @@ Yumin Wu · Second edition · December 2026
 
 [English PDF](../../assets/factors/the-mathematics-of-factor-investing.pdf) · [中文版 PDF](../../assets/factors/the-mathematics-of-factor-investing-zh.pdf) · [Chapter and figure pages / 章节与图表页码](COVERAGE.md)
 
-The two editions use one source for each section. Each numbered display is written once. Chapter introductions, worked exercises, headings, tables and captions choose a language with `\bi{English}{中文}`. The notes use synthetic data throughout.
+The two editions use one source for each section. Each numbered display is written once. Chapter introductions, worked exercises, headings, tables and captions choose a language with `\bi{English}{中文}`. The notes use synthetic data throughout. Parts XIX–XXVI examine data quality, nonlinear signals, panel inference, economic risk, benchmarks, trading restrictions, commodity signals and high-frequency labels. Run scripts/check_implementation.py for their numerical checks.
 
 ## Build both editions
 
@@ -50,4 +50,4 @@ cp main-en.pdf ../../assets/factors/the-mathematics-of-factor-investing.pdf
 cp main-zh.pdf ../../assets/factors/the-mathematics-of-factor-investing-zh.pdf
 ```
 
-检查脚本会逐段比对中英文行内公式，允许语序不同。发布前核对两种语言的物理页码。更新 `writing/index.html` 和 `writing/factor-investing.html` 中的页数、开篇对账、推导阅读指南、十八部分链接、千只股票案例、决策图及估计误差例子的跳转位置。第 28、38 至 40 节的交互程序位于 `assets/factors/`。数值变化时还要复核网页表格和交互示例。
+检查脚本会逐段比对中英文行内公式，允许语序不同。发布前核对两种语言的物理页码。更新 `writing/index.html` 和 `writing/factor-investing.html` 中的页数、开篇对账、推导阅读指南、二十六部分链接、千只股票案例、决策图及估计误差例子的跳转位置。第 28、38 至 40 节的交互程序位于 `assets/factors/`。数值变化时还要复核网页表格和交互示例。

@@ -1,0 +1,7 @@
+\section{\bi{From standardized forecasts to contracts}{从标准化信号到合约张数}}\label{sec:144}
+\bi{Let $s_i$ forecast return in units of daily volatility $\sigma_i>0$. If returns are uncorrelated, assigning dollar risk $k s_i$ to each leg requires signed notional $D_i=k s_i/\sigma_i$. For target dollar volatility $B$,}{设 $s_i$ 用日波动 $\sigma_i>0$ 为单位预测收益。收益不相关时，各腿分配带方向金额风险 $k s_i$，需名义敞口 $D_i=k s_i/\sigma_i$。目标金额波动为 $B$ 时，}
+\begin{equation}
+B^2=\sum_i D_i^2\sigma_i^2=k^2\sum_i s_i^2,\quad k=B/\|s\|,\quad n_i=\frac{D_i}{M_iP_i}.
+\end{equation}
+\bi{For $s=(3,4)$ in relative score units, $B=5000$ gives $k=1000$. Daily volatilities 1 and 2 percent imply notionals 300000 and 200000. With contract notionals 50000 and 40000 the counts are 6 and 5.}{若相对得分 $s=(3,4)$，$B=5000$，得 $k=1000$。日波动百分之一和二对应名义敞口三十万和二十万。单张名义金额五万和四万，张数为 6 和 5。}
+\bi{For correlation matrix $C$ the variance becomes $k^2s^\top Cs$. Replace the norm by $\sqrt{s^\top Cs}$ when positive. If the score vanishes, trade nothing. Recompute risk after rounding.}{相关矩阵为 $C$ 时方差变成 $k^2s^\top Cs$。二次型为正时将范数替换为 $\sqrt{s^\top Cs}$。零信号不建仓，取整后重算风险。}

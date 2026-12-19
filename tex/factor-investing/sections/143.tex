@@ -1,0 +1,7 @@
+\section{\bi{What a continuous series does to momentum}{连续序列如何扭曲动量}}\label{sec:143}
+\bi{Hold the old contract to time $t$, then switch at simultaneous marks $O_t,N_t$. A raw series compares the next new quote with the previous old quote. Insert both marks to expose the unwanted link.}{持有旧合约到 $t$ 时刻，在同时报价 $O_t,N_t$ 切换。原始拼接将新合约下一笔报价与旧合约上一笔比较。插入切换时两价，}
+\begin{equation}
+\frac{N_{t+1}}{O_{t-1}}=\frac{O_t}{O_{t-1}}\underbrace{\frac{N_t}{O_t}}_{\bi{\text{switch}}{\text{切换}}}\frac{N_{t+1}}{N_t}.
+\end{equation}
+\bi{With old prices fixed at 100 and new ones at 105 the series gains 5 percent. Neither leg earned anything. Multiplying the old segment by $105/100$ removes the jump for ratio features. Adding 5 instead preserves absolute changes.}{旧合约一直为 100，新合约一直为 105，序列上涨百分之五。两段都没有盈利。旧段乘 $105/100$ 可消除比值特征的跳点。旧段加 5 则保留绝对价差。}
+\bi{For an earlier move from 98 to 100, addition gives $2/103$ and multiplication gives $2/98$ as the return. Build cash PnL from actual positions and charge the switch separately. A chain of ratios assumes reinvestment at each link. Constant contract counts can give a different return.}{早先若从 98 涨至 100，加法后收益为 $2/103$，乘法后为 $2/98$。现金损益应由实际持仓重建，切换费用另扣。比值连乘隐含逐段再投资，与固定张数有别。}

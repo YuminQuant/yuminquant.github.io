@@ -1,0 +1,12 @@
+\section{\bi{Active share versus tracking risk}{主动份额与跟踪风险}}\label{sec:134}
+\bi{For fully invested weights let $h=w-b$. Overweights and underweights have equal total magnitude $S$, so $S=\sum_i |h_i|/2$ is active share. For a paired tilt $h=S(e_i-e_j)$,}{满仓下令 $h=w-b$。超配与低配绝对值之和各为 $S$，故主动份额为 $S=\sum_i |h_i|/2$。对配对偏离 $h=S(e_i-e_j)$，}
+\begin{equation}
+TE^2=S^2(V_{ii}+V_{jj}-2V_{ij})=2S^2\sigma^2(1-\rho)
+\end{equation}
+\bi{when both volatilities equal $\sigma$. With $S=0.05$ and annual volatility 20 percent, correlations 0.98 and 0.50 give 0.2 and 1 percent tracking error. Same capital, five times the risk.}{末式假设波动率同为 $\sigma$。取 $S=0.05$，年波动两成，相关为 0.98 和 0.50 时跟踪误差分别为百分之 0.2 和 1。同样资金，风险相差五倍。}
+\subsection*{\bi{What can be inferred without knowing the pairs?}{不知道配对还能推断多少？}}
+\bi{For $N$ assets, Cauchy gives $(2S)^2\le N\|h\|^2$. Each side’s sum of squares is at most the square of its sum. Apply the extreme eigenvalues of the covariance.}{对 $N$ 只资产，柯西不等式给出 $(2S)^2\le N\|h\|^2$。每一侧平方和不超过和的平方。代入协方差极端特征值，}
+\begin{equation}
+4\lambda_{\min}S^2/N\le TE^2\le2\lambda_{\max}S^2 .
+\end{equation}
+\bi{A singular covariance may leave the lower bound at zero. Active share alone cannot certify diversification.}{奇异协方差可能使下界为零。主动份额本身无法保证分散化。}
