@@ -19,7 +19,7 @@
 \bottomrule
 \end{tabular}
 \end{center}
-\bi{Here \(w\) and \(b\) are portfolio and benchmark capital weights. For a nonzero residual score \(r=Ms\), choosing \(h=cWr\) gives \(Z^\top h=cZ^\top Wr=0\). Choosing \(h=cr\) instead omits \(W\). Even this simple change can break neutrality. In practice the map also depends on risk, tradability and yesterday's holdings.}{这里的 \(w,b\) 分别是组合与基准的资金权重。对非零残差得分 \(r=Ms\)，取 \(h=cWr\) 就有 \(Z^\top h=cZ^\top Wr=0\)。若直接取 \(h=cr\)，便漏掉了 \(W\)，仅此一处变化就可能破坏中性。实际权重还取决于风险、可交易性及昨日持仓。}
+\bi{Here \(w\) and \(b\) are portfolio and benchmark capital weights. For a nonzero residual score \(r=Ms\), choosing \(h=cWr\) gives \(Z^\top h=cZ^\top Wr=0\). Choosing \(h=cr\) instead omits \(W\). Even this simple change can break neutrality. In practice the map also depends on risk, tradability and yesterday's holdings.}{这里的 \(w\) 与 \(b\) 分别是组合与基准的资金权重。对非零残差得分 \(r=Ms\)，取 \(h=cWr\) 就有 \(Z^\top h=cZ^\top Wr=0\)。若直接取 \(h=cr\)，便漏掉了 \(W\)，仅此一处变化就可能破坏中性。实际权重还取决于风险、可交易性及昨日持仓。}
 
 \subsection*{\bi{Locate the first exposure}{找出暴露首次出现的环节}}
 \bi{Save \(Z^\top WB\), \(Z^\top Ws\) and \(Z^\top h\) on the same date. If a linear predictor uses precisely \(s=B\beta\), associativity gives \(Z^\top Ws=(Z^\top WB)\beta=0\). A nonzero second reading then points to a change of weights, sample or transformation. If the first two readings vanish, inspect the portfolio map. The label affects training, but never enters this exposure identity.}{在同一天保存 \(Z^\top WB\)、\(Z^\top Ws\) 和 \(Z^\top h\)。若线性预测恰为 \(s=B\beta\)，由结合律得 \(Z^\top Ws=(Z^\top WB)\beta=0\)。此时第二项非零，应核查权重、样本或变换是否发生变化。若前两项都为零，则检查从得分到持仓的映射。标签会影响训练，但不出现在这条暴露恒等式中。}

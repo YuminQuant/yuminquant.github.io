@@ -11,7 +11,7 @@
  w^\top y=20+2+10+3=35,\qquad
  w^\top e=35-\big[0.5(40)-0.5(-20)\big]=5\ \mathrm{bp}.
 \]
-\bi{Let \(P\) copy each weighted industry mean to its members, and \(M=I-P\). Transposing \(P\) allocates the industry's net weight to its members in the regression proportions. In fractions,}{令 \(P\) 把行业加权均值复制给组内各股，\(M=I-P\)。转置后，\(P^\top\) 按回归权重比例将行业净头寸分配给行业内各股。用分数表示，}
+\bi{Let \(P\) copy each weighted industry mean to its members, and \(M=I-P\). The transpose \(P^\top\) allocates the industry's net weight to its members in the regression proportions. In fractions,}{令 \(P\) 把行业加权均值复制给组内各股，\(M=I-P\)。转置后，\(P^\top\) 按回归权重比例将行业净头寸分配给行业内各股。用分数表示，}
 \[
  P^\top w=(1/3,1/6,-1/8,-3/8)^\top,\qquad
  v=M^\top w=(1/15,-1/15,-3/40,3/40)^\top.
@@ -32,7 +32,7 @@
 
 \subsection*{\bi{Solution. Price the common direction before scaling}{解答　缩放前先计算共同方向的风险}}
 
-\bi{For either weight vector \(p\), the specific contribution to variance is \(25\sum_i p_i^2=25(4/16)=6.25\) squared bp. The industry contribution vanishes. The remaining term is \(9(g^\top p)^2\). Since \(g^\top w=1\) and \(g^\top v=0\), the two forecasts differ sharply.}{对任一权重向量 \(p\)，特异方差贡献为 \(25\sum_i p_i^2=25(4/16)=6.25\)，单位为 \(\mathrm{bp}^2\)。行业贡献为零。剩余项是 \(9(g^\top p)^2\)。由于 \(g^\top w=1\) 而 \(g^\top v=0\)，两组风险预测明显不同。}
+\bi{For either weight vector \(p\), the specific contribution to variance is \(25\sum_i p_i^2=25(4/16)=6.25\) in \(\mathrm{bp}^2\). The industry contribution vanishes. The remaining term is \(9(g^\top p)^2\). Since \(g^\top w=1\) and \(g^\top v=0\), the two forecasts differ sharply.}{对任一权重向量 \(p\)，特异方差贡献为 \(25\sum_i p_i^2=25(4/16)=6.25\)，单位为 \(\mathrm{bp}^2\)。行业贡献为零。剩余项是 \(9(g^\top p)^2\)。由于 \(g^\top w=1\) 而 \(g^\top v=0\)，两组风险预测明显不同。}
 \[
  \sigma_w=\sqrt{6.25+9}\approx3.905\ \mathrm{bp},\qquad
  \sigma_v=\sqrt{6.25}=2.5\ \mathrm{bp}.

@@ -1,5 +1,5 @@
 \section{\bi{How many observations train a model?}{训练样本到底有多少}}\label{sec:117}
-\bi{Let a loss or gradient component be $L_{it}=\mu+a_i+b_t+e_{it}$ for $N$ names and $T$ dates. All shocks are mutually independent and centered with variances $A,B,C$ respectively. A stock effect repeats $T$ times and a date effect repeats $N$ times.}{用 $L_{it}=\mu+a_i+b_t+e_{it}$ 表示一项损失或梯度，共 $N$ 只股票、$T$ 个日期。各冲击相互独立、均值零，方差分别为 $A,B,C$。股票效应重复 $T$ 次，日期效应重复 $N$ 次。}
+\bi{Let a gradient component be $L_{it}=\mu+a_i+b_t+e_{it}$ for $N$ names and $T$ dates. All shocks are mutually independent and centered with variances $A,B,C$ respectively. A stock effect repeats $T$ times and a date effect repeats $N$ times.}{用 $L_{it}=\mu+a_i+b_t+e_{it}$ 表示一项梯度，共 $N$ 只股票、$T$ 个日期。各冲击相互独立、均值零，方差分别为 $A,B,C$。股票效应重复 $T$ 次，日期效应重复 $N$ 次。}
 \begin{equation}
 \begin{aligned}\bar L-\mu&=\frac1N\sum_i a_i+\frac1T\sum_t b_t+\frac1{NT}\sum_{it}e_{it},\\ \operatorname{Var}(\bar L)&=A/N+B/T+C/(NT).\end{aligned}
 \end{equation}

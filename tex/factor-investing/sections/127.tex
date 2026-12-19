@@ -3,5 +3,6 @@
 \begin{equation}
 \hat\lambda-\lambda=\frac{\sum_i x_i e_i}{\sum_i x_i^2},\qquad \operatorname{Var}(\hat\lambda)=\frac{s^2\sum_i x_i^2}{(\sum_i x_i^2)^2}=\frac{s^2}{\sum_i x_i^2}.
 \end{equation}
-\bi{With 1000 stocks, residual volatility 150 bp and dispersion 0.10, the daily standard error is $150/\sqrt{1000(0.1)^2}\approx47.4$ bp per exposure unit. Halving dispersion doubles the error.}{1000 只股票，残差波动 150 基点，暴露标准差 0.10，每单位暴露的日标准误为 $150/\sqrt{1000(0.1)^2}\approx47.4$ 基点。离散度减半，误差翻倍。}
+\bi{To see why the numerator has this form, write $Y_i=a+\lambda b_i+e_i$. Multiply by $x_i$ and sum. The intercept drops out and $\sum_i x_i b_i=\sum_i x_i(x_i+\bar b)=\sum_i x_i^2$. Dividing by that sum isolates the slope error.}{为看清分子，写 $Y_i=a+\lambda b_i+e_i$。乘以 $x_i$ 后求和，截距消失，且 $\sum_i x_i b_i=\sum_i x_i(x_i+\bar b)=\sum_i x_i^2$。再除以这个平方和即可分离斜率误差。}
+\bi{For a one-day cross-section with 1000 stocks, residual volatility 150 bp and dispersion 0.10, the daily standard error is $150/\sqrt{1000(0.1)^2}\approx47.4$ bp per exposure unit. Halving dispersion doubles the error.}{在单日截面取 1000 只股票，残差波动 150 基点，暴露标准差 0.10，每单位暴露的日标准误为 $150/\sqrt{1000(0.1)^2}\approx47.4$ 基点。离散度减半，误差翻倍。}
 \bi{At zero dispersion a premium change can be absorbed into the intercept exactly. This identification failure precedes any first-stage estimation noise. Check variation left after projecting out other exposures.}{离散度为零时，改变溢价可由截距完全吸收。即使第一阶段没有估计噪声，识别问题仍存在。要检查剔除其他暴露后剩余的变异。}

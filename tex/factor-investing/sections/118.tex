@@ -1,8 +1,8 @@
 \section{\bi{Clustering by name and date}{按股票和日期双向聚类}}\label{sec:118}
-\bi{Suppose centered contributions $u_{it}$ have zero covariance unless two observations share a name or date. Expand the squared total. Retain products sharing a row, then those sharing a column. The diagonal belongs to both.}{设中心化贡献 $u_{it}$ 仅在两项同股或同日时才可能有协方差。展开总和平方，先留同行乘积，再留同列乘积。对角项被算了两次。}
+\bi{Assume one centered contribution $u_{it}$ per stock-date cell. Only pairs sharing a stock or date can covary. Expand the squared total. Retain products sharing a row, then those sharing a column. The diagonal belongs to both.}{设每股每日只有一项中心化贡献 $u_{it}$，仅同股或同日才可能相关。展开总和平方，先留同行乘积，再留同列乘积。对角项被算了两次。}
 \begin{equation}
 K=\sum_i(\sum_tu_{it})^2+\sum_t(\sum_i u_{it})^2-\sum_{it}u_{it}^2 .
 \end{equation}
-\bi{Every retained ordered pair appears once, hence $E[K]=\operatorname{Var}(\sum u_{it})$. Divide by the squared row count of the stacked data to estimate variance of the mean.}{每个保留的有序对恰好出现一次，故 $E[K]=\operatorname{Var}(\sum u_{it})$。再除以堆叠数据总条数的平方，就得到均值的方差估计。}
+\bi{Every retained ordered pair appears once, hence $E[K]=\operatorname{Var}(\sum u_{it})$. On a complete panel divide by $(NT)^2$ for the mean.}{每个保留的有序对恰好出现一次，故 $E[K]=\operatorname{Var}(\sum u_{it})$。完整面板再除以 $(NT)^2$ 即估计均值方差。}
 \subsection*{\bi{Why can an estimate turn negative?}{估计为何可能为负？}}
 \bi{With rows $(1,-1)$ and $(-1,1)$ both sets of sums vanish. Subtracting four squares gives $K=-4$. The estimator need not be positive on one sample. Estimated residuals introduce finite-sample bias. Few clusters or cross-name dependence across dates require a different design. Never report the square root of a negative estimate.}{若两行为 $(1,-1)$ 与 $(-1,1)$，行列和都为零，减去四个平方得 $K=-4$。单次估计未必非负。拟合残差又会引入小样本偏差。聚类太少或异日异股仍相关时需另设推断方案。不能对负估计直接开方。}

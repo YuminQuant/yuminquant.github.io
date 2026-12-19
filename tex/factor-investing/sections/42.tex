@@ -7,7 +7,7 @@
 \begin{equation}
  u^\top Wv=u^\top M^\top WPv=u^\top W(I-P)Pv=0 .
 \end{equation}
-\bi{Expanding the square gives \(\|u+v\|_W^2=u^\top Wu+2u^\top Wv+v^\top Wv\). Set \(G=0\) in the prediction when using \(B\), or omit \(g\) from the target when using \(e\). The cross term still vanishes.}{展开得 \(\|u+v\|_W^2=u^\top Wu+2u^\top Wv+v^\top Wv\)。输入换成 \(B\) 时去掉预测项中的 \(G\)，目标换成 \(e\) 时去掉标签中的 \(g\)。交叉项仍为零。}
+\bi{Expanding the square gives \(\|u+v\|_W^2=u^\top Wu+2u^\top Wv+v^\top Wv\). Set \(G=0\) in the prediction when using \(B\), or omit \(g\) from the target when using \(e\). The cross term still vanishes.}{展开得 \(\|u+v\|_W^2=u^\top Wu+2u^\top Wv+v^\top Wv\)。输入换成 \(B\) 时在预测项中令 \(G=0\)，目标换成 \(e\) 时去掉标签中的 \(g\)。交叉项仍为零。}
 \begin{center}\small
 \begin{tabular}{@{}llll@{}}
 \toprule
@@ -27,4 +27,4 @@
 \end{equation}
 \bi{This is equality of solution sets. Sum the identity over dates with common nonnegative date weights \(q_t\). The difference is still the constant \(\sum_t q_t\|g_t\|_{W_t}^2\). The proof even covers nonlinear predictions \(M_t f_\theta(A_t)\) if the projection is inside the training loss.}{这里相等的是解集。用相同的非负日期权重 \(q_t\) 逐日加总，差值仍为常数 \(\sum_t q_t\|g_t\|_{W_t}^2\)。即使预测是非线性的 \(M_t f_\theta(A_t)\)，只要投影在训练损失内部，证明仍然成立。}
 
-\bi{The argument can fail with a different loss metric, daily label rescaling, rank losses or validation by IC. For example, replacing \(W\) by \(H\) in the loss introduces the term \(-2\beta^\top B^\top Hg\). Orthogonality under \(W\) does not eliminate it.}{换用其他损失权重、逐日缩放标签、使用排序损失或按 IC 选模型，都可能打破等价性。例如将损失权重改成 \(H\) 会产生 \(-2\beta^\top B^\top Hg\) 项。在 \(W\) 下正交并不能消去该项。}
+\bi{The argument can fail with a different loss metric, daily label rescaling, rank losses or validation by IC. For example, replacing \(W\) by \(H\) in the loss introduces the term \(-2\beta^\top B^\top Hg\). Orthogonality under \(W\) does not eliminate it.}{换用其他损失权重、逐日缩放标签、使用排序损失或按 IC 选模型，都可能打破等价性。例如将损失权重由 \(W\) 改成 \(H\) 会产生 \(-2\beta^\top B^\top Hg\) 项。在 \(W\) 下正交并不能消去该项。}

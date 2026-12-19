@@ -1,11 +1,11 @@
 \section{\bi{How much alpha reaches the order?}{多少预测收益能到达订单}}\label{sec:152}
-\bi{Let expected remaining signed gain be $g(t)=g_0e^{-kt}$ ticks after delay $t$ with $k>0$. Suppose a round trip costs $c$ and $g_0>c>0$. For a fixed delay the trade breaks even when}{假设延迟 $t$ 后剩余的有向期望收益为 $g(t)=g_0e^{-kt}$ 跳，$k>0$。往返费用为 $c$ 且 $g_0>c>0$。固定延迟下的盈亏平衡条件为}
+\bi{For a selected signal assume certain execution. Let expected remaining signed gain be $g(t)=g_0e^{-kt}$ ticks after delay $t$ with $k>0$. Suppose a round trip costs $c$ and $g_0>c>0$. For a fixed delay the trade breaks even when}{仅看已触发的信号，暂设一定成交。假设延迟 $t$ 后剩余的有向期望收益为 $g(t)=g_0e^{-kt}$ 跳，$k>0$。往返费用为 $c$ 且 $g_0>c>0$。固定延迟下的盈亏平衡条件为}
 \begin{equation}
 e^{-kt}=c/g_0\quad\Rightarrow\quad -kt=\log(c/g_0)\quad\Rightarrow\quad t_*=\log(g_0/c)/k .
 \end{equation}
-\bi{Take $g_0=1.5,c=1$ and half-life 10 ms, so $k=\log(2)/10$. Break-even delay is about 5.85 ms. Now assume equally likely delays of 0 and 20 ms independent of opportunity quality.}{取 $g_0=1.5,c=1$，半衰期 10 毫秒，故 $k=\log(2)/10$。盈亏平衡延迟约 5.85 毫秒。再设延迟为 0 或 20 毫秒，等概率且与机会质量独立。}
+\bi{For a hypothetical strong trigger take $g_0=1.5,c=1$ and half-life 10 ms, so $k=\log(2)/10$. Break-even delay is about 5.85 ms. Now assume equally likely delays of 0 and 20 ms independent of opportunity quality.}{用一个假设的强信号举例，取 $g_0=1.5,c=1$，半衰期 10 毫秒，故 $k=\log(2)/10$。盈亏平衡延迟约 5.85 毫秒。再设延迟为 0 或 20 毫秒，等概率且与机会质量独立。}
 \begin{equation}
 E[g(T)]=1.5(1+1/4)/2=0.9375,\quad g(E[T])=1.5/2=0.75 .
 \end{equation}
-\bi{Both estimates imply a loss after costs. Using only the mean delay understates expected gross gain here. If latency, fills and signal strength co-move, estimate their joint payoff. A fast unfilled order earns no trading return.}{两种估算都显示扣费后亏损。这里代入平均延迟低估了毛收益。若延迟、成交和信号强度联动，应估计联合收益。再快的未成交订单也没有交易收益。}
+\bi{Subtracting one gives $-0.0625$ versus $-0.25$ ticks. Using only the mean delay understates expected gross gain here. If latency, fills and signal strength co-move, estimate their joint payoff. A fast unfilled order earns no trading return.}{各减一跳，得 $-0.0625$ 与 $-0.25$ 跳。这里代入平均延迟低估了毛收益。若延迟、成交和信号强度联动，应估计联合收益。再快的未成交订单也没有交易收益。}
 \bi{The sign follows from $g''(t)=k^2g(t)>0$. For two delays the chord lies above the curve. Its height at their average is the average gain, at least as large as the gain at that average delay.}{由 $g''(t)=k^2g(t)>0$ 可判断方向。连接两个延迟点的弦在曲线上方。在平均延迟处，弦的高度等于平均收益，至少与把平均延迟代入得到的收益一样大。}

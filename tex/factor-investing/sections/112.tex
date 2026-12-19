@@ -1,5 +1,5 @@
 \section{\bi{What conditional permutation measures}{条件置换衡量什么}}\label{sec:112}
-\bi{Freeze a predictor $g(X,Z)$. Generate $X'$ from the law of $X$ given $Z$, independently of $(X,Y)$ within each group. Write $g'=g(X',Z)$ and $e=Y-g$. The increase in squared loss is}{固定预测器 $g(X,Z)$。在每组内按给定 $Z$ 时 $X$ 的条件分布独立于 $(X,Y)$ 重抽 $X'$。记 $g'=g(X',Z)$、$e=Y-g$。平方损失之差为}
+\bi{Freeze a predictor $g(X,Z)$. Generate $X'$ from the law of $X$ given $Z$, independently of $(X,Y)$ within that group. Write $g'=g(X',Z)$ and $e=Y-g$. The increase in squared loss is}{固定预测器 $g(X,Z)$。在每组内按给定 $Z$ 时 $X$ 的条件分布独立于 $(X,Y)$ 重抽 $X'$。记 $g'=g(X',Z)$、$e=Y-g$。平方损失之差为}
 \begin{equation}
 (Y-g')^2-(Y-g)^2=(e+g-g')^2-e^2=(g-g')^2+2e(g-g').
 \end{equation}
@@ -7,4 +7,16 @@
 \begin{equation}
 E[(g-g')^2\mid Z]=2E[g^2\mid Z]-2E[g\mid Z]^2=2\operatorname{Var}(g\mid Z).
 \end{equation}
-\bi{Refitting without $X$ instead replaces $g$ by its group mean, losing just one conditional variance. Thus even a perfect model can show a permutation cost twice the optimal removal cost. For a misspecified model retain the cross term. Unconditional reshuffling can fabricate impossible feature pairs.}{去掉 $X$ 后最优重拟合用组均值替代 $g$，只损失一份条件方差。因此完美模型的置换代价也可达删除重训代价的两倍。模型有偏时应保留交叉项。跨组乱序还可能制造不可能出现的特征组合。}
+\bi{Refitting without $X$ instead replaces $g$ by its group mean, losing just one conditional variance. Thus even a perfect model can show a permutation cost twice the optimal removal cost. Keep the cross term for a misspecified model. Unconditional reshuffling can fabricate impossible feature pairs.}{去掉 $X$ 后最优重拟合用组均值替代 $g$，只损失一份条件方差。因此完美模型的置换代价也可达删除重训代价的两倍。模型有偏时应保留交叉项。跨组乱序还可能制造不可能出现的特征组合。}
+\subsection*{\bi{A check with the previous interaction}{沿用上节的交互项核对}}
+\bi{In Section 111 the group mean given $Z$ is zero. Redraw only $X$. Independent noise contributes 9975 squared bp to all three forecasts. The original prediction has no signal error, removing the feature loses $5XU$, and swapping it gives the error $5(X-X')U$.}{第 111 节中，给定 $Z$ 的组均值为零。只重抽 $X$。三种方案都有 9975 平方基点的独立噪声。原预测没有信号误差，去掉特征会损失 $5XU$，置换后信号误差为 $5(X-X')U$。}
+\[
+E[(X-X')^2]=1-2(0)+1=2,\qquad E[25(X-X')^2U^2]=25(2)(1)=50 .
+\]
+\begin{center}\small\begin{tabular}{lrr}\toprule
+\bi{Forecast}{预测}& MSE ($\mathrm{bp}^2$)&\bi{Increase}{增加量}\\\midrule
+$5XU$&9975&0\\
+$0$&10000&25\\
+$5X'U$&10025&50\\\bottomrule
+\end{tabular}\end{center}
+\bi{Permutation both destroys the useful forecast and injects an equally variable wrong one. For a purchase decision, compare a trained model with and without the feed on future dates. The permutation result by itself overstates here how much loss the purchase avoids.}{置换既消除了有用预测，又注入了一份同等波动的错误预测。决定是否购买数据时，应在未来日期比较有无这份数据的两套重训模型。此例用置换结果会高估购买数据可避免的损失。}

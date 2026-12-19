@@ -7,5 +7,5 @@
 \begin{equation}
 TE_{\min}^2=h^\top A^\top\lambda=d^\top(AV^{-1}A^\top)^{-1}d .
 \end{equation}
-\bi{With three independent names of 20 percent annual volatility, exclude a 3 percent member. Remaining active weights sum to 0.03 and minimize squares by splitting equally. The floor is $0.2\sqrt{0.03^2+2(0.015)^2}\approx0.735\%$. Additional bounds can only raise or preserve it. Check this before imposing a risk budget.}{三只股票独立，年波动均为两成，剔除权重为百分之三的成分股。另两只主动权重和为 0.03，均分使平方和最小。下界为 $0.2\sqrt{0.03^2+2(0.015)^2}\approx0.735\%$。新增限制只会提高或维持下界。设置风险预算前先做此检查。}
+\bi{With three independent names of 20 percent annual volatility, exclude a 3 percent member. The other two weights minimize $x^2+(0.03-x)^2=2(x-0.015)^2+2(0.015)^2$ at an equal split. The floor is $0.2\sqrt{0.03^2+2(0.015)^2}\approx0.735\%$. Additional bounds can only raise or preserve it. Check this before imposing a risk budget.}{三只股票独立，年波动均为两成，剔除权重为百分之三的成分股。另两只主动权重的平方和为 $x^2+(0.03-x)^2=2(x-0.015)^2+2(0.015)^2$，均分时最小。下界为 $0.2\sqrt{0.03^2+2(0.015)^2}\approx0.735\%$。新增限制只会提高或维持下界。设置风险预算前先做此检查。}
 \bi{To verify the minimum, add any feasible change $z$. Its restriction is $Az=0$. The cross term $z^\top Vh=(Az)^\top\lambda$ vanishes, leaving extra variance $z^\top Vz>0$ for every nonzero change.}{验证最小值时，加入任意可行变动 $z$，它必须满足 $Az=0$。交叉项 $z^\top Vh=(Az)^\top\lambda$ 为零，非零变动只会增加方差 $z^\top Vz>0$。}

@@ -3,7 +3,7 @@
 \begin{equation}
 b_t=R_t-\sum_j L_{jt},\qquad \frac{W_T-W_0}{W_0}=\sum_{t=1}^T\frac{W_{t-1}}{W_0}\left(b_t+\sum_jL_{jt}\right).
 \end{equation}
-\bi{The identity follows by summing $W_t-W_{t-1}=W_{t-1}R_t$ without external flows. Investigate a residual beyond rounding before testing a model. For active PnL use a separate benchmark ledger and subtract the two wealth changes.}{假设无外部资金流，逐期加总 $W_t-W_{t-1}=W_{t-1}R_t$ 即得。若残差超过舍入范围，先查账再检验模型。主动损益应另设基准账本，再将两条财富变化相减。}
+\bi{The identity follows by summing $W_t-W_{t-1}=W_{t-1}R_t$ without external flows. With subscriptions or redemptions use the flow adjustment in Section 138. Investigate a residual beyond rounding before testing a model. For active PnL use a separate benchmark ledger and subtract the two wealth changes.}{假设无外部资金流，逐期加总 $W_t-W_{t-1}=W_{t-1}R_t$ 即得。有申赎时按第 138 节先扣除资金流。若残差超过舍入范围，先查账再检验模型。主动损益应另设基准账本，再将两条财富变化相减。}
 \subsection*{\bi{An alarm budget across time}{跨期分配误报预算}}
 \bi{Suppose each of $m$ prespecified diagnostics yields a valid null p-value $p_{jt}$ at look $t$, meaning $P(p_{jt}\le u)\le u$ under its null. Spend total budget $\alpha$ using}{设 $m$ 项预先指定的诊断在第 $t$ 次查看时各给出有效的检验概率值 $p_{jt}$，即在相应原假设下 $P(p_{jt}\le u)\le u$。按下式分配总预算 $\alpha$，}
 \begin{equation}

@@ -16,10 +16,31 @@ def observations():
     check(.05/np.sqrt(1.01), .0498, .00005)
     check(2*49+2, 100)
     check(np.sum(.8*.2**np.arange(40)), 1)
-    y = 5*f*e + np.sqrt(9975)*z
-    check(np.corrcoef([f, e, f*e, y])[:-1, -1], [0, 0, .05])
-    check(np.mean((y-5*d*e)**2-(y-5*f*e)**2), 2*np.var(5*f*e))
-    check(np.mean([4]*3+[-9]*2), -1.2)
+    # §§105–110. Same vendor agreement, different signal reliability.
+    for r, c, retained in [(.25, 0, np.sqrt(.8)), (1, .6, np.sqrt(.5))]:
+        x1 = f + np.sqrt(r)*e
+        x2 = f + np.sqrt(r)*(c*e+np.sqrt(1-c*c)*d)
+        check(np.corrcoef(x1, x2)[0, 1], .8)
+        check(np.corrcoef(x1, y)[0, 1], retained*.05)
+    original = .03*z+np.sqrt(1-.03**2)*f
+    # Construct a revision orthogonal to the original score.
+    revision = .02*(z-.03*original)/(1-.03**2) + np.sqrt(.01-.02**2/(1-.03**2))*d
+    check(np.cov([original, revision, z], ddof=0)[1], [0, .01, .02])
+    check(np.corrcoef(original+revision, z)[0, 1], .0498, .00005)
+    check([.8*.2**j for j in range(3)]+[.2**3], [.8,.16,.032,.008])
+    # §§111–112. Gaussian quadrature integrates all polynomial moments here.
+    nodes, weights = np.polynomial.hermite_e.hermegauss(4)
+    weights /= np.sqrt(2*np.pi)
+    x, z, xp, eps = [v.ravel() for v in np.meshgrid(*([nodes]*4), indexing="ij")]
+    w = np.prod(np.meshgrid(*([weights]*4), indexing="ij"), axis=0).ravel()
+    u = (z*z-1)/np.sqrt(2)
+    y = 5*x*u+np.sqrt(9975)*eps
+    check([w@(v*y)/np.sqrt((w@(v*v))*(w@(y*y))) for v in (x,z,x*z,x*u)],
+          [0, 0, 0, .05])
+    check([w@((y-v)**2) for v in (5*x*u, 0, 5*xp*u)], [9975, 10000, 10025])
+    diff = np.repeat([48, -52], [51, 49])
+    check([np.mean(diff>0), diff.mean(), np.maximum(-diff,0).mean(),
+           np.maximum(diff,0).mean()], [.51, -1, 25.48, 24.48])
     check(.9*(3-(.9*3+.1)), .18)
     # OLS and minimum-norm solutions via unit noise impulses.
     X = np.array([[1., 2.], [3., 1.], [2., -1.]])
@@ -29,6 +50,12 @@ def observations():
 
 
 def panel():
+    # Compare the two-way sum with direct enumeration of ordered pairs.
+    t = np.array([[1., 3., 2.], [-3., -1., -2.]])
+    cells = list(np.ndindex(t.shape))
+    direct = sum(t[i]*t[j] for i in cells for j in cells if i[0]==j[0] or i[1]==j[1])
+    check(direct, sum((t.sum(k)**2).sum() for k in (0, 1))-(t*t).sum())
+    check(10025-np.average([10020, 10025], weights=[.6, .4]), 3)
     check(1/(.05/5000+.10/2000+.85/1e7), 16643, .5)
     U = np.array([[1, -1], [-1, 1]])
     check(sum((U.sum(i)**2).sum() for i in (0, 1))-(U**2).sum(), -4)
@@ -60,6 +87,36 @@ def economics():
 
 
 def portfolios():
+    # §10: passive drift without a change in targets.
+    marked = np.array([.51, .5])
+    check(abs(marked/marked.sum()-.5).sum(), 1/101)
+    # §49: solve a budget-neutral trade with and without the style term.
+    # Both constrained optima are projections of the scalar unconstrained fit.
+    v = np.array([[5., 1.], [1., 3.]])
+    direction = np.array([1., -1.])
+    for beta, gamma, cap in product([-.4, 0., .3], [-1., .5], [0., .05, .3]):
+        lam = .5
+        curvature = lam*direction@v@direction
+        pos = np.clip(np.array([beta+gamma,beta])/curvature, -cap, cap)
+        dist = (pos[0]-pos[1])*direction
+        assert lam*dist@v@dist <= 2*cap*abs(gamma)+1e-12
+    # §131: direct constrained minimum using the full KKT system.
+    A = np.array([[1., 1., 1.], [1., 0., 0.]])
+    V = .04*np.eye(3)
+    rhs = np.array([0., -.03])
+    system = np.block([[V, A.T], [A, np.zeros((2,2))]])
+    h = np.linalg.solve(system, np.r_[np.zeros(3), rhs])[:3]
+    check(h, [-.03,.015,.015])
+    check(h@V@h, rhs@np.linalg.solve(A@np.linalg.solve(V,A.T), rhs))
+    check(.001*(20-8), .012)
+    check(100*(.009-.008)/(9-8), .1)
+    # §138: contributions net of external cash.
+    wealth, cash, pnl = 100., 0., 0.
+    for flow, ret in [(20., .02), (-40., -.01)]:
+        cash += flow
+        pnl += (wealth+flow)*ret
+        wealth = (wealth+flow)*(1+ret)
+    check(wealth-100-cash, pnl)
     check(min(.0012/.6, .002/.4), .002)
     check(.001*50, .05)
     check(np.linalg.norm([-.03,.015,.015])*.2*100, .735, .0005)
@@ -82,15 +139,27 @@ def portfolios():
 
 
 def market():
+    # §145: a common constant cancels, independent fitted centers do not.
+    x, e, *training = np.asarray(list(product((-1., 1.), repeat=6))).T
+    y = .04*x + np.sqrt(1-.04**2)*e
+    check(np.corrcoef(x-.5, y)[0,1], .04)
+    check(np.corrcoef(x-np.mean(training, axis=0), y)[0,1], .04/np.sqrt(1.25))
+    check(np.sqrt(np.array([3000,4000])@[[1.,.5],[.5,1.]]@[3000,4000]),6083,.5)
+    check((5*18+1+1)/25, 3.68)
+    check(np.mean(1.5*2**(-np.array([0.,20.])/10))-1, -.0625)
+    check(1.5*2**(-1)-1, -.25)
     check(.2*.01*1e4, 20)
     check(1e4*np.log(1.02)/30, 6.60, .005)
     check(101/100*105/106-1, 5/10600)
-    check(5000*np.array([3,4])/5/[.01,.02]/[50000,40000], [6,5])
+    score = np.array([.03, .04])
+    vol = np.array([.01, .02])
+    check(1e4*score*vol, [3, 8])
+    qty = 5000*score/np.linalg.norm(score)/vol/[50000,40000]
+    check(qty, [6,5])
     check(1/np.sqrt(1.25), .894, .0005)
     check(np.array([1,-.8])@[[5,4],[4,5]]@[1,-.8], 1.8)
     a,b,c,u,v = np.array(list(product((-1., 1.), repeat=5))).T
     check(np.corrcoef(-(np.sqrt(18)*u+b-a), np.sqrt(18)*v+c-b)[0,1], .05)
-    check((5*18+2)/25, 3.68)
     check(np.mean([20/100,20/400]), .125)
     check(np.average([.3,-.1], weights=[10,90]), -.06)
     check(4*np.sum(.6**np.arange(100)), 10)

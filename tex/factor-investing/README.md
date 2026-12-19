@@ -50,4 +50,4 @@ cp main-en.pdf ../../assets/factors/the-mathematics-of-factor-investing.pdf
 cp main-zh.pdf ../../assets/factors/the-mathematics-of-factor-investing-zh.pdf
 ```
 
-检查脚本会逐段比对中英文行内公式，允许语序不同。发布前核对两种语言的物理页码。更新 `writing/index.html` 和 `writing/factor-investing.html` 中的页数、开篇对账、推导阅读指南、二十六部分链接、千只股票案例、决策图及估计误差例子的跳转位置。第 28、38 至 40 节的交互程序位于 `assets/factors/`。数值变化时还要复核网页表格和交互示例。
+检查脚本会逐段比对中英文行内公式，允许语序不同。复制 PDF 并更新网页后，运行 python scripts/audit.py --site 核对发布文件、页数与每部分的起始页。发布前核对两种语言的物理页码。更新 `writing/index.html` 和 `writing/factor-investing.html` 中的页数、开篇对账、推导阅读指南、二十六部分链接、千只股票案例、决策图及估计误差例子的跳转位置。第 28、38 至 40 节的交互程序位于 `assets/factors/`。数值变化时还要复核网页表格和交互示例。

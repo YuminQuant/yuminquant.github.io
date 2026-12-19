@@ -1,10 +1,11 @@
 \section{\bi{Which ranking mistakes cost money?}{排错哪一对股票最贵}}\label{sec:114}
 \bi{For a pair of names let $D=Y_i-Y_j$. Predicting which wins minimizes pairwise error by choosing $i$ when $P(D>0)>1/2$ without ties. Choosing one unit long and one short instead gives payoff $D$ or $-D$. Their expected difference is $2E[D]$.}{两只股票收益差为 $D=Y_i-Y_j$。无并列时，若 $P(D>0)>1/2$，选股票 $i$ 使成对错误率最低。一多一空时两个方向分别赚 $D$ 或 $-D$，期望差为 $2E[D]$。}
 \begin{equation}
-P(D=4)=0.6,\quad P(D=-9)=0.4,\quad E[D]=0.6(4)-0.4(9)=-1.2\ \mathrm{bp}.
+P(D=48)=0.51,\quad P(D=-52)=0.49,\quad E[D]=0.51(48)-0.49(52)=-1\ \mathrm{bp}.
 \end{equation}
-\bi{The more frequent winner loses money. For an entire ranked list, two slots carry weights $a>b$. Swapping their occupants changes expected payoff by}{胜率较高的一侧却亏钱。看整张排序表，两个位置的权重为 $a>b$，交换两个名字带来的期望收益变化为}
+\bi{The 51 percent winner loses 1 bp on average. For an entire ranked list, two slots carry weights $a>b$. Swapping their occupants changes expected payoff by}{胜率为百分之五十一的一侧平均亏 1 基点。看整张排序表，两个位置的权重为 $a>b$，交换两个名字带来的期望收益变化为}
 \begin{equation}
 (a\mu_i+b\mu_j)-(b\mu_i+a\mu_j)=(a-b)(\mu_i-\mu_j).
 \end{equation}
 \bi{Within an equal-weight bucket a swap costs zero. Across a cutoff it matters. A list objective using actual slot weights prices that difference. MSE targets conditional means, which order the slots optimally by repeated swaps when costs and risks are absent.}{等权组内换位无代价，跨过门槛却有影响。按实际位置权重计算的列表收益能反映差异。均方误差针对条件均值，无风险惩罚和费用时，反复交换逆序对即可证明按均值排序最优。}
+\bi{One way to align the pair loss with money is to weight each error by $|D|$. Choosing the first name costs $0.49(52)=25.48$ bp in expected missed upside. Choosing the second costs $0.51(48)=24.48$. This comparison assumes a choice of one name per pair and no fees.}{若按 $|D|$ 为每次错序加权，选第一只的平均错失收益为 $0.49(52)=25.48$ 基点，选第二只为 $0.51(48)=24.48$。这里每对只选一只，尚未计费。}

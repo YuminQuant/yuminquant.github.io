@@ -4,7 +4,8 @@
 \begin{equation}
 \operatorname{Cov}(u_t,B_{t+j})=v(1-p)^jp,\quad \sum_{j\ge0}v(1-p)^jp=\frac{vp}{1-(1-p)}=v.
 \end{equation}
-\bi{At $p=0.8$, the contemporaneous share is 0.8 and the next share is $0.2(0.8)=0.16$. This is a decomposition of covariance across lags. A trader may be unable to buy at the stale mark.}{取 $p=0.8$，同期占 0.8，下一期占 $0.2(0.8)=0.16$。这里拆分的是协方差。即使看到领先关系，交易员也可能买不到旧报价。}
+\bi{At the next update the quote change includes every missed shock once. Writing $I_j$ for the event that the first refresh since time $t$ occurs at $t+j$, the only term correlated with $u_t$ is $u_t1_{I_j}$. Its contribution is $E[u_t^2]P(I_j)$ by independence.}{下一次更新会一次补入所有漏掉的冲击。记 $I_j$ 为从 $t$ 起首次更新发生在 $t+j$ 的事件，则与 $u_t$ 相关的项只有 $u_t1_{I_j}$，由独立性得其贡献为 $E[u_t^2]P(I_j)$。}
+\bi{At $p=0.8$, the contemporaneous share is 0.8 and the next share is $0.2(0.8)=0.16$. The shares refer to covariance across lags. The old mark may be untradeable.}{取 $p=0.8$，同期占 0.8，下一期占 $0.2(0.8)=0.16$。这里拆分的是协方差。即使看到领先关系，交易员也可能买不到旧报价。}
 \subsection*{\bi{An executable check}{可成交性核验}}
 \bi{Start the label at the first fresh executable quote after the decision. In this model later independent shocks have zero covariance with the signal. Record the waiting time and names lost to the filter.}{把标签起点移到决策后第一笔新鲜可成交报价。模型中其后独立冲击与信号协方差为零。同时记录等待时长和被过滤的股票。}
 \subsection*{\bi{Where did the covariance go?}{协方差去了哪里？}}

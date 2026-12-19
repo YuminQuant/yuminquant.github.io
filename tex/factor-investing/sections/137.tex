@@ -4,4 +4,4 @@
 P(N\ge j)=p^j,\qquad E[N]=E\sum_{j\ge1}1_{\{N\ge j\}}=\sum_{j\ge1}p^j=\frac p{1-p}.
 \end{equation}
 \bi{If conditional expected additive loss in each blocked interval is $d$ bp, multiplying each survival probability by $d$ gives expected extra loss $dp/(1-p)$. For $p=0.4,d=30$ this is 20 bp per exposed unit. A 2 percent weight costs $0.02(20)=0.4$ bp.}{若每个受阻区间的条件期望可加损失为 $d$ 基点，逐项乘以 $d$ 得额外损失期望 $dp/(1-p)$。取 $p=0.4,d=30$，单位仓位损失 20 基点。百分之二仓位对应 $0.02(20)=0.4$ 基点。}
-\bi{For changing probabilities replace $p^j$ by $\prod_{k=1}^j p_k$. A frozen mark need not imply zero economic loss. Include the reopening move once, even if it covers several missing quotes.}{若概率变化，将 $p^j$ 换成 $\prod_{k=1}^j p_k$。报价不变不代表经济损失为零。即使跨越多次缺失报价，复牌跳变也只计一次。}
+\bi{Here $N=\sum_{j\ge1}1_{\{N\ge j\}}$ counts the same intervals one at a time. For changing probabilities replace $p^j$ by $\prod_{k=1}^j p_k$. A frozen mark need not imply zero economic loss. Include the reopening move once, even if it covers several missing quotes.}{这里 $N=\sum_{j\ge1}1_{\{N\ge j\}}$ 逐期数出受阻区间。若概率变化，将 $p^j$ 换成 $\prod_{k=1}^j p_k$。报价不变不代表经济损失为零。即使跨越多次缺失报价，复牌跳变也只计一次。}

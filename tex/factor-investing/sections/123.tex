@@ -1,9 +1,9 @@
 \section{\bi{When a spread pays for bearing risk}{价差何时提供风险补偿}}\label{sec:123}
-\bi{Buy one basket and short another of equal value. Assume both gross returns satisfy $E[mR_i]=1$ for a common positive state weight (stochastic discount factor) $m$. Subtraction gives $E[mF]=0$ for their return spread $F$. Normalize $M=m/E[m]$, so $E[M]=1$.}{等额买入和卖空两个组合。假设两者的总收益倍数满足 $E[mR_i]=1$，共用正的状态权重（随机贴现因子）$m$。相减得价差收益 $F$ 满足 $E[mF]=0$。令 $M=m/E[m]$，则 $E[M]=1$。}
+\bi{Buy one basket and short another of equal value. In decimal units assume both gross return multiples satisfy $E[mR_i]=1$ for a common positive state weight (stochastic discount factor) $m$. Subtraction gives $E[mF]=0$ for their return spread $F$. Normalize $M=m/E[m]$, so $E[M]=1$.}{等额买入和卖空两个组合。先以小数计算。假设两者的总收益倍数满足 $E[mR_i]=1$，共用正的状态权重（随机贴现因子）$m$。相减得价差收益 $F$ 满足 $E[mF]=0$。令 $M=m/E[m]$，则 $E[M]=1$。}
 \begin{equation}
 0=E[MF]=E[M]E[F]+\operatorname{Cov}(M,F)\quad\Rightarrow\quad E[F]=-\operatorname{Cov}(M,F).
 \end{equation}
-\bi{Consider two equally likely states. In the bad state $M=1.04$ and the factor loses 96 bp. In the good state $M=0.96$ and it gains 104 bp.}{两个状态等概率。坏状态 $M=1.04$，因子亏 96 基点。好状态 $M=0.96$，赚 104 基点。}
+\bi{Multiply $F$ by 10000 to use bp. The zero restriction survives. Consider two equally likely states. In the bad state $M=1.04$ and the factor loses 96 bp. In the good state $M=0.96$ and it gains 104 bp.}{将 $F$ 乘 10000 换成基点，零约束不变。两个状态等概率。坏状态 $M=1.04$，因子亏 96 基点。好状态 $M=0.96$，赚 104 基点。}
 \begin{equation}
 E[F]=(-96+104)/2=4,\quad E[MF]=[-99.84+99.84]/2=0 .
 \end{equation}

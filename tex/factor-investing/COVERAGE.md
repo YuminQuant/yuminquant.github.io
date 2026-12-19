@@ -116,47 +116,47 @@ Physical PDF pages, including the cover. The links open each section’s shared 
 | [109 A split is not a reversal signal](sections/109.tex) | 109 拆股为何会制造反转信号 | 211 | 199 |
 | [110 A lead created by stale prices](sections/110.tex) | 110 陈旧报价制造的领先关系 | 212 | 200 |
 | [111 Separating interactions from main effects](sections/111.tex) | 111 分离主效应与交互效应 | 214 | 202 |
-| [112 What conditional permutation measures](sections/112.tex) | 112 条件置换衡量什么 | 214 | 202 |
-| [113 Information without a directional trade](sections/113.tex) | 113 有信息却没有方向收益 | 215 | 203 |
-| [114 Which ranking mistakes cost money?](sections/114.tex) | 114 排错哪一对股票最贵 | 215 | 203 |
-| [115 A tree leaf as a portfolio](sections/115.tex) | 115 把树的叶节点写成组合 | 216 | 204 |
-| [116 Why interpolation can produce a risk peak](sections/116.tex) | 116 插值附近为何出现误差高峰 | 216 | 204 |
-| [117 How many observations train a model?](sections/117.tex) | 117 训练样本到底有多少 | 218 | 206 |
-| [118 Clustering by name and date](sections/118.tex) | 118 按股票和日期双向聚类 | 218 | 206 |
-| [119 New names or new dates?](sections/119.tex) | 119 预测新股票还是新日期 | 219 | 207 |
-| [120 Reweighting a changing universe](sections/120.tex) | 120 股票池变化时如何重新加权 | 219 | 207 |
-| [121 How far back should training go?](sections/121.tex) | 121 训练窗口应该多长 | 220 | 208 |
-| [122 How often should a model be refreshed?](sections/122.tex) | 122 应该多久重训一次 | 220 | 208 |
-| [123 When a spread pays for bearing risk](sections/123.tex) | 123 价差何时提供风险补偿 | 222 | 210 |
-| [124 Can returns identify mispricing?](sections/124.tex) | 124 只看收益能识别错误定价吗 | 222 | 210 |
-| [125 An economic shock and its traded component](sections/125.tex) | 125 经济冲击中有多少可以交易 | 223 | 211 |
-| [126 Building a factor replica](sections/126.tex) | 126 如何构建经济因子的复制组合 | 223 | 211 |
-| [127 Weak identification of a premium](sections/127.tex) | 127 风险溢价为何难以识别 | 224 | 212 |
-| [128 How competition consumes a premium](sections/128.tex) | 128 竞争怎样消耗因子收益 | 224 | 212 |
-| [129 How a benchmark changes the opportunity set](sections/129.tex) | 129 基准如何改变可交易空间 | 226 | 214 |
-| [130 What is a correct sell call worth?](sections/130.tex) | 130 看对一只差股票值多少 | 227 | 215 |
-| [131 A floor under tracking error](sections/131.tex) | 131 跟踪误差的下界 | 228 | 216 |
-| [132 When the benchmark trades first](sections/132.tex) | 132 指数调样时谁先交易 | 228 | 216 |
-| [133 Concentration in the funding leg](sections/133.tex) | 133 资金来源集中在哪里 | 229 | 217 |
-| [134 Active share versus tracking risk](sections/134.tex) | 134 主动份额与跟踪风险 | 229 | 217 |
-| [135 When one lot exceeds the target](sections/135.tex) | 135 一手超过目标仓位时 | 231 | 219 |
-| [136 The cost of locked inventory](sections/136.tex) | 136 锁定持仓的代价 | 231 | 219 |
-| [137 When the exit is unavailable](sections/137.tex) | 137 无法退出时的因子风险 | 232 | 220 |
-| [138 Subscriptions as a source of turnover](sections/138.tex) | 138 申赎如何改变换手 | 232 | 220 |
-| [139 When a short loses its borrow](sections/139.tex) | 139 融券被召回时还剩多少收益 | 233 | 221 |
-| [140 Sharing scarce trading capacity](sections/140.tex) | 140 多个账户如何分配有限成交量 | 233 | 221 |
-| [141 Which return belongs in a factor test?](sections/141.tex) | 141 因子检验该用哪种收益 | 235 | 223 |
-| [142 Testing the slope of a commodity curve](sections/142.tex) | 142 期限斜率如何进入因子检验 | 235 | 223 |
-| [143 What a continuous series does to momentum](sections/143.tex) | 143 连续序列如何扭曲动量 | 236 | 224 |
-| [144 From standardized forecasts to contracts](sections/144.tex) | 144 从标准化信号到合约张数 | 236 | 224 |
-| [145 Separating seasonality from a signal](sections/145.tex) | 145 把季节效应与信号分开 | 237 | 225 |
-| [146 Choosing the hedge for a curve signal](sections/146.tex) | 146 期限信号该配哪种对冲 | 237 | 225 |
-| [147 A reversal created by the spread](sections/147.tex) | 147 价差制造的反转 | 239 | 227 |
-| [148 How long should we average prints?](sections/148.tex) | 148 成交价平均多久合适 | 239 | 227 |
-| [149 Imbalance at different depths](sections/149.tex) | 149 不同深度下的订单失衡 | 240 | 228 |
-| [150 Who gets more weight in event time?](sections/150.tex) | 150 事件时钟给谁更大权重 | 240 | 228 |
-| [151 Bursts of orders and future activity](sections/151.tex) | 151 订单簇与未来活跃度 | 241 | 229 |
-| [152 How much alpha reaches the order?](sections/152.tex) | 152 多少预测收益能到达订单 | 241 | 229 |
+| [112 What conditional permutation measures](sections/112.tex) | 112 条件置换衡量什么 | 215 | 203 |
+| [113 Information without a directional trade](sections/113.tex) | 113 有信息却没有方向收益 | 216 | 204 |
+| [114 Which ranking mistakes cost money?](sections/114.tex) | 114 排错哪一对股票最贵 | 216 | 204 |
+| [115 A tree leaf as a portfolio](sections/115.tex) | 115 把树的叶节点写成组合 | 217 | 205 |
+| [116 Why interpolation can produce a risk peak](sections/116.tex) | 116 插值附近为何出现误差高峰 | 217 | 205 |
+| [117 How many observations train a model?](sections/117.tex) | 117 训练样本到底有多少 | 219 | 207 |
+| [118 Clustering by name and date](sections/118.tex) | 118 按股票和日期双向聚类 | 219 | 207 |
+| [119 New names or new dates?](sections/119.tex) | 119 预测新股票还是新日期 | 220 | 208 |
+| [120 Reweighting a changing universe](sections/120.tex) | 120 股票池变化时如何重新加权 | 220 | 208 |
+| [121 How far back should training go?](sections/121.tex) | 121 训练窗口应该多长 | 221 | 209 |
+| [122 How often should a model be refreshed?](sections/122.tex) | 122 应该多久重训一次 | 221 | 209 |
+| [123 When a spread pays for bearing risk](sections/123.tex) | 123 价差何时提供风险补偿 | 223 | 211 |
+| [124 Can returns identify mispricing?](sections/124.tex) | 124 只看收益能识别错误定价吗 | 223 | 211 |
+| [125 An economic shock and its traded component](sections/125.tex) | 125 经济冲击中有多少可以交易 | 224 | 212 |
+| [126 Building a factor replica](sections/126.tex) | 126 如何构建经济因子的复制组合 | 224 | 212 |
+| [127 Weak identification of a premium](sections/127.tex) | 127 风险溢价为何难以识别 | 225 | 213 |
+| [128 How competition consumes a premium](sections/128.tex) | 128 竞争怎样消耗因子收益 | 225 | 213 |
+| [129 How a benchmark changes the opportunity set](sections/129.tex) | 129 基准如何改变可交易空间 | 227 | 215 |
+| [130 What is a correct sell call worth?](sections/130.tex) | 130 看对一只差股票值多少 | 228 | 216 |
+| [131 A floor under tracking error](sections/131.tex) | 131 跟踪误差的下界 | 229 | 217 |
+| [132 When the benchmark trades first](sections/132.tex) | 132 指数调样时谁先交易 | 229 | 217 |
+| [133 Concentration in the funding leg](sections/133.tex) | 133 资金来源集中在哪里 | 230 | 218 |
+| [134 Active share versus tracking risk](sections/134.tex) | 134 主动份额与跟踪风险 | 230 | 218 |
+| [135 When one lot exceeds the target](sections/135.tex) | 135 一手超过目标仓位时 | 232 | 220 |
+| [136 The cost of locked inventory](sections/136.tex) | 136 锁定持仓的代价 | 232 | 220 |
+| [137 When the exit is unavailable](sections/137.tex) | 137 无法退出时的因子风险 | 233 | 221 |
+| [138 Subscriptions as a source of turnover](sections/138.tex) | 138 申赎如何改变换手 | 233 | 221 |
+| [139 When a short loses its borrow](sections/139.tex) | 139 融券被召回时还剩多少收益 | 234 | 222 |
+| [140 Sharing scarce trading capacity](sections/140.tex) | 140 多个账户如何分配有限成交量 | 234 | 222 |
+| [141 Which return belongs in a factor test?](sections/141.tex) | 141 因子检验该用哪种收益 | 236 | 224 |
+| [142 Testing the slope of a commodity curve](sections/142.tex) | 142 期限斜率如何进入因子检验 | 236 | 224 |
+| [143 What a continuous series does to momentum](sections/143.tex) | 143 连续序列如何扭曲动量 | 237 | 225 |
+| [144 From standardized forecasts to contracts](sections/144.tex) | 144 从标准化信号到合约张数 | 237 | 225 |
+| [145 Separating seasonality from a signal](sections/145.tex) | 145 把季节效应与信号分开 | 238 | 226 |
+| [146 Choosing the hedge for a curve signal](sections/146.tex) | 146 期限信号该配哪种对冲 | 238 | 226 |
+| [147 A reversal created by the spread](sections/147.tex) | 147 价差制造的反转 | 240 | 228 |
+| [148 How long should we average prints?](sections/148.tex) | 148 成交价平均多久合适 | 240 | 228 |
+| [149 Imbalance at different depths](sections/149.tex) | 149 不同深度下的订单失衡 | 241 | 229 |
+| [150 Who gets more weight in event time?](sections/150.tex) | 150 事件时钟给谁更大权重 | 241 | 229 |
+| [151 Bursts of orders and future activity](sections/151.tex) | 151 订单簇与未来活跃度 | 242 | 230 |
+| [152 How much alpha reaches the order?](sections/152.tex) | 152 多少预测收益能到达订单 | 242 | 230 |
 
 ## Figures / 图表
 
@@ -201,24 +201,24 @@ Physical PDF pages, including the cover. The links open each section’s shared 
 |37|203|191|
 |38|207|195|
 |39|213|201|
-|40|217|205|
-|41|221|209|
-|42|225|213|
-|43|230|218|
-|44|234|222|
-|45|238|226|
-|46|242|230|
+|40|218|206|
+|41|222|210|
+|42|226|214|
+|43|231|219|
+|44|235|223|
+|45|239|227|
+|46|243|231|
 
 ## Front and back matter / 前后附录
 
 - Overview and reading guide / 导读与阅读指南 (2–3)
 - A trade in numbers / 从信号到对账 (4)
 - Contents / 目录 (EN 5–10, 中文 5–10)
-- Mathematical reading guide / 推导阅读指南 (EN 243–245, 中文 231–233)
-- Formula index (EN 246) / 公式索引 (中文 234)
-- Decision formulas / 投资决策公式 (EN 247, 中文 235)
-- Notation by context (EN 248) / 符号索引 (中文 236)
-- Reproducing the examples (EN 249) / 复现说明 (中文 237)
-- Further reading by question (EN 250) / 按问题查阅文献 (中文 238)
-- Decisions, trading and tail risk / 决策、交易与尾部风险 (EN 251, 中文 239)
-- Reading the evidence for a factor / 如何查证因子研究的结论 (EN 252, 中文 240)
+- Mathematical reading guide / 推导阅读指南 (EN 244–246, 中文 232–234)
+- Formula index (EN 247) / 公式索引 (中文 235)
+- Decision formulas / 投资决策公式 (EN 248, 中文 236)
+- Notation by context (EN 249) / 符号索引 (中文 237)
+- Reproducing the examples (EN 250) / 复现说明 (中文 238)
+- Further reading by question (EN 251) / 按问题查阅文献 (中文 239)
+- Decisions, trading and tail risk / 决策、交易与尾部风险 (EN 252, 中文 240)
+- Reading the evidence for a factor / 如何查证因子研究的结论 (EN 253, 中文 241)

@@ -7,7 +7,8 @@ import fitz
 root = Path(__file__).resolve().parents[1]
 assets = root.parents[1] / "assets" / "factors"
 stem = "the-mathematics-of-factor-investing"
-original = fitz.open(sys.argv[1]) if len(sys.argv)>1 else None
+args = [s for s in sys.argv[1:] if s != "--site"]
+original = fitz.open(args[0]) if args else None
 def load(lang):
     compiled = root / f"main-{lang}.pdf"
     return fitz.open(compiled if compiled.exists() else assets / (stem + ("" if lang=="en" else "-zh") + ".pdf"))
@@ -55,7 +56,7 @@ def bilingual_pairs(src):
 
 
 def inline_math(prose):
-    return sorted(re.findall(r"\$[^$]+\$", prose))
+    return sorted(re.findall(r"\$[^$]+\$|\\\(.*?\\\)", prose, re.S))
 
 
 pair_count = 0
@@ -95,6 +96,27 @@ for d in (en,zh):
     numbers=equations(d)
     assert numbers==expected, (len(numbers),set(expected)-set(numbers),set(numbers)-set(expected))
 print(len(expected),"numbered displays in both editions")
+
+# A chapter may share a page with two sections. Verify chapter links by
+# chapter bookmark rather than the last section formerly on the same page.
+if "--site" in sys.argv:
+    site = assets.parents[1] / "writing"
+    article = (site / "factor-investing.html").read_text(encoding="utf-8")
+    index = (site / "index.html").read_text(encoding="utf-8")
+    contents = article.split('<ol class="reading-list">')[1].split('</ol>')[0]
+    for lang, doc in (("en", en), ("zh", zh)):
+        name = stem + ("-zh" if lang == "zh" else "") + ".pdf"
+        assert Path(doc.name).read_bytes() == (assets / name).read_bytes(), name
+        page_count = str(len(doc)) + (" 页" if lang == "zh" else " pages")
+        assert page_count in article and page_count in index, page_count
+        pattern = re.escape(name) + r"#page=(\d+)"
+        links = list(map(int, re.findall(pattern, article)))
+        assert links and all(1 <= number <= len(doc) for number in links)
+        starts = [p for level, t, p in doc.get_toc()
+                  if level == 1 and re.match(r"^[XVI]+ ", t)]
+        assert len(starts) == 26 and list(map(int, re.findall(pattern, contents))) == starts
+        print(lang, len(links), "page links checked, including all chapter destinations")
+
 lines=["# Edition concordance / 版本对照","",
        "Physical PDF pages, including the cover. The links open each section’s shared English and Chinese source.",
        "页码从封面起算。点击标题查看中英文共同源文件。","",

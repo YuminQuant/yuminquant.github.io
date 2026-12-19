@@ -3,8 +3,8 @@
 \begin{equation}
 h'=(w+u)-(b+d)=h+u-d .
 \end{equation}
-\bi{Doing nothing creates a new bet. Keeping every old exposure exactly requires $u=d$. If tracking the change costs money, minimize a penalty for deviation from old active weights plus turnover impact.}{不交易也会产生新押注。精确保留原主动权重需要 $u=d$。若跟随调样有费用，最小化偏离原权重的惩罚与交易冲击之和。}
+\bi{Doing nothing creates a new bet. Preserving every stock’s active weight requires $u=d$. If tracking the change costs money, minimize a penalty for deviation from old active weights plus turnover impact.}{不交易也会产生新押注。逐股保留原主动权重需要 $u=d$。若跟随调样有费用，最小化偏离原权重的惩罚与交易冲击之和。}
 \begin{equation}
 J=\tfrac12 k\|u-d\|^2+\tfrac12 c\|u\|^2,\quad k(u-d)+cu=0,\quad u=\frac{k}{k+c}d .
 \end{equation}
-\bi{For positive $k=3,c=1$ the fund follows three quarters immediately in this one-step model. A 40 bp addition leaves 10 bp of incremental underweight. Both changes sum to zero. Test holdings bounds separately. A backtest can act only after an announcement is usable.}{取正参数 $k=3,c=1$，单步模型立刻跟随四分之三。新增 40 基点权重留下 10 基点的额外低配。两组变化都满足和为零。持仓上下限要另查。回测只能在公告实际可用后行动。}
+\bi{With $k,c>0$ the curvature is $k+c$ in any unit direction. At $k=3,c=1$ the fund follows three quarters immediately in this one-step model. A 40 bp addition leaves 10 bp of incremental underweight. Both changes sum to zero. Test holdings bounds separately. A backtest can act only after an announcement is usable.}{若 $k,c>0$，任一单位方向的曲率为 $k+c$。取 $k=3,c=1$，单步模型立刻跟随四分之三。新增 40 基点权重留下 10 基点的额外低配。两组变化都满足和为零。持仓上下限要另查。回测只能在公告实际可用后行动。}

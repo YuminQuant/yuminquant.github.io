@@ -1,5 +1,5 @@
 \section{\bi{How far back should training go?}{训练窗口应该多长}}\label{sec:121}
-\bi{A daily coefficient estimate is $z_t=\beta_t+e_t$ with $\beta_t=\beta_{t-1}+u_t$. All shocks are independent, centered, with variances $r$ for measurement and $q>0$ for drift. Use the latest $L$ matured estimates. Each older observation omits some innovations.}{每日系数估计 $z_t=\beta_t+e_t$，其中 $\beta_t=\beta_{t-1}+u_t$。冲击相互独立、均值零，测量方差 $r$，漂移方差 $q>0$。使用最近 $L$ 个已到期估计。旧数据少包含了几次新息。}
+\bi{A daily coefficient estimate is $z_t=\beta_t+e_t$ with $\beta_t=\beta_{t-1}+u_t$. All shocks are independent, centered, with variances $r$ for measurement and $q>0$ for drift. Let $t$ index the latest matured estimate. Use the last $L$ values including it. Each older observation omits some innovations.}{每日系数估计 $z_t=\beta_t+e_t$，其中 $\beta_t=\beta_{t-1}+u_t$。冲击相互独立、均值零，测量方差 $r$，漂移方差 $q>0$。令 $t$ 表示最新到期估计的时点，含当期共取 $L$ 期。旧数据少包含了几次新息。}
 \begin{equation}
 \bar z_t-\beta_t=\frac1L\sum_{j=0}^{L-1}e_{t-j}-\frac1L\sum_{k=0}^{L-2}(L-1-k)u_{t-k}.
 \end{equation}

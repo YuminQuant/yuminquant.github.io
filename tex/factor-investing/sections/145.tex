@@ -1,8 +1,13 @@
 \section{\bi{Separating seasonality from a signal}{把季节效应与信号分开}}\label{sec:145}
-\bi{A score may repeatedly favor the same delivery season. Let $G$ denote the season, $X$ the score and $Y$ its label. Write $X=\mu_X(G)+x$ and $Y=\mu_Y(G)+y$ using group means. Within each season both remainders have mean zero.}{一个得分可能反复偏好同一交割季节。令 $G$ 为季节，$X$ 为得分，$Y$ 为标签。按组均值写成 $X=\mu_X(G)+x$ 与 $Y=\mu_Y(G)+y$，余项组内均值均为零。}
-\bi{Estimate the seasonal center by averaging $m$ independent past years of that season. Suppose the stable within-season variance is $v$. For a fresh year the extra estimation error is independent.}{用该季节过去 $m$ 个独立年份的均值估计季节中心。若稳定的季内方差为 $v$，新一年与估计误差独立，}
+\bi{Work within one delivery season at a fixed time to maturity. Let score $X$ and label $Y$ have stable seasonal means $\mu_X,\mu_Y$. Set $x=X-\mu_X$ and $y=Y-\mu_Y$. Section 89 separated between-group effects. Here the problem is learning the center from a short archive.}{固定交割季节与剩余期限，令得分 $X$ 和标签 $Y$ 的稳定季内均值为 $\mu_X,\mu_Y$，记 $x=X-\mu_X$、$y=Y-\mu_Y$。第 89 节已分离组间效应。这里研究少量历史年份如何影响季节中心估计。}
+\bi{Estimate the seasonal center by averaging $m$ independent past years of that season. Suppose the stable within-season variance is $v$. Write $d=\hat\mu_X-\mu_X$. Each of the $m$ past scores enters with weight $1/m$, so $V_d=m(1/m)^2v=v/m$. Assume independent years.}{用该季节过去 $m$ 个独立年份的均值估计季节中心。若稳定的季内方差为 $v$，记 $d=\hat\mu_X-\mu_X$。过去 $m$ 年每年的权重为 $1/m$，故 $V_d=m(1/m)^2v=v/m$。假设各年独立，}
 \begin{equation}
 \operatorname{Var}(X_{\rm new}-\hat\mu_X)=v+v/m=v(1+1/m).
 \end{equation}
-\bi{If the estimation error is also independent of the new centered label, covariance stays fixed. Relative to knowing the center, IC retains $1/\sqrt{1+1/m}$. Four years retain about 89.4 percent.}{若估计误差还独立于新的中心化标签，协方差不变。相对已知中心，IC 保留 $1/\sqrt{1+1/m}$。四年约保留百分之 89.4。}
+\bi{If the estimation error is also independent of the new centered label, covariance stays fixed. With positive variances the repeated-sample IC equals the oracle IC times $1/\sqrt{1+1/m}$. Four years retain about 89.4 percent.}{若估计误差还独立于新的中心化标签，协方差不变。方差为正时，重复抽样下的 IC 等于已知中心时的 IC 乘 $1/\sqrt{1+1/m}$。四年约保留百分之 89.4。}
 \bi{Match delivery month and time to maturity before comparing years. Report the seasonal trade separately. Removing it can discard real returns.}{跨年比较前对齐交割月和剩余期限。季节性交易单独报告，扣除它也可能删掉真实收益。}
+\[
+\frac{\operatorname{Cov}(x-d,y)}{\sqrt{(v+v/m)V_y}}
+=\frac{\operatorname{Cov}(x,y)}{\sqrt{vV_y}}\sqrt{\frac{v}{v+v/m}},\qquad V_y=\operatorname{Var}(y).
+\]
+\bi{There is an important exception. With one fixed training mean applied to every row of a single test season, subtracting a constant leaves sample Pearson IC exactly unchanged. The attenuation above averages over independently estimated centers. It does not justify multiplying a single test IC by a correction factor.}{注意一个例外。若对同一季节的全部测试行减去同一个冻结的训练均值，样本皮尔逊 IC 丝毫不变。上面的衰减对独立重估的中心取了总体平均，不能用它直接修正单个测试期 IC。}

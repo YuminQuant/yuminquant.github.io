@@ -1,5 +1,5 @@
 \section{\bi{Who gets more weight in event time?}{事件时钟给谁更大权重}}\label{sec:150}
-\bi{Divide the day into equal clock intervals. Interval $j$ has $n_j>0$ events and average per-event payoff $m_j$. A uniform event draw weights intervals by event count. A uniform interval followed by a uniform event weights intervals equally.}{将一天分成等长时段。时段 $j$ 含 $n_j>0$ 个事件，单事件平均收益为 $m_j$。等概率抽事件会按数量加权时段。先等概率抽时段、再抽事件则时段等权。}
+\bi{Divide the day into equal clock intervals. Interval $j$ has $n_j>0$ events and average per-event payoff $m_j$. With $J$ intervals, drawing an event uniformly gives interval $j$ probability $n_j/\sum_k n_k$. Drawing the interval first gives $1/J$.}{将一天分成等长时段。时段 $j$ 含 $n_j>0$ 个事件，单事件平均收益为 $m_j$。共 $J$ 段，均匀抽事件落入第 $j$ 段的概率为 $n_j/\sum_k n_k$。先均匀抽时段再抽事件则为 $1/J$。}
 \begin{equation}
 \bar m_E-\bar m_T=\frac{\sum n_jm_j}{\sum n_j}-\bar m_T=\frac{\overline{nm}-\bar n\bar m_T}{\bar n}=\frac{\operatorname{Cov}(n,m)}{\bar n}.
 \end{equation}

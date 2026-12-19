@@ -5,7 +5,7 @@ TE^2=S^2(V_{ii}+V_{jj}-2V_{ij})=2S^2\sigma^2(1-\rho)
 \end{equation}
 \bi{when both volatilities equal $\sigma$. With $S=0.05$ and annual volatility 20 percent, correlations 0.98 and 0.50 give 0.2 and 1 percent tracking error. Same capital, five times the risk.}{末式假设波动率同为 $\sigma$。取 $S=0.05$，年波动两成，相关为 0.98 和 0.50 时跟踪误差分别为百分之 0.2 和 1。同样资金，风险相差五倍。}
 \subsection*{\bi{What can be inferred without knowing the pairs?}{不知道配对还能推断多少？}}
-\bi{For $N$ assets, Cauchy gives $(2S)^2\le N\|h\|^2$. Each side’s sum of squares is at most the square of its sum. Apply the extreme eigenvalues of the covariance.}{对 $N$ 只资产，柯西不等式给出 $(2S)^2\le N\|h\|^2$。每一侧平方和不超过和的平方。代入协方差极端特征值，}
+\bi{For $N$ assets, Cauchy gives $(2S)^2\le N\|h\|^2$. On either side $(\sum |h_i|)^2$ equals its sum of squares plus nonnegative cross terms. Thus $\|h\|^2\le 2S^2$. Apply the extreme eigenvalues of the covariance.}{对 $N$ 只资产，柯西不等式给出 $(2S)^2\le N\|h\|^2$。每侧的 $(\sum |h_i|)^2$ 等于平方和加非负交叉项，故 $\|h\|^2\le 2S^2$。代入协方差极端特征值，}
 \begin{equation}
 4\lambda_{\min}S^2/N\le TE^2\le2\lambda_{\max}S^2 .
 \end{equation}

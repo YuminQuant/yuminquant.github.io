@@ -9,3 +9,12 @@
 \operatorname{Var}((e_1+e_2)/2)=(V_e+V_e+2cV_e)/4=V_e(1+c)/2.
 \end{equation}
 \bi{With true IC 0.05 and equal signal and noise variances, one feed gives $0.05/\sqrt2=0.0354$ approximately. Independent errors raise this to $0.05/\sqrt{1.5}\approx0.0408$. Identical errors give no gain. A common stale timestamp can defeat the purchase.}{真实 IC 为 0.05，信噪方差相等时，单源约为 $0.05/\sqrt2=0.0354$。独立误差使双源均值达到 $0.05/\sqrt{1.5}\approx0.0408$。误差完全相同则没有改善。两个供应商共用过期时间戳时，多付一份钱也可能无效。}
+\subsection*{\bi{What can we learn from the two feeds alone?}{只观察两份数据能推断什么？}}
+\bi{Let $X_j=F+e_j$ with the same orthogonality conditions for both errors. Expanding the product leaves the shared signal and the shared error.}{设 $X_j=F+e_j$，两份误差均满足前面的正交条件。展开乘积，剩下共同信号和共同误差，}
+\begin{equation}
+\begin{aligned}
+\operatorname{Corr}(X_1,X_2)&=\frac{V_F+cV_e}{V_F+V_e}=\frac{1+cr}{1+r},\\
+IC((X_1+X_2)/2,Y)&=IC(F,Y)\left[1+r(1+c)/2\right]^{-1/2}.
+\end{aligned}
+\end{equation}
+\bi{A feed correlation of 0.8 fits both $c=0,r=0.25$ and $c=0.6,r=1$. In the first case a single feed keeps $\sqrt{0.8}$ of the true IC. In the second it keeps only $\sqrt{0.5}$. Agreement alone cannot distinguish accuracy from a shared error.}{两源相关为 0.8 既可能是 $c=0,r=0.25$，也可能是 $c=0.6,r=1$。单源分别保留真实 IC 的 $\sqrt{0.8}$ 和 $\sqrt{0.5}$。两份数据一致，可能是都准确，也可能是错在同一处。}

@@ -55,3 +55,9 @@
 
 \bi{When holdings drift, names enter or leave, or gross exposure is rescaled, compute trades directly from pre-trade and target weights. Part III changes the rows from stocks to dates. Part V will use the same absolute-change calculation to study how smoothing a single instrument's signal changes its best trading horizon.}
 {若持仓漂移、股票进出投资范围或组合重新调整总敞口，应直接根据交易前权重和目标权重计算交易量。第三部分将把观测行从股票换成日期。第五部分会再次利用绝对变化量，考察平滑单个品种的信号如何改变最优交易窗口。}
+\subsection*{\bi{A weight change without an order}{没有订单也会出现权重变化}}
+\bi{Before comparing targets, mark the old portfolio to market. For an initially equally weighted pair, a two percent gain in the first name and no change in the second turn one unit of wealth into $0.51+0.50=1.01$. Restoring equal weights requires}{比较目标前先按当前市价重估旧仓。两只股票初始等权，第一只涨百分之二，另一只不动，一单位财富变成 $0.51+0.50=1.01$。若要恢复等权，必须交易}
+\[
+w^-=(51/101,50/101),\quad w-w^-=(-1/202,1/202),\quad D=2/202\approx0.00990 .
+\]
+\bi{The target never changed. At 4 bp per unit traded this rebalance costs about $4/101=0.0396$ bp. A flow changes the denominator again in Section 138.}{目标从未改变。按每单位成交 4 基点计算，调仓约花 $4/101=0.0396$ 基点。第 138 节进一步处理申赎引起的分母变化。}

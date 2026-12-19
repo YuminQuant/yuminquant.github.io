@@ -12,4 +12,4 @@ R_t=k_tI_ts_t+a_t^\top r_t-c_t.
 &$s$&$Is$&$a^\top r$&$c$&$R$\\\midrule
 A&150&6&$-1$&1&4\\ B&100&4&$-2$&1.5&0.5\\\bottomrule\end{tabular}\end{center}
 \plotfig{37}{\bi{The 3.5 bp decline consists of 2 bp from dispersion, 1 from holdings and 0.5 from fees. IC is unchanged.}{收益下降 3.5 基点，离散度贡献 2，持仓贡献 1，费用贡献 0.5。IC 没变。}}
-\bi{If leverage changes, first group $B_t=I_ts_t$. Then $\overline{kB}=\bar k\bar B+\operatorname{Cov}_T(k,B)$. This extra term measures whether the desk puts on more risk precisely when a unit of the reference trade earns more. It disappears at constant size.}{若杠杆变化，先令 $B_t=I_ts_t$，则 $\overline{kB}=\bar k\bar B+\operatorname{Cov}_T(k,B)$。新增项度量交易台是否恰好在单位参照仓位赚得更多时放大了仓位。固定规模时它才必然消失。}
+\bi{If leverage changes, first group $B_t=I_ts_t$. Then $\overline{kB}=\bar k\bar B+\operatorname{Cov}_T(k,B)$. This extra term measures whether the desk puts on more risk precisely when a unit of the reference trade earns more. It vanishes at constant size or whenever size and gross payoff have zero sample covariance.}{若杠杆变化，先令 $B_t=I_ts_t$，则 $\overline{kB}=\bar k\bar B+\operatorname{Cov}_T(k,B)$。新增项度量交易台是否恰好在单位参照仓位赚得更多时放大了仓位。规模固定或规模与单位毛收益的样本协方差为零时，这项都为零。}

@@ -7,4 +7,16 @@ f=E[Y\mid X]-a,\qquad g=E[Y\mid Z]-a,\qquad h=m-a-f-g .
 \begin{equation}
 \operatorname{Var}(m)=E[f^2]+E[g^2]+E[h^2].
 \end{equation}
-\bi{For independent fair signs and $Y=5XZ+e$ bp with independent centered noise of variance 9975, each individual forecast is zero. Yet $h=5XZ$ has variance 25. Its IC is $\sqrt{25/(25+9975)}=0.05$. Screening on marginal IC discards both inputs. Correlated inputs invalidate the independence step.}{取独立等概率正负号，$Y=5XZ+e$ 基点，独立零均值噪声方差 9975。两项单独预测都为零，但 $h=5XZ$ 方差为 25，IC 为 $\sqrt{25/(25+9975)}=0.05$。单因子筛选会删掉两者。相关输入下独立性这一步失效。}
+\bi{For independent standard normals take $U=(Z^2-1)/\sqrt2$. Section 24 gives $E[Z^4]=3$, so $E[U]=0$ and $E[U^2]=(3-2+1)/2=1$. Let $Y=5XU+e$ bp with independent centered noise of variance 9975.}{取独立标准正态变量，令 $U=(Z^2-1)/\sqrt2$。由第 24 节 $E[Z^4]=3$，故 $E[U]=0$、$E[U^2]=(3-2+1)/2=1$。令 $Y=5XU+e$ 基点，独立零均值噪声方差为 9975。}
+\[
+E[Y\mid X]=5XE[U]=0,\qquad E[Y\mid Z]=5UE[X]=0 .
+\]
+\bi{The signal changes direction at $|Z|=1$ for either sign of $Z$. The plain product misses it. By symmetry $E[ZU]=0$ since the integrand is odd. Independence lets us separate the expectations.}{无论 $Z$ 正负，信号方向都在 $|Z|=1$ 处翻转。普通乘积会漏掉它。因为被积函数为奇函数，由对称性得 $E[ZU]=0$。再用独立性分开两个期望，}
+\begin{equation}
+\begin{aligned}
+E[XZY]&=5E[X^2]E[ZU]+E[XZe]=0,\\
+\operatorname{Var}(5XU)&=25E[X^2]E[U^2]=25,\qquad \operatorname{Var}(Y)=25+9975=10000,\\
+IC(XU,Y)&=\frac{5E[X^2]E[U^2]}{\sqrt{E[X^2]E[U^2]}\sqrt{10000}}=0.05 .
+\end{aligned}
+\end{equation}
+\bi{For example, let $X$ measure a trend and $Z$ a standardized inventory surprise. With $X=1$ the conditional forecast is $-5/\sqrt2$ bp at $Z=0$ and $15/\sqrt2$ bp at $Z=\pm2$. This is a hypothesis to test out of sample. Section 87 instead used an imperfect report of a hidden state.}{例如用 $X$ 表示趋势，用 $Z$ 表示标准化的库存意外。取 $X=1$，当 $Z=0$ 时预测为 $-5/\sqrt2$ 基点，而 $Z=\pm2$ 时均为 $15/\sqrt2$ 基点。这是假设，需要样本外检验。第 87 节研究的则是对隐藏状态的不准确观测。}

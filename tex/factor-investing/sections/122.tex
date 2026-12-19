@@ -1,5 +1,5 @@
 \section{\bi{How often should a model be refreshed?}{应该多久重训一次}}\label{sec:122}
-\bi{Keep the window fixed and refit every $K$ days. At age $j$ the frozen coefficient misses $j$ independent shocks. Its error variance grows from $M$ to $M+jq$. Let $c$ be one refit's cost converted to squared-error units by an explicit business exchange rate.}{窗口固定，每 $K$ 日重训。模型到第 $j$ 日少了 $j$ 次独立冲击，误差方差由 $M$ 变为 $M+jq$。把一次重训成本按明确的业务换算率折为平方误差单位，记作 $c$。}
+\bi{Keep the window fixed and refit every $K$ days. At age $j$ the frozen coefficient misses $j$ independent shocks. Its error variance grows from $M$ to $M+jq$. Let $c\ge0$ be one refit's cost converted to squared-error units by an explicit business exchange rate.}{窗口固定，每 $K$ 日重训。模型到第 $j$ 日少了 $j$ 次独立冲击，误差方差由 $M$ 变为 $M+jq$。把一次重训成本按明确的业务换算率折为平方误差单位，记作 $c\ge0$。}
 \begin{equation}
 \begin{aligned}J(K)&=\frac{c+\sum_{j=0}^{K-1}(M+jq)}K=M+\frac{q(K-1)}2+\frac cK,\\ J(K+1)-J(K)&=\frac q2-\frac c{K(K+1)}.\end{aligned}
 \end{equation}

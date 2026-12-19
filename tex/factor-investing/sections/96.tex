@@ -18,3 +18,4 @@ bF=\sum_{L_j>t}p_jL_j+[b-P(L>t)]t=\int_a^1Q(u)\,du.
 \sum_i h_i g_i=-\sum_j m_j h^\top r_j/b=ES_a.
 \end{equation}
 \bi{Ties can give multiple allocations even when the total is unique.}{并列时总额唯一，各项分摊却可能不唯一。}
+\bi{For clarity, keep the chosen masses fixed when testing another holding $x$. They remain feasible, so $ES_a(x)\ge g^\top x$. Subtract $ES_a(h)=g^\top h$ to obtain $ES_a(x)-ES_a(h)\ge g^\top(x-h)$. This is exactly the subgradient inequality, even if the worst scenarios change when we trade.}{检验另一个持仓 $x$ 时，先固定原来所选的概率质量。它们仍可行，所以 $ES_a(x)\ge g^\top x$。减去 $ES_a(h)=g^\top h$，得 $ES_a(x)-ES_a(h)\ge g^\top(x-h)$。这就是次梯度不等式，即便调仓后最坏情景变了也成立。}

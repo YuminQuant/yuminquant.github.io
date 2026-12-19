@@ -23,8 +23,13 @@
  &\ge(1-t)J_\alpha(h_\alpha)+tJ_\alpha(h_r)+\tfrac{\lambda}{2}t(1-t)\Delta^\top V\Delta .
 \end{aligned}
 \end{equation}
-\bi{Subtract the first term on the right, divide by \(t\), then let \(t\downarrow0\). The objective gap is at least \(\lambda\Delta^\top V\Delta/2\). Combining with the preceding bound yields}{减去右端第一项，除以 \(t\)，令 \(t\downarrow0\)。目标损失至少为 \(\lambda\Delta^\top V\Delta/2\)。结合前面的上界得到}
+\bi{Subtract the first term on the right, divide by \(t\), then let \(t\downarrow0\). The objective gap is at least \(\lambda\Delta^\top V\Delta/2\). Swap the forecasts and repeat at the other maximizer. Both gaps have this lower bound. Adding them cancels both penalties. Since each style exposure is in its band,}{减去右端第一项，除以 \(t\)，令 \(t\downarrow0\)。目标损失至少为 \(\lambda\Delta^\top V\Delta/2\)。交换两组预测，从另一最优点出发重复推导，两项损失都有这个下界。相加时惩罚恰好抵消。两个组合的风格暴露都在带内，故}
 \begin{equation}
- \sqrt{\Delta^\top V\Delta}\le 2\sqrt{B_\delta/\lambda}.
+ \begin{aligned}
+ \lambda\Delta^\top V\Delta
+ &\le J_\alpha(h_\alpha)-J_\alpha(h_r)+J_r(h_r)-J_r(h_\alpha)\\
+ &=(\alpha-r)^\top\Delta=\gamma^\top X^\top\Delta\le\sum_j|\gamma_j|(2\delta_j)=2B_\delta,\\
+ \sqrt{\Delta^\top V\Delta}&\le\sqrt{2B_\delta/\lambda}.
+ \end{aligned}
 \end{equation}
 \bi{This bounds the tracking error between portfolios. It gives no monotonicity of actual distances. Rescaling \(r\) by \(k>0\) preserves its optimizer if the entire penalty also scales by \(k\). Retraining can change the residual direction itself.}{这是两组合间跟踪误差的上界，实际距离未必单调变化。若将 \(r\) 放大 \(k>0\) 倍，同时将整个惩罚放大 \(k\) 倍，最优解保持不变。重新训练则可能改变残差方向本身。}
