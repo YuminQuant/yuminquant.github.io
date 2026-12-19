@@ -1,5 +1,5 @@
 \section{\bi{Cost-adjusted factor optimization}{计入成本的因子优化}}\label{sec:28}
-\bi{Can a slower forecast earn more even though it predicts less? Return to the stationary Gaussian state in \S17. A unit-variance state $s_t$ has autocorrelation $0.9^k$ at lag $k\ge0$. Observations $a_t=0.6+s_t+1.5u_t$ and next returns $r_{t+1}=0.3+s_t+10\epsilon_{t+1}$ in bp share the state. The two standard normal white noises are independent of each other and the state process. Use a one-bar horizon, no position limits and no drift.}{预测较弱的慢信号能否赚得更多？回到第 17 节的平稳高斯状态模型。状态 $s_t$ 的方差为一，滞后 $k\ge0$ 期的自相关为 $0.9^k$。观测值 $a_t=0.6+s_t+1.5u_t$ 与下一期收益 $r_{t+1}=0.3+s_t+10\epsilon_{t+1}$（bp）共享状态。两列标准正态白噪声彼此独立，也与状态过程独立。预测期为一个时段，忽略仓位限制和漂移。}
+\bi{Can a slower forecast earn more even though it predicts less? Return to the stationary Gaussian state in \S17. A unit-variance state $s_t$ has autocorrelation $0.9^k$ at lag $k\ge0$. Observations $a_t=0.6+s_t+1.5u_t$ and next returns $r_{t+1}=0.3+s_t+10\epsilon_{t+1}$ in bp share the state. The two standard normal white noises are independent of each other and the state process. Use a one-bar horizon, no position limits and no drift.}{预测较弱的慢信号能否赚得更多？回到\hyperref[sec:17]{第 17 节}的平稳高斯状态模型。状态 $s_t$ 的方差为一，滞后 $k\ge0$ 期的自相关为 $0.9^k$。观测值 $a_t=0.6+s_t+1.5u_t$ 与下一期收益 $r_{t+1}=0.3+s_t+10\epsilon_{t+1}$（bp）共享状态。两列标准正态白噪声彼此独立，也与状态过程独立。预测期为一个时段，忽略仓位限制和漂移。}
 \subsection*{\bi{One model for skill, turnover and payoff}{用同一模型计算预测能力、换手和收益}}
 \bi{For lookback $L$, the centered sum $A_t=\sum_{j=0}^{L-1}(a_{t-j}-0.6)$ contains $L$ variances of 3.25 and two copies of each lag covariance. Its covariance with the next return sums only the state terms. Write}{对回看期 $L$，中心化总和 $A_t=\sum_{j=0}^{L-1}(a_{t-j}-0.6)$ 的方差包含 $L$ 个 3.25 和每一对滞后协方差的两份贡献。它与下一期收益的协方差只来自状态项。记}
 \begin{equation}
@@ -15,7 +15,7 @@
  =1-(3.25-0.9^L)/V .
 \end{aligned}
 \end{equation}
-\bi{By \S26 the mean traded value $d_L$ is the standard deviation of the change times $\sqrt{2/\pi}$. For a one-way fee $c$ in bp per unit,}{由第 26 节，平均成交量 $d_L$ 等于仓位变化的标准差乘 $\sqrt{2/\pi}$。设每单位单边成本为 $c$ 个基点，则}
+\bi{By \S26 the mean traded value $d_L$ is the standard deviation of the change times $\sqrt{2/\pi}$. For a one-way fee $c$ in bp per unit,}{由\hyperref[sec:26]{第 26 节}，平均成交量 $d_L$ 等于仓位变化的标准差乘 $\sqrt{2/\pi}$。设每单位单边成本为 $c$ 个基点，则}
 \begin{equation}
  J_L(c)=g_L-cd_L
  =\frac{G_L}{\sqrt{U_L(2.25)}}-2c\sqrt{\frac{3.25-0.9^L}{\pi U_L(2.25)}} .
@@ -49,3 +49,5 @@ $L$ & IC & $g_L$ (bp)& $d_L$ & $J_L(0.5)$ & $J_L(2)$\\\midrule
 \bi{Let $H(c)=\max_i(g_i-cd_i)$. Each line is nonincreasing because $d_i\ge0$. For $0\le t\le1$, each line at $tc_1+(1-t)c_2$ is bounded above by $tH(c_1)+(1-t)H(c_2)$. Taking the maximum proves convexity. Adding a flat rule bounds $H$ below by zero.}{令 $H(c)=\max_i(g_i-cd_i)$。由于 $d_i\ge0$，每条直线均不递增。对 $0\le t\le1$，每条直线在 $tc_1+(1-t)c_2$ 处都不超过 $tH(c_1)+(1-t)H(c_2)$。取最大值即证明凸性。加入空仓规则则保证 $H$ 不低于零。}
 
 \bi{Here gross mean and IC rank windows alike because position RMS and return dispersion are fixed. Net mean also prices turnover. Net Sharpe additionally divides by the volatility of realized net payoffs, which can vary across rules. In a real search, estimate costs and select the window on earlier data, freeze the procedure and test against staying flat. Part VI asks what evidence that test provides.}{本例固定仓位均方根和收益离散度，因此毛收益均值与 IC 排序一致。净收益均值还给换手定价，净夏普则进一步除以各规则可能不同的实际净收益波动率。实际研究时应在较早数据上估计成本、选择窗口，冻结流程后再与空仓比较。第六部分讨论这种检验能提供多强的证据。}
+
+\bi{At a tie the best objective can be unique in value while orders differ. The comparison above divides by a strictly positive cost difference. At the same fee, report a tie-breaking rule before comparing realized turnover.}{并列时最优目标值确定，订单却可能不同。上面的比较用到严格为正的费率差。若费率相同，比较实现换手前须说明并列时如何选解。}

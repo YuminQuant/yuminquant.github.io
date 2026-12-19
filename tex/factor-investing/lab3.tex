@@ -32,7 +32,7 @@
  \end{aligned}
 \]
 
-\bi{The frozen positions $(0,1,2)$ survive the rerun. A useful automated check appends future observations and compares every prior order with its saved value, holding past inputs fixed. The first run's $2.45$ bp is a valid diagnostic from Section 12. It could not have been traded as reported because the early positions already use later scores. Even without reading a future return, a program can leak future information.}{固定规则的仓位 $(0,1,2)$ 经重新运行仍保持不变。可以把这一步写成自动检查：固定所有历史输入，追加未来观测，逐笔核对过去的订单。首次运行的 $2.45$ bp 可用作第 12 节的诊断量，但早期仓位已经使用了较晚的分数，当时无法照此成交。即使程序没有读取未来收益，也可能泄露未来信息。}
+\bi{The frozen positions $(0,1,2)$ survive the rerun. A useful automated check appends future observations and compares every prior order with its saved value, holding past inputs fixed. The first run's $2.45$ bp is a valid diagnostic from \hyperref[sec:12]{Section 12}. It could not have been traded as reported because the early positions already use later scores. Even without reading a future return, a program can leak future information.}{固定规则的仓位 $(0,1,2)$ 经重新运行仍保持不变。可以把这一步写成自动检查：固定所有历史输入，追加未来观测，逐笔核对过去的订单。首次运行的 $2.45$ bp 可用作\hyperref[sec:12]{第 12 节}的诊断量，但早期仓位已经使用了较晚的分数，当时无法照此成交。即使程序没有读取未来收益，也可能泄露未来信息。}
 
 \clearpage
 \subsection*{\bi{2. When does order netting change the verdict?}{2. 订单抵销何时会改变盈亏结论？}}

@@ -72,6 +72,17 @@ for lang,d in (("en",en),("zh",zh)):
     assert [int(t.split()[0]) for t,p in sections(d)] == list(range(1,196))
     assert [n for n,p in captions(d)]==list(range(1,66))
     assert len([t for _,t,_ in d.get_toc() if t.startswith(("Practice","练习"))])==33
+    # Verify each part opens its own group of five decision notes.
+    starts = [p for lvl, title, p in d.get_toc() if lvl == 1 and re.match(r"^[XVI]+ ", title)]
+    guide = d.get_toc()[-8][2]
+    assert len(starts) == 33
+    for j, page in enumerate(starts):
+        links = d[page-1].get_links()
+        assert any(link.get("page") == guide-1+j//5 for link in links), (lang, j+1)
+    destinations = {p-1 for _, p in sections(d)}
+    for offset, count in enumerate([10]*6 + [6, 16]):
+        links = d[guide-1+offset].get_links()
+        assert len(links) == count and all(link.get("page") in destinations for link in links)
     assert len(urls(d))>=32
     if original:
         assert not (urls(original)-urls(d))
@@ -132,6 +143,7 @@ for (i,p),(j,q) in zip(captions(en),captions(zh)):
     lines.append(f"|{i}|{p}|{q}|")
 lines+=["","## Front and back matter / 前后附录","",
         "- Overview and reading guide / 导读与阅读指南 (2–3)",
+        f"- Decision guide and formula table / 决策速查与公式表 (EN {en.get_toc()[-8][2]}–{en.get_toc()[-7][2]-1}, 中文 {zh.get_toc()[-8][2]}–{zh.get_toc()[-7][2]-1})",
         "- A trade in numbers / 从信号到对账 (4)",
         f"- Contents / 目录 (EN 5–{sections(en)[0][1]-1}, 中文 5–{sections(zh)[0][1]-1})",
         f"- Mathematical reading guide / 推导阅读指南 (EN {en.get_toc()[-7][2]}–{en.get_toc()[-5][2]}, 中文 {zh.get_toc()[-7][2]}–{zh.get_toc()[-5][2]})"]

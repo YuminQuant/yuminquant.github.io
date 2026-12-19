@@ -1,5 +1,5 @@
 \section{\bi{IC and the Sharpe ratio}{信息系数与夏普比率}}\label{sec:24}
-\bi{Keep the centered Gaussian pair $(X,Y)$ of \S23, with return volatility $\sigma$ and IC $\rho$. Ignore financing and fees. The one-period population Sharpe ratio of an excess payoff $A$ is $\mathrm{SR}(A)=\mathbb E[A]/\sqrt{\operatorname{Var}(A)}$ for positive variance. Matching position RMS still leaves two possible sources of risk. Returns fluctuate, and linear sizing also varies the amount exposed.}{沿用第 23 节的中心化联合正态变量 $(X,Y)$，收益波动率为 $\sigma$，IC 为 $\rho$。忽略融资和交易费用。超额收益 $A$ 的方差为正时，单期总体夏普比率为 $\mathrm{SR}(A)=\mathbb E[A]/\sqrt{\operatorname{Var}(A)}$。即使仓位均方根相同，风险仍来自两方面，既有标的收益的波动，也有线性规则下敞口大小的变化。}
+\bi{Keep the centered Gaussian pair $(X,Y)$ of \S23, with return volatility $\sigma$ and IC $\rho$. Ignore financing and fees. The one-period population Sharpe ratio of an excess payoff $A$ is $\operatorname{SR}(A)=\mathbb E[A]/\sqrt{\operatorname{Var}(A)}$ for positive variance. Matching position RMS still leaves two possible sources of risk. Returns fluctuate, and linear sizing also varies the amount exposed.}{沿用\hyperref[sec:23]{第 23 节}的中心化联合正态变量 $(X,Y)$，收益波动率为 $\sigma$，IC 为 $\rho$。忽略融资和交易费用。超额收益 $A$ 的方差为正时，单期总体夏普比率为 $\operatorname{SR}(A)=\mathbb E[A]/\sqrt{\operatorname{Var}(A)}$。即使仓位均方根相同，风险仍来自两方面，既有标的收益的波动，也有线性规则下敞口大小的变化。}
 \subsection*{\bi{Why a fourth moment appears}{为什么会出现四阶矩}}
 \bi{For the linear payoff $P=XY$ and independent standard normal shock $Z$, substitute the return equation before squaring.}{对线性收益 $P=XY$，用独立标准正态冲击 $Z$ 写出收益方程，先代入再平方。}
 \begin{equation}
@@ -13,7 +13,7 @@ P^2/\sigma^2&=\rho^2 X^4+2\rho\sqrt{1-\rho^2}X^3Z+(1-\rho^2)X^2Z^2 .
  \mathbb E[X^4]=-\int_{\mathbb R}x^3\phi'(x)\,dx
  =[-x^3\phi(x)]_{-\infty}^{\infty}+3\int_{\mathbb R}x^2\phi(x)\,dx=3.
 \end{equation}
-\bi{The density decays faster than a polynomial. Also $\mathbb E[X^2Z^2]=1$. The mean from \S23 is $\sigma\rho$, hence}{正态密度的衰减快于多项式增长，且 $\mathbb E[X^2Z^2]=1$。由第 23 节，均值为 $\sigma\rho$，所以}
+\bi{The density decays faster than a polynomial. Also $\mathbb E[X^2Z^2]=1$. The mean from \S23 is $\sigma\rho$, hence}{正态密度的衰减快于多项式增长，且 $\mathbb E[X^2Z^2]=1$。由\hyperref[sec:23]{第 23 节}，均值为 $\sigma\rho$，所以}
 \begin{equation}
  \mathbb E[P^2]=\sigma^2(1+2\rho^2),\qquad
  \operatorname{Var}(P)=\sigma^2(1+2\rho^2)-\sigma^2\rho^2
@@ -21,13 +21,13 @@ P^2/\sigma^2&=\rho^2 X^4+2\rho\sqrt{1-\rho^2}X^3Z+(1-\rho^2)X^2Z^2 .
 \end{equation}
 \bi{For the sign payoff $S=\operatorname{sign}(X)Y$, $S^2=Y^2$ almost surely. Its mean is $\sqrt{2/\pi}\sigma\rho$, leaving variance $\sigma^2[1-(2/\pi)\rho^2]$. Cancelling the common scale gives}{符号收益 $S=\operatorname{sign}(X)Y$ 几乎必然满足 $S^2=Y^2$。均值为 $\sqrt{2/\pi}\sigma\rho$，故方差为 $\sigma^2[1-(2/\pi)\rho^2]$。消去共同尺度，得到}
 \begin{equation}
- \mathrm{SR}_P=\frac{\rho}{\sqrt{1+\rho^2}},\qquad
- \mathrm{SR}_S=\frac{\sqrt{2/\pi}\rho}{\sqrt{1-(2/\pi)\rho^2}}.
+ \operatorname{SR}_P=\frac{\rho}{\sqrt{1+\rho^2}},\qquad
+ \operatorname{SR}_S=\frac{\sqrt{2/\pi}\rho}{\sqrt{1-(2/\pi)\rho^2}}.
 \end{equation}
 \subsection*{\bi{When sizing reverses the ranking}{何时两种仓位规则的优劣会逆转}}
 \bi{At $\rho=0.10$ the ratios are 0.0995 and 0.0800. For $\rho>0$ both are positive, so squaring preserves their order. Cross-multiplying positive denominators gives}{当 $\rho=0.10$ 时，两者分别为 0.0995 和 0.0800。若 $\rho>0$，两者均为正，平方保序。将正分母交叉相乘得到}
 \begin{equation}
- \mathrm{SR}_S>\mathrm{SR}_P
+ \operatorname{SR}_S>\operatorname{SR}_P
  \ \Longleftrightarrow\ (2/\pi)(1+\rho^2)>1-(2/\pi)\rho^2
  \ \Longleftrightarrow\ \rho^2>(\pi-2)/4.
 \end{equation}
@@ -37,7 +37,7 @@ P^2/\sigma^2&=\rho^2 X^4+2\rho\sqrt{1-\rho^2}X^3Z+(1-\rho^2)X^2Z^2 .
 \begin{equation}
  \operatorname{Var}\left(\sum_{t=1}^N P_t\right)
  =s^2\left[N+2\sum_{k=1}^{N-1}(N-k)a(k)\right],\quad
- \mathrm{SR}_N=\frac{\sqrt N\,\mathrm{SR}_1}
+ \operatorname{SR}_N=\frac{\sqrt N\,\operatorname{SR}_1}
  {\sqrt{1+2\sum_{k=1}^{N-1}(1-k/N)a(k)}}.
 \end{equation}
-\bi{Require positive aggregate variance. For $N=2,a(1)=0.5$, the two covariance terms add $s^2$, so the multiplier is $2/\sqrt3=1.155$. Scaling by $\sqrt2$ would understate risk. Use payoff autocorrelation here (Lo, 2002). Section 25 counts bets. Section 165 tests Sharpe decay.}{合计方差须为正。当 $N=2,a(1)=0.5$ 时，两项协方差合计 $s^2$，故倍数为 $2/\sqrt3=1.155$。套用 $\sqrt2$ 会低估风险。这里要用收益自相关，参见 Lo（2002）。第 25 节讨论下注次数，第 165 节检验夏普衰减。}
+\bi{Require positive aggregate variance. For $N=2,a(1)=0.5$, the two covariance terms add $s^2$, so the multiplier is $2/\sqrt3=1.155$. Scaling by $\sqrt2$ would understate risk. Use payoff autocorrelation here (Lo, 2002). \hyperref[sec:25]{Section 25} counts bets. \hyperref[sec:165]{Section 165} tests Sharpe decay.}{合计方差须为正。当 $N=2,a(1)=0.5$ 时，两项协方差合计 $s^2$，故倍数为 $2/\sqrt3=1.155$。套用 $\sqrt2$ 会低估风险。这里要用收益自相关，参见 Lo（2002）。\hyperref[sec:25]{第 25 节}讨论下注次数，\hyperref[sec:165]{第 165 节}检验夏普衰减。}

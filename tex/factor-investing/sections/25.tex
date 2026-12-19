@@ -1,9 +1,9 @@
 \section{\bi{The fundamental law of active management}{主动管理基本定律}}\label{sec:25}
-\bi{Subtract the benchmark return from the portfolio return to obtain the active payoff. Its expected value divided by its standard deviation (tracking error) is the information ratio, IR. The approximation $\mathrm{IR}\approx\mathrm{IC}\sqrt{\mathrm{BR}}$ uses breadth $\mathrm{BR}$, the number of independent opportunities. Which opportunities should count?}{组合收益减基准收益得到主动收益。其期望除以标准差（跟踪误差）就是信息比率（IR）。近似公式 $\mathrm{IR}\approx\mathrm{IC}\sqrt{\mathrm{BR}}$ 中的广度 $\mathrm{BR}$ 表示独立机会的数量。哪些机会应该计入？}
+\bi{Subtract the benchmark return from the portfolio return to obtain the active payoff. Its expected value divided by its standard deviation (tracking error) is the information ratio, IR. The approximation $\operatorname{IR}\approx\operatorname{IC}\sqrt{\mathrm{BR}}$ uses breadth $\mathrm{BR}$, the number of independent opportunities. Which opportunities should count?}{组合收益减基准收益得到主动收益。其期望除以标准差（跟踪误差）就是信息比率（IR）。近似公式 $\operatorname{IR}\approx\operatorname{IC}\sqrt{\mathrm{BR}}$ 中的广度 $\mathrm{BR}$ 表示独立机会的数量。哪些机会应该计入？}
 \subsection*{\bi{From one payoff to a portfolio}{从单笔收益到组合}}
-\bi{Let $P_i$ denote the active payoff of opportunity $i$, for $i=1,\ldots,B$, with common mean $m$ and variance $s^2>0$. The average $\bar P=B^{-1}\sum_iP_i$ has mean $m$. For uncorrelated opportunities the variance of the sum is $Bs^2$, so dividing by $B^2$ gives $s^2/B$. Using the linear Gaussian payoff of \S24 for each opportunity,}{记 $P_i$ 为第 $i$ 个机会的主动收益，$i=1,\ldots,B$，均值同为 $m$，方差同为 $s^2>0$。等权平均 $\bar P=B^{-1}\sum_iP_i$ 的均值为 $m$。若收益互不相关，总和方差为 $Bs^2$，再除以 $B^2$ 得 $s^2/B$。若每笔交易均采用第 24 节的高斯线性模型，则}
+\bi{Let $P_i$ denote the active payoff of opportunity $i$, for $i=1,\ldots,B$, with common mean $m$ and variance $s^2>0$. The average $\bar P=B^{-1}\sum_iP_i$ has mean $m$. For uncorrelated opportunities the variance of the sum is $Bs^2$, so dividing by $B^2$ gives $s^2/B$. Using the linear Gaussian payoff of \S24 for each opportunity,}{记 $P_i$ 为第 $i$ 个机会的主动收益，$i=1,\ldots,B$，均值同为 $m$，方差同为 $s^2>0$。等权平均 $\bar P=B^{-1}\sum_iP_i$ 的均值为 $m$。若收益互不相关，总和方差为 $Bs^2$，再除以 $B^2$ 得 $s^2/B$。若每笔交易均采用\hyperref[sec:24]{第 24 节}的高斯线性模型，则}
 \begin{equation}
- \mathrm{IR}_B=\sqrt B\,m/s
+ \operatorname{IR}_B=\sqrt B\,m/s
  =\sqrt B\,\frac{\rho}{\sqrt{1+\rho^2}}
  =\sqrt B\,\rho\left(1-\tfrac12\rho^2+O(\rho^4)\right).
 \end{equation}
@@ -14,19 +14,19 @@
  \operatorname{Var}(\bar P)=\frac{Bs^2+B(B-1)cs^2}{B^2}
  =\frac{s^2}{B_{\rm eff}},\qquad
  B_{\rm eff}=\frac B{1+(B-1)c},\quad
- \mathrm{IR}_B=\sqrt{B_{\rm eff}}\,m/s.
+ \operatorname{IR}_B=\sqrt{B_{\rm eff}}\,m/s.
 \end{equation}
 \bi{The correlation matrix has eigenvalue $1+(B-1)c$ on the common direction and $1-c$ on every contrast. Feasibility and positive portfolio variance require $-1/(B-1)<c\le1$. For $B=100$,}{相关矩阵在共同方向的特征值为 $1+(B-1)c$，在各差分方向为 $1-c$。要求矩阵可行且组合方差为正，故 $-1/(B-1)<c\le1$。取 $B=100$，}
 \begin{center}\begin{tabular}{lrrrrrr}\toprule
 $c$&0&.01&.05&.10&.30&.50\\
 $B_{\rm eff}$&100&50.25&16.81&9.17&3.26&1.98\\\bottomrule
 \end{tabular}\end{center}
-\bi{Divide numerator and denominator by $B$. At fixed $c>0$, the limit is $1/c$. With $c=0.05$, increasing the book from 100 to arbitrarily many opportunities can only move breadth from 16.81 toward 20. In \S18 we counted correlated forecasts. Here the inputs are realized active payoffs. In \S30 the analogous count measures the precision of an estimator. A single correlation matrix cannot generally serve all three purposes.}{将分子分母同除以 $B$，固定 $c>0$ 时极限为 $1/c$。若 $c=0.05$，即使将 100 个机会扩展至任意多，有效广度也只能从 16.81 逐步趋近 20。第 18 节计算相关预测的数量，本节使用实际主动收益，第 30 节则衡量估计量的精度。三者通常需要不同的相关矩阵。}
+\bi{Divide numerator and denominator by $B$. At fixed $c>0$, the limit is $1/c$. With $c=0.05$, increasing the book from 100 to arbitrarily many opportunities can only move breadth from 16.81 toward 20. In \S18 we counted correlated forecasts. Here the inputs are realized active payoffs. In \S30 the analogous count measures the precision of an estimator. A single correlation matrix cannot generally serve all three purposes.}{将分子分母同除以 $B$，固定 $c>0$ 时极限为 $1/c$。若 $c=0.05$，即使将 100 个机会扩展至任意多，有效广度也只能从 16.81 逐步趋近 20。\hyperref[sec:18]{第 18 节}计算相关预测的数量，本节使用实际主动收益，\hyperref[sec:30]{第 30 节}则衡量估计量的精度。三者通常需要不同的相关矩阵。}
 \subsection*{\bi{How much forecast value reaches the account?}{预测能力有多少能转化为组合表现？}}
 \bi{For $n$ assets let $\alpha\ne0$ be the $n$-vector of conditional expected active returns, $V$ the symmetric positive definite $n\times n$ risk matrix and $w\ne0$ the active weights. Use its symmetric square root to define $a=V^{-1/2}\alpha$ and $b=V^{1/2}w$. Then $a^\top b=\alpha^\top w$ and $b^\top b=w^\top Vw$.}{对 $n$ 项资产，令 $\alpha\ne0$ 为 $n$ 维条件预期主动收益向量，$V$ 为 $n\times n$ 对称正定风险矩阵，$w\ne0$ 为主动权重。用对称平方根定义 $a=V^{-1/2}\alpha$ 和 $b=V^{1/2}w$。于是 $a^\top b=\alpha^\top w$，$b^\top b=w^\top Vw$。}
 \begin{equation}
- \mathrm{IR}(w)=\frac{w^\top\alpha}{\sqrt{w^\top Vw}}
- =\underbrace{\|a\|}_{\mathrm{IR}_{\max}}
+ \operatorname{IR}(w)=\frac{w^\top\alpha}{\sqrt{w^\top Vw}}
+ =\underbrace{\|a\|}_{\operatorname{IR}_{\max}}
  \underbrace{\frac{a^\top b}{\|a\|\|b\|}}_{\mathrm{TC}} .
 \end{equation}
-\bi{The transfer coefficient TC is the cosine in these risk coordinates. Equality at the upper bound requires $b$ to be a positive multiple of $a$, hence $w\propto V^{-1}\alpha$ with positive scale. A constraint forcing a $60^\circ$ angle retains half the unconstrained maximum IR. This connects the geometry of \S19 to Clarke, de Silva and Thorley (2002). Actual implementation also requires paying for changes in $w$.}{转移系数 TC 是风险坐标中的夹角余弦。达到上界要求 $b$ 为 $a$ 的正倍数，即 $w\propto V^{-1}\alpha$，比例系数为正。若约束迫使角度达到 $60^\circ$，组合只能保留无约束最大信息比率的一半。这把第 19 节的几何方法与 Clarke、de Silva 和 Thorley（2002）联系起来。实际执行还要为权重 $w$ 的变化付费。}
+\bi{The transfer coefficient TC is the cosine in these risk coordinates. Equality at the upper bound requires $b$ to be a positive multiple of $a$, hence $w\propto V^{-1}\alpha$ with positive scale. A constraint forcing a $60^\circ$ angle retains half the unconstrained maximum IR. This connects the geometry of \S19 to Clarke, de Silva and Thorley (2002). Actual implementation also requires paying for changes in $w$.}{转移系数 TC 是风险坐标中的夹角余弦。达到上界要求 $b$ 为 $a$ 的正倍数，即 $w\propto V^{-1}\alpha$，比例系数为正。若约束迫使角度达到 $60^\circ$，组合只能保留无约束最大信息比率的一半。这把\hyperref[sec:19]{第 19 节}的几何方法与 Clarke、de Silva 和 Thorley（2002）联系起来。实际执行还要为权重 $w$ 的变化付费。}

@@ -6,14 +6,14 @@
 
 \subsection*{\bi{Solution. Convert a ratio into a share}{解答　把系数比转换为组合占比}}
 
-\bi{The second score clears the entry threshold \(b>\rho a=0.036\). Equation by equation, Section 39 gives the optimal coefficient ratio \(t_*\) and then the normalized share \(q_*\).}{第二个得分跨过了加入组合的门槛 \(b>\rho a=0.036\)。根据第 39 节，先求最优系数之比 \(t_*\)，再求归一化后的占比 \(q_*\)。}
+\bi{The second score clears the entry threshold \(b>\rho a=0.036\). Equation by equation, \hyperref[sec:39]{Section 39} gives the optimal coefficient ratio \(t_*\) and then the normalized share \(q_*\).}{第二个得分跨过了加入组合的门槛 \(b>\rho a=0.036\)。根据\hyperref[sec:39]{第 39 节}，先求最优系数之比 \(t_*\)，再求归一化后的占比 \(q_*\)。}
 \[
  t_*=\frac{0.044-0.60(0.060)}{0.060-0.60(0.044)}
      =\frac{5}{21},\qquad q_*=\frac{t_*}{1+t_*}=\frac5{26}\approx0.1923 .
 \]
 \bi{The derivative is positive up to \(t_*\), and \(q=t/(1+t)\) increases with \(t\). Thus the optimum within the cap is \(q=0.10\). The IC denominator follows by expanding the variance of the blend.}{导数在 \(t_*\) 之前为正，且 \(q=t/(1+t)\) 随 \(t\) 递增。因此受限最优解为 \(q=0.10\)。展开组合方差即可得到 IC 的分母。}
 \[
- \mathrm{IC}(q)=\frac{(1-q)a+qb}{\sqrt{(1-q)^2+q^2+2\rho q(1-q)}}
+ \operatorname{IC}(q)=\frac{(1-q)a+qb}{\sqrt{(1-q)^2+q^2+2\rho q(1-q)}}
  =\frac{0.060-0.016q}{\sqrt{1-0.8q(1-q)}} .
 \]
 \begin{center}\small
@@ -25,7 +25,7 @@
 \bi{Uncapped}{无上限}&\(5/26\)&0.060828&0.000828\\
 \bi{Equal}{等权}&0.50&0.058138&\(-0.001862\)\\\bottomrule
 \end{tabular}\end{center}
-\bi{\textbf{Decision.} The cap binds but costs only about \(0.000205\) in theoretical IC. An equal split would lead the colleague to reject a useful small allocation. These are score weights. Translating the difference into money requires the position scale and return dispersion from Section 8, and an estimate of extra trading costs.}{\textbf{决策。} 上限确实起作用，但理论 IC 只损失了约 \(0.000205\)。等权测试会让同事否决本来有益的小额配置。这里讨论的是得分权重。若要将差异换算成金额，还需给出第 8 节的持仓尺度、收益离散度，并估计新增交易成本。}
+\bi{\textbf{Decision.} The cap binds but costs only about \(0.000205\) in theoretical IC. An equal split would lead the colleague to reject a useful small allocation. These are score weights. Translating the difference into money requires the position scale and return dispersion from \hyperref[sec:08]{Section 8}, and an estimate of extra trading costs.}{\textbf{决策。} 上限确实起作用，但理论 IC 只损失了约 \(0.000205\)。等权测试会让同事否决本来有益的小额配置。这里讨论的是得分权重。若要将差异换算成金额，还需给出\hyperref[sec:08]{第 8 节}的持仓尺度、收益离散度，并估计新增交易成本。}
 
 \clearpage
 \subsection*{\bi{2. A candidate whose incremental direction may change sign}{2. 增量方向可能变号的候选因子}}
@@ -46,10 +46,10 @@
 \]
 \bi{This gives \(0.05012\) at the point estimate and only \(0.04980\) at the lower endpoint. The estimated gain disappears when the second score disappoints.}{在点估计处，结果为 \(0.05012\)，而区间下端只有 \(0.04980\)。第二个得分表现不及预期时，估计增益随之消失。}
 
-\bi{To bound every rule at once, choose the admissible scenario \(b_0=\rho a=0.025\). There the new orthogonal direction has \(\delta=0\). Even the best signed blend can only reach \(a\) by Section 38. For every nonconstant linear blend \(S\),}{若要一次性给出所有规则的上界，取允许的情景 \(b_0=\rho a=0.025\)。此时新正交方向的 \(\delta=0\)。根据第 38 节，即使允许正负权重，最优组合也只能达到 \(a\)。对任意非常数线性组合 \(S\)，有}
+\bi{To bound every rule at once, choose the admissible scenario \(b_0=\rho a=0.025\). There the new orthogonal direction has \(\delta=0\). Even the best signed blend can only reach \(a\) by \hyperref[sec:38]{Section 38}. For every nonconstant linear blend \(S\),}{若要一次性给出所有规则的上界，取允许的情景 \(b_0=\rho a=0.025\)。此时新正交方向的 \(\delta=0\)。根据\hyperref[sec:38]{第 38 节}，即使允许正负权重，最优组合也只能达到 \(a\)。对任意非常数线性组合 \(S\)，有}
 \[
- \min_{b\in[0.024,0.032]} \mathrm{IC}(S;b)
- \le\mathrm{IC}(S;b_0)\le a.
+ \min_{b\in[0.024,0.032]} \operatorname{IC}(S;b)
+ \le\operatorname{IC}(S;b_0)\le a.
 \]
 \bi{Using \(X_1\) alone attains \(a\) in every scenario. Its worst-case IC therefore equals the upper bound. Allowing negative coefficients does not improve this guarantee.}{单独使用 \(X_1\) 在所有情景中均达到 \(a\)。其最差情景 IC 因而等于上述上界。允许负系数也无法提高这一保证。}
 

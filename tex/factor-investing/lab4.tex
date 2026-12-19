@@ -31,7 +31,7 @@
 \clearpage
 \subsection*{\bi{2. Should a copied column change a ridge forecast?}{2. 复制一列会改变岭回归预测吗？}}
 
-\bi{Two standardized, uncorrelated scores $F_1,F_2$ each have IC $c_0=0.04$ with a standardized target $Y$. Fit the ridge objective of Section 22 with penalty $\alpha=1$ on the mean squared error scale. A database update inadvertently includes a second copy of $F_1$ under a new name. The underlying observations stay fixed.}{两个标准化信号 $F_1,F_2$ 互不相关，与标准化目标 $Y$ 的 IC 都是 $c_0=0.04$。按照第 22 节的均方误差口径拟合岭回归，设惩罚强度 $\alpha=1$。数据库更新时，误把 $F_1$ 用新名称再加入了一次。底层观测没有变化。}
+\bi{Two standardized, uncorrelated scores $F_1,F_2$ each have IC $c_0=0.04$ with a standardized target $Y$. Fit the ridge objective of \hyperref[sec:22]{Section 22} with penalty $\alpha=1$ on the mean squared error scale. A database update inadvertently includes a second copy of $F_1$ under a new name. The underlying observations stay fixed.}{两个标准化信号 $F_1,F_2$ 互不相关，与标准化目标 $Y$ 的 IC 都是 $c_0=0.04$。按照\hyperref[sec:22]{第 22 节}的均方误差口径拟合岭回归，设惩罚强度 $\alpha=1$。数据库更新时，误把 $F_1$ 用新名称再加入了一次。底层观测没有变化。}
 
 \bi{Find the fitted weights before and after the update. Compare the ICs on the same population moments. If the database must retain both copies, how can the penalty preserve the original forecast?}{分别求更新前后的拟合权重，用同一组总体矩比较 IC。若数据库必须保留两个副本，怎样调整惩罚项才能保留原预测？}
 
@@ -52,8 +52,8 @@
 \]
 \bi{The ratio of the two signal exposures moves from $1:1$ to $4:3$. Since correlation ignores positive scale, use those ratios directly.}{两个信号的敞口比例从 $1:1$ 变成 $4:3$。相关系数不受正比例缩放影响，可以直接使用这两组比例计算。}
 \[
- \mathrm{IC}_{\mathrm{before}}=\frac{2c_0}{\sqrt2}\simeq0.05657,\qquad
- \mathrm{IC}_{\mathrm{after}}=\frac{7c_0}{\sqrt{4^2+3^2}}=0.05600.
+ \operatorname{IC}_{\mathrm{before}}=\frac{2c_0}{\sqrt2}\simeq0.05657,\qquad
+ \operatorname{IC}_{\mathrm{after}}=\frac{7c_0}{\sqrt{4^2+3^2}}=0.05600.
 \]
 
 \bi{Doubling each copy's penalty restores the minimum $2(u^2+v^2)=s^2$ for a fixed total, so the original forecast returns. More generally, $m$ exact copies split a fixed exposure equally and reduce its effective penalty to $1/m$ of its original level. A useful regression test deliberately duplicates one column and checks the combined exposure after applying the chosen correction.}{对两个副本分别施加双倍惩罚，给定总敞口时的最小值就恢复到 $2(u^2+v^2)=s^2$，原预测随之恢复。一般而言，$m$ 个完全相同的副本会均分给定敞口，使有效惩罚降至原来的 $1/m$。可在程序回归测试中有意复制一列，实施修正后核查其合计敞口。}

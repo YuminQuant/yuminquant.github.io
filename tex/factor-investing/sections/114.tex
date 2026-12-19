@@ -1,7 +1,7 @@
 \section{\bi{Which ranking mistakes cost money?}{排错哪一对股票最贵}}\label{sec:114}
-\bi{For a pair of names let $D=Y_i-Y_j$. Predicting which wins minimizes pairwise error by choosing $i$ when $P(D>0)>1/2$ without ties. Choosing one unit long and one short instead gives payoff $D$ or $-D$. Their expected difference is $2E[D]$.}{两只股票收益差为 $D=Y_i-Y_j$。无并列时，若 $P(D>0)>1/2$，选股票 $i$ 使成对错误率最低。一多一空时两个方向分别赚 $D$ 或 $-D$，期望差为 $2E[D]$。}
+\bi{For a pair of names let $D=Y_i-Y_j$. Predicting which wins minimizes pairwise error by choosing $i$ when $P(D>0)>1/2$ without ties. Choosing one unit long and one short instead gives payoff $D$ or $-D$. Their expected difference is $2\mathbb E[D]$.}{两只股票收益差为 $D=Y_i-Y_j$。无并列时，若 $P(D>0)>1/2$，选股票 $i$ 使成对错误率最低。一多一空时两个方向分别赚 $D$ 或 $-D$，期望差为 $2\mathbb E[D]$。}
 \begin{equation}
-P(D=48)=0.51,\quad P(D=-52)=0.49,\quad E[D]=0.51(48)-0.49(52)=-1\ \mathrm{bp}.
+P(D=48)=0.51,\quad P(D=-52)=0.49,\quad \mathbb E[D]=0.51(48)-0.49(52)=-1\ \mathrm{bp}.
 \end{equation}
 \bi{The 51 percent winner loses 1 bp on average. For an entire ranked list, two slots carry weights $a>b$. Swapping their occupants changes expected payoff by}{胜率为百分之五十一的一侧平均亏 1 基点。看整张排序表，两个位置的权重为 $a>b$，交换两个名字带来的期望收益变化为}
 \begin{equation}

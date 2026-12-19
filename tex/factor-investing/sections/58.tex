@@ -1,12 +1,12 @@
 \section{\bi{A zero-IC forecast of trading costs}{零 IC 信号如何预测交易成本}}\label{sec:58}
 \bi{Consider a single buy opportunity of fixed size, or skip it. The return $Y$ has mean $m=3$ bp and positive variance. An observed liquidity flag $L$ is independent of $Y$. It reveals a fee $C$ of 1 or 6 bp with equal probability. Thus the flag has zero return IC. Without observing the flag, the best expected net payoff is}{一次机会只能买入固定数量或放弃。收益 $Y$ 均值 $m=3$ 基点且方差为正。可见流动性标记 $L$ 与 $Y$ 独立，揭示费用 $C$ 等概率为 1 或 6 基点。标记的收益 IC 为零。不观察标记时最优净收益期望为}
 \begin{equation}
-v_0=\max(0,m-E[C])=\max(0,3-3.5)=0.
+v_0=\max(0,m-\mathbb E[C])=\max(0,3-3.5)=0.
 \end{equation}
 \bi{After observing liquidity, trade only in the cheap state. Independence keeps the expected gross return fixed. With $x_+=\max(x,0)$,}{观察后只在低成本时交易。独立性保证期望毛收益不变。记 $x_+=\max(x,0)$，则}
 \begin{equation}
-v_1=E[(m-C)_+]=\tfrac12(3-1)+\tfrac12(3-6)_+=1.
+v_1=\mathbb E[(m-C)_+]=\tfrac12(3-1)+\tfrac12(3-6)_+=1.
 \end{equation}
 \subsection*{\bi{When does the flag stop helping?}{标记何时失去价值？}}
-\bi{For $m\le E[C]$ the gain is $E[(m-C)_+]$. Otherwise subtract $E[m-C]$ and use $x_+-x=(-x)_+$ to obtain $E[(C-m)_+]$. The gain is strictly positive exactly when fees fall strictly on both sides of the threshold with positive probability.}{若 $m\le E[C]$，增益为 $E[(m-C)_+]$。否则减去 $E[m-C]$，由 $x_+-x=(-x)_+$ 得 $E[(C-m)_+]$。费用以正概率分别严格落在门槛两侧时，增益才严格为正。}
+\bi{For $m\le \mathbb E[C]$ the gain is $\mathbb E[(m-C)_+]$. Otherwise subtract $\mathbb E[m-C]$ and use $x_+-x=(-x)_+$ to obtain $\mathbb E[(C-m)_+]$. The gain is strictly positive exactly when fees fall strictly on both sides of the threshold with positive probability.}{若 $m\le \mathbb E[C]$，增益为 $\mathbb E[(m-C)_+]$。否则减去 $\mathbb E[m-C]$，由 $x_+-x=(-x)_+$ 得 $\mathbb E[(C-m)_+]$。费用以正概率分别严格落在门槛两侧时，增益才严格为正。}
 \plotfig{23}{\bi{The vertical gap between observing the fee (teal) and deciding before seeing it (dashed) peaks at 3.5 bp of gross edge.}{青线表示先看费用再决策，虚线表示尚未看到费用就决策。毛收益优势为 3.5 基点时两线间距最大。}}

@@ -1,6 +1,6 @@
 \section{\bi{When residual labels raise or lower IC}{残差标签何时提高或降低 IC}}\label{sec:36}
 
-\bi{A training observation specifies a stock, a decision date and a forward horizon. Fix the date and horizon. Stack the realized returns into \(y\in\mathbb R^n\). Regress them on the effective exposures \(Z\) from Section 34 and define the residual label \(e=My\), with \(M=I-P\) and \(P\) the fitted projection. The residual measures performance relative to the fitted common component. If its dispersion falls, must the information coefficient rise? First hold the predictions fixed.}{一个训练样本由股票、决策日期和预测期限确定。固定日期和期限，把已实现收益排成向量 \(y\in\mathbb R^n\)。用第 34 节的有效暴露矩阵 \(Z\) 对收益做回归，令拟合投影矩阵为 \(P\)，记 \(M=I-P\)，定义残差标签 \(e=My\)。残差衡量相对拟合共同成分的表现。若其离散度下降，信息系数就一定会提高吗？先把预测值固定。}
+\bi{A training observation specifies a stock, a decision date and a forward horizon. Fix the date and horizon. Stack the realized returns into \(y\in\mathbb R^n\). Regress them on the effective exposures \(Z\) from \hyperref[sec:34]{Section 34} and define the residual label \(e=My\), with \(M=I-P\) and \(P\) the fitted projection. The residual measures performance relative to the fitted common component. If its dispersion falls, must the information coefficient rise? First hold the predictions fixed.}{一个训练样本由股票、决策日期和预测期限确定。固定日期和期限，把已实现收益排成向量 \(y\in\mathbb R^n\)。用\hyperref[sec:34]{第 34 节}的有效暴露矩阵 \(Z\) 对收益做回归，令拟合投影矩阵为 \(P\)，记 \(M=I-P\)，定义残差标签 \(e=My\)。残差衡量相对拟合共同成分的表现。若其离散度下降，信息系数就一定会提高吗？先把预测值固定。}
 
 \subsection*{\bi{One set of weights for the fit and the evaluation}{拟合和评价使用同一组权重}}
 
@@ -9,7 +9,7 @@
  \langle a,b\rangle_W=a^\top Wb,\quad \|a\|_W^2=\langle a,a\rangle_W,\quad
  \bar a=\sum_i p_i a_i,\quad a_c=a-\bar a\mathbf1,\quad \sigma_a=\|a_c\|_W.
 \end{equation}
-\bi{Then \(\operatorname{Cov}_W(a,b)=\langle a_c,b_c\rangle_W\), and Pearson \(\mathrm{IC}_W(a,b)\) divides this covariance by \(\sigma_a\sigma_b\) when both scales are positive. Suppose \(\mathbf1\) belongs to the column space of \(Z\). The formula for \(P\) gives}{于是 \(\operatorname{Cov}_W(a,b)=\langle a_c,b_c\rangle_W\)，两者标准差均为正时，将协方差除以 \(\sigma_a\sigma_b\) 得到皮尔逊相关系数 \(\mathrm{IC}_W(a,b)\)。假定 \(\mathbf1\) 属于 \(Z\) 的列空间。由投影矩阵 \(P\) 的公式可得}
+\bi{Then \(\operatorname{Cov}_W(a,b)=\langle a_c,b_c\rangle_W\), and Pearson \(\operatorname{IC}_W(a,b)\) divides this covariance by \(\sigma_a\sigma_b\) when both scales are positive. Suppose \(\mathbf1\) belongs to the column space of \(Z\). The formula for \(P\) gives}{于是 \(\operatorname{Cov}_W(a,b)=\langle a_c,b_c\rangle_W\)，两者标准差均为正时，将协方差除以 \(\sigma_a\sigma_b\) 得到皮尔逊相关系数 \(\operatorname{IC}_W(a,b)\)。假定 \(\mathbf1\) 属于 \(Z\) 的列空间。由投影矩阵 \(P\) 的公式可得}
 \begin{equation}
  P^2=P,\qquad P^\top W=WP,\qquad P\mathbf1=\mathbf1,\qquad
  Z^\top WM=0.
@@ -26,10 +26,10 @@
 
 \bi{Let \(z\) be a nonconstant score with \(Z^\top Wz=0\). Since both \(\mathbf1\) and \(g\) lie in the fitted space, \(\bar z=0\) and \(\langle z,g\rangle_W=0\). Thus \(\langle z,y\rangle_W=\langle z,e\rangle_W\). Divide by \(\sigma_z\) and define the stock weights \(w=Wz/\sigma_z\). For positive label dispersions,}{设非常数得分 \(z\) 满足 \(Z^\top Wz=0\)。由于 \(\mathbf1\) 和 \(g\) 均位于拟合空间，\(\bar z=0\) 且 \(\langle z,g\rangle_W=0\)。故 \(\langle z,y\rangle_W=\langle z,e\rangle_W\)。两边除以 \(\sigma_z\)，并定义股票权重 \(w=Wz/\sigma_z\)。若两种标签的离散度均为正，则}
 \begin{equation}
- \boxed{\mathrm{IC}_W(z,y)\sigma_y=\mathrm{IC}_W(z,e)\sigma_e
+ \boxed{\operatorname{IC}_W(z,y)\sigma_y=\operatorname{IC}_W(z,e)\sigma_e
               =w^\top y=w^\top e.}
 \end{equation}
-\bi{At \(R_y^2=0.75\) the label standard deviation halves and the magnitude of any nonzero IC doubles. A negative IC becomes more negative. Neither holdings nor payoff change. Cauchy--Schwarz gives \(|\langle z,e\rangle_W|\le\sigma_z\sigma_e\), hence \(|\mathrm{IC}_W(z,y)|\le\sqrt{1-R_y^2}\). The rescaled IC cannot exceed one in absolute value. Ranking can destroy orthogonality, so this conclusion need not hold for Rank IC.}{当 \(R_y^2=0.75\) 时，标签标准差减半，任何非零 IC 的绝对值都会翻倍。负 IC 变得更负，持仓和收益却完全不变。由柯西不等式 \(|\langle z,e\rangle_W|\le\sigma_z\sigma_e\)，可得 \(|\mathrm{IC}_W(z,y)|\le\sqrt{1-R_y^2}\)，所以调整后 IC 的绝对值不会超过一。排名可能破坏正交性，因此这一结论不能直接推广到秩相关系数。}
+\bi{At \(R_y^2=0.75\) the label standard deviation halves and the magnitude of any nonzero IC doubles. A negative IC becomes more negative. Neither holdings nor payoff change. Cauchy--Schwarz gives \(|\langle z,e\rangle_W|\le\sigma_z\sigma_e\), hence \(|\operatorname{IC}_W(z,y)|\le\sqrt{1-R_y^2}\). The rescaled IC cannot exceed one in absolute value. Ranking can destroy orthogonality, so this conclusion need not hold for Rank IC.}{当 \(R_y^2=0.75\) 时，标签标准差减半，任何非零 IC 的绝对值都会翻倍。负 IC 变得更负，持仓和收益却完全不变。由柯西不等式 \(|\langle z,e\rangle_W|\le\sigma_z\sigma_e\)，可得 \(|\operatorname{IC}_W(z,y)|\le\sqrt{1-R_y^2}\)，所以调整后 IC 的绝对值不会超过一。排名可能破坏正交性，因此这一结论不能直接推广到秩相关系数。}
 
 \subsection*{\bi{Four comparisons for an exposed score}{含风险暴露的得分与四种比较}}
 
@@ -40,20 +40,20 @@
  \operatorname{Cov}_W(s,e)&=\operatorname{Cov}_W(z,y)=\langle z,e\rangle_W.
 \end{aligned}
 \end{equation}
-\bi{Assume \(\sigma_s,\sigma_z,\sigma_y,\sigma_e>0\). Put \(a=\sigma_z/\sigma_s\), \(b=\sigma_e/\sigma_y\), \(\kappa=\mathrm{IC}_W(z,e)\). Substitute \(\langle z,e\rangle_W=\kappa\sigma_z\sigma_e\) and divide each covariance by its own pair of scales.}{假定 \(\sigma_s,\sigma_z,\sigma_y,\sigma_e>0\)。令 \(a=\sigma_z/\sigma_s\)、\(b=\sigma_e/\sigma_y\)、\(\kappa=\mathrm{IC}_W(z,e)\)。代入 \(\langle z,e\rangle_W=\kappa\sigma_z\sigma_e\)，再用各自对应的标准差之积除各个协方差。}
+\bi{Assume \(\sigma_s,\sigma_z,\sigma_y,\sigma_e>0\). Put \(a=\sigma_z/\sigma_s\), \(b=\sigma_e/\sigma_y\), \(\kappa=\operatorname{IC}_W(z,e)\). Substitute \(\langle z,e\rangle_W=\kappa\sigma_z\sigma_e\) and divide each covariance by its own pair of scales.}{假定 \(\sigma_s,\sigma_z,\sigma_y,\sigma_e>0\)。令 \(a=\sigma_z/\sigma_s\)、\(b=\sigma_e/\sigma_y\)、\(\kappa=\operatorname{IC}_W(z,e)\)。代入 \(\langle z,e\rangle_W=\kappa\sigma_z\sigma_e\)，再用各自对应的标准差之积除各个协方差。}
 \begin{equation}
 \begin{aligned}
- \mathrm{IC}_W(s,y)&=\frac{\langle h,g\rangle_W}{\sigma_s\sigma_y}+ab\kappa,
- &\mathrm{IC}_W(s,e)&=a\kappa,\\
- \mathrm{IC}_W(z,y)&=b\kappa,
- &\mathrm{IC}_W(z,e)&=\kappa .
+ \operatorname{IC}_W(s,y)&=\frac{\langle h,g\rangle_W}{\sigma_s\sigma_y}+ab\kappa,
+ &\operatorname{IC}_W(s,e)&=a\kappa,\\
+ \operatorname{IC}_W(z,y)&=b\kappa,
+ &\operatorname{IC}_W(z,e)&=\kappa .
 \end{aligned}
 \end{equation}
 \bi{Removing industry returns can eliminate a profitable tilt or a costly one. A large opposing industry contribution can even reverse the sign of the measured IC. Inspect the numerator as well as the label scale.}{去除行业收益可能抹去有利的行业倾斜，也可能剔除带来损失的倾斜。当行业贡献与行业内贡献方向相反且足够大时，切换标签甚至会改变 IC 的正负号。观察标签尺度时也要检查分子。}
 
 \subsection*{\bi{What happens to the regression slope?}{回归斜率如何变化？}}
 
-\bi{Let \(\beta_{\rm ctrl}\) be the WLS coefficient on \(s\) when regressing \(y\) on \([Z,s]\). For fixed slope \(\beta\), fitting the controls to \(y-\beta s\) leaves \(M(y-\beta s)=e-\beta z\). Minimize its weighted squared length with respect to \(\beta\), as in Section 9. Compare this with a regression of \(e\) on the constant and \(s\) alone.}{以 \(\beta_{\rm ctrl}\) 表示在 \(y\) 对 \([Z,s]\) 的加权回归中 \(s\) 的系数。固定斜率 \(\beta\)，用控制变量拟合 \(y-\beta s\)，残差为 \(M(y-\beta s)=e-\beta z\)。按第 9 节的方法，关于 \(\beta\) 最小化其加权长度平方。再与只用常数和 \(s\) 拟合 \(e\) 的结果比较。}
+\bi{Let \(\beta_{\rm ctrl}\) be the WLS coefficient on \(s\) when regressing \(y\) on \([Z,s]\). For fixed slope \(\beta\), fitting the controls to \(y-\beta s\) leaves \(M(y-\beta s)=e-\beta z\). Minimize its weighted squared length with respect to \(\beta\), as in \hyperref[sec:09]{Section 9}. Compare this with a regression of \(e\) on the constant and \(s\) alone.}{以 \(\beta_{\rm ctrl}\) 表示在 \(y\) 对 \([Z,s]\) 的加权回归中 \(s\) 的系数。固定斜率 \(\beta\)，用控制变量拟合 \(y-\beta s\)，残差为 \(M(y-\beta s)=e-\beta z\)。按\hyperref[sec:09]{第 9 节}的方法，关于 \(\beta\) 最小化其加权长度平方。再与只用常数和 \(s\) 拟合 \(e\) 的结果比较。}
 \begin{equation}
  \beta_{\rm ctrl}=\frac{\langle z,e\rangle_W}{\sigma_z^2},
  \qquad
@@ -82,13 +82,13 @@
 \end{tabular}\end{center}
 \bi{Industry means are orthogonal to within-industry deviations, so \(\sigma_s=\sqrt{0.28^2+0.96^2}=1\) and \(\sigma_y=\sqrt{120^2+160^2}=200\) bp. Multiply the two standard deviations by the correlation in each row to get its covariance. Only the raw pair retains both terms.}{行业均值与行业内偏差正交，故 \(\sigma_s=\sqrt{0.28^2+0.96^2}=1\)，\(\sigma_y=\sqrt{120^2+160^2}=200\) bp。各行两个标准差与相关系数相乘就是该行协方差。只有原始得分与原始收益的组合同时保留两项。}
 \begin{equation}
- \mathrm{IC}(s,y)=\frac{8.40+7.68}{200}=0.0804,\qquad
- \mathrm{IC}(s,e)=\frac{7.68}{160}=0.0480.
+ \operatorname{IC}(s,y)=\frac{8.40+7.68}{200}=0.0804,\qquad
+ \operatorname{IC}(s,e)=\frac{7.68}{160}=0.0480.
 \end{equation}
 \begin{center}\small
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
-\bi{Score}{得分}&\bi{Label}{标签}&\bi{SD (bp)}{标准差（bp）}&IC&\(\mathrm{IC}\times\mathrm{SD}\) (bp)&\bi{Slope (bp)}{斜率（bp）}\\\midrule
+\bi{Score}{得分}&\bi{Label}{标签}&\bi{SD (bp)}{标准差（bp）}&IC&\(\operatorname{IC}\times\mathrm{SD}\) (bp)&\bi{Slope (bp)}{斜率（bp）}\\\midrule
 \bi{Raw}{原始}&\bi{Return}{原始收益}&200&.0804&16.08&16.0800\\
 \bi{Raw}{原始}&\bi{Residual}{残差收益}&160&.0480&7.68&7.6800\\
 \bi{Neutral}{中性}&\bi{Return}{原始收益}&200&.0400&8.00&8.3333\\
@@ -102,7 +102,7 @@
 
 \bi{For fixed \(s\), write \(C=\operatorname{Cov}_W(s,y)\) for total covariance and \(C_g=\operatorname{Cov}_W(s,g)\) for the part removed. With \(b=\sigma_e/\sigma_y>0\), placing both correlations over the residual denominator gives}{固定 \(s\)，记总协方差为 \(C=\operatorname{Cov}_W(s,y)\)，被剔除的部分为 \(C_g=\operatorname{Cov}_W(s,g)\)。令 \(b=\sigma_e/\sigma_y>0\)，通分后得到}
 \begin{equation}
- \mathrm{IC}_W(s,e)-\mathrm{IC}_W(s,y)
+ \operatorname{IC}_W(s,e)-\operatorname{IC}_W(s,y)
  =\frac{C-C_g-bC}{\sigma_s\sigma_e}
  =\frac{(1-b)C-C_g}{\sigma_s\sigma_e}.
 \end{equation}
@@ -113,7 +113,7 @@
 \end{equation}
 \bi{For a drop in absolute IC use \(|C-C_g|<b|C|\). If \(C=0\), avoid division. Removing a nonzero \(C_g\) leaves an offsetting covariance \(-C_g\).}{判断 IC 绝对值是否下降要用 \(|C-C_g|<b|C|\)。若 \(C=0\)，应避免做除法。剔除非零的 \(C_g\) 后，会留下方向相反的协方差 \(-C_g\)。}
 \plotfig{16}{\bi{Fractions retained after removing industry returns. The middle bar is the break-even fraction for unchanged IC.}{剔除行业收益后的保留比例。中间一条表示维持 IC 不变所需的协方差保留比例。}}
-\bi{The raw score retains \(7.68/16.08\approx47.8\%\) of its covariance, below the \(160/200=80\%\) break-even fraction. Its IC falls by about \(40.3\%\). The neutral score retains all its covariance and multiplies its IC by \(1/0.8=1.25\).}{原始得分保留 \(7.68/16.08\approx47.8\%\) 的协方差，低于维持原 IC 所需的 \(160/200=80\%\)，所以其 IC 下降约 \(40.3\%\)。中性得分保留全部协方差，IC 变为原来的 \(1/0.8=1.25\) 倍。}
+\bi{The raw score retains \(7.68/16.08\approx47.8\%\) of its covariance, below the \(160/200=80\%\) break-even fraction. Divide the covariance fraction by the dispersion fraction to get the IC ratio, $(7.68/16.08)/(160/200)=0.0480/0.0804$. Subtract this from one to obtain the $40.3\%$ decline. The neutral score retains all its covariance and multiplies its IC by \(1/0.8=1.25\).}{原始得分保留 \(7.68/16.08\approx47.8\%\) 的协方差，低于维持原 IC 所需的 \(160/200=80\%\)。协方差保留比例除以标准差保留比例得到 IC 之比 $(7.68/16.08)/(160/200)=0.0480/0.0804$。用一减去这个比值，得到 $40.3\%$ 的降幅。中性得分保留全部协方差，IC 变为原来的 \(1/0.8=1.25\) 倍。}
 
 \bi{\textbf{Across dates.} Compute the signed difference on each common valid date, then average. Taking ratios of averaged covariances and dispersions generally changes the statistic. Even for neutral scores, days with negative IC and small \(b\) can lower the mean. For instance, daily ICs of \(0.06,-0.04\) with \(b=1,0.5\) become \(0.06,-0.08\). The mean moves from \(0.01\) to \(-0.01\). If a large raw IC disappears, inspect which exposures earned it and whether the mandate allows them. If the model was retrained, first repeat the test with predictions frozen.}{\textbf{推广到多日。} 在共同有效日期逐日计算带符号的差异，再求平均。先平均协方差和离散度再取比值通常会改变统计量。即使得分中性，负 IC 且 \(b\) 较小的日期也可能拉低均值。例如两日 IC 为 \(0.06,-0.04\)，对应 \(b=1,0.5\)，变换后为 \(0.06,-0.08\)，均值从 \(0.01\) 降至 \(-0.01\)。若较高的原始 IC 消失，应查明哪些暴露贡献了收益、投资约束是否允许持有这些暴露。若模型已经重新训练，先固定预测重做比较。}
 

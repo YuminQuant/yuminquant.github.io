@@ -17,7 +17,7 @@
  &=\overline{p(y-\bar y)}
  =\frac{\overline{(x-\bar x)(y-\bar y)}}{\sigma_x}\\
  &=\frac{\operatorname{Cov}_T(x,y)}{\sigma_x\sigma_y}\sigma_y
- =\mathrm{IC}(x,y)\sigma_y.
+ =\operatorname{IC}(x,y)\sigma_y.
 \end{aligned}
 \end{equation}
 \bi{A regression of $y$ on $p$ with an intercept gives the same slope $P$ since $\operatorname{Cov}_T(p,y)=P$ and $\sigma_p^2=1$. The zero position occurs at $x_t=\bar x$. If $\bar x$ is positive, even a positive score below this level calls for a short.}{带截距回归 $y$ 对 $p$ 的斜率同样为 $P$，因为 $\operatorname{Cov}_T(p,y)=P$ 且 $\sigma_p^2=1$。空仓对应 $x_t=\bar x$。当 $\bar x$ 为正时，低于这一均值的正分数也对应空头。}
@@ -30,7 +30,7 @@
  =\frac{\overline{xy}}{\operatorname{RMS}(x)}
  =\frac{\overline{xy}}{\operatorname{RMS}(x)\operatorname{RMS}(y)}
       \operatorname{RMS}(y)
- =\mathrm{CosIC}(x,y)\operatorname{RMS}(y).
+ =\operatorname{CosIC}(x,y)\operatorname{RMS}(y).
 \end{equation}
 \bi{Substituting $x_t=\bar x+\sigma_x p_t$ separates the two sources of payoff.}{代入 $x_t=\bar x+\sigma_x p_t$，便能把两种收益来源分开。}
 \begin{equation}
@@ -38,7 +38,7 @@
  \underbrace{\frac{\sigma_x}{\operatorname{RMS}(x)}P}_{\text{\bi{scaled timing}{缩放后的择时贡献}}}
  +\underbrace{\frac{\bar x}{\operatorname{RMS}(x)}\bar y}_{\text{\bi{average exposure}{平均敞口贡献}}}.
 \end{equation}
-\bi{For $L=h=5$ in Section 17, $\bar x=0.611$, $\sigma_x=1.123$, $\operatorname{RMS}(x)=1.279$ and $\bar y=1.759$ bp. The centered $2.89$ bp becomes $2.54+0.84=3.38$ bp. The larger number includes a long bias, while the timing contribution actually shrinks. A reversal of the return drift can turn that extra exposure into a cost.}{第 17 节中，当 $L=h=5$ 时，$\bar x=0.611$、$\sigma_x=1.123$、$\operatorname{RMS}(x)=1.279$、$\bar y=1.759$ bp。中心化的 $2.89$ bp 变成 $2.54+0.84=3.38$ bp。增加的收益中包含净多头敞口，而择时部分反而缩小。收益漂移反向时，这份额外敞口也可能造成损失。}
+\bi{For $L=h=5$ in \hyperref[sec:17]{Section 17}, $\bar x=0.611$, $\sigma_x=1.123$, $\operatorname{RMS}(x)=1.279$ and $\bar y=1.759$ bp. The centered $2.89$ bp becomes $2.54+0.84=3.38$ bp. The larger number includes a long bias, while the timing contribution actually shrinks. A reversal of the return drift can turn that extra exposure into a cost.}{第 17 节中，当 $L=h=5$ 时，$\bar x=0.611$、$\sigma_x=1.123$、$\operatorname{RMS}(x)=1.279$、$\bar y=1.759$ bp。中心化的 $2.89$ bp 变成 $2.54+0.84=3.38$ bp。增加的收益中包含净多头敞口，而择时部分反而缩小。收益漂移反向时，这份额外敞口也可能造成损失。}
 
 \subsection*{\bi{How far is a tradable position from the diagnostic?}{可执行仓位与统计代理相差多远？}}
 

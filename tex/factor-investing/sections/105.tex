@@ -1,7 +1,7 @@
 \section{\bi{How much signal survives measurement?}{测量误差吞掉多少 IC？}}\label{sec:105}
 \bi{Suppose two feeds measure the same centered signal $F$. Start with $X=F+e$ where the error is uncorrelated with both $F$ and return $Y$. All variances are finite, with positive signal and return variances. Put $r=V_e/V_F$ where $V$ denotes variance.}{两份数据测量同一个中心化信号 $F$。先看 $X=F+e$，误差与 $F$ 和收益 $Y$ 均不相关。各方差有限，信号与收益方差为正。用 $V$ 表示方差，记 $r=V_e/V_F$。}
 \begin{equation}
-\begin{aligned}\operatorname{Cov}(X,Y)&=\operatorname{Cov}(F,Y)+0,\qquad V_X=V_F+2(0)+V_e,\\ IC(X,Y)&=\frac{\operatorname{Cov}(F,Y)}{\sqrt{V_F V_Y}\sqrt{1+r}}=\frac{IC(F,Y)}{\sqrt{1+r}}.\end{aligned}
+\begin{aligned}\operatorname{Cov}(X,Y)&=\operatorname{Cov}(F,Y)+0,\qquad V_X=V_F+2(0)+V_e,\\ \operatorname{IC}(X,Y)&=\frac{\operatorname{Cov}(F,Y)}{\sqrt{V_F V_Y}\sqrt{1+r}}=\frac{IC(F,Y)}{\sqrt{1+r}}.\end{aligned}
 \end{equation}
 \subsection*{\bi{Would a second feed pay?}{第二份数据值多少钱？}}
 \bi{For equally noisy feeds let error correlation be $c$. Averaging keeps the common signal intact. Expand the variance of the average error.}{两份数据的误差方差相同，相关系数为 $c$。取均值会保留共同信号。展开平均误差的方差，}
@@ -14,7 +14,7 @@
 \begin{equation}
 \begin{aligned}
 \operatorname{Corr}(X_1,X_2)&=\frac{V_F+cV_e}{V_F+V_e}=\frac{1+cr}{1+r},\\
-IC((X_1+X_2)/2,Y)&=IC(F,Y)\left[1+r(1+c)/2\right]^{-1/2}.
+\operatorname{IC}((X_1+X_2)/2,Y)&=\operatorname{IC}(F,Y)\left[1+r(1+c)/2\right]^{-1/2}.
 \end{aligned}
 \end{equation}
 \bi{A feed correlation of 0.8 fits both $c=0,r=0.25$ and $c=0.6,r=1$. In the first case a single feed keeps $\sqrt{0.8}$ of the true IC. In the second it keeps only $\sqrt{0.5}$. Agreement alone cannot distinguish accuracy from a shared error.}{两源相关为 0.8 既可能是 $c=0,r=0.25$，也可能是 $c=0.6,r=1$。单源分别保留真实 IC 的 $\sqrt{0.8}$ 和 $\sqrt{0.5}$。两份数据一致，可能是都准确，也可能是错在同一处。}

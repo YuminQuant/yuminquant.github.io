@@ -5,7 +5,9 @@ e^{-kt}=c/g_0\quad\Rightarrow\quad -kt=\log(c/g_0)\quad\Rightarrow\quad t_*=\log
 \end{equation}
 \bi{For a hypothetical strong trigger take $g_0=1.5,c=1$ and half-life 10 ms, so $k=\log(2)/10$. Break-even delay is about 5.85 ms. Now assume equally likely delays of 0 and 20 ms independent of opportunity quality.}{用一个假设的强信号举例，取 $g_0=1.5,c=1$，半衰期 10 毫秒，故 $k=\log(2)/10$。盈亏平衡延迟约 5.85 毫秒。再设延迟为 0 或 20 毫秒，等概率且与机会质量独立。}
 \begin{equation}
-E[g(T)]=1.5(1+1/4)/2=0.9375,\quad g(E[T])=1.5/2=0.75 .
+\mathbb E[g(T)]=1.5(1+1/4)/2=0.9375,\quad g(\mathbb E[T])=1.5/2=0.75 .
 \end{equation}
 \bi{Subtracting one gives $-0.0625$ versus $-0.25$ ticks. Using only the mean delay understates expected gross gain here. If latency, fills and signal strength co-move, estimate their joint payoff. A fast unfilled order earns no trading return.}{各减一跳，得 $-0.0625$ 与 $-0.25$ 跳。这里代入平均延迟低估了毛收益。若延迟、成交和信号强度联动，应估计联合收益。再快的未成交订单也没有交易收益。}
 \bi{The sign follows from $g''(t)=k^2g(t)>0$. For two delays the chord lies above the curve. Its height at their average is the average gain, at least as large as the gain at that average delay.}{由 $g''(t)=k^2g(t)>0$ 可判断方向。连接两个延迟点的弦在曲线上方。在平均延迟处，弦的高度等于平均收益，至少与把平均延迟代入得到的收益一样大。}
+
+\bi{The averaging argument holds at a fixed initial forecast. If large opportunities also suffer long delays, first condition on opportunity size. Multiplying two unconditional averages drops their covariance and can reverse the comparison.}{上述平均是在初始预测固定时进行的。若机会越大延迟也越长，应先按机会大小取条件平均。直接将两个无条件均值相乘会漏掉协方差，甚至改变比较结论。}

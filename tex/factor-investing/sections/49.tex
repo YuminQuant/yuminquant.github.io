@@ -1,6 +1,6 @@
 \section{\bi{How far can two optimizers diverge?}{两种预测会让持仓相差多远？}}\label{sec:49}
 
-\bi{Compare a fixed forecast \(\alpha\) with its residual \(r\), writing \(\alpha-r=c\mathbf1+X\gamma\). Use the same nonempty feasible set and penalty \(R\), with attained maxima. For \(J_s(h)=s^\top h-R(h)\), the budget removes the intercept. Section 37 proved equality under exact neutrality. A band gives a quantitative replacement.}{固定预测 \(\alpha\) 及其残差 \(r\)，写成 \(\alpha-r=c\mathbf1+X\gamma\)。两次优化使用同一个非空可行集和惩罚 \(R\)，并假设最大值可达。设 \(J_s(h)=s^\top h-R(h)\)，预算约束消去截距。第 37 节已证明严格中性时两者等价。现在量化风格区间带来的差异。}
+\bi{Compare a fixed forecast \(\alpha\) with its residual \(r\), writing \(\alpha-r=c\mathbf1+X\gamma\). Use the same nonempty feasible set and penalty \(R\), with attained maxima. For \(J_s(h)=s^\top h-R(h)\), the budget removes the intercept. \hyperref[sec:37]{Section 37} proved equality under exact neutrality. A band gives a quantitative replacement.}{固定预测 \(\alpha\) 及其残差 \(r\)，写成 \(\alpha-r=c\mathbf1+X\gamma\)。两次优化使用同一个非空可行集和惩罚 \(R\)，并假设最大值可达。设 \(J_s(h)=s^\top h-R(h)\)，预算约束消去截距。\hyperref[sec:37]{第 37 节}已证明严格中性时两者等价。现在量化风格区间带来的差异。}
 \begin{equation}
 \begin{aligned}
  J_\alpha(h)-J_r(h)&=c\mathbf1^\top h+\gamma^\top X^\top h=\sum_j\gamma_j d_j,\\

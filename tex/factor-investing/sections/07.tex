@@ -10,7 +10,7 @@
  R_{i,t+1}=a_t+b_t f_{i,t}+z_{i,t}^{\top}\gamma_t+u_{i,t+1}.
 \end{equation}
 \bi{Here $a_t$ is a common intercept, $b_t$ the score slope, $\gamma_t$ the control coefficients and $u$ the unexplained return. With full column rank, the least-squares estimate $\hat b_t$ measures the fitted return difference for a one-standard-deviation increase in score at fixed controls. Without controls, Section~8 proves $\hat b_t=\operatorname{IC}_t\sigma_{R,t+1}$, where $\sigma_{R,t+1}$ is the dispersion across stocks of the subsequent returns. Adding controls can change both size and sign.}
-{其中 $a_t$ 为共同截距，$b_t$ 为得分斜率，$\gamma_t$ 为控制变量系数，$u$ 为未解释的收益。若设计矩阵列满秩，最小二乘估计 $\hat b_t$ 衡量在控制变量不变时，得分增加一个截面标准差所对应的拟合收益差。没有控制变量时，第 8 节将证明 $\hat b_t=\operatorname{IC}_t\sigma_{R,t+1}$，其中 $\sigma_{R,t+1}$ 是随后收益的截面离散度。加入控制变量后，斜率的大小和符号都可能改变。}
+{其中 $a_t$ 为共同截距，$b_t$ 为得分斜率，$\gamma_t$ 为控制变量系数，$u$ 为未解释的收益。若设计矩阵列满秩，最小二乘估计 $\hat b_t$ 衡量在控制变量不变时，得分增加一个截面标准差所对应的拟合收益差。没有控制变量时，\hyperref[sec:08]{第 8 节}将证明 $\hat b_t=\operatorname{IC}_t\sigma_{R,t+1}$，其中 $\sigma_{R,t+1}$ 是随后收益的截面离散度。加入控制变量后，斜率的大小和符号都可能改变。}
 
 \subsection*{\bi{Testing an average slope}{如何检验平均斜率}}
 \bi{Let $T$ be the number of dates with identifiable slopes sharing a common expectation. To test $H_0:\mathbb E[\hat b_t]=0$, compute the mean $\bar b$ and divide it by its estimated standard error. If the slopes are independent and identically distributed with finite variance, independence removes cross-date covariances and gives $\operatorname{Var}(\bar b)=\operatorname{Var}(\hat b_t)/T$. Hence the conventional calculation is}
@@ -127,4 +127,4 @@ Pearson IC&0.0439&0.0071&6.23\\
 \]
 \bi{With two dates, $Q=(500,1500)$ and slopes $(4,-2)$ bp, the date mean is 1 bp. Pooling gives $[500(4)-1500(2)]/2000=-0.5$ bp. The sign can flip when the larger universe coincides with the weaker signal.}{两期取 $Q=(500,1500)$、斜率 $(4,-2)$ 基点，日期均值为 1 基点，合并得 $[500(4)-1500(2)]/2000=-0.5$ 基点。股票池较大的日期恰逢信号较弱，符号就可能反转。}
 \bi{Daily standardization with divisor $n_t$ gives $Q_t=n_t$. A day with twice as many stocks receives twice the weight in the pooled fit. Equal $Q_t$ recovers the date average. Section~8 takes the next step by identifying the stock positions that earn each daily slope.}
-{按 $n_t$ 作分母逐日标准化后，$Q_t=n_t$。某日股票数翻倍，其合并回归权重也翻倍。各日 $Q_t$ 相等时便回到等权日期平均。第 8 节将进一步找到能够获得逐日回归斜率的股票仓位。}
+{按 $n_t$ 作分母逐日标准化后，$Q_t=n_t$。某日股票数翻倍，其合并回归权重也翻倍。各日 $Q_t$ 相等时便回到等权日期平均。\hyperref[sec:08]{第 8 节}将进一步找到能够获得逐日回归斜率的股票仓位。}

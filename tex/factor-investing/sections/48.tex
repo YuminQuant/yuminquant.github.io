@@ -1,6 +1,6 @@
 \section{\bi{What is a wider band worth?}{放宽风格限额值多少？}}\label{sec:48}
 
-\bi{Keep the other limits fixed in a nonempty compact convex set \(\mathcal H\). Let \(J(h)\) be the continuous concave objective of Section 47, \(d=X^\top h\), and \(v(\delta)\) the maximum with \(|d|\le\delta\). Assume strong duality and attained multipliers, for example under relative strict feasibility with positive bands.}{把其他限制固定为非空紧凸集 \(\mathcal H\)。记第 47 节连续凹目标为 \(J(h)\)，风格偏离为 \(d=X^\top h\)，在 \(|d|\le\delta\) 下的最优值为 \(v(\delta)\)。假设强对偶成立且最优乘子存在，例如在正限额下存在满足相对严格可行条件的点。}
+\bi{Keep the other limits fixed in a nonempty compact convex set \(\mathcal H\). Let \(J(h)\) be the continuous concave objective of \hyperref[sec:47]{Section 47}, \(d=X^\top h\), and \(v(\delta)\) the maximum with \(|d|\le\delta\). Assume strong duality and attained multipliers, for example under relative strict feasibility with positive bands.}{把其他限制固定为非空紧凸集 \(\mathcal H\)。记\hyperref[sec:47]{第 47 节}连续凹目标为 \(J(h)\)，风格偏离为 \(d=X^\top h\)，在 \(|d|\le\delta\) 下的最优值为 \(v(\delta)\)。假设强对偶成立且最优乘子存在，例如在正限额下存在满足相对严格可行条件的点。}
 
 \subsection*{\bi{Derive the marginal value}{推导边际价值}}
 \bi{Let \(\mu^+,\mu^-\ge0\) price the upper and lower constraints. For a maximization problem add nonnegative multiples of the slacks. Collecting terms gives}{令 \(\mu^+,\mu^-\ge0\) 分别为上下限乘子。对最大化问题，将松弛量乘以非负乘子后加到目标中，合并同类项得}
@@ -24,3 +24,5 @@
 \bi{With a linear objective on a bounded polytope some vertex maximizes it. Indeed every feasible point is a convex combination of vertices and its value is the same average of their values. Stock caps alone may define the winning vertex. Scaling a linear objective by a positive constant leaves its ranking unchanged. A larger signal scale relative to fixed risk and cost penalties changes the trade-off.}{对有界多面体上的线性目标，至少有一个顶点达到最大值。因为每个可行点都是顶点的凸组合，目标值也是相同权重的平均。最优顶点可能仅由个股限制确定。将整个线性目标乘以正常数不改变排序，若只放大信号并保持风险和成本惩罚不变，权衡就会变化。}
 
 \bi{If the objective is in bp, a shadow price of 0.50 bp per exposure unit implies a first-order gain of \(0.50(0.01)=0.005\) bp for a 0.01 increase. This is a change in optimized utility. Future realized excess return remains unknown.}{若目标以 bp 计，每单位暴露的影子价格为 0.50 bp，则限额放宽 0.01 的一阶收益为 \(0.50(0.01)=0.005\) bp。这里变化的是优化目标值，未来实际超额收益仍然未知。}
+
+\bi{For a small relaxation $s>0$, divide the change in the optimized value by $s$ and compare it with the quoted multiplier. At a kink the slope from tightening can differ. Reoptimize for the actual mandate change before assigning a monetary value.}{将限额放宽一个小量 $s>0$，用最优值变化除以 $s$，与乘子对照。在折点，收紧方向的斜率可能不同。给实际限额调整定价时应重新优化。}

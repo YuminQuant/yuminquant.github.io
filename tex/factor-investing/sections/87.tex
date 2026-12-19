@@ -1,22 +1,22 @@
 \section{\bi{A useful score with zero unconditional IC}{无条件 IC 为零的有效信号}}\label{sec:87}
 \bi{Practice I made the report equally accurate in both states. What if the model calls continuation too often? The decision is how large a trade to place after each report. Keep the fair state $S=\pm1$ and return $Y=4SX+\epsilon$ in bp. The centered unit-variance signal $X$ is independent of the state and report together. Noise has mean zero conditional on all three and variance 9984.}{练习一中，模型判断两种状态的正确率相同。若模型经常把反转误报为延续，看到不同报告后应当下多大的单？沿用等概率状态 $S=\pm1$，令收益 $Y=4SX+\epsilon$ 基点。零均值、单位方差的信号 $X$ 与状态和报告组成的二元组独立。给定三者，噪声均值为零，方差为 9984。}
-\bi{Since $E[S]=0$, we still have $E[XY]=4E[S]E[X^2]=0$ and $E[Y^2]=16+9984=10000$. Consider these joint probabilities written as expected counts per 200 decisions.}{因 $E[S]=0$，仍有 $E[XY]=4E[S]E[X^2]=0$ 且 $E[Y^2]=16+9984=10000$。下表把联合概率换算为每 200 次决策的期望次数。}
+\bi{Since $\mathbb E[S]=0$, we still have $\mathbb E[XY]=4\mathbb E[S]\mathbb E[X^2]=0$ and $\mathbb E[Y^2]=16+9984=10000$. Consider these joint probabilities written as expected counts per 200 decisions.}{因 $\mathbb E[S]=0$，仍有 $\mathbb E[XY]=4\mathbb E[S]\mathbb E[X^2]=0$ 且 $\mathbb E[Y^2]=16+9984=10000$。下表把联合概率换算为每 200 次决策的期望次数。}
 \begin{center}\small\begin{tabular}{lrrr}\toprule
 \bi{True state}{真实状态}&\bi{Report}{报告} $Z=+1$&\bi{Report}{报告} $Z=-1$&\bi{Total}{总计}\\\midrule
 $S=+1$&90&10&100\\$S=-1$&50&50&100\\\midrule
 \bi{Total}{总计}&140&60&200\\\bottomrule\end{tabular}\end{center}
 \bi{Read down a column. A positive report is right in 90 out of 140 cases. Count a continuation state as $+1$ and a reversal state as $-1$ when averaging the true sign.}{沿列读表。140 次正报告中有 90 次确实延续。计算真实方向的均值时，延续记为 $+1$，反转记为 $-1$。}
 \begin{equation}
-m(+1)=\frac{90-50}{140}=\frac27,\quad m(-1)=\frac{10-50}{60}=-\frac23,\quad m(Z)=E[S\mid Z].
+m(+1)=\frac{90-50}{140}=\frac27,\quad m(-1)=\frac{10-50}{60}=-\frac23,\quad m(Z)=\mathbb E[S\mid Z].
 \end{equation}
-\bi{Thus $E[Y\mid X,Z]=4Xm(Z)$. For $X=1$ the two forecasts are $8/7$ and $-8/3$ bp. With equal risk curvature the negative report deserves $7/3$ times the absolute position.}{所以 $E[Y\mid X,Z]=4Xm(Z)$。取 $X=1$，两种预测为 $8/7$ 和 $-8/3$ 基点。若风险惩罚曲率相同，负报告对应的绝对仓位应为正报告的 $7/3$ 倍。}
+\bi{Thus $\mathbb E[Y\mid X,Z]=4Xm(Z)$. For $X=1$ the two forecasts are $8/7$ and $-8/3$ bp. With equal risk curvature the negative report deserves $7/3$ times the absolute position.}{所以 $\mathbb E[Y\mid X,Z]=4Xm(Z)$。取 $X=1$，两种预测为 $8/7$ 和 $-8/3$ 基点。若风险惩罚曲率相同，负报告对应的绝对仓位应为正报告的 $7/3$ 倍。}
 \subsection*{\bi{What does using the sign alone lose?}{只用报告的正负号会损失多少？}}
-\bi{The sign rule $XZ$ has unit variance. Correct and incorrect reports give opposite contributions to $E[SZ]$. For the calibrated rule, $E[X^2m(Z)^2]=E[m(Z)^2]$ by independence.}{只用符号时 $XZ$ 方差为一。判断正确与错误对 $E[SZ]$ 的贡献符号相反。校准后，由独立性得 $E[X^2m(Z)^2]=E[m(Z)^2]$。}
+\bi{The sign rule $XZ$ has unit variance. Correct and incorrect reports give opposite contributions to $\mathbb E[SZ]$. For the calibrated rule, $\mathbb E[X^2m(Z)^2]=\mathbb E[m(Z)^2]$ by independence.}{只用符号时 $XZ$ 方差为一。判断正确与错误对 $\mathbb E[SZ]$ 的贡献符号相反。校准后，由独立性得 $\mathbb E[X^2m(Z)^2]=\mathbb E[m(Z)^2]$。}
 \begin{equation}
 \begin{aligned}
-IC(XZ,Y)&=4E[SZ]/100=0.04(140-60)/200=0.016,\\
-E[m(Z)^2]&=0.7(2/7)^2+0.3(2/3)^2=4/21,\\
-IC_{\max}&=\operatorname{SD}(4Xm(Z))/100=0.04\sqrt{4/21}\approx0.01746 .
+\operatorname{IC}(XZ,Y)&=4\mathbb E[SZ]/100=0.04(140-60)/200=0.016,\\
+\mathbb E[m(Z)^2]&=0.7(2/7)^2+0.3(2/3)^2=4/21,\\
+\operatorname{IC}_{\max}&=\operatorname{SD}(4Xm(Z))/100=0.04\sqrt{4/21}\approx0.01746 .
 \end{aligned}
 \end{equation}
-\bi{The last line uses Section 4. Under the fixed quadratic penalty of Section 57 the calibrated policy retains $4/21$ of the full-state value. Accuracy alone omits the asymmetry that determines trade size.}{末行使用第 4 节。按第 57 节固定二次惩罚，校准策略保留知道真实状态时价值的 $4/21$。只报告总正确率会漏掉决定仓位大小的非对称性。}
+\bi{The last line uses \hyperref[sec:04]{Section 4}. Under the fixed quadratic penalty of \hyperref[sec:57]{Section 57} the calibrated policy retains $4/21$ of the full-state value. Accuracy alone omits the asymmetry that determines trade size.}{末行使用\hyperref[sec:04]{第 4 节}。按\hyperref[sec:57]{第 57 节}固定二次惩罚，校准策略保留知道真实状态时价值的 $4/21$。只报告总正确率会漏掉决定仓位大小的非对称性。}

@@ -13,5 +13,6 @@ x_j=B(e^{-kj}-e^{k(j-2N)})=2Be^{-kN}\sinh(k(N-j)).
 \begin{equation}
 x_j=X\,\frac{\sinh(k(N-j))}{\sinh(kN)}.
 \end{equation}
-\bi{Any nonzero fixed-endpoint perturbation has positive sum of squared differences, proving strict convexity. As $k\to0$, $\sinh(ku)/k\to u$, so the schedule without a risk penalty sells $X/N$ each period.}{任何非零且端点固定的扰动都有正的差分平方和，故严格凸。当 $k\to0$，$\sinh(ku)/k\to u$，无风险惩罚时每期卖出 $X/N$。}
+\bi{To see uniqueness, perturb inventory by $d$ with $d_0=d_N=0$. At stationarity the linear change vanishes. The remaining cost is $\eta\sum_j(d_j-d_{j-1})^2+r\sum_j d_j^2$. For zero cost all differences must vanish. The initial zero then forces every entry to zero.}{为验证唯一性，取库存扰动 $d$，满足 $d_0=d_N=0$。驻点处一次项消失，成本增量为 $\eta\sum_j(d_j-d_{j-1})^2+r\sum_j d_j^2$。增量为零要求各差分为零，结合初值为零可知每项都为零。}
+\bi{As $k\to0$, $\sinh(ku)/k\to u$, so the schedule without a risk penalty sells $X/N$ each period.}{当 $k\to0$，$\sinh(ku)/k\to u$，无风险惩罚时每期卖出 $X/N$。}
 \plotfig{31}{\bi{Remaining inventory over ten intervals. Larger risk relative to impact moves sales earlier.}{十期的剩余库存。风险相对冲击越大，卖出越早。}}

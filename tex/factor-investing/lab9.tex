@@ -1,7 +1,7 @@
 \labstart{IX}{\bi{A hedge with zero IC and a binding style limit}{零 IC 的对冲因子与触及边界的风格暴露}}
 
 \subsection*{\bi{1. Why divide by the square root of ten?}{1. 为什么要除以根号十？}}
-\bi{Let \(S\) and \(x\) be centered, mutually orthogonal, unit-SD scores. A residual label \(e\) has SD \(\sigma_e>0\), \(\mathrm{IC}(S,e)=0.05\) and \(\mathrm{IC}(x,e)=0\). To test the screening rule in Section 20, a researcher keeps \(F_1=S+3x\) but proposes dropping \(F_2=x\). Compute both ICs and the effect of removing the second signal from the library.}{设 \(S\) 与 \(x\) 均已中心化，彼此正交，标准差均为一。残差标签 \(e\) 的标准差 \(\sigma_e>0\)，且 \(\mathrm{IC}(S,e)=0.05\)、\(\mathrm{IC}(x,e)=0\)。沿用第 20 节的筛选问题，研究员保留 \(F_1=S+3x\)，打算删除 \(F_2=x\)。求两个 IC，并判断删掉第二个信号的后果。}
+\bi{Let \(S\) and \(x\) be centered, mutually orthogonal, unit-SD scores. A residual label \(e\) has SD \(\sigma_e>0\), \(\operatorname{IC}(S,e)=0.05\) and \(\operatorname{IC}(x,e)=0\). To test the screening rule in \hyperref[sec:20]{Section 20}, a researcher keeps \(F_1=S+3x\) but proposes dropping \(F_2=x\). Compute both ICs and the effect of removing the second signal from the library.}{设 \(S\) 与 \(x\) 均已中心化，彼此正交，标准差均为一。残差标签 \(e\) 的标准差 \(\sigma_e>0\)，且 \(\operatorname{IC}(S,e)=0.05\)、\(\operatorname{IC}(x,e)=0\)。沿用\hyperref[sec:20]{第 20 节}的筛选问题，研究员保留 \(F_1=S+3x\)，打算删除 \(F_2=x\)。求两个 IC，并判断删掉第二个信号的后果。}
 
 \bi{\textbf{Solution.} Multiply each correlation by the two standard deviations. This gives \(\operatorname{Cov}(S,e)=0.05\sigma_e\) and \(\operatorname{Cov}(x,e)=0\). By bilinearity,}{\textbf{解答。} 将相关系数乘以两侧的标准差，得到 \(\operatorname{Cov}(S,e)=0.05\sigma_e\) 和 \(\operatorname{Cov}(x,e)=0\)。利用协方差的双线性，}
 \[
@@ -9,8 +9,8 @@
  \operatorname{Var}(F_1)&=\operatorname{Var}(S)+6\operatorname{Cov}(S,x)+9\operatorname{Var}(x)
  =1+0+9=10,\\
  \operatorname{Cov}(F_1,e)&=\operatorname{Cov}(S,e)+3\operatorname{Cov}(x,e)=0.05\sigma_e,\\
- \mathrm{IC}(F_1,e)&=\frac{0.05\sigma_e}{\sqrt{10}\,\sigma_e}
- =\frac{0.05}{\sqrt{10}}\approx0.0158,\qquad \mathrm{IC}(F_2,e)=0,\\
+ \operatorname{IC}(F_1,e)&=\frac{0.05\sigma_e}{\sqrt{10}\,\sigma_e}
+ =\frac{0.05}{\sqrt{10}}\approx0.0158,\qquad \operatorname{IC}(F_2,e)=0,\\
  \operatorname{Corr}(F_1,F_2)&=\frac{\operatorname{Cov}(S,x)+3\operatorname{Var}(x)}
  {\sqrt{10}\cdot1}=\frac3{\sqrt{10}}\approx0.9487 .
 \end{aligned}
@@ -33,7 +33,7 @@
 \centering\small
 \begin{tabular}{@{}rrr@{}}
 \toprule
-\(k\)&\(R^2=k^2/(1+k^2)\)&\(\mathrm{IC}(S+kx,e)\)\\\midrule
+\(k\)&\(R^2=k^2/(1+k^2)\)&\(\operatorname{IC}(S+kx,e)\)\\\midrule
 0&0.0000&0.0500\\
 0.5&0.2000&0.0447\\
 1&0.5000&0.0354\\
@@ -52,7 +52,7 @@
 
 \clearpage
 \subsection*{\bi{2. What does a binding band cost?}{2. 风格触限的代价是多少？}}
-\bi{Return to Section 45. Limit the absolute exposure to the raw \(x\) to \(q\). Find the optimal trade and the value of an extra unit of slack. To use a standardized band \(\delta\), substitute \(q=\sqrt{2/3}\,\delta\).}{回到第 45 节。对原始 \(x\) 的绝对暴露设置上限 \(q\)。求最优交易和多一单位限额的价值。若使用标准化限额 \(\delta\)，代入 \(q=\sqrt{2/3}\,\delta\)。}
+\bi{Return to \hyperref[sec:45]{Section 45}. Limit the absolute exposure to the raw \(x\) to \(q\). Find the optimal trade and the value of an extra unit of slack. To use a standardized band \(\delta\), substitute \(q=\sqrt{2/3}\,\delta\).}{回到\hyperref[sec:45]{第 45 节}。对原始 \(x\) 的绝对暴露设置上限 \(q\)。求最优交易和多一单位限额的价值。若使用标准化限额 \(\delta\)，代入 \(q=\sqrt{2/3}\,\delta\)。}
 
 \bi{\textbf{Solution.} Write \(m=h_1+h_3\), \(d=h_3-h_1\). Addition and subtraction recover \(h_3=(m+d)/2\), \(h_1=(m-d)/2\) and the budget gives \(h_2=-m\). Put \(a=10^4/600=50/3\).}{\textbf{解答。} 令 \(m=h_1+h_3\)、\(d=h_3-h_1\)。两式相加相减得 \(h_3=(m+d)/2\)、\(h_1=(m-d)/2\)，资金约束给出 \(h_2=-m\)。记 \(a=10^4/600=50/3\)。}
 \[

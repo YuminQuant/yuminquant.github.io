@@ -9,7 +9,7 @@
  I_{d,t}=\mathbf 1\{x_t\in D_d\},\quad N_d=\sum_t I_{d,t},\quad
  m_d=\frac{\sum_t I_{d,t}y_t}{N_d},\quad \pi_d=\frac{N_d}{T}.
 \end{equation}
-\bi{Report an empty group's mean as missing. Ties and distribution shifts can move frequencies well away from $10\%$. In Section 17's simulation a five-bar moving average of a noisy observable predicts a five-bar additive return. We calibrate with 1,970 earlier scores, then evaluate 20,000 forecasts.}{空组的均值记为缺失。并列值和分布漂移会使各组频率明显偏离 $10\%$。第 17 节的模拟用带噪观测值的五期移动平均预测未来五期的可加收益。先用 1,970 个历史分数校准，再评估后续 20,000 次预测。}
+\bi{Report an empty group's mean as missing. Ties and distribution shifts can move frequencies well away from $10\%$. In \hyperref[sec:17]{Section 17}'s simulation a five-bar moving average of a noisy observable predicts a five-bar additive return. We calibrate with 1,970 earlier scores, then evaluate 20,000 forecasts.}{空组的均值记为缺失。并列值和分布漂移会使各组频率明显偏离 $10\%$。\hyperref[sec:17]{第 17 节}的模拟用带噪观测值的五期移动平均预测未来五期的可加收益。先用 1,970 个历史分数校准，再评估后续 20,000 次预测。}
 
 \plotfig{4}{\bi{Five-period scores and returns. Cutoffs use 1,970 earlier observations. Among 20,000 later decisions, D1 has 1,811 and D10 has 2,198.}{五期信号与五期收益。用前 1,970 个观测确定分界点。随后 20,000 次决策中，第一组有 1,811 次，第十组有 2,198 次。}}
 
@@ -61,6 +61,6 @@ $m_d$ (bp)&$-3.79$&$-1.73$&$-0.84$&0.15&1.30&1.39&2.90&3.83&4.72&6.26\\
  \Phi\left(\frac{-\mu/\sigma+\rho x}{\sqrt{1-\rho^2}}\right)\phi(x)\,dx.
 \end{aligned}
 \end{equation}
-\bi{Positive drift raises long accuracy and lowers short accuracy. At zero drift and $\rho>0$, a higher cutoff excludes the lowest conditional win probabilities, raising accuracy while participation $2q$ falls. Section 23 gives the closed form at zero cutoff and zero drift. Section 27 adds costs.}{正漂移提高多头胜率并降低空头胜率。在零漂移、$\rho>0$ 时，提高阈值会剔除条件胜率最低的一批观测，使胜率上升，同时参与率 $2q$ 下降。第 23 节给出零阈值、零漂移时的闭式解，第 27 节引入成本。}
+\bi{Positive drift raises long accuracy and lowers short accuracy. At zero drift and $\rho>0$, a higher cutoff excludes the lowest conditional win probabilities, raising accuracy while participation $2q$ falls. \hyperref[sec:23]{Section 23} gives the closed form at zero cutoff and zero drift. \hyperref[sec:27]{Section 27} adds costs.}{正漂移提高多头胜率并降低空头胜率。在零漂移、$\rho>0$ 时，提高阈值会剔除条件胜率最低的一批观测，使胜率上升，同时参与率 $2q$ 下降。\hyperref[sec:23]{第 23 节}给出零阈值、零漂移时的闭式解，\hyperref[sec:27]{第 27 节}引入成本。}
 
 \bi{An episode starts when the score enters a tail and ends when it leaves. Counting dates gives a ten-bar episode ten times the weight of a one-bar episode. An entry-only rule counts each once. Define executable entries before computing returns, excluding further signals while a position is open if the mandate requires it. To see why such clusters arise, next measure signal persistence.}{信号进入某一尾部到离开该尾部构成一次连续事件。按日期统计时，持续十期的事件权重是单期事件的十倍。只在进入时交易则每次只计一次。计算收益前应先定义可执行的入场点，若持仓期间禁止再开仓，就要剔除这段时间内的新信号。要理解这种成簇现象，需要考察信号持续性。}

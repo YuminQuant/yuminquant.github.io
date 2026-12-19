@@ -1,6 +1,6 @@
 \section{\bi{The penalty hidden in a residual label}{残差标签隐含的惩罚项}}\label{sec:43}
 
-\bi{Why can a feature with zero IC receive a large coefficient? In row three of Section 42 define \(H=B^\top WB\), \(K=G^\top WG\) and \(d=B^\top We\). Expanding each term gives}{为什么零 IC 特征也可能获得很大的系数？在第 42 节第三行中令 \(H=B^\top WB\)、\(K=G^\top WG\)、\(d=B^\top We\)。逐项展开得}
+\bi{Why can a feature with zero IC receive a large coefficient? In row three of \hyperref[sec:42]{Section 42} define \(H=B^\top WB\), \(K=G^\top WG\) and \(d=B^\top We\). Expanding each term gives}{为什么零 IC 特征也可能获得很大的系数？在\hyperref[sec:42]{第 42 节}第三行中令 \(H=B^\top WB\)、\(K=G^\top WG\)、\(d=B^\top We\)。逐项展开得}
 \begin{equation}
 \begin{aligned}
  L(\beta)&=e^\top We-2\beta^\top d+\beta^\top H\beta+\beta^\top K\beta,\\
@@ -21,13 +21,13 @@
 \bi{Indeed \(T\) is symmetric, so \(q_j^\top T=\tau_j q_j^\top\), and \(\tau_j=q_j^\top Tq_j\ge0\) for unit eigenvectors. Shrinkage applies in this basis. Individual original coefficients can increase. The charge is on the combined exposure \(G\beta\), so opposite exposures can cancel.}{因为 \(T\) 对称，\(q_j^\top T=\tau_j q_j^\top\)，对单位特征向量有 \(\tau_j=q_j^\top Tq_j\ge0\)。收缩发生在这组坐标上，原始坐标下的个别系数可以增大。惩罚作用于合成后的风格分量 \(G\beta\)，方向相反的暴露可以抵消。}
 
 \subsection*{\bi{One feature, two attenuation factors}{单特征下的两种衰减系数}}
-\bi{For one centered feature \(a=z+v\), \(z=Ma\), \(v=Pa\), take \(H=\sigma_z^2>0\), \(K=\sigma_v^2\). The label \(e\) has positive dispersion and \(v^\top We=0\). Thus \(d=a^\top We=z^\top We\). Define \(R_a^2=K/(H+K)\). Section 36 now yields}{对中心化特征 \(a=z+v\)，令 \(z=Ma\)、\(v=Pa\)、\(H=\sigma_z^2>0\)、\(K=\sigma_v^2\)。标签 \(e\) 的标准差为正，且 \(v^\top We=0\)，故 \(d=a^\top We=z^\top We\)。定义 \(R_a^2=K/(H+K)\)。代入第 36 节的结果可得}
+\bi{For one centered feature \(a=z+v\), \(z=Ma\), \(v=Pa\), take \(H=\sigma_z^2>0\), \(K=\sigma_v^2\). The label \(e\) has positive dispersion and \(v^\top We=0\). Thus \(d=a^\top We=z^\top We\). Define \(R_a^2=K/(H+K)\). \hyperref[sec:36]{Section 36} now yields}{对中心化特征 \(a=z+v\)，令 \(z=Ma\)、\(v=Pa\)、\(H=\sigma_z^2>0\)、\(K=\sigma_v^2\)。标签 \(e\) 的标准差为正，且 \(v^\top We=0\)，故 \(d=a^\top We=z^\top We\)。定义 \(R_a^2=K/(H+K)\)。代入\hyperref[sec:36]{第 36 节}的结果可得}
 \begin{equation}
 \begin{aligned}
  \beta_e&=\frac{d}{H+K}=\frac{H}{H+K}\frac dH=(1-R_a^2)\beta_{\rm both},\\
- \mathrm{IC}_W(a,e)&=\frac{d}{\sqrt{H+K}\,\sigma_e}
+ \operatorname{IC}_W(a,e)&=\frac{d}{\sqrt{H+K}\,\sigma_e}
  =\sqrt{\frac{H}{H+K}}\frac{d}{\sqrt H\,\sigma_e}
- =\sqrt{1-R_a^2}\,\mathrm{IC}_W(z,e).
+ =\sqrt{1-R_a^2}\,\operatorname{IC}_W(z,e).
 \end{aligned}
 \end{equation}
 \bi{The slope comparison keeps the original units. Standardizing each regressor separately multiplies its slope by its own SD, leaving the square-root factor for both comparisons.}{斜率比较沿用原单位。若分别标准化两个自变量，斜率各自乘以对应的标准差，两种比较都只剩平方根倍的衰减。}

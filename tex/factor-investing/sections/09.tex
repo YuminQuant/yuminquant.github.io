@@ -10,7 +10,7 @@
  P=Z(Z^\top Z)^{-1}Z^\top,\qquad M=I-P,\qquad u=MF.
 \end{equation}
 \bi{Multiplying out gives $P^2=P=P^\top$, hence $M^2=M=M^\top$ and $Z^\top M=0$. Section~1 used the special case $Z=\mathbf1$. To regress $R$ on $F$ and $Z$, hold a trial slope $b$ fixed. The best control coefficients solve $Z^\top Z\gamma=Z^\top(R-bF)$, leaving residual}
-{直接相乘得 $P^2=P=P^\top$，进而 $M^2=M=M^\top$ 且 $Z^\top M=0$。第 1 节对应特例 $Z=\mathbf1$。要将 $R$ 对 $F$ 和 $Z$ 回归，先固定待选斜率 $b$。最优控制系数满足 $Z^\top Z\gamma=Z^\top(R-bF)$，剩余残差为}
+{直接相乘得 $P^2=P=P^\top$，进而 $M^2=M=M^\top$ 且 $Z^\top M=0$。\hyperref[sec:01]{第 1 节}对应特例 $Z=\mathbf1$。要将 $R$ 对 $F$ 和 $Z$ 回归，先固定待选斜率 $b$。最优控制系数满足 $Z^\top Z\gamma=Z^\top(R-bF)$，剩余残差为}
 \begin{equation}
  R-bF-Z\gamma=M(R-bF)=MR-bu.
 \end{equation}
@@ -58,7 +58,7 @@
  u_W=F-Z(Z^\top W Z)^{-1}Z^\top WF,\qquad Z^\top W u_W=0 .
 \end{equation}
 \bi{Repeat the slope derivation in the weighted inner product of Section~1. Because $u_W$ is orthogonal to controls in that inner product, the fitted slope and its stock positions are}
-{在第 1 节的加权内积下重复上述斜率推导。由于 $u_W$ 在这种内积下与控制变量正交，拟合斜率及其股票仓位为}
+{在\hyperref[sec:01]{第 1 节}的加权内积下重复上述斜率推导。由于 $u_W$ 在这种内积下与控制变量正交，拟合斜率及其股票仓位为}
 \begin{equation}
  \hat b_W=\frac{u_W^\top WR}{u_W^\top Wu_W},
  \qquad w_W=\frac{Wu_W}{u_W^\top Wu_W},\qquad Z^\top w_W=0.

@@ -13,7 +13,7 @@
 \begin{equation}
  \operatorname{Corr}(F_1,F_2)=\frac{9}{\sqrt{(9+1)(9+1)}}=0.90.
 \end{equation}
-\bi{Project both scores off \((\mathbf1,z)\). Section 36 gives residual scores \(x,y\) whose correlation is zero. For the reverse example take \(G_1=x+z\) and \(G_2=x-z\). Their covariance is \(1-1=0\), but removing \(z\) leaves two copies of \(x\). The second score supplies no new direction for a neutral portfolio.}{将两个得分对 \((\mathbf1,z)\) 做回归，按第 36 节取残差得到 \(x,y\)，相关系数为零。反过来，令 \(G_1=x+z\)、\(G_2=x-z\)。两者协方差为 \(1-1=0\)，去掉 \(z\) 后却都只剩 \(x\)，第二个得分没有给中性组合提供任何新方向。}
+\bi{Project both scores off \((\mathbf1,z)\). \hyperref[sec:36]{Section 36} gives residual scores \(x,y\) whose correlation is zero. For the reverse example take \(G_1=x+z\) and \(G_2=x-z\). Their covariance is \(1-1=0\), but removing \(z\) leaves two copies of \(x\). The second score supplies no new direction for a neutral portfolio.}{将两个得分对 \((\mathbf1,z)\) 做回归，按\hyperref[sec:36]{第 36 节}取残差得到 \(x,y\)，相关系数为零。反过来，令 \(G_1=x+z\)、\(G_2=x-z\)。两者协方差为 \(1-1=0\)，去掉 \(z\) 后却都只剩 \(x\)，第二个得分没有给中性组合提供任何新方向。}
 
 \bi{\textbf{Adding return noise.} Split each original stock into two equally weighted names with identical scores. Give the pair residual returns \(R_{i,\pm}=4(x_i+y_i)\pm\sqrt{9968}\) bp. The shocks cancel within each pair, hence are orthogonal to all repeated scores. Since \(\operatorname{Var}(x+y)=2\),}{\textbf{加入收益噪声。} 将每只股票拆成两只得分相同、权重相等的股票。每对的残差收益设为 \(R_{i,\pm}=4(x_i+y_i)\pm\sqrt{9968}\) bp。冲击在配对内部相互抵消，因此与重复后的各得分正交。由于 \(\operatorname{Var}(x+y)=2\)，}
 \begin{equation}
@@ -46,7 +46,7 @@
 
 \subsection*{\bi{How much estimation error can a small gain tolerate?}{微小增益能承受多大的估计误差？}}
 
-\bi{Return to the \((X_1,U)\) plane of Section 38. Suppose \(a>0\) and the basis are known, but an estimate \(d\) replaces \(\delta\). The fitted unit score points along \((a,d)\), while the true target projection is \((a,\delta)\). Taking their inner product after normalizing the fitted direction gives its population test IC.}{回到第 38 节的 \((X_1,U)\) 平面。假定 \(a>0\) 和坐标基已知，用估计值 \(d\) 替代 \(\delta\)。拟合得分沿 \((a,d)\) 方向，实际目标投影为 \((a,\delta)\)。先将拟合方向标准化，再与真实投影取内积，即得该方向的总体测试 IC。}
+\bi{Return to the \((X_1,U)\) plane of \hyperref[sec:38]{Section 38}. Suppose \(a>0\) and the basis are known, but an estimate \(d\) replaces \(\delta\). The fitted unit score points along \((a,d)\), while the true target projection is \((a,\delta)\). Taking their inner product after normalizing the fitted direction gives its population test IC.}{回到\hyperref[sec:38]{第 38 节}的 \((X_1,U)\) 平面。假定 \(a>0\) 和坐标基已知，用估计值 \(d\) 替代 \(\delta\)。拟合得分沿 \((a,d)\) 方向，实际目标投影为 \((a,\delta)\)。先将拟合方向标准化，再与真实投影取内积，即得该方向的总体测试 IC。}
 \begin{equation}
  S_d=\frac{aX_1+dU}{\sqrt{a^2+d^2}},\qquad
  I_{\rm test}(d)=\frac{a^2+d\delta}{\sqrt{a^2+d^2}}.
@@ -66,7 +66,7 @@
 \bi{}{\clearpage}
 \subsection*{\bi{Near duplicates magnify errors}{近乎重复的得分会放大误差}}
 
-\bi{In the first row of Section 39's numerical table, \(\rho=0.99\), \(a=b=0.05\), \(\delta\approx0.00354\) and \(\phi\approx4.05^\circ\). For an estimate \(\hat b\) of \(b\), hold \(a,\rho\) fixed. Then}{第 39 节数值表的第一行取 \(\rho=0.99\)、\(a=b=0.05\)，得到 \(\delta\approx0.00354\)、\(\phi\approx4.05^\circ\)。对 \(b\) 的估计值 \(\hat b\)，固定 \(a,\rho\) 后有}
+\bi{In the first row of \hyperref[sec:39]{Section 39}'s numerical table, \(\rho=0.99\), \(a=b=0.05\), \(\delta\approx0.00354\) and \(\phi\approx4.05^\circ\). For an estimate \(\hat b\) of \(b\), hold \(a,\rho\) fixed. Then}{第 39 节数值表的第一行取 \(\rho=0.99\)、\(a=b=0.05\)，得到 \(\delta\approx0.00354\)、\(\phi\approx4.05^\circ\)。对 \(b\) 的估计值 \(\hat b\)，固定 \(a,\rho\) 后有}
 \begin{equation}
  d=\frac{\hat b-\rho a}{\sqrt{1-\rho^2}},\qquad
  d-\delta=\frac{\hat b-b}{\sqrt{1-\rho^2}}\approx7.09(\hat b-b).
@@ -82,7 +82,7 @@
 \bottomrule
 \end{tabular}\end{center}
 
-\bi{An error of \(0.001\) in either direction more than erases the theoretical gain. This experiment isolates one input. In practice \(a\), \(\rho\) and the risk exposures are also estimated. Compare the first score, an equal blend and a regularized blend as in Section 22 on common held-out dates using Section 33's time-ordered design. Report paired IC differences and changes in net returns under identical risk limits.}{估计值向任一方向偏离 \(0.001\) 就足以使组合表现低于原信号。该实验只改变一个输入。实际研究中，\(a\)、\(\rho\) 和风险暴露也需要估计。可按第 22 节构造正则化组合，与第一得分及等权组合一起，采用第 33 节的时间顺序设计在相同留出日期上比较。报告配对 IC 差异，以及相同风险限制下净收益的变化。}
+\bi{An error of \(0.001\) in either direction more than erases the theoretical gain. This experiment isolates one input. In practice \(a\), \(\rho\) and the risk exposures are also estimated. Compare the first score, an equal blend and a regularized blend as in \hyperref[sec:22]{Section 22} on common held-out dates using \hyperref[sec:33]{Section 33}'s time-ordered design. Report paired IC differences and changes in net returns under identical risk limits.}{估计值向任一方向偏离 \(0.001\) 就足以使组合表现低于原信号。该实验只改变一个输入。实际研究中，\(a\)、\(\rho\) 和风险暴露也需要估计。可按\hyperref[sec:22]{第 22 节}构造正则化组合，与第一得分及等权组合一起，采用\hyperref[sec:33]{第 33 节}的时间顺序设计在相同留出日期上比较。报告配对 IC 差异，以及相同风险限制下净收益的变化。}
 
 \bi{We can read the tolerable estimation error directly from the angles. Here $\phi>0$, so $|\hat\phi-\phi|<\phi$ is equivalent to $0<\hat\phi<2\phi$. Both endpoints lie within the increasing branch of the tangent. Since $\tan\hat\phi=d/a$ and $\tan\phi=\delta/a$,}{估计误差能有多大，可以直接从角度读出。本例 $\phi>0$，故 $|\hat\phi-\phi|<\phi$ 等价于 $0<\hat\phi<2\phi$。两个端点都在正切的递增区间内。由 $\tan\hat\phi=d/a$ 和 $\tan\phi=\delta/a$ 得}
 \[
@@ -90,3 +90,5 @@
 \]
 \bi{Multiply by $\sqrt{1-\rho^2}$ and add $\rho a$. The estimate must satisfy $0.0495<\hat b<0.050505\ldots$ for a strict improvement. This interval describes directions that improve IC under fixed true moments. It is not a confidence interval.}{同乘 $\sqrt{1-\rho^2}$，再加 $\rho a$。要严格提高 IC，估计值须满足 $0.0495<\hat b<0.050505\ldots$。这是给定真实矩时能改善 IC 的估计值范围，不是置信区间。}
 \bi{We began by asking how much an IC of \(0.05\) earns. The answer still requires a position. Here it also requires identifying which part of the second score survives hedging, how precisely that part can be estimated, and what it costs to trade the resulting difference.}{全书从一个问题开始：IC 为 \(0.05\) 能赚多少钱？回答仍然需要写出头寸。到了双因子组合，还要辨明对冲后第二个得分保留了什么、这部分信息的估计精度如何，以及交易两者差异需要支付多少成本。}
+
+\bi{For each observation date, estimate both signal correlations and target correlations on a common set of names. With different masks the assembled matrix can violate the bound in \hyperref[sec:38]{Section 38}. A negative implied residual variance is a data check before it is a portfolio result.}{每个日期应在同一批股票上估计因子之间及因子与目标之间的相关。样本不同会使拼出的矩阵违反\hyperref[sec:38]{第 38 节}的界。若隐含残差方差为负，先核查数据再做组合。}

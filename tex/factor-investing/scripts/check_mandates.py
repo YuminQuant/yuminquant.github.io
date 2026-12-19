@@ -53,6 +53,7 @@ def exposures():
     va = (4*x)**2 + (8*(1-x))**2
     worst = np.maximum(va, va[::-1])
     assert_allclose([x[worst.argmin()], worst.min(), va[800], worst[800]], [.5, 20, 12.8, 41.6])
+    assert_allclose([va[650], va[350], (va[650]+va[350])/2], [14.6, 29, 21.8])
     v = np.array([[16, -6], [-6, 4]])
     rc = v.sum(axis=1)/sqrt(v.sum())
     assert_allclose(rc, [3.536, -.707], atol=.0005)

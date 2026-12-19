@@ -3,7 +3,7 @@
 \begin{equation}
  \mathbb E[P_t^{\rm net}]=\mathbb E[w_t r_{t+1}]-c\,\mathbb E|\Delta w_t|.
 \end{equation}
-\bi{Use the same units for $c$ and returns. In \S10 one can report half the total absolute change for a balanced cross-sectional book. Here a charge applies to every unit on both sides. Multiplying a half-turnover measure by a one-way fee would undercharge.}{费用 $c$ 和收益须使用相同单位。第 10 节中，多空平衡组合可按仓位绝对变化之和的一半报告换手率。这里买卖两侧逐单位收费，直接用半换手乘单边费率将低估成本。}
+\bi{Use the same units for $c$ and returns. In \S10 one can report half the total absolute change for a balanced cross-sectional book. Here a charge applies to every unit on both sides. Multiplying a half-turnover measure by a one-way fee would undercharge.}{费用 $c$ 和收益须使用相同单位。\hyperref[sec:10]{第 10 节}中，多空平衡组合可按仓位绝对变化之和的一半报告换手率。这里买卖两侧逐单位收费，直接用半换手乘单边费率将低估成本。}
 \subsection*{\bi{Linear positions and break-even IC}{线性仓位与盈亏平衡 IC}}
 \bi{Let consecutive standardized scores $(X_{t-1},X_t)$ be jointly Gaussian with means zero, variances one and correlation $a$. Write $\sigma_r>0$ for return dispersion and $\rho=\operatorname{Corr}(X_t,r_{t+1})$. For $w_t=X_t$ the expected gross payoff equals the covariance $\rho\sigma_r$. The difference of the scores is Gaussian, and}{设相邻标准化信号 $(X_{t-1},X_t)$ 联合正态，均值为零，方差为一，相关系数为 $a$。记收益标准差为 $\sigma_r>0$，$\rho=\operatorname{Corr}(X_t,r_{t+1})$。当 $w_t=X_t$ 时，预期毛收益等于协方差 $\rho\sigma_r$。相邻信号之差服从正态分布，且}
 \begin{equation}
@@ -11,14 +11,14 @@
  \mathbb E|\Delta w_t|=\sqrt{2(1-a)}\sqrt{2/\pi}
  =2\sqrt{(1-a)/\pi}.
 \end{equation}
-\bi{We used the absolute normal moment from \S23. Equating gross payoff to cost and dividing by $\sigma_r$ gives the minimum IC for a nonnegative mean,}{上式使用第 23 节的正态绝对矩。令毛收益等于交易成本，再除以 $\sigma_r$，得到平均净收益非负所需的最低 IC，}
+\bi{We used the absolute normal moment from \S23. Equating gross payoff to cost and dividing by $\sigma_r$ gives the minimum IC for a nonnegative mean,}{上式使用\hyperref[sec:23]{第 23 节}的正态绝对矩。令毛收益等于交易成本，再除以 $\sigma_r$，得到平均净收益非负所需的最低 IC，}
 \begin{equation}
  \rho_{\rm break\text{-}even}=\frac{2c}{\sigma_r}\sqrt{\frac{1-a}{\pi}} .
 \end{equation}
 \bi{At $a=1$ the score never changes after entry. At $a=-1$ it reverses every bar, but the cost still scales with its magnitude. No assumption of independence across successive signals was needed.}{当 $a=1$ 时，建仓后信号不再改变。当 $a=-1$ 时，每期反向，但成本仍随信号幅度变化。整个计算无需假定相邻信号独立。}
 \bi{\clearpage}{}
 \subsection*{\bi{A rule that only trades reversals}{只在方向反转时交易}}
-\bi{For $w_t=\operatorname{sign}(X_t)$, the two adjacent signs differ with probability $\arccos(a)/\pi$ by \S23. Each switch trades two units. If the score and next return are also jointly Gaussian, the conditional mean is $\mathbb E r_{t+1}+\rho\sigma_r X_t$. The constant vanishes after multiplication by a symmetric sign and averaging. Hence}{若 $w_t=\operatorname{sign}(X_t)$，由第 23 节，前后信号异号的概率为 $\arccos(a)/\pi$。每次反转交易两单位。若信号与下一期收益也联合正态，则条件均值为 $\mathbb E r_{t+1}+\rho\sigma_r X_t$。乘以对称的符号仓位并取平均后，常数项消失。因此}
+\bi{For $w_t=\operatorname{sign}(X_t)$, the two adjacent signs differ with probability $\arccos(a)/\pi$ by \S23. Each switch trades two units. If the score and next return are also jointly Gaussian, the conditional mean is $\mathbb E r_{t+1}+\rho\sigma_r X_t$. The constant vanishes after multiplication by a symmetric sign and averaging. Hence}{若 $w_t=\operatorname{sign}(X_t)$，由\hyperref[sec:23]{第 23 节}，前后信号异号的概率为 $\arccos(a)/\pi$。每次反转交易两单位。若信号与下一期收益也联合正态，则条件均值为 $\mathbb E r_{t+1}+\rho\sigma_r X_t$。乘以对称的符号仓位并取平均后，常数项消失。因此}
 \begin{equation}
  \mathbb E[P_t^{\rm net,sign}]=\sqrt{2/\pi}\,\rho\sigma_r-
  \frac{2c}{\pi}\arccos a .

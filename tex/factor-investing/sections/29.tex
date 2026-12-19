@@ -52,7 +52,7 @@
  =u_tv_t-\tfrac{\rho}{2}(u_t^2+v_t^2).
 \end{aligned}
 \end{equation}
-\bi{The contribution $\psi_t$ corrects the cross-product for both estimated scales. For independent Gaussian pairs substitute $v=\rho u+\sqrt{1-\rho^2}z$ with $z$ independent standard normal. Odd shock terms average to zero. By \S24, $\mathbb E u^4=\mathbb E v^4=3$, so $\mathbb E[u^2v^2]=3\rho^2+1-\rho^2=1+2\rho^2$ and $\mathbb E[u^3v]=\mathbb E[uv^3]=3\rho$. Thus}{单期贡献 $\psi_t$ 对乘积项作了两项尺度估计修正。对独立高斯样本对，代入 $v=\rho u+\sqrt{1-\rho^2}z$，其中 $z$ 为独立标准正态变量。冲击的奇次项均值为零。由第 24 节，$\mathbb E u^4=\mathbb E v^4=3$，所以 $\mathbb E[u^2v^2]=3\rho^2+1-\rho^2=1+2\rho^2$，且 $\mathbb E[u^3v]=\mathbb E[uv^3]=3\rho$。因此}
+\bi{The contribution $\psi_t$ corrects the cross-product for both estimated scales. For independent Gaussian pairs substitute $v=\rho u+\sqrt{1-\rho^2}z$ with $z$ independent standard normal. Odd shock terms average to zero. By \S24, $\mathbb E u^4=\mathbb E v^4=3$, so $\mathbb E[u^2v^2]=3\rho^2+1-\rho^2=1+2\rho^2$ and $\mathbb E[u^3v]=\mathbb E[uv^3]=3\rho$. Thus}{单期贡献 $\psi_t$ 对乘积项作了两项尺度估计修正。对独立高斯样本对，代入 $v=\rho u+\sqrt{1-\rho^2}z$，其中 $z$ 为独立标准正态变量。冲击的奇次项均值为零。由\hyperref[sec:24]{第 24 节}，$\mathbb E u^4=\mathbb E v^4=3$，所以 $\mathbb E[u^2v^2]=3\rho^2+1-\rho^2=1+2\rho^2$，且 $\mathbb E[u^3v]=\mathbb E[uv^3]=3\rho$。因此}
 \begin{equation}
 \begin{aligned}
  \mathbb E\psi_t^2
@@ -63,7 +63,7 @@
 \end{equation}
 \bi{The derivative of $\operatorname{arctanh}\rho$ is $1/(1-\rho^2)$. The squared derivative cancels the factor in the variance, giving $1/T$ to first order. The usual $1/(T-3)$ for $T>3$ is a finite-sample refinement, still approximate.}{反双曲正切 $\operatorname{arctanh}\rho$ 的导数为 $1/(1-\rho^2)$。导数平方恰好抵消方差中的系数，得到一阶方差 $1/T$。常用的 $1/(T-3)$ 是 $T>3$ 时的有限样本修正，仍为近似。}
 \subsection*{\bi{Serial dependence in a mean}{均值中的序列依赖}}
-\bi{Now use $v_t$ for a daily IC, fitted slope or return spread. For a stationary series define $\gamma_k=\operatorname{Cov}(v_t,v_{t-k})$. As in \S24, $T-k$ pairs occur in each order at lag $k$. Dividing the variance of the sum by $T^2$ gives}{本段用 $v_t$ 表示每天的 IC、拟合斜率或收益差。对平稳序列定义 $\gamma_k=\operatorname{Cov}(v_t,v_{t-k})$。同第 24 节，滞后 $k$ 期的样本对按两个方向各有 $T-k$ 组。将和的方差除以 $T^2$，得到}
+\bi{Now use $v_t$ for a daily IC, fitted slope or return spread. For a stationary series define $\gamma_k=\operatorname{Cov}(v_t,v_{t-k})$. As in \S24, $T-k$ pairs occur in each order at lag $k$. Dividing the variance of the sum by $T^2$ gives}{本段用 $v_t$ 表示每天的 IC、拟合斜率或收益差。对平稳序列定义 $\gamma_k=\operatorname{Cov}(v_t,v_{t-k})$。同\hyperref[sec:24]{第 24 节}，滞后 $k$ 期的样本对按两个方向各有 $T-k$ 组。将和的方差除以 $T^2$，得到}
 \begin{equation}
  \operatorname{Var}(\bar v)=T^{-2}\sum_{s,t=1}^T\operatorname{Cov}(v_s,v_t)
  =\frac1T\left[\gamma_0+2\sum_{k=1}^{T-1}(1-k/T)\gamma_k\right].

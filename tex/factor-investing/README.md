@@ -59,3 +59,8 @@ cp main-zh.pdf ../../assets/factors/the-mathematics-of-factor-investing-zh.pdf
 ```
 
 检查脚本会逐段比对中英文行内公式，允许语序不同。复制 PDF 并更新网页后，运行 python scripts/audit.py --site 核对发布文件、页数与每部分的起始页。发布前核对两种语言的物理页码。更新 `writing/index.html` 和 `writing/factor-investing.html` 中的页数、开篇对账、推导阅读指南、三十三部分链接、千只股票案例、决策图及估计误差例子的跳转位置。第 28、38 至 40 节的交互程序位于 `assets/factors/`。数值变化时还要复核网页表格和交互示例。
+## Reading aids / 阅读辅助
+
+Each part heading uses the difficulty and prerequisite in `routes.tex`. Its decision link opens the corresponding note in `decision-guide.tex`. The notes pair two sections per part and end with a formula table for Sections 105–195. The audit checks the destinations in both directions.
+
+每部分页首给出难度、建议先读的小节和决策速查入口。调整章节顺序时，须同步检查前置阅读、速查中的配对链接及末页公式表。全书的相关、方差与协方差在公式中用正体运算符表示。更换收益单位时，同时核对协方差、成本与风险厌恶系数。

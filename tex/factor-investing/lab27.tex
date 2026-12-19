@@ -1,15 +1,15 @@
 \labstart{XXVII}{\bi{Which uncertainty matters?}{决策需要哪种不确定性}}
 \subsection*{\bi{1. More searches or a more precise estimate?}{1. 增加搜索次数，还是提高估计精度？}}
-\bi{Under Section 153 solve $1-\Phi(2)^m\ge0.5$. Taking logs and dividing by a negative number gives $m\ge\log(0.5)/\log\Phi(2)\approx30.12$. So 31 independent variants already give a better than even chance of passing at least once.}{按第 153 节求解 $1-\Phi(2)^m\ge0.5$。取对数后除以负数，不等号反向，得 $m\ge\log(0.5)/\log\Phi(2)\approx30.12$。因此独立尝试 31 种变体，至少一次过线的概率就超过一半。}
+\bi{Under \hyperref[sec:153]{Section 153} solve $1-\Phi(2)^m\ge0.5$. Taking logs and dividing by a negative number gives $m\ge\log(0.5)/\log\Phi(2)\approx30.12$. So 31 independent variants already give a better than even chance of passing at least once.}{按\hyperref[sec:153]{第 153 节}求解 $1-\Phi(2)^m\ge0.5$。取对数后除以负数，不等号反向，得 $m\ge\log(0.5)/\log\Phi(2)\approx30.12$。因此独立尝试 31 种变体，至少一次过线的概率就超过一半。}
 \plotfig{49}{\bi{Probability of at least one pass against the number of independent variants. Each has the same true IC of 0.01. The two curves use different standard errors at the same 0.03 gate.}{横轴为独立变体数，纵轴为至少一个过线的概率。真实 IC 均为 0.01。两条曲线对应不同标准误，门槛均为 0.03。}}
 \subsection*{\bi{2. What if the point estimate stays fixed?}{2. 点估计不变会怎样？}}
-\bi{In Section 154 halve $s$ to 0.01 while keeping $x=0.04$. The weight becomes $1/2$, the center 0.025 and the posterior standard deviation $0.01/\sqrt2$. The lower endpoint is $\tanh(0.025-1.96\times0.01/\sqrt2)\approx0.0111$. The improved precision changes the assessment of the sign. It supplies no bound on tomorrow's loss. For that question start from the errors in Section 158.}{第 154 节中保持 $x=0.04$，将 $s$ 减半至 0.01。数据权重变为 $1/2$，中心为 0.025，后验标准差为 $0.01/\sqrt2$。下界为 $\tanh(0.025-1.96\times0.01/\sqrt2)\approx0.0111$。精度提高改变了对符号的判断，却没有给出明天亏损的界限。后一个问题要从第 158 节的误差入手。}
+\bi{In \hyperref[sec:154]{Section 154} halve $s$ to 0.01 while keeping $x=0.04$. The weight becomes $1/2$, the center 0.025 and the posterior standard deviation $0.01/\sqrt2$. The lower endpoint is $\tanh(0.025-1.96\times0.01/\sqrt2)\approx0.0111$. The improved precision changes the assessment of the sign. It supplies no bound on tomorrow's loss. For that question start from the errors in \hyperref[sec:158]{Section 158}.}{第 154 节中保持 $x=0.04$，将 $s$ 减半至 0.01。数据权重变为 $1/2$，中心为 0.025，后验标准差为 $0.01/\sqrt2$。下界为 $\tanh(0.025-1.96\times0.01/\sqrt2)\approx0.0111$。精度提高改变了对符号的判断，却没有给出明天亏损的界限。后一个问题要从\hyperref[sec:158]{第 158 节}的误差入手。}
 \subsection*{\bi{Allowing for an uncertain prior}{先验参数也有不确定性}}
 \bi{Suppose the family parameters $H=(m,\tau)$ have a prior. Given $H$, independent Gaussian effects plus independent measurement errors imply $x_j\sim N(m,\tau^2+s_j^2)$. Multiply these densities for the complete vector $\mathbf x$ and apply Bayes' rule. With $\phi_v$ the centered normal density of variance $v$,}{给同族参数 $H=(m,\tau)$ 指定先验。给定 $H$，独立正态效应与独立测量误差相加得到 $x_j\sim N(m,\tau^2+s_j^2)$。将完整观测向量 $\mathbf x$ 的这些密度相乘，再用贝叶斯公式。以 $\phi_v$ 表示方差为 $v$ 的零均值正态密度，}
 \[
  p(H\mid\mathbf x)\propto p(H)\prod_j\phi_{\tau^2+s_j^2}(x_j-m).
 \]
-\bi{For factor $j$ take $b_j(H),v_j(H)$ from Section 154. Conditional on $H$, the other observations add no information about its effect. Average over the normalized posterior for $H$.}{对因子 $j$，按第 154 节计算 $b_j(H),v_j(H)$。给定 $H$ 后，其他观测不再提供该因子效应的信息。对归一化后的 $H$ 后验取平均，}
+\bi{For factor $j$ take $b_j(H),v_j(H)$ from \hyperref[sec:154]{Section 154}. Conditional on $H$, the other observations add no information about its effect. Average over the normalized posterior for $H$.}{对因子 $j$，按\hyperref[sec:154]{第 154 节}计算 $b_j(H),v_j(H)$。给定 $H$ 后，其他观测不再提供该因子效应的信息。对归一化后的 $H$ 后验取平均，}
 \[
  p(\theta_j\mid\mathbf x)=\int\phi_{v_j(H)}(\theta_j-b_j(H))\,p(H\mid\mathbf x)\,dH .
 \]

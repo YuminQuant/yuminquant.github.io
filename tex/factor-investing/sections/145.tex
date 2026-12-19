@@ -1,5 +1,5 @@
 \section{\bi{Separating seasonality from a signal}{把季节效应与信号分开}}\label{sec:145}
-\bi{Work within one delivery season at a fixed time to maturity. Let score $X$ and label $Y$ have stable seasonal means $\mu_X,\mu_Y$. Set $x=X-\mu_X$ and $y=Y-\mu_Y$. Section 89 separated between-group effects. Here the problem is learning the center from a short archive.}{固定交割季节与剩余期限，令得分 $X$ 和标签 $Y$ 的稳定季内均值为 $\mu_X,\mu_Y$，记 $x=X-\mu_X$、$y=Y-\mu_Y$。第 89 节已分离组间效应。这里研究少量历史年份如何影响季节中心估计。}
+\bi{Work within one delivery season at a fixed time to maturity. Let score $X$ and label $Y$ have stable seasonal means $\mu_X,\mu_Y$. Set $x=X-\mu_X$ and $y=Y-\mu_Y$. \hyperref[sec:89]{Section 89} separated between-group effects. Here the problem is learning the center from a short archive.}{固定交割季节与剩余期限，令得分 $X$ 和标签 $Y$ 的稳定季内均值为 $\mu_X,\mu_Y$，记 $x=X-\mu_X$、$y=Y-\mu_Y$。\hyperref[sec:89]{第 89 节}已分离组间效应。这里研究少量历史年份如何影响季节中心估计。}
 \bi{Estimate the seasonal center by averaging $m$ independent past years of that season. Suppose the stable within-season variance is $v$. Write $d=\hat\mu_X-\mu_X$. Each of the $m$ past scores enters with weight $1/m$, so $V_d=m(1/m)^2v=v/m$. Assume independent years.}{用该季节过去 $m$ 个独立年份的均值估计季节中心。若稳定的季内方差为 $v$，记 $d=\hat\mu_X-\mu_X$。过去 $m$ 年每年的权重为 $1/m$，故 $V_d=m(1/m)^2v=v/m$。假设各年独立，}
 \begin{equation}
 \operatorname{Var}(X_{\rm new}-\hat\mu_X)=v+v/m=v(1+1/m).

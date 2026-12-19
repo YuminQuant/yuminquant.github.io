@@ -5,7 +5,7 @@
 
 \subsection*{\bi{What happens to the zero point?}{零点如何影响结果？}}
 \bi{Pearson correlation measures linear association around the two means. The raw cosine measures alignment relative to zero. Section~1 gives both expressions by decomposing a column into its mean and centered components.}
-{皮尔逊相关系数衡量两列数据相对各自均值的线性关联，原始余弦衡量相对零点的方向一致性。第 1 节把列向量分解为均值部分和中心化部分，由此可得}
+{皮尔逊相关系数衡量两列数据相对各自均值的线性关联，原始余弦衡量相对零点的方向一致性。\hyperref[sec:01]{第 1 节}把列向量分解为均值部分和中心化部分，由此可得}
 \begin{equation}
  \begin{aligned}
  \operatorname{IC}_t&=\operatorname{Corr}_n(F,R)
@@ -35,7 +35,7 @@
  =\operatorname{Corr}_n\bigl(\operatorname{rank}(F),\operatorname{rank}(R)\bigr).
 \end{equation}
 \bi{Strictly increasing transformations preserve ranks. Once the order is fixed, even a disastrous loss on the worst stock can be invisible to RankIC. For a portfolio trading standardized score ranks $z_i$ with weights $z_i/n$, the return from Section~1 is $\operatorname{Corr}_n(\operatorname{rank}(F),R)\sigma_R$. Ranking the returns too removes their economic magnitudes. Section~8 follows a six-stock portfolio through precisely such a loss.}
-{严格递增变换保持秩不变。只要顺序没变，表现最差的股票再大幅下跌，RankIC 也可能毫无反应。若用标准化后的得分秩 $z_i$ 按 $z_i/n$ 建仓，第 1 节的恒等式给出收益 $\operatorname{Corr}_n(\operatorname{rank}(F),R)\sigma_R$。若再给收益赋秩，就会丢掉收益的实际大小。第 8 节将用六只股票展示这种亏损。}
+{严格递增变换保持秩不变。只要顺序没变，表现最差的股票再大幅下跌，RankIC 也可能毫无反应。若用标准化后的得分秩 $z_i$ 按 $z_i/n$ 建仓，\hyperref[sec:01]{第 1 节}的恒等式给出收益 $\operatorname{Corr}_n(\operatorname{rank}(F),R)\sigma_R$。若再给收益赋秩，就会丢掉收益的实际大小。\hyperref[sec:08]{第 8 节}将用六只股票展示这种亏损。}
 
 \bi{IC and RankIC require variation in both columns. CosIC needs two nonzero lengths and can therefore accept a nonzero constant vector. Record undefined observations as missing and disclose the valid date count for each measure. Substituting zero treats the absence of a direction as measured orthogonality.}
 {IC 和 RankIC 要求两列都有变动。CosIC 只要求两列长度非零，因此允许非零常量向量。无定义的结果应记为缺失，并报告各指标的有效日期数。填零等于把没有方向的情形当成已经测得两个方向正交。}
@@ -81,4 +81,4 @@ Kendall $\tau$&0.0064&0.0191&0.0318&0.0638&0.0959\\
 \end{tabular}
 \end{center}
 \bi{Near zero, $\arcsin x=x+O(x^3)$ yields $\rho_S=(3/\pi)\rho+O(\rho^3)$. This is a population benchmark for Gaussian pairs. Sampling noise, ties and nonlinear changes to marginal distributions can separate observed coefficients from the table. For the normal copula see Ghalanos, \emph{The rmgarch Models}. Section~3 changes just the score to isolate the effect of such a transformation.}
-{在零附近，$\arcsin x=x+O(x^3)$ 给出 $\rho_S=(3/\pi)\rho+O(\rho^3)$。这是高斯变量对的总体基准。抽样波动、并列秩以及边际分布的非线性变换都可能让实测系数偏离表中数值。正态联结函数可参阅 Ghalanos 的 \emph{The rmgarch Models}。第 3 节将只改变得分，单独考察变换带来的影响。}
+{在零附近，$\arcsin x=x+O(x^3)$ 给出 $\rho_S=(3/\pi)\rho+O(\rho^3)$。这是高斯变量对的总体基准。抽样波动、并列秩以及边际分布的非线性变换都可能让实测系数偏离表中数值。正态联结函数可参阅 Ghalanos 的 \emph{The rmgarch Models}。\hyperref[sec:03]{第 3 节}将只改变得分，单独考察变换带来的影响。}

@@ -91,3 +91,5 @@ $(0.1,0.4,0.5)$&0.400&21.00&$-3.40$&$-5.13$&$-0.0506$\\
 {等权时，中间一对的持仓为零。第二行中 $\sigma_{x,p}^2=0.6-0.4^2=0.44$，平均收益最高的这对股票反而对应 $0.4(0-0.4)/\sqrt{0.44}$ 的空头仓位。报告相关系数时应注明观测权重、中心化方式和敞口目标。跨日期时，按日等权与按交易金额加权也会得到不同的检验结果。决定仓位的权重都必须在开仓时已知。}
 
 \bi{For a numerical check of the second row, $\mathbb E_p[xy]=0.5(10)=5$ bp, so the covariance is $5-0.4(21)=-3.4$ bp. Dividing by $\sqrt{0.44}$ gives $-5.13$ bp. To obtain IC divide once more by $\sqrt{0.1(21^2)+0.4(19^2)+0.5(11^2)+100^2}$. The sign changes before any division, when reweighting changes the covariance.}{复算第二行，$\mathbb E_p[xy]=0.5(10)=5$ 基点，故协方差为 $5-0.4(21)=-3.4$ 基点。除以 $\sqrt{0.44}$ 得 $-5.13$ 基点。求 IC 还要再除以 $\sqrt{0.1(21^2)+0.4(19^2)+0.5(11^2)+100^2}$。在做任何除法之前，重新加权已经改变了协方差的符号。}
+
+\bi{A useful unit check is to multiply all returns by 10,000. Covariance with the score and return dispersion both grow by that factor. Their ratio stays fixed, while a portfolio payoff converts from decimal return to bp.}{可用单位检查计算。把收益乘一万，与得分的协方差和收益标准差也都乘一万。两者之比不变，组合收益则由小数转成基点。}

@@ -52,7 +52,7 @@ E_s s_j^2=\rho^{2j}s^2+\sigma_\epsilon^2\frac{1-\rho^{2j}}{1-\rho^2}\le s^2+\fra
 \begin{aligned}
 V_t-R_t-\beta E_tV_{t+1}&=D(w_t-w_t^*)^2/2,\\
 V_0-E\sum_{t=0}^T\beta^tR_t-\beta^{T+1}EV_{T+1}
-&=\tfrac D2\sum_{t=0}^T\beta^t E[(w_t-w_t^*)^2]\ge0 .
+&=\tfrac D2\sum_{t=0}^T\beta^t \mathbb E[(w_t-w_t^*)^2]\ge0 .
 \end{aligned}
 \end{equation}
-\bi{A convergent nonnegative series has terms tending to zero, so $\beta^T E[w_T^2]\to0$. The bound on $G$ and $2|us|\le u^2+s^2$ then make the discounted terminal term vanish. The same bounds ensure the rewards are absolutely summable in discounted expectation. Thus $V_0$ bounds every policy and equality holds for the proposed rule.}{非负级数收敛意味着通项趋零，故 $\beta^T E[w_T^2]\to0$。结合 $G$ 的上界和 $2|us|\le u^2+s^2$，贴现终值也趋零。同一组界保证贴现收益的绝对值期望可求和。故 $V_0$ 是所有策略的上界，候选规则逐期取等号。}
+\bi{A convergent nonnegative series has terms tending to zero, so $\beta^T \mathbb E[w_T^2]\to0$. The bound on $G$ and $2|us|\le u^2+s^2$ then make the discounted terminal term vanish. The same bounds ensure the rewards are absolutely summable in discounted expectation. Thus $V_0$ bounds every policy and equality holds for the proposed rule.}{非负级数收敛意味着通项趋零，故 $\beta^T \mathbb E[w_T^2]\to0$。结合 $G$ 的上界和 $2|us|\le u^2+s^2$，贴现终值也趋零。同一组界保证贴现收益的绝对值期望可求和。故 $V_0$ 是所有策略的上界，候选规则逐期取等号。}

@@ -1,12 +1,12 @@
 \section{\bi{Building a factor replica}{如何构建经济因子的复制组合}}\label{sec:126}
-\bi{How do we find the weights above? Put $V=E[RR^\top]\succ0$ and $c=E[RZ]$. Expand the squared tracking error and differentiate each coordinate.}{怎样找到上节的权重？设 $V=E[RR^\top]\succ0$、$c=E[RZ]$。展开复制误差平方并逐项求导，}
+\bi{How do we find the weights above? Put $V=\mathbb E[RR^\top]\succ0$ and $c=\mathbb E[RZ]$. Expand the squared tracking error and differentiate each coordinate.}{怎样找到上节的权重？设 $V=\mathbb E[RR^\top]\succ0$、$c=\mathbb E[RZ]$。展开复制误差平方并逐项求导，}
 \begin{equation}
-\begin{aligned}E[(Z-w^\top R)^2]&=E[Z^2]-2w^\top c+w^\top Vw,\\ 0&=-2c+2Vw\quad\Rightarrow\quad w=V^{-1}c .\end{aligned}
+\begin{aligned}\mathbb E[(Z-w^\top R)^2]&=\mathbb E[Z^2]-2w^\top c+w^\top Vw,\\ 0&=-2c+2Vw\quad\Rightarrow\quad w=V^{-1}c .\end{aligned}
 \end{equation}
-\bi{Now $E[R(Z-w^\top R)]=c-Vw=0$. Moving by $d$ costs $d^\top Vd$ because the cross term vanishes. The fraction captured is $c^\top V^{-1}c/E[Z^2]$.}{此时 $E[R(Z-w^\top R)]=c-Vw=0$。偏离 $d$ 多付 $d^\top Vd$，因为交叉项为零。解释比例为 $c^\top V^{-1}c/E[Z^2]$。}
+\bi{Now $\mathbb E[R(Z-w^\top R)]=c-Vw=0$. Moving by $d$ costs $d^\top Vd$ because the cross term vanishes. The fraction captured is $c^\top V^{-1}c/\mathbb E[Z^2]$.}{此时 $\mathbb E[R(Z-w^\top R)]=c-Vw=0$。偏离 $d$ 多付 $d^\top Vd$，因为交叉项为零。解释比例为 $c^\top V^{-1}c/\mathbb E[Z^2]$。}
 \bi{To see exactly what is captured, multiply $Vw=c$ by $w^\top$. The explained variance is $w^\top Vw=w^\top c$. Substitution in the first line above leaves}{要看清解释了多少，将 $Vw=c$ 左乘 $w^\top$。已解释方差为 $w^\top Vw=w^\top c$。代入上面第一行，得到}
 \begin{equation}
-E[(Z-T)^2]=E[Z^2]-2w^\top c+w^\top c=E[Z^2]-c^\top V^{-1}c .
+\mathbb E[(Z-T)^2]=\mathbb E[Z^2]-2w^\top c+w^\top c=\mathbb E[Z^2]-c^\top V^{-1}c .
 \end{equation}
 \bi{In standardized shock units take $V=\operatorname{diag}(1,4)$ and $c=(0.3,0.4)^\top$. Dividing each covariance by its variance gives $(0.3,0.1)^\top$. The replica captures $0.09+0.04=0.13$. A unit loading on the shock would require multiplying by $1/0.13$. Before this rescaling the residual variance is $1-0.13=0.87$. Scaling the trade also scales its turnover. Fit on past releases only.}{冲击方差为一，$V=\operatorname{diag}(1,4)$ 且 $c=(0.3,0.4)^\top$，各协方差除以相应方差得权重 $(0.3,0.1)^\top$，仅解释 $0.09+0.04=0.13$。若要求相对冲击的斜率为一，须放大 $1/0.13$ 倍，换手也随之放大。原复制误差方差为 $1-0.13=0.87$。只能用历史发布值拟合。}
-\bi{The slope of the replica on the shock is $\operatorname{Cov}(T,Z)/V_Z$. Since $Z=T+u$ and $E[Tu]=0$, this equals $V_T/V_Z$. That is why the captured fraction determines the scaling needed for a unit loading.}{复制组合对冲击的回归斜率为 $\operatorname{Cov}(T,Z)/V_Z$。因 $Z=T+u$ 且 $E[Tu]=0$，它等于 $V_T/V_Z$。这就是解释比例也决定单位暴露所需放大倍数的原因。}
+\bi{The slope of the replica on the shock is $\operatorname{Cov}(T,Z)/V_Z$. Since $Z=T+u$ and $\mathbb E[Tu]=0$, this equals $V_T/V_Z$. That is why the captured fraction determines the scaling needed for a unit loading.}{复制组合对冲击的回归斜率为 $\operatorname{Cov}(T,Z)/V_Z$。因 $Z=T+u$ 且 $\mathbb E[Tu]=0$，它等于 $V_T/V_Z$。这就是解释比例也决定单位暴露所需放大倍数的原因。}

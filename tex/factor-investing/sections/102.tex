@@ -4,17 +4,17 @@
 \begin{equation}
 E_t e_t=0,\qquad E_t(e_t^2-v_t)=h_t^\top(V_t-V_t)h_t=0,\qquad E_t(c_t-\hat c_t)=0.
 \end{equation}
-\bi{For any bounded entry flag $z_t$ and each discrepancy $d_t$ above, $E[z_td_t]=E[z_t E_t d_t]=0$. Flags for small names, high participation or extreme forecasts can reveal errors invisible in an overall mean.}{对任一有界的事前标记 $z_t$ 及上面每种差异 $d_t$，均有 $E[z_td_t]=E[z_t E_t d_t]=0$。小盘股、高参与率或极端预测等标记可揭示总体均值隐藏的误差。}
+\bi{For any bounded entry flag $z_t$ and each discrepancy $d_t$ above, $\mathbb E[z_td_t]=\mathbb E[z_t E_t d_t]=0$. Flags for small names, high participation or extreme forecasts can reveal errors invisible in an overall mean.}{对任一有界的事前标记 $z_t$ 及上面每种差异 $d_t$，均有 $\mathbb E[z_td_t]=\mathbb E[z_t E_t d_t]=0$。小盘股、高参与率或极端预测等标记可揭示总体均值隐藏的误差。}
 \subsection*{\bi{When one failure looks like two}{一个错误何时像两个}}
 \bi{If the true return moments are $m_t,S_t$, write $e_t=h_t^\top(r_{t+1}-m_t)+h_t^\top(m_t-\mu_t)$. The first term is conditionally centered, so}{若真实收益矩为 $m_t,S_t$，写成 $e_t=h_t^\top(r_{t+1}-m_t)+h_t^\top(m_t-\mu_t)$。第一项条件均值为零，所以}
 \begin{equation}
 E_t(e_t^2-v_t)=h_t^\top(S_t-V_t)h_t+[h_t^\top(m_t-\mu_t)]^2.
 \end{equation}
-\bi{A large variance residual may be a mean error. Freeze holdings to test forecasts, compare risk on fixed and optimized books, and reconcile costs separately. Use dependence-aware uncertainty from Section 29. These moments reject specifications but do not uniquely identify causes.}{方差偏差也可能来自均值错误。冻结仓位检验预测，在固定及优化组合上比较风险，成本另行对账。按第 29 节处理依赖性。这些矩条件可否定模型设定，却不能唯一确定原因。}
+\bi{A large variance residual may be a mean error. Freeze holdings to test forecasts, compare risk on fixed and optimized books, and reconcile costs separately. Use dependence-aware uncertainty from \hyperref[sec:29]{Section 29}. These moments reject specifications but do not uniquely identify causes.}{方差偏差也可能来自均值错误。冻结仓位检验预测，在固定及优化组合上比较风险，成本另行对账。按\hyperref[sec:29]{第 29 节}处理依赖性。这些矩条件可否定模型设定，却不能唯一确定原因。}
 \subsection*{\bi{A minimal diagnostic panel}{最小诊断表}}
 \begin{center}\small\begin{tabular}{lll}\toprule
 \bi{Residual}{残差}&\bi{Freeze at entry}{建仓时冻结}&\bi{Compare after maturity}{到期后比较}\\\midrule
 $e_t$&\bi{Reference trade}{参照交易}&\bi{Mean by score bin}{分得分区间的均值}\\
 $e_t^2-v_t$&\bi{Risk model vintage}{风险模型版本}&\bi{Reference and optimized books}{参照与优化组合}\\
 $c_t-\hat c_t$&\bi{All parent orders}{全部母单}&\bi{Means by participation}{分参与率的均值}\\\bottomrule\end{tabular}\end{center}
-\bi{Filtering for filled orders uses later information and can invalidate the zero-mean test by Section 81.}{仅保留已成交订单使用了事后信息，按第 81 节可能破坏零均值检验。}
+\bi{Filtering for filled orders uses later information and can invalidate the zero-mean test by \hyperref[sec:81]{Section 81}.}{仅保留已成交订单使用了事后信息，按\hyperref[sec:81]{第 81 节}可能破坏零均值检验。}

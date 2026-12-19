@@ -35,7 +35,7 @@
 
 \subsection*{\bi{A Gaussian approximation for expected trading}{用高斯模型近似预期交易量}}
 \bi{Approximate a representative asset's successive scores by a jointly Gaussian pair with zero means, unit variances and correlation $\rho$. This is a marginal model for a large universe. Exact finite-sample standardization constrains the joint vector. Under the approximation $\Delta f\sim\mathcal N(0,2(1-\rho))$. For a standard normal $Z$ with density $\phi$, symmetry and the integral from Section~6 give}
-{在大股票池中，用均值为零、方差为一、相关系数为 $\rho$ 的联合高斯变量对近似一只代表性股票相邻两期的得分。这是边际模型，有限截面的精确标准化会对整体向量施加约束。在此近似下，$\Delta f\sim\mathcal N(0,2(1-\rho))$。对密度为 $\phi$ 的标准正态变量 $Z$，利用对称性和第 6 节的积分，}
+{在大股票池中，用均值为零、方差为一、相关系数为 $\rho$ 的联合高斯变量对近似一只代表性股票相邻两期的得分。这是边际模型，有限截面的精确标准化会对整体向量施加约束。在此近似下，$\Delta f\sim\mathcal N(0,2(1-\rho))$。对密度为 $\phi$ 的标准正态变量 $Z$，利用对称性和\hyperref[sec:06]{第 6 节}的积分，}
 \begin{equation}
  \begin{aligned}
  \mathbb E|Z|&=2\int_0^\infty z\phi(z)\,dz=2\phi(0)=\sqrt{2/\pi},\\
@@ -44,14 +44,14 @@
  \end{aligned}
 \end{equation}
 \bi{If every asset follows the same marginal pair model, linearity of expectation gives $\mathbb E D_t^*=\mathbb E|\Delta f|$. This step needs no independence across assets. Combining it with Section~8 gives}
-{若每只资产都遵循相同的边际变量对模型，由期望的线性性，$\mathbb E D_t^*=\mathbb E|\Delta f|$。这一步无需股票彼此独立。结合第 8 节得到}
+{若每只资产都遵循相同的边际变量对模型，由期望的线性性，$\mathbb E D_t^*=\mathbb E|\Delta f|$。这一步无需股票彼此独立。结合\hyperref[sec:08]{第 8 节}得到}
 \begin{equation}
  \mathbb E[R^{\rm net}_{p,t+1}]
  \simeq\mathbb E[\operatorname{IC}_t\sigma_{R,t+1}]
  -\frac{2c}{\sqrt\pi}\sqrt{1-\rho}.
 \end{equation}
 \bi{At $\rho=0.90$ the expected traded value is about $35.7\%$ of capital. At $10$ bp per unit the cost is $3.57$ bp per rebalance. An expected gross payoff of $4.41$ bp at that turnover would leave only about $0.84$ bp. This comparison is illustrative. The independent draws in Section~7 do not have $0.90$ persistence.}
-{若 $\rho=0.90$，预期交易金额约为资金的 $35.7\%$。每单位交易成本为 $10$ bp 时，每次调仓要扣除 $3.57$ bp。若某策略在这种换手下的预期毛收益为 $4.41$ bp，就只剩约 $0.84$ bp。这里仅作量级比较，第 7 节独立抽样的模拟并不具有 $0.90$ 的持续性。}
+{若 $\rho=0.90$，预期交易金额约为资金的 $35.7\%$。每单位交易成本为 $10$ bp 时，每次调仓要扣除 $3.57$ bp。若某策略在这种换手下的预期毛收益为 $4.41$ bp，就只剩约 $0.84$ bp。这里仅作量级比较，\hyperref[sec:07]{第 7 节}独立抽样的模拟并不具有 $0.90$ 的持续性。}
 
 \bi{When holdings drift, names enter or leave, or gross exposure is rescaled, compute trades directly from pre-trade and target weights. Part III changes the rows from stocks to dates. Part V will use the same absolute-change calculation to study how smoothing a single instrument's signal changes its best trading horizon.}
 {若持仓漂移、股票进出投资范围或组合重新调整总敞口，应直接根据交易前权重和目标权重计算交易量。第三部分将把观测行从股票换成日期。第五部分会再次利用绝对变化量，考察平滑单个品种的信号如何改变最优交易窗口。}
@@ -60,4 +60,4 @@
 \[
 w^-=(51/101,50/101),\quad w-w^-=(-1/202,1/202),\quad D=2/202\approx0.00990 .
 \]
-\bi{The target never changed. At 4 bp per unit traded this rebalance costs about $4/101=0.0396$ bp. A flow changes the denominator again in Section 138.}{目标从未改变。按每单位成交 4 基点计算，调仓约花 $4/101=0.0396$ 基点。第 138 节进一步处理申赎引起的分母变化。}
+\bi{The target never changed. At 4 bp per unit traded this rebalance costs about $4/101=0.0396$ bp. A flow changes the denominator again in \hyperref[sec:138]{Section 138}.}{目标从未改变。按每单位成交 4 基点计算，调仓约花 $4/101=0.0396$ 基点。\hyperref[sec:138]{第 138 节}进一步处理申赎引起的分母变化。}

@@ -2,7 +2,7 @@
 
 \bi{Suppose a CSI 1000 enhancement strategy removes every modeled style from its final score. The optimizer may deviate from each benchmark exposure by up to 0.30 standardized units. Should it choose zero? To answer, follow one date from the training matrix to the order list. All numbers in this part are synthetic.}{假设一个中证 1000 指数增强策略已经从最终得分中剔除了全部建模风格。优化器允许每项风格偏离基准最多 0.30 个标准化单位。它会选择零偏离吗？沿着一个截面，从训练矩阵一直追踪到订单，就能看清问题出在哪里。本部分数值均为合成示例。}
 
-\bi{Use the weighted projection of Section 36. For \(n\) stocks let \(A\) contain \(p\) candidate signals, \(y\) the subsequent returns, \(X\) the \(K\) style columns and \(Z=[\mathbf1,X]\) a full-rank control matrix. Drop redundant columns first. Normalize positive diagonal observation weights \(W\) to sum to one.}{沿用第 36 节的加权投影。在 \(n\) 只股票上，\(A\) 有 \(p\) 列候选信号，\(y\) 是未来收益，\(X\) 有 \(K\) 列风格暴露。先去掉冗余列，使控制矩阵 \(Z=[\mathbf1,X]\) 列满秩。正对角观测权重矩阵 \(W\) 的对角元之和为一。}
+\bi{Use the weighted projection of \hyperref[sec:36]{Section 36}. For \(n\) stocks let \(A\) contain \(p\) candidate signals, \(y\) the subsequent returns, \(X\) the \(K\) style columns and \(Z=[\mathbf1,X]\) a full-rank control matrix. Drop redundant columns first. Normalize positive diagonal observation weights \(W\) to sum to one.}{沿用\hyperref[sec:36]{第 36 节}的加权投影。在 \(n\) 只股票上，\(A\) 有 \(p\) 列候选信号，\(y\) 是未来收益，\(X\) 有 \(K\) 列风格暴露。先去掉冗余列，使控制矩阵 \(Z=[\mathbf1,X]\) 列满秩。正对角观测权重矩阵 \(W\) 的对角元之和为一。}
 \begin{equation}
  P=Z(Z^\top WZ)^{-1}Z^\top W,\quad M=I-P,\quad
  B=MA,\quad G=PA,\quad e=My,\quad g=Py .

@@ -1,5 +1,5 @@
 \section{\bi{Calibrating scores to basis points}{把得分校准为基点}}\label{sec:54}
-\bi{Is a score of one worth the same number of basis points in two liquidity groups? Section 4 targets the conditional mean. Here we must estimate it. Use only matured returns $Y$ in bp, with score $Z$ and group $G$ known at entry. Fit $a+bZ$ separately per group.}{在两个流动性组里，一分信号值同样多的基点吗？第 4 节给出的目标是条件均值，现在要用数据估计它。只用已到期的基点收益 $Y$，得分 $Z$ 与组别 $G$ 在开仓时已知。在每组分别拟合 $a+bZ$。}
+\bi{Is a score of one worth the same number of basis points in two liquidity groups? \hyperref[sec:04]{Section 4} targets the conditional mean. Here we must estimate it. Use only matured returns $Y$ in bp, with score $Z$ and group $G$ known at entry. Fit $a+bZ$ separately per group.}{在两个流动性组里，一分信号值同样多的基点吗？\hyperref[sec:04]{第 4 节}给出的目标是条件均值，现在要用数据估计它。只用已到期的基点收益 $Y$，得分 $Z$ 与组别 $G$ 在开仓时已知。在每组分别拟合 $a+bZ$。}
 \bi{Write $e_i=Y_i-a-bZ_i$. Differentiating $\sum_i e_i^2$ in $a,b$ and dividing both equations by $-2$ gives}{令 $e_i=Y_i-a-bZ_i$。对 $\sum_i e_i^2$ 分别按 $a,b$ 求导，把两条一阶条件都除以 $-2$ 得}
 \begin{equation}
 \begin{aligned}

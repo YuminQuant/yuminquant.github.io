@@ -7,6 +7,7 @@
 \begin{equation}
 P(\text{break}\mid x_{1:T})=\frac{B}{\pi_0+B},\qquad B=\sum_{k=1}^T\pi_k\exp\left(\sum_{t=k}^T\ell_t\right).
 \end{equation}
+\bi{A date chosen after seeing the worst loss is a fitted parameter. Weight the likelihood for each possible date by its prior probability before summing. Taking the largest likelihood instead silently rewards having more dates to search.}{看过最大亏损后才选定的日期也是拟合参数。先把各候选日期的似然乘以相应先验概率，再求和。只取最大似然会让可搜索日期更多的模型占便宜。}
 \subsection*{\bi{Can we identify permanence?}{能否识别永久失效？}}
 \bi{For a temporary shift through $j$, stop the inner sum at $j$. If recovery comes after $T$, both alternatives assign exactly the same likelihood so their posterior odds equal prior odds. A drawdown alone cannot establish permanence.}{若只暂时改变到 $j$，内层求和在 $j$ 截止。若恢复发生于 $T$ 之后，暂时与永久两种情形似然相同，后验赔率仍为先验赔率。仅凭回撤无法确认永久失效。}
 \bi{Use a slope or transformed IC for Gaussian modeling. A bounded raw IC can only approximately follow that law. Serial dependence changes the joint likelihood. Freeze priors and monitoring rules before repeated inspection.}{高斯建模宜选斜率或变换后的 IC。有界原始 IC 只能近似服从该分布。序列相关会改变联合似然。反复观察前应固定先验和监测规则。}
@@ -17,4 +18,4 @@ P(\text{break}\mid x_{1:T})=\frac{B}{\pi_0+B},\qquad B=\sum_{k=1}^T\pi_k\exp\lef
 \end{equation}
 \bi{This is a single decision. Future learning and re-entry costs require continuation values.}{这是一次性决策。若考虑未来学习与恢复使用的成本，还要加入延续价值。}
 
-\bi{For example, if an unnecessary stop costs 3 units and one more period of a broken rule costs 7, the threshold is $3/(3+7)=0.30$. This probability concerns a specified break model. A test of a Sharpe hurdle in Section 165 returns a tail probability under the null. Substituting that number for the posterior would change the decision rule.}{例如，误停成本为 3，失效后多运行一期的成本为 7，阈值就是 $3/(3+7)=0.30$。这里的概率针对指定的突变模型。第 165 节检验夏普门槛得到的是原假设下的尾概率。把它当成突变后验概率代入会改变决策规则。}
+\bi{For example, if an unnecessary stop costs 3 units and one more period of a broken rule costs 7, the threshold is $3/(3+7)=0.30$. This probability concerns a specified break model. A test of a Sharpe hurdle in \hyperref[sec:165]{Section 165} returns a tail probability under the null. Substituting that number for the posterior would change the decision rule.}{例如，误停成本为 3，失效后多运行一期的成本为 7，阈值就是 $3/(3+7)=0.30$。这里的概率针对指定的突变模型。\hyperref[sec:165]{第 165 节}检验夏普门槛得到的是原假设下的尾概率。把它当成突变后验概率代入会改变决策规则。}

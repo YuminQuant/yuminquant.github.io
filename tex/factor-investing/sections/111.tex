@@ -1,22 +1,22 @@
 \section{\bi{Separating interactions from main effects}{分离主效应与交互效应}}\label{sec:111}
-\bi{Let $X,Z$ be independent features, $m=E[Y\mid X,Z]$, $a=E[Y]$. Subtract the mean from each one-feature forecast. The unexplained part of the joint forecast is $h$.}{设特征 $X,Z$ 独立，$m=E[Y\mid X,Z]$，$a=E[Y]$。从各单特征预测中减去总体均值，把联合预测余项记为 $h$。}
+\bi{Let $X,Z$ be independent features, $m=\mathbb E[Y\mid X,Z]$, $a=\mathbb E[Y]$. Subtract the mean from each one-feature forecast. The unexplained part of the joint forecast is $h$.}{设特征 $X,Z$ 独立，$m=\mathbb E[Y\mid X,Z]$，$a=\mathbb E[Y]$。从各单特征预测中减去总体均值，把联合预测余项记为 $h$。}
 \begin{equation}
-f=E[Y\mid X]-a,\qquad g=E[Y\mid Z]-a,\qquad h=m-a-f-g .
+f=\mathbb E[Y\mid X]-a,\qquad g=\mathbb E[Y\mid Z]-a,\qquad h=m-a-f-g .
 \end{equation}
-\bi{Condition on $X$. Independence makes $E[g\mid X]=E[g]=0$, so $E[h\mid X]=(a+f)-a-f=0$. The same holds given $Z$. Multiplying by any square-integrable function of either input and averaging gives zero. For finite second moments all cross terms vanish.}{给定 $X$，独立性给出 $E[g\mid X]=E[g]=0$，故 $E[h\mid X]=(a+f)-a-f=0$。给定 $Z$ 同理。乘上任一单特征的平方可积函数再平均都为零。二阶矩有限时各交叉项消失，}
+\bi{Condition on $X$. Independence makes $\mathbb E[g\mid X]=\mathbb E[g]=0$, so $\mathbb E[h\mid X]=(a+f)-a-f=0$. The same holds given $Z$. Multiplying by any square-integrable function of either input and averaging gives zero. For finite second moments all cross terms vanish.}{给定 $X$，独立性给出 $\mathbb E[g\mid X]=\mathbb E[g]=0$，故 $\mathbb E[h\mid X]=(a+f)-a-f=0$。给定 $Z$ 同理。乘上任一单特征的平方可积函数再平均都为零。二阶矩有限时各交叉项消失，}
 \begin{equation}
-\operatorname{Var}(m)=E[f^2]+E[g^2]+E[h^2].
+\operatorname{Var}(m)=\mathbb E[f^2]+\mathbb E[g^2]+\mathbb E[h^2].
 \end{equation}
-\bi{For independent standard normals take $U=(Z^2-1)/\sqrt2$. Section 24 gives $E[Z^4]=3$, so $E[U]=0$ and $E[U^2]=(3-2+1)/2=1$. Let $Y=5XU+e$ bp with independent centered noise of variance 9975.}{取独立标准正态变量，令 $U=(Z^2-1)/\sqrt2$。由第 24 节 $E[Z^4]=3$，故 $E[U]=0$、$E[U^2]=(3-2+1)/2=1$。令 $Y=5XU+e$ 基点，独立零均值噪声方差为 9975。}
+\bi{For independent standard normals take $U=(Z^2-1)/\sqrt2$. \hyperref[sec:24]{Section 24} gives $\mathbb E[Z^4]=3$, so $\mathbb E[U]=0$ and $\mathbb E[U^2]=(3-2+1)/2=1$. Let $Y=5XU+e$ bp with independent centered noise of variance 9975.}{取独立标准正态变量，令 $U=(Z^2-1)/\sqrt2$。由\hyperref[sec:24]{第 24 节} $\mathbb E[Z^4]=3$，故 $\mathbb E[U]=0$、$\mathbb E[U^2]=(3-2+1)/2=1$。令 $Y=5XU+e$ 基点，独立零均值噪声方差为 9975。}
 \[
-E[Y\mid X]=5XE[U]=0,\qquad E[Y\mid Z]=5UE[X]=0 .
+\mathbb E[Y\mid X]=5XE[U]=0,\qquad \mathbb E[Y\mid Z]=5UE[X]=0 .
 \]
-\bi{The signal changes direction at $|Z|=1$ for either sign of $Z$. The plain product misses it. By symmetry $E[ZU]=0$ since the integrand is odd. Independence lets us separate the expectations.}{无论 $Z$ 正负，信号方向都在 $|Z|=1$ 处翻转。普通乘积会漏掉它。因为被积函数为奇函数，由对称性得 $E[ZU]=0$。再用独立性分开两个期望，}
+\bi{The signal changes direction at $|Z|=1$ for either sign of $Z$. The plain product misses it. By symmetry $\mathbb E[ZU]=0$ since the integrand is odd. Independence lets us separate the expectations.}{无论 $Z$ 正负，信号方向都在 $|Z|=1$ 处翻转。普通乘积会漏掉它。因为被积函数为奇函数，由对称性得 $\mathbb E[ZU]=0$。再用独立性分开两个期望，}
 \begin{equation}
 \begin{aligned}
-E[XZY]&=5E[X^2]E[ZU]+E[XZe]=0,\\
-\operatorname{Var}(5XU)&=25E[X^2]E[U^2]=25,\qquad \operatorname{Var}(Y)=25+9975=10000,\\
-IC(XU,Y)&=\frac{5E[X^2]E[U^2]}{\sqrt{E[X^2]E[U^2]}\sqrt{10000}}=0.05 .
+\mathbb E[XZY]&=5\mathbb E[X^2]\mathbb E[ZU]+\mathbb E[XZe]=0,\\
+\operatorname{Var}(5XU)&=25\mathbb E[X^2]\mathbb E[U^2]=25,\qquad \operatorname{Var}(Y)=25+9975=10000,\\
+\operatorname{IC}(XU,Y)&=\frac{5\mathbb E[X^2]\mathbb E[U^2]}{\sqrt{E[X^2]\mathbb E[U^2]}\sqrt{10000}}=0.05 .
 \end{aligned}
 \end{equation}
-\bi{For example, let $X$ measure a trend and $Z$ a standardized inventory surprise. With $X=1$ the conditional forecast is $-5/\sqrt2$ bp at $Z=0$ and $15/\sqrt2$ bp at $Z=\pm2$. This is a hypothesis to test out of sample. Section 87 instead used an imperfect report of a hidden state.}{例如用 $X$ 表示趋势，用 $Z$ 表示标准化的库存意外。取 $X=1$，当 $Z=0$ 时预测为 $-5/\sqrt2$ 基点，而 $Z=\pm2$ 时均为 $15/\sqrt2$ 基点。这是假设，需要样本外检验。第 87 节研究的则是对隐藏状态的不准确观测。}
+\bi{For example, let $X$ measure a trend and $Z$ a standardized inventory surprise. With $X=1$ the conditional forecast is $-5/\sqrt2$ bp at $Z=0$ and $15/\sqrt2$ bp at $Z=\pm2$. This is a hypothesis to test out of sample. \hyperref[sec:87]{Section 87} instead used an imperfect report of a hidden state.}{例如用 $X$ 表示趋势，用 $Z$ 表示标准化的库存意外。取 $X=1$，当 $Z=0$ 时预测为 $-5/\sqrt2$ 基点，而 $Z=\pm2$ 时均为 $15/\sqrt2$ 基点。这是假设，需要样本外检验。\hyperref[sec:87]{第 87 节}研究的则是对隐藏状态的不准确观测。}

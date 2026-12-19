@@ -1,6 +1,6 @@
 \section{\bi{When does a second factor help?}{第二个因子何时有用？}}\label{sec:38}
 
-\bi{A screen rejects every candidate more than \(0.9\) correlated with the strongest signal. What could it discard? Conversely, if two signals have nearly zero correlation, is an equal split justified? Section 19 gives the matrix solution to an unconstrained linear problem. Two dimensions let us see exactly what is gained and which weight constraints can prevent us from earning it.}{一条筛选规则剔除所有与最强信号相关系数高于 \(0.9\) 的候选因子。这样可能错过什么？反过来，两信号几乎不相关，是否就应该等权组合？第 19 节给出了无约束线性问题的矩阵解。在二维空间中，可以直观看到增量来自哪里，以及哪些权重约束会阻止我们获得这部分增量。}
+\bi{A screen rejects every candidate more than \(0.9\) correlated with the strongest signal. What could it discard? Conversely, if two signals have nearly zero correlation, is an equal split justified? \hyperref[sec:19]{Section 19} gives the matrix solution to an unconstrained linear problem. Two dimensions let us see exactly what is gained and which weight constraints can prevent us from earning it.}{一条筛选规则剔除所有与最强信号相关系数高于 \(0.9\) 的候选因子。这样可能错过什么？反过来，两信号几乎不相关，是否就应该等权组合？\hyperref[sec:19]{第 19 节}给出了无约束线性问题的矩阵解。在二维空间中，可以直观看到增量来自哪里，以及哪些权重约束会阻止我们获得这部分增量。}
 
 \subsection*{\bi{Building a plane from two forecasts}{用两个预测构造一个平面}}
 
@@ -29,10 +29,10 @@
  \langle S,Y\rangle=\langle S,Y_\parallel\rangle
  \le\|Y_\parallel\|=\sqrt{a^2+\delta^2}.
 \end{equation}
-\bi{Allowing either sign on factor weights, choose \(S=Y_\parallel/\|Y_\parallel\|\) to attain equality. Calling the maximum \(\mathrm{IC}_*\), multiply its gain over \(a\) by the conjugate to get}{若因子系数可正可负，取 \(S=Y_\parallel/\|Y_\parallel\|\) 即可取等号。记最大值为 \(\mathrm{IC}_*\)，对相对 \(a\) 的增量作有理化，得到}
+\bi{Allowing either sign on factor weights, choose \(S=Y_\parallel/\|Y_\parallel\|\) to attain equality. Calling the maximum \(\operatorname{IC}_*\), multiply its gain over \(a\) by the conjugate to get}{若因子系数可正可负，取 \(S=Y_\parallel/\|Y_\parallel\|\) 即可取等号。记最大值为 \(\operatorname{IC}_*\)，对相对 \(a\) 的增量作有理化，得到}
 \begin{equation}
- \mathrm{IC}_*^2=a^2+\delta^2,\qquad
- \mathrm{IC}_*-a=\frac{\mathrm{IC}_*^2-a^2}{\mathrm{IC}_*+a}
+ \operatorname{IC}_*^2=a^2+\delta^2,\qquad
+ \operatorname{IC}_*-a=\frac{\operatorname{IC}_*^2-a^2}{\operatorname{IC}_*+a}
  =\frac{\delta^2}{\sqrt{a^2+\delta^2}+a}.
 \end{equation}
 \bi{The increase in squared IC is exactly \(\delta^2\). It vanishes precisely when \(b=\rho a\). A long residual vector can still be perpendicular to the target. For small \(|\delta|/a\), the gain in IC itself is approximately \(\delta^2/(2a)\), so a detectable new direction may offer only a small gain.}{IC 平方的增量恰为 \(\delta^2\)，且仅在 \(b=\rho a\) 时为零。残差向量即使很长，也可能与目标垂直。当 \(|\delta|/a\) 很小时，IC 本身的增量约为 \(\delta^2/(2a)\)。因此，即使能辨认出新方向，IC 的提高也可能很小。}
@@ -61,4 +61,4 @@
 \begin{equation}
  |b-\rho a|\le\sqrt{(1-\rho^2)(1-a^2)}.
 \end{equation}
-\bi{If a third orthogonal unit direction exists, assigning the unused length to it constructs a target and proves sufficiency. At \(\rho=\pm1\) the scores are collinear and \(b=\pm a\) with the matching sign. There is no new direction. If \(a=b=0\), every nonconstant linear blend has zero IC, though a nonlinear relation can survive as in Section 4. Section 39 asks how much of the feasible gain each weighting rule can capture.}{若存在第三个正交单位方向，把剩余长度分配给它就能构造出目标，证明条件充分。当 \(\rho=\pm1\) 时，两得分共线，\(b=\pm a\) 取对应符号，没有新方向。若 \(a=b=0\)，所有非常数线性组合的 IC 均为零，但第 4 节讨论的非线性关系仍可能存在。第 39 节将考察各种权重规则能够获得多少潜在增量。}
+\bi{If a third orthogonal unit direction exists, assigning the unused length to it constructs a target and proves sufficiency. At \(\rho=\pm1\) the scores are collinear and \(b=\pm a\) with the matching sign. There is no new direction. If \(a=b=0\), every nonconstant linear blend has zero IC, though a nonlinear relation can survive as in \hyperref[sec:04]{Section 4}. \hyperref[sec:39]{Section 39} asks how much of the feasible gain each weighting rule can capture.}{若存在第三个正交单位方向，把剩余长度分配给它就能构造出目标，证明条件充分。当 \(\rho=\pm1\) 时，两得分共线，\(b=\pm a\) 取对应符号，没有新方向。若 \(a=b=0\)，所有非常数线性组合的 IC 均为零，但\hyperref[sec:04]{第 4 节}讨论的非线性关系仍可能存在。\hyperref[sec:39]{第 39 节}将考察各种权重规则能够获得多少潜在增量。}

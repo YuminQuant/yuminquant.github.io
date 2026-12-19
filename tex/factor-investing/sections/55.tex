@@ -1,7 +1,7 @@
 \section{\bi{Four losses and their blind spots}{四种损失各自忽略什么}}\label{sec:55}
 \bi{Write $C=I-\mathbf1\mathbf1^\top/n$ and $u(s)=Cs/\|Cs\|$ for nonconstant inputs. Expand the squared distance of two unit vectors.}{记 $C=I-\mathbf1\mathbf1^\top/n$，对非常数输入令 $u(s)=Cs/\|Cs\|$。展开两个单位向量的距离平方。}
 \begin{equation}
-\tfrac12\|u(s)-u(y)\|^2=(1+1-2u(s)^\top u(y))/2=1-IC(s,y).
+\tfrac12\|u(s)-u(y)\|^2=(1+1-2u(s)^\top u(y))/2=1-\operatorname{IC}(s,y).
 \end{equation}
 \bi{Midranks give the analogous RankIC loss. Inside a strict ordering it is constant. Scores $(1,2,3)$ and $(1,2,30)$ have equal rank loss against any nonconstant target. For target $(1,2,3)$ their MSEs differ by $27^2/3=243$.}{换成平均秩即得秩 IC 损失，严格排序不变时损失恒定。得分 $(1,2,3)$ 和 $(1,2,30)$ 对任一非常数目标的秩损失相等。若目标为 $(1,2,3)$，均方误差相差 $27^2/3=243$。}
 \subsection*{\bi{Can realized data measure regret?}{能否从实现数据衡量效用损失？}}

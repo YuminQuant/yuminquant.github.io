@@ -44,7 +44,7 @@ $iq/m$ ($q=.05$)&.010&.020&.030&.040&.050\\\bottomrule
 \end{equation}
 \clearpage
 \subsection*{\bi{Deriving the deflated Sharpe ratio}{推导去膨胀夏普比率}}
-\bi{Let $S$ denote the population Sharpe ratio, $z$ a population-standardized excess return, $\kappa_j=\mathbb E[z^j]$ its $j$th moment. Assume independent, identically distributed returns with finite fourth moments and positive variance. Express the sample mean and standard deviation in units of population volatility. Using divisor $T$ and the expansion of \S29,}{记 $S$ 为总体夏普比率，$z$ 为按总体矩标准化的超额收益，$\kappa_j=\mathbb E[z^j]$ 为其 $j$ 阶矩。设收益独立同分布，四阶矩有限且方差为正。以总体波动率为单位表示样本均值和标准差，使用分母 $T$ 及第 29 节的展开，}
+\bi{Let $S$ denote the population Sharpe ratio, $z$ a population-standardized excess return, $\kappa_j=\mathbb E[z^j]$ its $j$th moment. Assume independent, identically distributed returns with finite fourth moments and positive variance. Express the sample mean and standard deviation in units of population volatility. Using divisor $T$ and the expansion of \S29,}{记 $S$ 为总体夏普比率，$z$ 为按总体矩标准化的超额收益，$\kappa_j=\mathbb E[z^j]$ 为其 $j$ 阶矩。设收益独立同分布，四阶矩有限且方差为正。以总体波动率为单位表示样本均值和标准差，使用分母 $T$ 及\hyperref[sec:29]{第 29 节}的展开，}
 \begin{equation}
  \hat S=\frac{S+\bar z}{\sqrt{\overline{z^2}-\bar z^2}}
  = S+\bar z-\frac S2(\overline{z^2}-1)+O_p(T^{-1}).
@@ -68,4 +68,4 @@ DSR&.999&.936&.798&.720&.449\\\bottomrule
 
 \bi{This approximation cannot validate a search by itself. For correlated strategies, vary the independent trial count or simulate a null search preserving their correlations. For dependent returns resample joint time blocks. In either case reserve unseen dates for the actual selection procedure.}{这一近似本身无法验证搜索流程。若策略间相关，应改变假设的独立试验数，或在保留相关结构的零假设下模拟整个搜索。若收益存在序列依赖，使用联合时间块重抽样。无论哪种情况，都要给实际选择流程预留未见日期。}
 
-\bi{The maximum here is an ex ante reference for a search. It is not a forecast of what the selected strategy should earn. Section 153 computes the optimism of a screen. Section 165 asks a different question after launch, when both the backtest estimate and the live estimate carry sampling error.}{这里的最大值为事前评价搜索提供参照，并不预测冠军策略未来能赚多少。第 153 节量化筛选造成的高估。上线后的问题又有不同，第 165 节将同时计入样本内和实盘估计的抽样误差。}
+\bi{The maximum here is an ex ante reference for a search. It is not a forecast of what the selected strategy should earn. \hyperref[sec:153]{Section 153} computes the optimism of a screen. \hyperref[sec:165]{Section 165} asks a different question after launch, when both the backtest estimate and the live estimate carry sampling error.}{这里的最大值为事前评价搜索提供参照，并不预测冠军策略未来能赚多少。\hyperref[sec:153]{第 153 节}量化筛选造成的高估。上线后的问题又有不同，\hyperref[sec:165]{第 165 节}将同时计入样本内和实盘估计的抽样误差。}

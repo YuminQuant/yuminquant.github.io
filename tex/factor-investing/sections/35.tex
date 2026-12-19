@@ -2,7 +2,7 @@
 
 \bi{A cross-sectional regression each day supplies one vector of fitted factor returns \(\hat f_s\) and one residual \(\hat u_{i,s}\) per stock \(i\) for the interval ending at \(s\). At time \(t\), use only completed intervals \(s\le t\). Align factor definitions, units and identification constraints. Apply the resulting estimates to today's exposures \(X_t\). This separates a change in what the portfolio holds from a change in how risks move together.}{每日截面回归产生一个拟合因子收益向量 \(\hat f_s\)，每只股票 \(i\) 也有一个残差 \(\hat u_{i,s}\)，对应的收益区间结束于 \(s\)。在时点 \(t\)，只使用已经结束的区间 \(s\le t\)。统一因子定义、计量单位和识别约束，再把估计结果应用到今天的暴露矩阵 \(X_t\)。这样可以区分持仓暴露的变化与风险之间联动关系的变化。}
 
-\bi{For a fixed constraint basis \(B\) from Section 34, suppose \(F_\theta\) is the covariance in reduced coordinates. Substituting \(Z_t=X_tB\) gives \(X_t(BF_\theta B^\top)X_t^\top=Z_tF_\theta Z_t^\top\). Either representation gives the same stock risk. Our estimator omits adjustments for volatility regimes and optimization bias discussed in the MSCI USE4 overview.}{若第 34 节中的约束基 \(B\) 固定，令 \(F_\theta\) 为降维后系数的协方差。代入 \(Z_t=X_tB\)，得到 \(X_t(BF_\theta B^\top)X_t^\top=Z_tF_\theta Z_t^\top\)。两种表示给出的个股风险一致。这里省略了 MSCI USE4 概述中讨论的波动率状态调整和优化偏差调整。}
+\bi{For a fixed constraint basis \(B\) from \hyperref[sec:34]{Section 34}, suppose \(F_\theta\) is the covariance in reduced coordinates. Substituting \(Z_t=X_tB\) gives \(X_t(BF_\theta B^\top)X_t^\top=Z_tF_\theta Z_t^\top\). Either representation gives the same stock risk. Our estimator omits adjustments for volatility regimes and optimization bias discussed in the MSCI USE4 overview.}{若\hyperref[sec:34]{第 34 节}中的约束基 \(B\) 固定，令 \(F_\theta\) 为降维后系数的协方差。代入 \(Z_t=X_tB\)，得到 \(X_t(BF_\theta B^\top)X_t^\top=Z_tF_\theta Z_t^\top\)。两种表示给出的个股风险一致。这里省略了 MSCI USE4 概述中讨论的波动率状态调整和优化偏差调整。}
 
 \subsection*{\bi{How much history enters the estimate?}{多少历史数据进入估计？}}
 
@@ -12,7 +12,7 @@
      =\frac{(1-\lambda)\lambda^j}{1-\lambda^T},\qquad
  j=0,\ldots,T-1,\qquad \sum_j p_j=1.
 \end{equation}
-\bi{For integer \(H\) and available dates \(p_{j+H}/p_j=\lambda^H=1/2\). This half-life is a choice about the estimator's memory. Section 14 measured the persistence of a signal. A slowly decaying signal can trade in a rapidly changing risk environment.}{当 \(H\) 为整数且两期数据都可用时，\(p_{j+H}/p_j=\lambda^H=1/2\)。这里的半衰期由研究者选择，决定估计器的记忆长度。第 14 节考察的则是信号自身的持续性。即使信号衰减很慢，交易所处的风险环境也可能迅速变化。}
+\bi{For integer \(H\) and available dates \(p_{j+H}/p_j=\lambda^H=1/2\). This half-life is a choice about the estimator's memory. \hyperref[sec:14]{Section 14} measured the persistence of a signal. A slowly decaying signal can trade in a rapidly changing risk environment.}{当 \(H\) 为整数且两期数据都可用时，\(p_{j+H}/p_j=\lambda^H=1/2\)。这里的半衰期由研究者选择，决定估计器的记忆长度。\hyperref[sec:14]{第 14 节}考察的则是信号自身的持续性。即使信号衰减很慢，交易所处的风险环境也可能迅速变化。}
 
 \bi{Let \(g_j=\hat f_{t-j}\) and \(\bar g=\sum_jp_jg_j\). If the mean is known to be zero, use the weighted second moment \(Q=\sum_jp_jg_jg_j^\top\). If the mean is estimated, expanding the centered outer product produces two cross terms \(-\bar g\bar g^\top\) and one positive term \(+\bar g\bar g^\top\). Define}{令 \(g_j=\hat f_{t-j}\)，\(\bar g=\sum_jp_jg_j\)。若已知均值为零，可用加权二阶矩 \(Q=\sum_jp_jg_jg_j^\top\)。若需估计均值，展开中心化后的外积并求和，得到两个负交叉项 \(-\bar g\bar g^\top\) 和一个正项 \(+\bar g\bar g^\top\)。定义}
 \begin{equation}
@@ -53,7 +53,7 @@
  \operatorname{Cov}(f)=F,\quad \operatorname{Cov}(u)=D=\operatorname{diag}(d_1,\ldots,d_n),
  \quad \operatorname{Cov}(f,u)=0.
 \end{equation}
-\bi{Then \(V=XFX^\top+D\) by Section 34. Diagonal \(D\) assumes that specific shocks to different stocks are conditionally uncorrelated. A shared risk omitted from \(X\) can break this assumption. There is a second challenge even with a correctly specified model. We observe fitted residuals. How closely do they reproduce \(u\)?}{根据第 34 节，\(V=XFX^\top+D\)。对角矩阵 \(D\) 意味着给定期初信息后，不同股票的特异冲击不相关。若 \(X\) 遗漏了共同风险，该假设就可能失效。即使模型设定正确，还有另一重困难。我们能观测到的是拟合残差，它与 \(u\) 有多接近？}
+\bi{Then \(V=XFX^\top+D\) by \hyperref[sec:34]{Section 34}. Diagonal \(D\) assumes that specific shocks to different stocks are conditionally uncorrelated. A shared risk omitted from \(X\) can break this assumption. There is a second challenge even with a correctly specified model. We observe fitted residuals. How closely do they reproduce \(u\)?}{根据\hyperref[sec:34]{第 34 节}，\(V=XFX^\top+D\)。对角矩阵 \(D\) 意味着给定期初信息后，不同股票的特异冲击不相关。若 \(X\) 遗漏了共同风险，该假设就可能失效。即使模型设定正确，还有另一重困难。我们能观测到的是拟合残差，它与 \(u\) 有多接近？}
 
 \bi{Use a full-rank basis \(X\) and positive diagonal regression weights \(W\) known at entry. Define \(A=(X^\top WX)^{-1}X^\top W\) and \(M=I-XA\). Since \(AX=I\) and \(MX=0\), substituting the model gives}{使用列满秩的暴露基 \(X\) 和期初已知、对角元为正的对角权重矩阵 \(W\)。定义 \(A=(X^\top WX)^{-1}X^\top W\)、\(M=I-XA\)。由于 \(AX=I\)、\(MX=0\)，代入模型得}
 \begin{equation}
@@ -107,7 +107,7 @@
 \end{equation}
 \bi{There are \(h\) diagonal terms. For each positive lag \(k\) there are \(h-k\) pairs in each order. Reversing order transposes a matrix that need not be symmetric. Zero cross-date covariance recovers \(h\Gamma_0\). With daily variance \(25\ \mathrm{bp}^2\) and lag-one correlation \(0.2\), a single factor has lag-one covariance \(5\), so two-day variance is \(2(25)+2(5)=60\ \mathrm{bp}^2\), compared with \(50\) under serial independence.}{对角线上有 \(h\) 项。每个正滞后 \(k\) 在两个方向上各有 \(h-k\) 对，交换顺序需要转置，因为滞后协方差矩阵未必对称。若跨期协方差为零，则退化为 \(h\Gamma_0\)。某因子的日方差为 \(25\ \mathrm{bp}^2\)，一阶相关系数为 \(0.2\)，则一阶协方差为 \(5\)，两日方差为 \(2(25)+2(5)=60\ \mathrm{bp}^2\)，而序列独立假设给出 \(50\)。}
 
-\bi{The last line uses stationary population moments. Conditional forecasting requires the double sum of future pairwise covariances given today's information. Reusing the stationary formula assumes the same lag structure in that future block. One can instead estimate weighted outer products directly on completed \(h\)-period sums. Overlap then affects uncertainty as in Section 31.}{最后一行使用的是平稳总体矩。条件预测需要在给定今日信息后，对未来每一对时期的条件协方差求和。直接沿用平稳公式意味着假设未来区间内具有相同的滞后结构。另一种做法是直接对已经结束的 \(h\) 期加总收益估计加权外积。此时，区间重叠会像第 31 节所述那样影响估计的不确定性。}
+\bi{The last line uses stationary population moments. Conditional forecasting requires the double sum of future pairwise covariances given today's information. Reusing the stationary formula assumes the same lag structure in that future block. One can instead estimate weighted outer products directly on completed \(h\)-period sums. Overlap then affects uncertainty as in \hyperref[sec:31]{Section 31}.}{最后一行使用的是平稳总体矩。条件预测需要在给定今日信息后，对未来每一对时期的条件协方差求和。直接沿用平稳公式意味着假设未来区间内具有相同的滞后结构。另一种做法是直接对已经结束的 \(h\) 期加总收益估计加权外积。此时，区间重叠会像\hyperref[sec:31]{第 31 节}所述那样影响估计的不确定性。}
 
 \bi{To use \(X_tF^{(h)}X_t^\top+D^{(h)}\), freeze exposures, assume zero cross-covariance of the aggregated common and specific components, and forecast specific risk over the same horizon. Dependence across stocks or dates can require a richer \(D^{(h)}\).}{使用 \(X_tF^{(h)}X_t^\top+D^{(h)}\) 时，要固定暴露，假定加总后的共同收益与特异收益交叉协方差为零，并对相同期限预测特异风险。若存在跨股票或跨期依赖，可能需要更一般的 \(D^{(h)}\)。}
 

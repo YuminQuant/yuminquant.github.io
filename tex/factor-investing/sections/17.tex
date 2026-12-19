@@ -13,7 +13,7 @@
 \begin{equation}
 \begin{aligned}
  \operatorname{Cov}(x_{t-i},r_{t+j})&=\sigma_x\sigma_r D(i+j-1),\\
- \mathrm{IC}(L,h)&=\frac{\operatorname{Cov}(S_L,Y_h)}
+ \operatorname{IC}(L,h)&=\frac{\operatorname{Cov}(S_L,Y_h)}
  {\sigma_x\sigma_r\sqrt{V_LW_h}}
  =\frac{\sum_{i=0}^{L-1}\sum_{j=1}^h D(i+j-1)}{\sqrt{V_LW_h}}.
 \end{aligned}
@@ -41,7 +41,7 @@
 \end{equation}
 \bi{Noise contributes only to the $m$ diagonal terms. The covariance sum factors because $0.9^{i+j-1}=0.9^i\,0.9^{j-1}$. The population IC is therefore}{噪声只进入 $m$ 个对角项。由于 $0.9^{i+j-1}=0.9^i\,0.9^{j-1}$，协方差之和可以分解，总体 IC 因而为}
 \begin{equation}
- \mathrm{IC}(L,h)=
+ \operatorname{IC}(L,h)=
  \frac{G_LG_h}{\sqrt{U_L(2.25)U_h(100)}}
  =\frac{G_L}{\sqrt{U_L(2.25)}}\frac{G_h}{\sqrt{U_h(100)}}.
 \end{equation}
@@ -65,12 +65,12 @@ $L=30$&.044&.080&.088&.083\\
  s_t=0.9s_{t-1}+\sqrt{0.19}\,\eta_t,\qquad
  x_t^{(L)}=\frac1L\sum_{i=0}^{L-1}a_{t-i}.
 \end{equation}
-\bi{The innovation variance $0.19=1-0.9^2$ preserves unit state variance. With seed 2026, use the same 20,000 decision indices $2{,}000,\ldots,21{,}999$ everywhere. The bottom panels multiply each correlation by its corresponding label scale from Section 12.}{新息方差 $0.19=1-0.9^2$ 使状态方差保持为一。随机种子为 2026，所有单元格均使用 $2{,}000,\ldots,21{,}999$ 这 20,000 个决策时点。下排将各相关系数乘以第 12 节对应的标签尺度。}
+\bi{The innovation variance $0.19=1-0.9^2$ preserves unit state variance. With seed 2026, use the same 20,000 decision indices $2{,}000,\ldots,21{,}999$ everywhere. The bottom panels multiply each correlation by its corresponding label scale from \hyperref[sec:12]{Section 12}.}{新息方差 $0.19=1-0.9^2$ 使状态方差保持为一。随机种子为 2026，所有单元格均使用 $2{,}000,\ldots,21{,}999$ 这 20,000 个决策时点。下排将各相关系数乘以\hyperref[sec:12]{第 12 节}对应的标签尺度。}
 
 \begin{center}
 \begin{minipage}{\linewidth}\centering\small\setlength{\tabcolsep}{3pt}
 \begin{minipage}{.49\linewidth}\centering
-$\mathrm{IC}$\par\smallskip
+$\operatorname{IC}$\par\smallskip
 \begin{tabular}{@{}rrrrr@{}}
 $L\backslash h$&1&5&10&20\\
 1&\colorbox{teal!6}{.045}&\colorbox{teal!30}{.094}&\colorbox{teal!36}{.106}&\colorbox{teal!32}{.099}\\
@@ -80,7 +80,7 @@ $L\backslash h$&1&5&10&20\\
 \end{tabular}
 \end{minipage}%
 \begin{minipage}{.49\linewidth}\centering
-$\mathrm{CosIC}$\par\smallskip
+$\operatorname{CosIC}$\par\smallskip
 \begin{tabular}{@{}rrrrr@{}}
 $L\backslash h$&1&5&10&20\\
 1&\colorbox{teal!5}{.054}&\colorbox{teal!26}{.114}&\colorbox{teal!34}{.134}&\colorbox{teal!36}{.140}\\
@@ -90,7 +90,7 @@ $L\backslash h$&1&5&10&20\\
 \end{tabular}
 \end{minipage}\par\medskip
 \begin{minipage}{.49\linewidth}\centering
-$\mathrm{IC}\times\sigma_y\ (\mathrm{bp})$\par\smallskip
+$\operatorname{IC}\times\sigma_y\ (\mathrm{bp})$\par\smallskip
 \begin{tabular}{@{}rrrrr@{}}
 $L\backslash h$&1&5&10&20\\
 1&\colorbox{teal!5}{0.45}&\colorbox{teal!19}{2.17}&\colorbox{teal!30}{3.51}&\colorbox{teal!40}{4.69}\\
@@ -100,7 +100,7 @@ $L\backslash h$&1&5&10&20\\
 \end{tabular}
 \end{minipage}%
 \begin{minipage}{.49\linewidth}\centering
-$\mathrm{CosIC}\times\operatorname{RMS}(y)\ (\mathrm{bp})$\par\smallskip
+$\operatorname{CosIC}\times\operatorname{RMS}(y)\ (\mathrm{bp})$\par\smallskip
 \begin{tabular}{@{}rrrrr@{}}
 $L\backslash h$&1&5&10&20\\
 1&\colorbox{teal!5}{0.54}&\colorbox{teal!16}{2.62}&\colorbox{teal!27}{4.46}&\colorbox{teal!39}{6.71}\\
@@ -115,9 +115,9 @@ $L\backslash h$&1&5&10&20\\
 
 \clearpage
 \subsection*{\bi{Which horizon pays for the capital it uses?}{哪个持有期更值得占用资金？}}
-\bi{At $L=5$, Pearson IC falls from $0.133$ at ten bars to $0.123$ at twenty. Forward dispersion rises enough that the centered payoff grows from $4.41$ to $5.85$ bp. Dividing by horizon gives about $0.44$ and $0.29$ bp per bar, respectively. Longer trades commit capital for longer, and successive labels overlap. The largest cell alone cannot choose a holding period. Section 28 adds costs to the choice of $L$.}{在 $L=5$ 时，皮尔逊 IC 从十期的 $0.133$ 降至二十期的 $0.123$。未来收益的离散度增大，使中心化仓位的收益反而从 $4.41$ 升至 $5.85$ bp。分别除以期限后，每期却约为 $0.44$ 和 $0.29$ bp。长周期占用资本更久，相邻标签也会重叠。仅凭最大的格子无法选定持有期。第 28 节将在选择 $L$ 时计入成本。}
+\bi{At $L=5$, Pearson IC falls from $0.133$ at ten bars to $0.123$ at twenty. Forward dispersion rises enough that the centered payoff grows from $4.41$ to $5.85$ bp. Dividing by horizon gives about $0.44$ and $0.29$ bp per bar, respectively. Longer trades commit capital for longer, and successive labels overlap. The largest cell alone cannot choose a holding period. \hyperref[sec:28]{Section 28} adds costs to the choice of $L$.}{在 $L=5$ 时，皮尔逊 IC 从十期的 $0.133$ 降至二十期的 $0.123$。未来收益的离散度增大，使中心化仓位的收益反而从 $4.41$ 升至 $5.85$ bp。分别除以期限后，每期却约为 $0.44$ 和 $0.29$ bp。长周期占用资本更久，相邻标签也会重叠。仅凭最大的格子无法选定持有期。\hyperref[sec:28]{第 28 节}将在选择 $L$ 时计入成本。}
 
-\bi{How much could costs change the ranking? Suppose each new cohort incurs the same expected round-trip drag $c$ bp per unit of committed capital, with equal capital split across $h$ cohorts as in Section 12. In steady state one cohort rolls each bar. The ten-bar advantage per bar is}{费用能否改变排序？设每批新开仓按该批占用资本计的预期往返损耗均为 $c$ 基点，按第 12 节把资金等分给 $h$ 批。稳态下每期滚动一批。十期方案每期的净优势为}
+\bi{How much could costs change the ranking? Suppose each new cohort incurs the same expected round-trip drag $c$ bp per unit of committed capital, with equal capital split across $h$ cohorts as in \hyperref[sec:12]{Section 12}. In steady state one cohort rolls each bar. The ten-bar advantage per bar is}{费用能否改变排序？设每批新开仓按该批占用资本计的预期往返损耗均为 $c$ 基点，按\hyperref[sec:12]{第 12 节}把资金等分给 $h$ 批。稳态下每期滚动一批。十期方案每期的净优势为}
 \[
  \frac{4.41-c}{10}-\frac{5.85-c}{20}
  =\frac{2(4.41)-5.85-c}{20}
@@ -132,5 +132,5 @@ $L\backslash h$&1&5&10&20\\
  C_{Lh}C_{Jk}-C_{Lk}C_{Jh}
  =u_Lv_hu_Jv_k-u_Lv_ku_Jv_h=0 .
 \]
-\bi{The rounded sample table need not satisfy this identity. Rank one for the population cross-correlations means one shared payoff direction in this linear model (Section 155). Two noisy measurements of that same direction can still improve the forecast when combined.}{经舍入的样本表未必满足此式。总体交叉相关矩阵秩为一，表示这个线性模型只有一个共同收益方向（第 155 节）。即便如此，合并这个方向的两次带噪测量仍可能改善预测。}
+\bi{The rounded sample table need not satisfy this identity. Rank one for the population cross-correlations means one shared payoff direction in this linear model (\hyperref[sec:155]{Section 155}). Two noisy measurements of that same direction can still improve the forecast when combined.}{经舍入的样本表未必满足此式。总体交叉相关矩阵秩为一，表示这个线性模型只有一个共同收益方向（\hyperref[sec:155]{第 155 节}）。即便如此，合并这个方向的两次带噪测量仍可能改善预测。}
 \bi{To decide whether another lookback helps, we also need the correlation between the two scores. That is the missing input in the next section.}{要判断换一个回看窗口能否带来增益，还差两个得分之间的相关性。下一节补上这个量。}

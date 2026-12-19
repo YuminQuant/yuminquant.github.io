@@ -2,7 +2,8 @@
 \bi{One unit short earns a constant expected spread $a$ net of borrow fee per active day. At each day end a recall occurs with conditional probability $p$, costing an additional $C$ once. Charge only incremental recall costs, even on the last day. Stop after $H$ days. Assume no reentry.}{一单位空头每个持有日扣券费后的条件期望价差为 $a$。每日结束时以条件概率 $p$ 召回，额外一次性损失 $C$。末日也只计召回相对正常平仓的增量费用。最晚第 $H$ 天结束，不再入场。}
 \bi{Day $j$ starts only if all previous days survived. Multiply the daily net by that probability and sum.}{第 $j$ 日开始前须一直未被召回。将每日净值贡献乘此概率再相加，}
 \begin{equation}
-\begin{aligned}E[\Pi]&=\sum_{j=1}^H(1-p)^{j-1}(a-pC)\\ &=(a-pC)\frac{1-(1-p)^H}{p}\qquad(p>0).\end{aligned}
+\begin{aligned}\mathbb E[\Pi]&=\sum_{j=1}^H(1-p)^{j-1}(a-pC)\\ &=(a-pC)\frac{1-(1-p)^H}{p}\qquad(p>0).\end{aligned}
 \end{equation}
-\bi{Stress the recall rate at $p=0.05$ per day. With $a=2,C=50$ bp, the daily contribution while active is $2-2.5=-0.5$ bp. If $p=0$ the sum is $Ha$. A hard borrow quantity cap limits the scale even when this expectation is positive.}{压力情景设每日召回概率 $p=0.05$。取 $a=2,C=50$，按基点计，活跃日净贡献为 $2-2.5=-0.5$ 基点。若 $p=0$，总和为 $Ha$。即使期望为正，可借数量仍限制规模。}
+\bi{At $p=0$ use the finite sum directly. All $H$ terms equal $a$ and the value is $Ha$. At $p=1$ only day one survives and the value is $a-C$. These limits check whether the recall fee was counted twice.}{当 $p=0$ 时直接看有限和，全部 $H$ 项都等于 $a$，价值为 $Ha$。当 $p=1$ 时只剩第一天，价值为 $a-C$。这两个端点可用来检查召回费用是否重复计算。}
+\bi{Stress the recall rate at $p=0.05$ per day. With $a=2,C=50$ bp, the daily contribution while active is $2-2.5=-0.5$ bp. A hard borrow quantity cap limits the scale even when this expectation is positive.}{压力情景设每日召回概率 $p=0.05$。取 $a=2,C=50$，按基点计，活跃日净贡献为 $2-2.5=-0.5$ 基点。即使期望为正，可借数量仍限制规模。}
 \bi{With adverse recalls use the mean cost conditional on recall. Averaging normal and forced buy-ins first can understate this charge.}{若召回恰逢不利行情，须用召回条件下的平均费用。预先混合正常回补与被迫回补可能低估费用。}

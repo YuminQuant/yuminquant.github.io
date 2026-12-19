@@ -6,3 +6,5 @@ V(h)=V_N-2hC+h^2V_F,\quad V'(h)=2(hV_F-C),\quad h_v=C/V_F .
 \end{equation}
 \bi{For unit loadings, common variance 4 and independent residual variances one, $h_b=1$ while $h_v=4/5$. Their variances are $5-8+5=2$ and $5-6.4+3.2=1.8$. The quieter trade keeps common exposure 0.2. Specify which trade defines the label before comparing IC.}{若载荷为一，共同方差为 4，残差互相独立且方差为一，则 $h_b=1$，而 $h_v=4/5$。方差分别为 $5-8+5=2$ 与 $5-6.4+3.2=1.8$。更平稳的组合仍有 0.2 的共同暴露。比较 IC 前先规定哪笔交易定义标签。}
 \bi{Check the covariance directly. Both legs contain the same common return, so $C=4$. Each leg adds one independent unit of variance, giving $V_N=V_F=4+1=5$. Only the far leg enters the denominator because we fixed the size of the near leg.}{直接核对协方差。两腿共享同一共同收益，所以 $C=4$。各自再加一单位独立方差，故 $V_N=V_F=4+1=5$。分母仅出现远月方差，因为近月规模已经固定。}
+
+\bi{Relative to the minimum-variance hedge, a change of size $d$ adds $V_F d^2$ to variance. The linear term vanishes at the optimum. This quantifies the price of rounding the far leg before considering fees.}{对最小方差对冲比率作幅度为 $d$ 的调整，方差增加 $V_F d^2$，因为最优点的一次项为零。由此可先量化远月头寸取整的风险代价，再考虑费用。}

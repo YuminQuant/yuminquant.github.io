@@ -95,8 +95,8 @@ $B$&\bi{Report accuracy flag}{判断的对错标记}&\bi{Correct, $P=Z$}{正确�
  \sigma_Y=\sqrt{4^2\operatorname{Var}(XZ)+\operatorname{Var}(\epsilon)}
  =\sqrt{16+9984}=100\ \mathrm{bp}.
 \]
-\bi{By Section 4, maximum IC equals the standard deviation of the conditional mean divided by $\sigma_Y$. The predictable part has standard deviation 4 bp, so the benchmark is $4/100=0.04$. This uses information unavailable at entry.}
-{由第 4 节，最高 IC 等于条件均值的标准差除以 $\sigma_Y$。可预测部分的标准差为 4 bp，故理论基准为 $4/100=0.04$。开仓时还拿不到这份信息。}
+\bi{By \hyperref[sec:04]{Section 4}, maximum IC equals the standard deviation of the conditional mean divided by $\sigma_Y$. The predictable part has standard deviation 4 bp, so the benchmark is $4/100=0.04$. This uses information unavailable at entry.}
+{由\hyperref[sec:04]{第 4 节}，最高 IC 等于条件均值的标准差除以 $\sigma_Y$。可预测部分的标准差为 4 bp，故理论基准为 $4/100=0.04$。开仓时还拿不到这份信息。}
 
 \guideheading{\bi{3. What does a report of $P=+1$ mean at entry?}{3. 实际开仓时，看到报告 $P=+1$ 意味着什么？}}
 \bi{Consider 200 cases in their expected proportions. Of 100 true continuations, 75 are reported correctly. Of 100 true reversals, 25 are mistakenly reported as continuations. This gives $75+25=100$ positive reports. The probability of true continuation among them is}
@@ -108,7 +108,7 @@ $B$&\bi{Report accuracy flag}{判断的对错标记}&\bi{Correct, $P=Z$}{正确�
 {若信号提示买入，预期收益就是 $0.75(4)+0.25(-4)=2$ bp。关键是判断错误时平均亏 4 bp。若报告为负，结果反向。由对称性，$\mathbb E[Z\mid P]=0.75P-0.25P=P/2$。观察 $X$ 不会额外透露 $Z$ 的信息。}
 \[
  \mathbb E[Y\mid X,P]=4X(P/2)=2XP,\qquad
- \mathrm{IC}_{\max}=\frac{\operatorname{SD}(2XP)}{100}=\frac2{100}=0.02 .
+ \operatorname{IC}_{\max}=\frac{\operatorname{SD}(2XP)}{100}=\frac2{100}=0.02 .
 \]
 \guideheading{\bi{4. Why not forecast $4XP$?}{4. 为什么不能直接用 $4XP$ 预测收益？}}
 \bi{Doubling $2XP$ preserves IC but doubles the forecast relative to the conditional mean. For a conditional mean, mean squared error (MSE) equals total variance minus explained variance. It is $10000-16=9984$ with the true state and $10000-4=9996$ at entry. The entry residual has conditional mean zero, so using $4XP$ adds $\mathbb E[(4XP-2XP)^2]=4$, raising MSE to 10000 bp$^2$. Backtest the report available at entry.}

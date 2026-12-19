@@ -4,7 +4,7 @@
 \begin{equation}
 \operatorname{Cov}(u_t,B_{t+j})=v(1-p)^jp,\quad \sum_{j\ge0}v(1-p)^jp=\frac{vp}{1-(1-p)}=v.
 \end{equation}
-\bi{At the next update the quote change includes every missed shock once. Writing $I_j$ for the event that the first refresh since time $t$ occurs at $t+j$, the only term correlated with $u_t$ is $u_t1_{I_j}$. Its contribution is $E[u_t^2]P(I_j)$ by independence.}{下一次更新会一次补入所有漏掉的冲击。记 $I_j$ 为从 $t$ 起首次更新发生在 $t+j$ 的事件，则与 $u_t$ 相关的项只有 $u_t1_{I_j}$，由独立性得其贡献为 $E[u_t^2]P(I_j)$。}
+\bi{At the next update the quote change includes every missed shock once. Writing $I_j$ for the event that the first refresh since time $t$ occurs at $t+j$, the only term correlated with $u_t$ is $u_t1_{I_j}$. Its contribution is $\mathbb E[u_t^2]P(I_j)$ by independence.}{下一次更新会一次补入所有漏掉的冲击。记 $I_j$ 为从 $t$ 起首次更新发生在 $t+j$ 的事件，则与 $u_t$ 相关的项只有 $u_t1_{I_j}$，由独立性得其贡献为 $\mathbb E[u_t^2]P(I_j)$。}
 \bi{At $p=0.8$, the contemporaneous share is 0.8 and the next share is $0.2(0.8)=0.16$. The shares refer to covariance across lags. The old mark may be untradeable.}{取 $p=0.8$，同期占 0.8，下一期占 $0.2(0.8)=0.16$。这里拆分的是协方差。即使看到领先关系，交易员也可能买不到旧报价。}
 \subsection*{\bi{An executable check}{可成交性核验}}
 \bi{Start the label at the first fresh executable quote after the decision. In this model later independent shocks have zero covariance with the signal. Record the waiting time and names lost to the filter.}{把标签起点移到决策后第一笔新鲜可成交报价。模型中其后独立冲击与信号协方差为零。同时记录等待时长和被过滤的股票。}
@@ -16,4 +16,5 @@ $p$ & $j=0$ & $j=1$ & $j=2$ & $j\ge3$\\\midrule
 0.8&0.800&0.160&0.032&0.008\\
 0.5&0.500&0.250&0.125&0.125\\\bottomrule
 \end{tabular}\end{center}
-\bi{A longer label can therefore recover covariance merely by waiting for the second price to refresh. Check this mechanism before interpreting the horizon curve in Section 16 as slow information diffusion.}{延长标签就可能收回更多协方差，原因仅仅是等到了第二只股票更新。把第 16 节的期限曲线解释为信息缓慢扩散之前，先检查这一机制。}
+\bi{As a check, add the first $m$ covariance terms. Their sum is $v[1-(1-p)^m]$, so the missing fraction is $(1-p)^m$. A change in quote frequency can move a measured lead across horizons even when the underlying shock is unchanged.}{将前 $m$ 项协方差相加，可得 $v[1-(1-p)^m]$，尚未计入的比例为 $(1-p)^m$。即使底层冲击不变，报价频率变化也能让测得的领先效应移到其他期限。}
+\bi{A longer label can therefore recover covariance merely by waiting for the second price to refresh. Check this mechanism before interpreting the horizon curve in \hyperref[sec:16]{Section 16} as slow information diffusion.}{延长标签就可能收回更多协方差，原因仅仅是等到了第二只股票更新。把\hyperref[sec:16]{第 16 节}的期限曲线解释为信息缓慢扩散之前，先检查这一机制。}

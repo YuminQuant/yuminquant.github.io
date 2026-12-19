@@ -16,7 +16,7 @@
  P^\top w=(1/3,1/6,-1/8,-3/8)^\top,\qquad
  v=M^\top w=(1/15,-1/15,-3/40,3/40)^\top.
 \]
-\bi{Each industry sums to zero. Directly, \(v^\top y=(50-20)/15+3(50-10)/40=5\) bp. In contrast \(Mw=(0.1,-0.2,0.075,-0.025)^\top\) leaves industry exposures \(-0.1,0.05\). This is why Section 36 transposes the projection when mapping holdings.}{每个行业内的持仓和均为零。直接计算得 \(v^\top y=(50-20)/15+3(50-10)/40=5\) bp。若使用 \(Mw=(0.1,-0.2,0.075,-0.025)^\top\)，仍有 \(-0.1,0.05\) 的行业敞口。这就是第 36 节变换持仓时使用转置矩阵的原因。}
+\bi{Each industry sums to zero. Directly, \(v^\top y=(50-20)/15+3(50-10)/40=5\) bp. In contrast \(Mw=(0.1,-0.2,0.075,-0.025)^\top\) leaves industry exposures \(-0.1,0.05\). This is why \hyperref[sec:36]{Section 36} transposes the projection when mapping holdings.}{每个行业内的持仓和均为零。直接计算得 \(v^\top y=(50-20)/15+3(50-10)/40=5\) bp。若使用 \(Mw=(0.1,-0.2,0.075,-0.025)^\top\)，仍有 \(-0.1,0.05\) 的行业敞口。这就是\hyperref[sec:36]{第 36 节}变换持仓时使用转置矩阵的原因。}
 
 \bi{\textbf{Decision.} The order size \(\sum_i|v_i-w_i|=1\) costs \(2\) bp at a one-way rate of \(2\) bp. If switched before this interval, the hedge would have delivered \(3\) bp net of that transition alone. Its gross exposure is just \(17/60\), versus one originally. Scaling it back to one changes the payoff and requires repricing the orders. All hedge inputs must have been known before the returns arrived.}{\textbf{决策。} 调仓量为 \(\sum_i|v_i-w_i|=1\)，单边费率为 \(2\) bp 时，成本为 \(2\) bp。若期初完成切换，只扣这笔调仓成本，净收益为 \(3\) bp。新组合总绝对权重仅为 \(17/60\)，原组合为一。若重新放大至一，收益会变化，订单成本也须重算。确定对冲所用的信息必须在收益实现前已知。}
 

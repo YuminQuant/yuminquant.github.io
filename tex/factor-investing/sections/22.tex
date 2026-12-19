@@ -1,6 +1,6 @@
 \section{\bi{Regularization and estimation error}{正则化与估计误差}}\label{sec:22}
 
-\bi{A large coefficient on a low-variance component may express real information or amplify a small error in an estimated IC. Section 21 showed what can go wrong with discarding the component entirely. Ridge regression offers a continuous way to limit sensitivity.}{低方差主成分上的大系数既可能反映真实信息，也可能放大 IC 估计中的小误差。第 21 节展示了直接舍弃这类成分的代价。岭回归提供了一种连续调节敏感度的方法。}
+\bi{A large coefficient on a low-variance component may express real information or amplify a small error in an estimated IC. \hyperref[sec:21]{Section 21} showed what can go wrong with discarding the component entirely. Ridge regression offers a continuous way to limit sensitivity.}{低方差主成分上的大系数既可能反映真实信息，也可能放大 IC 估计中的小误差。\hyperref[sec:21]{第 21 节}展示了直接舍弃这类成分的代价。岭回归提供了一种连续调节敏感度的方法。}
 
 \subsection*{\bi{Shrink unstable directions}{收缩不稳定的方向}}
 
@@ -20,11 +20,11 @@
 
 \subsection*{\bi{A controlled error in the input ICs}{单独考察输入 IC 的误差}}
 
-\bi{Keep the score correlation at $0.98$. Now the true IC vector is $c=(0.05,0.05)^\top$, but the estimate is $\widehat c=(0.06,0.04)^\top$. Treat $\Sigma$ as known to isolate the IC error. The sum direction is measured exactly. The contrast is entirely noise. For the same fitted $b_\alpha$, evaluate both numerators from Section 18.}{仍令信号相关系数为 $0.98$。现在真实 IC 向量为 $c=(0.05,0.05)^\top$，估计值却为 $\widehat c=(0.06,0.04)^\top$。为分离 IC 误差，视 $\Sigma$ 为已知。和方向恰好估对，差方向全部是噪声。对同一个拟合系数 $b_\alpha$，分别代入第 18 节公式的分子。}
+\bi{Keep the score correlation at $0.98$. Now the true IC vector is $c=(0.05,0.05)^\top$, but the estimate is $\widehat c=(0.06,0.04)^\top$. Treat $\Sigma$ as known to isolate the IC error. The sum direction is measured exactly. The contrast is entirely noise. For the same fitted $b_\alpha$, evaluate both numerators from \hyperref[sec:18]{Section 18}.}{仍令信号相关系数为 $0.98$。现在真实 IC 向量为 $c=(0.05,0.05)^\top$，估计值却为 $\widehat c=(0.06,0.04)^\top$。为分离 IC 误差，视 $\Sigma$ 为已知。和方向恰好估对，差方向全部是噪声。对同一个拟合系数 $b_\alpha$，分别代入\hyperref[sec:18]{第 18 节}公式的分子。}
 \begin{equation}
- \widehat{\mathrm{IC}}(b_\alpha)
+ \widehat{\operatorname{IC}}(b_\alpha)
  =\frac{b_\alpha^\top\widehat c}{\sqrt{b_\alpha^\top\Sigma b_\alpha}},\qquad
- \mathrm{IC}(b_\alpha)
+ \operatorname{IC}(b_\alpha)
  =\frac{b_\alpha^\top c}{\sqrt{b_\alpha^\top\Sigma b_\alpha}}.
 \end{equation}
 \begin{center}
@@ -38,7 +38,7 @@
 \bottomrule
 \end{tabular}
 \end{center}
-\bi{At zero penalty, subtracting the normal equations gives $b_1-b_2=(0.06-0.04)/(1-0.98)=1$. The fit responds aggressively to a difference that does not exist in the population. Ridge reduces that exposure. Section 21 used the same difference direction to carry the entire genuine forecast. Select the penalty on earlier validation blocks and leave a later block untouched.}{零惩罚时，两条正规方程相减，得到 $b_1-b_2=(0.06-0.04)/(1-0.98)=1$。拟合对总体中并不存在的差异作出了很大反应。岭回归降低了这份敞口，但在第 21 节，同一个差方向承载了全部真实预测力。因此应在较早的验证区间选择惩罚强度，另留后续区间用于最终检验。}
+\bi{At zero penalty, subtracting the normal equations gives $b_1-b_2=(0.06-0.04)/(1-0.98)=1$. The fit responds aggressively to a difference that does not exist in the population. Ridge reduces that exposure. \hyperref[sec:21]{Section 21} used the same difference direction to carry the entire genuine forecast. Select the penalty on earlier validation blocks and leave a later block untouched.}{零惩罚时，两条正规方程相减，得到 $b_1-b_2=(0.06-0.04)/(1-0.98)=1$。拟合对总体中并不存在的差异作出了很大反应。岭回归降低了这份敞口，但在\hyperref[sec:21]{第 21 节}，同一个差方向承载了全部真实预测力。因此应在较早的验证区间选择惩罚强度，另留后续区间用于最终检验。}
 
 \subsection*{\bi{Why training IC rises even under a null model}{即使没有预测能力，训练 IC 为何仍会上升}}
 
@@ -57,13 +57,13 @@
 
 \subsection*{\bi{How much of a fitted direction transfers?}{拟合方向能保留多少预测能力？}}
 
-\bi{Freeze the fitted vector $\widehat b\ne0$. Use the later population moments $\Sigma,c$ with $\Sigma$ positive definite and $c\ne0$. Let $\theta$ be the angle between $\Sigma^{1/2}\widehat b$ and $\Sigma^{-1/2}c$. Section 19's inner product gives}{固定拟合好的向量 $\widehat b\ne0$。使用后续时期的总体矩 $\Sigma,c$，其中 $\Sigma$ 正定且 $c\ne0$。令 $\theta$ 表示 $\Sigma^{1/2}\widehat b$ 与 $\Sigma^{-1/2}c$ 之间的夹角。由第 19 节的内积表示可得}
+\bi{Freeze the fitted vector $\widehat b\ne0$. Use the later population moments $\Sigma,c$ with $\Sigma$ positive definite and $c\ne0$. Let $\theta$ be the angle between $\Sigma^{1/2}\widehat b$ and $\Sigma^{-1/2}c$. \hyperref[sec:19]{Section 19}'s inner product gives}{固定拟合好的向量 $\widehat b\ne0$。使用后续时期的总体矩 $\Sigma,c$，其中 $\Sigma$ 正定且 $c\ne0$。令 $\theta$ 表示 $\Sigma^{1/2}\widehat b$ 与 $\Sigma^{-1/2}c$ 之间的夹角。由\hyperref[sec:19]{第 19 节}的内积表示可得}
 \begin{equation}
- \mathrm{IC}_{\mathrm{later}}(\widehat b)=
+ \operatorname{IC}_{\mathrm{later}}(\widehat b)=
  \frac{(\Sigma^{1/2}\widehat b)^\top(\Sigma^{-1/2}c)}
  {\|\Sigma^{1/2}\widehat b\|}
  =\|\Sigma^{-1/2}c\|\cos\theta
- =\mathrm{IC}_*\cos\theta.
+ =\operatorname{IC}_*\cos\theta.
 \end{equation}
 \bi{A $60^\circ$ directional error loses half the attainable IC. A positive scale error leaves IC intact while changing exposure and costs. Part VIII returns to this angle in a two-score example.}{方向误差为 $60^\circ$ 时，会损失一半可达到的 IC。正比例尺度误差不会改变 IC，却会改变实际敞口和成本。第八部分将在双因子案例中重新考察这个角度。}
 

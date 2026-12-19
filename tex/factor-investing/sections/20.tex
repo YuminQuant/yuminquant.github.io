@@ -4,7 +4,7 @@
 
 \subsection*{\bi{Residualize the candidate}{将候选因子残差化}}
 
-\bi{Keep Section 19's positive definite library correlation matrix $\Sigma$, standardized scores $F$, standardized target $Y$ and vector $c$ of existing ICs. Let $G$ be a standardized candidate. Define its $p$ correlations with the library by $d=\mathbb E[FG]$ and its standalone IC by $a=\mathbb E[GY]$. Regress $G$ on $F$. The normal equations are the same as in Section 19 with $d$ in place of $c$.}{沿用第 19 节的正定相关矩阵 $\Sigma$、标准化信号 $F$、标准化目标 $Y$ 及已有 IC 向量 $c$。设 $G$ 是一个标准化候选因子。用 $d=\mathbb E[FG]$ 表示它与因子库的 $p$ 个相关系数，用 $a=\mathbb E[GY]$ 表示其单独 IC。将 $G$ 对 $F$ 回归，正规方程与第 19 节相同，只需用 $d$ 替换 $c$。}
+\bi{Keep \hyperref[sec:19]{Section 19}'s positive definite library correlation matrix $\Sigma$, standardized scores $F$, standardized target $Y$ and vector $c$ of existing ICs. Let $G$ be a standardized candidate. Define its $p$ correlations with the library by $d=\mathbb E[FG]$ and its standalone IC by $a=\mathbb E[GY]$. Regress $G$ on $F$. The normal equations are the same as in \hyperref[sec:19]{Section 19} with $d$ in place of $c$.}{沿用\hyperref[sec:19]{第 19 节}的正定相关矩阵 $\Sigma$、标准化信号 $F$、标准化目标 $Y$ 及已有 IC 向量 $c$。设 $G$ 是一个标准化候选因子。用 $d=\mathbb E[FG]$ 表示它与因子库的 $p$ 个相关系数，用 $a=\mathbb E[GY]$ 表示其单独 IC。将 $G$ 对 $F$ 回归，正规方程与\hyperref[sec:19]{第 19 节}相同，只需用 $d$ 替换 $c$。}
 \begin{equation}
  \widehat G=d^\top\Sigma^{-1}F,\qquad U=G-\widehat G,\qquad
  \mathbb E[FU]=d-\Sigma\Sigma^{-1}d=0.
@@ -36,7 +36,7 @@
  \widehat Y_{\mathrm{new}}=\widehat Y_{\mathrm{old}}+\delta u,\qquad
  R_{\mathrm{new}}^2=R_{\mathrm{old}}^2+\delta^2.
 \end{equation}
-\bi{The increment is in squared IC. Retain the sign of $\delta$ to decide whether to add or subtract. In the original coordinates the coefficient on $G$ is $\delta/\sqrt v$ and the old coefficients become $b_*-(\delta/\sqrt v)\Sigma^{-1}d$. This is the residual regression logic of the Frisch--Waugh--Lovell theorem in Section 9. A small $v$ can turn a modest increment into large offsetting coefficients.}{增量体现为 IC 的平方增加。决定加还是减仍须保留 $\delta$ 的符号。换回原始坐标，$G$ 的系数为 $\delta/\sqrt v$，原系数变成 $b_*-(\delta/\sqrt v)\Sigma^{-1}d$。这正是第 9 节 Frisch--Waugh--Lovell 定理的残差回归逻辑。$v$ 很小时，适度的增量也可能对应一组相互抵销的巨大系数。}
+\bi{The increment is in squared IC. Retain the sign of $\delta$ to decide whether to add or subtract. In the original coordinates the coefficient on $G$ is $\delta/\sqrt v$ and the old coefficients become $b_*-(\delta/\sqrt v)\Sigma^{-1}d$. This is the residual regression logic of the Frisch--Waugh--Lovell theorem in \hyperref[sec:09]{Section 9}. A small $v$ can turn a modest increment into large offsetting coefficients.}{增量体现为 IC 的平方增加。决定加还是减仍须保留 $\delta$ 的符号。换回原始坐标，$G$ 的系数为 $\delta/\sqrt v$，原系数变成 $b_*-(\delta/\sqrt v)\Sigma^{-1}d$。这正是\hyperref[sec:09]{第 9 节} Frisch--Waugh--Lovell 定理的残差回归逻辑。$v$ 很小时，适度的增量也可能对应一组相互抵销的巨大系数。}
 
 \subsection*{\bi{Partial and semipartial correlation}{偏相关与半偏相关}}
 

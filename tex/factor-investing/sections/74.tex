@@ -1,5 +1,5 @@
 \section{\bi{Planning ahead and executing one step}{滚动规划与第一步决策}}\label{sec:74}
-\bi{Consider two decisions with certain forecasts $s_0,s_1$, positive risk and cost curvatures $q,\eta$ and no terminal penalty. Starting at $u$, sum the two rewards from Section 70 without discounting. The second trade costs money when either position changes. Differentiate its square with respect to both positions.}{考虑两次决策，预测 $s_0,s_1$ 确定，正的风险与成本曲率为 $q,\eta$，无终端惩罚。从 $u$ 出发，不贴现地加总第 70 节两期收益。第二笔费用同时取决于两个仓位，分别求导得}
+\bi{Consider two decisions with certain forecasts $s_0,s_1$, positive risk and cost curvatures $q,\eta$ and no terminal penalty. Starting at $u$, sum the two rewards from \hyperref[sec:70]{Section 70} without discounting. The second trade costs money when either position changes. Differentiate its square with respect to both positions.}{考虑两次决策，预测 $s_0,s_1$ 确定，正的风险与成本曲率为 $q,\eta$，无终端惩罚。从 $u$ 出发，不贴现地加总\hyperref[sec:70]{第 70 节}两期收益。第二笔费用同时取决于两个仓位，分别求导得}
 \[
 \begin{aligned}
 0&=s_0-qw_0-\eta(w_0-u)+\eta(w_1-w_0),\\
@@ -16,7 +16,7 @@ w_0=\frac{s_0+\eta u+\eta s_1/(q+\eta)}{q+2\eta-\eta^2/(q+\eta)}.
 \end{equation}
 \bi{With $q=\eta=1,u=s_0=0,s_1=5$, the numerator is 2.5 and denominator 2.5. Buy one now. A single-period rule would buy zero.}{若 $q=\eta=1,u=s_0=0,s_1=5$，分子分母均为 2.5，现在买一单位。单期规则则不买。}
 \subsection*{\bi{What happens tomorrow?}{明天如何处理？}}
-\bi{Model predictive control executes only the first action, observes fills, updates forecasts and solves again. Eliminating $w_1$ above equals one Bellman step because the future is deterministic. With uncertainty, an adaptive second action maximizes separately in each observed state. For every fixed action $a$, $E[\max_b F(b,S)]\ge E[F(a,S)]$. Maximizing the right side proves the value of adaptation is nonnegative when feasible actions are common.}{模型预测控制只执行首步，观察成交并更新预测后重算。上面消去 $w_1$ 等于向后递推一步，因为未来确定。若未来不确定，可随状态调整第二步。对每个固定动作 $a$，$E[\max_b F(b,S)]\ge E[F(a,S)]$。再最大化右边，得到可行动作集相同时适应信息的价值非负。}
+\bi{Model predictive control executes only the first action, observes fills, updates forecasts and solves again. Eliminating $w_1$ above equals one Bellman step because the future is deterministic. With uncertainty, an adaptive second action maximizes separately in each observed state. For every fixed action $a$, $\mathbb E[\max_b F(b,S)]\ge \mathbb E[F(a,S)]$. Maximizing the right side proves the value of adaptation is nonnegative when feasible actions are common.}{模型预测控制只执行首步，观察成交并更新预测后重算。上面消去 $w_1$ 等于向后递推一步，因为未来确定。若未来不确定，可随状态调整第二步。对每个固定动作 $a$，$\mathbb E[\max_b F(b,S)]\ge \mathbb E[F(a,S)]$。再最大化右边，得到可行动作集相同时适应信息的价值非负。}
 \subsection*{\bi{Price the option to revise}{给修改决策的权利定价}}
 \bi{At the final date let $s_1$ be equally likely to equal $2$ or $-2$, with $w_0=0,q=\eta=1$. A precommitted position $v$ has expected reward $-v^2$, maximized at zero. After observing the state, completing the square gives}{末期 $s_1$ 等概率取 $2$ 或 $-2$，且 $w_0=0,q=\eta=1$。预先承诺持仓 $v$ 的期望收益为 $-v^2$，零处最大。观察状态后配方得}
 \begin{equation}

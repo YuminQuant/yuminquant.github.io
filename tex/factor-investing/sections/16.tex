@@ -1,6 +1,6 @@
 \section{\bi{Forecast horizons and IC decay}{预测期限与 IC 衰减}}\label{sec:16}
 
-\bi{The lagged score from Section 15 can be viewed in two ways. It is an old input in today's moving average, or a forecast made earlier and executed today. Under joint stationarity both interpretations give $D(k)$. To see what determines this curve, start with a model in which a signal's persistence has a particularly simple effect.}{第 15 节的滞后信号可以从两个角度看。它既是今天移动平均中的旧数据，也是过去作出、今天才执行的预测。联合平稳时两种解释得到同一个 $D(k)$。先用一个信号持续性作用很直观的模型来考察这条曲线的决定因素。}
+\bi{The lagged score from \hyperref[sec:15]{Section 15} can be viewed in two ways. It is an old input in today's moving average, or a forecast made earlier and executed today. Under joint stationarity both interpretations give $D(k)$. To see what determines this curve, start with a model in which a signal's persistence has a particularly simple effect.}{第 15 节的滞后信号可以从两个角度看。它既是今天移动平均中的旧数据，也是过去作出、今天才执行的预测。联合平稳时两种解释得到同一个 $D(k)$。先用一个信号持续性作用很直观的模型来考察这条曲线的决定因素。}
 
 \subsection*{\bi{Persistence can extend a forecast}{持续性可以延长已有预测的作用}}
 
@@ -19,11 +19,11 @@
 
 \bi{For instance, let $a_t$ be independent noise with variance $v>0$, independent of returns, and take $x_t=L^{-1}\sum_{j=0}^{L-1}a_{t-j}$. Neighboring sums share $L-1$ terms, so $\operatorname{Cov}(x_t,x_{t+1})=(L-1)v/L^2$ while $\operatorname{Var}(x_t)=v/L$. Their correlation is $(L-1)/L$, arbitrarily close to one for large $L$, despite no predictability.}{例如，令 $a_t$ 为方差 $v>0$、与收益独立的独立噪声，并取 $x_t=L^{-1}\sum_{j=0}^{L-1}a_{t-j}$。相邻窗口共享 $L-1$ 项，故 $\operatorname{Cov}(x_t,x_{t+1})=(L-1)v/L^2$，而 $\operatorname{Var}(x_t)=v/L$。二者的相关系数为 $(L-1)/L$，$L$ 足够大就可任意接近一，即使完全没有预测力。}
 
-\bi{If $a_t$ instead measures a persistent state with independent observation error, averaging reduces some measurement noise. In Section 17 the simulated one-bar IC rises from $0.045$ at $L=1$ to $0.068$ at $L=5$, then falls to $0.043$ at $L=30$. Old readings refer to a state that has since changed.}{若 $a_t$ 观测的是带独立测量误差的持续状态，平均可以消除一部分测量噪声。第 17 节的模拟中，单期 IC 从 $L=1$ 的 $0.045$ 升至 $L=5$ 的 $0.068$，又在 $L=30$ 时降至 $0.043$。过早的观测反映的是已经变化的状态。}
+\bi{If $a_t$ instead measures a persistent state with independent observation error, averaging reduces some measurement noise. In \hyperref[sec:17]{Section 17} the simulated one-bar IC rises from $0.045$ at $L=1$ to $0.068$ at $L=5$, then falls to $0.043$ at $L=30$. Old readings refer to a state that has since changed.}{若 $a_t$ 观测的是带独立测量误差的持续状态，平均可以消除一部分测量噪声。\hyperref[sec:17]{第 17 节}的模拟中，单期 IC 从 $L=1$ 的 $0.045$ 升至 $L=5$ 的 $0.068$，又在 $L=30$ 时降至 $0.043$。过早的观测反映的是已经变化的状态。}
 
 \subsection*{\bi{Why cumulative IC can rise while delayed IC falls}{延迟 IC 下降时，累计 IC 为何仍可能上升}}
 
-\bi{Now drop the linear return equation. Assume joint covariance stationarity, return standard deviation $\sigma_r>0$ and score standard deviation $\sigma_x>0$. Write $\rho_r(j)=\operatorname{Corr}(r_t,r_{t+j})$ for return autocorrelation. For the additive label $y_t^{(h)}$ with positive standard deviation $\sigma_y(h)$, the same pair count as in Section 15 gives}{现在放宽线性收益方程的限制。假设联合协方差平稳，收益与信号的标准差分别为 $\sigma_r>0$ 和 $\sigma_x>0$。收益自相关记为 $\rho_r(j)=\operatorname{Corr}(r_t,r_{t+j})$。对正标准差为 $\sigma_y(h)$ 的可加标签 $y_t^{(h)}$，沿用第 15 节的配对计数可得}
+\bi{Now drop the linear return equation. Assume joint covariance stationarity, return standard deviation $\sigma_r>0$ and score standard deviation $\sigma_x>0$. Write $\rho_r(j)=\operatorname{Corr}(r_t,r_{t+j})$ for return autocorrelation. For the additive label $y_t^{(h)}$ with positive standard deviation $\sigma_y(h)$, the same pair count as in \hyperref[sec:15]{Section 15} gives}{现在放宽线性收益方程的限制。假设联合协方差平稳，收益与信号的标准差分别为 $\sigma_r>0$ 和 $\sigma_x>0$。收益自相关记为 $\rho_r(j)=\operatorname{Corr}(r_t,r_{t+j})$。对正标准差为 $\sigma_y(h)$ 的可加标签 $y_t^{(h)}$，沿用\hyperref[sec:15]{第 15 节}的配对计数可得}
 \begin{equation}
 \begin{aligned}
  \operatorname{Cov}(x_t,y_t^{(h)})&=\sigma_x\sigma_r\sum_{k=0}^{h-1}D(k),\\
@@ -31,7 +31,7 @@
  C(h)&=\frac{\sigma_r}{\sigma_y(h)}\sum_{k=0}^{h-1}D(k).
 \end{aligned}
 \end{equation}
-\bi{With uncorrelated returns $\sigma_y(h)=\sqrt h\,\sigma_r$. If $D(0)=0.10$ and $D(1)=0.06$, then $C(2)=0.16/\sqrt2=0.1131$. The same delayed correlations reduced the IC of a smoothed signal in Section 15, where the score inputs were highly correlated. Here the returns are uncorrelated, so adding a bar brings less variance. Eventually noise may dominate the extra forecast. Use $D$ to evaluate delay and $C$ to evaluate holding windows.}{若各期收益互不相关，$\sigma_y(h)=\sqrt h\,\sigma_r$。当 $D(0)=0.10$、$D(1)=0.06$ 时，$C(2)=0.16/\sqrt2=0.1131$。在第 15 节相同的延迟相关系数使平滑信号的 IC 下降，因为当时信号之间高度相关。此处收益不相关，多加一期带来的方差较小。继续延长窗口，噪声最终可能占上风。评估执行推迟用 $D$，评估持有窗口用 $C$。}
+\bi{With uncorrelated returns $\sigma_y(h)=\sqrt h\,\sigma_r$. If $D(0)=0.10$ and $D(1)=0.06$, then $C(2)=0.16/\sqrt2=0.1131$. The same delayed correlations reduced the IC of a smoothed signal in \hyperref[sec:15]{Section 15}, where the score inputs were highly correlated. Here the returns are uncorrelated, so adding a bar brings less variance. Eventually noise may dominate the extra forecast. Use $D$ to evaluate delay and $C$ to evaluate holding windows.}{若各期收益互不相关，$\sigma_y(h)=\sqrt h\,\sigma_r$。当 $D(0)=0.10$、$D(1)=0.06$ 时，$C(2)=0.16/\sqrt2=0.1131$。在\hyperref[sec:15]{第 15 节}相同的延迟相关系数使平滑信号的 IC 下降，因为当时信号之间高度相关。此处收益不相关，多加一期带来的方差较小。继续延长窗口，噪声最终可能占上风。评估执行推迟用 $D$，评估持有窗口用 $C$。}
 
 \subsection*{\bi{How much independent evidence is there?}{独立证据究竟有多少？}}
 

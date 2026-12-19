@@ -8,4 +8,5 @@
 z-a=-Ba+(I+B)^{-1}B^2a,\quad \|z-a+Ba\|\le\frac{b^2}{1-b}\|a\|.
 \end{equation}
 \bi{The leading term in original weights is $-V^{-1}EV^{-1}\alpha/\lambda$. The bound concerns relative risk error. A small absolute error on a quiet spread can violate the hypothesis $b<1$. For example, a positive variance error of 0.02 on a direction of variance 0.01 gives relative error two, even though the estimated variance stays positive.}{还原到持仓，首项为 $-V^{-1}EV^{-1}\alpha/\lambda$。界限取决于相对风险误差。低波动方向上很小的绝对误差也可能使假设 $b<1$ 失效。例如方差 0.01 的方向上正误差为 0.02，相对误差为二，估计方差仍为正。}
+\bi{Along an eigenvector of $B$ with eigenvalue $u$, divide the scalar equation $(1+u)z_j=a_j$ by $1+u$. The relative distortion for $a_j\ne0$ is $-u/(1+u)$. Risk underestimation by 20\% on this variance scale amplifies that component by 25\%.}{在 $B$ 的特征值 $u$ 对应的方向上，将标量方程 $(1+u)z_j=a_j$ 两边除以 $1+u$。若 $a_j\ne0$，相对偏差为 $-u/(1+u)$。按这一方差口径低估 20\%，会放大该分量 25\%。}
 \plotfig{25}{\bi{In one direction with relative variance error $u$, the exact position multiplier is $1/(1+u)$. Its tangent $1-u$ misses the steep rise near $-1$.}{某方向的相对方差误差为 $u$ 时，仓位倍数为 $1/(1+u)$。切线 $1-u$ 低估了接近 $-1$ 时的急升。}}

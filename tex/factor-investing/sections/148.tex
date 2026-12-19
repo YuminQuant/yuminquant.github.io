@@ -1,5 +1,5 @@
 \section{\bi{How long should we average prints?}{成交价平均多久合适}}\label{sec:148}
-\bi{Average $L$ recent observations $P_t=M_t+e_t$ to estimate the current efficient level. Independent centered observation errors have variance $r$ and are independent of the mutually independent, centered efficient increments of variance $v$. Section 121 gives the level error variance}{把最近 $L$ 笔 $P_t=M_t+e_t$ 平均，估计当前有效价格。观测误差独立、均值零、方差 $r$，与方差 $v$ 的独立零均值有效价格增量独立。由第 121 节，水平误差方差为}
+\bi{Average $L$ recent observations $P_t=M_t+e_t$ to estimate the current efficient level. Independent centered observation errors have variance $r$ and are independent of the mutually independent, centered efficient increments of variance $v$. \hyperref[sec:121]{Section 121} gives the level error variance}{把最近 $L$ 笔 $P_t=M_t+e_t$ 平均，估计当前有效价格。观测误差独立、均值零、方差 $r$，与方差 $v$ 的独立零均值有效价格增量独立。由\hyperref[sec:121]{第 121 节}，水平误差方差为}
 \begin{equation}
 D_L=r/L+v(L-1)(2L-1)/(6L).
 \end{equation}
@@ -7,7 +7,7 @@ D_L=r/L+v(L-1)(2L-1)/(6L).
 \begin{equation}
 \begin{aligned}A_{t+1}-A_t&=(P_{t+1}-P_{t-L+1})/L,\\ \operatorname{Var}(A_{t+1}-A_t)&=(Lv+2r)/L^2 .\end{aligned}
 \end{equation}
-\bi{In Section 147 with $L=5,v=18,r=1$, total variance is $(90+2)/25=3.68$ squared ticks. Given past prints $\mathcal F_t$, the outgoing print is known but $M_t$ can remain hidden. If future shocks are independent of the past and initial level,}{沿用第 147 节，取 $L=5,v=18,r=1$，总方差为 $(90+2)/25=3.68$ 平方跳。给定历史成交价 $\mathcal F_t$，移出的价格已知，$M_t$ 却可能不可见。若未来冲击独立于过去与初始价格，则}
+\bi{In \hyperref[sec:147]{Section 147} with $L=5,v=18,r=1$, total variance is $(90+2)/25=3.68$ squared ticks. Given past prints $\mathcal F_t$, the outgoing print is known but $M_t$ can remain hidden. If future shocks are independent of the past and initial level,}{沿用\hyperref[sec:147]{第 147 节}，取 $L=5,v=18,r=1$，总方差为 $(90+2)/25=3.68$ 平方跳。给定历史成交价 $\mathcal F_t$，移出的价格已知，$M_t$ 却可能不可见。若未来冲击独立于过去与初始价格，则}
 \[
  L^2\operatorname{Var}_t(A_{t+1}-A_t)=\operatorname{Var}_t(M_t)+v+r .
 \]

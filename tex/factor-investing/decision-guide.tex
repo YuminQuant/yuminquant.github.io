@@ -1,0 +1,131 @@
+\clearpage\markboth{\bi{Decision guide}{决策速查}}{}\phantomsection\pdfbookmark[0]{\bi{Decision guide}{决策速查}}{routes}
+
+\begingroup\small\raggedright
+
+{\Large\sffamily\bfseries\color{ink}\bi{Decision guide}{决策速查}\quad I--V\par}\smallskip
+
+\bi{Core assumes averages and variance. Intermediate uses regression or conditional probability. Advanced uses matrix algebra, inference or optimization. Each pair of links connects a calculation to a related decision.}{基础需掌握均值与方差，进阶用到回归或条件概率，深入涉及矩阵、推断或优化。每组链接把计算与相关决策连在一起。}
+
+\par\medskip\phantomsection\label{map:I}{\sffamily\bfseries\color{sea}I\quad \bi{A score is not a weight}{从得分到权重}\hfill \hyperref[sec:01]{\S1}\enspace / \enspace \hyperref[sec:08]{\S8}\par}\bi{For $z_i=(x_i-\bar x)/s_x$ with divisor $n$, $\sum z_i^2=n$. Thus $w=z/n$ has $w^\top z=1$ but gross exposure $\sum\lvert z_i\rvert/n$. Divide the payoff by this gross exposure to compare equal budgets.}{以 $n$ 为分母，令 $z_i=(x_i-\bar x)/s_x$，则 $\sum z_i^2=n$。所以 $w=z/n$ 满足 $w^\top z=1$，总敞口却是 $\sum\lvert z_i\rvert/n$。把收益除以总敞口，才可按同一总预算比较。}
+
+\par\medskip\phantomsection\label{map:II}{\sffamily\bfseries\color{sea}II\quad \bi{Which dates drive the slope?}{哪些日期主导斜率}\hfill \hyperref[sec:07]{\S7}\enspace / \enspace \hyperref[sec:36]{\S36}\par}\bi{For two dates with positive regressor sums of squares $Q_1,Q_2$, the pooled slope minus the equal-date slope is $(Q_1-Q_2)(b_1-b_2)/[2(Q_1+Q_2)]$. Put the averages over a common denominator. Larger universes help the pooled result only if their slopes are stronger under daily standardization.}{两日解释变量离差平方和 $Q_1,Q_2$ 均为正。合并斜率减等日权斜率，通分得 $(Q_1-Q_2)(b_1-b_2)/[2(Q_1+Q_2)]$。逐日标准化后，只有大股票池那天斜率更高，合并结果才会上升。}
+
+\par\medskip\phantomsection\label{map:III}{\sffamily\bfseries\color{sea}III\quad \bi{What does the mean position buy?}{平均仓位赚了什么}\hfill \hyperref[sec:12]{\S12}\enspace / \enspace \hyperref[sec:69]{\S69}\par}\bi{For $w_t=x_t/s_x$, split $x_t=(x_t-\bar x)+\bar x$. The mean payoff is $\operatorname{IC}\,s_y+(\bar x/s_x)\bar y$. The second term is a constant holding. Freeze scaling before trading and report this component separately.}{令 $w_t=x_t/s_x$，代入 $x_t=(x_t-\bar x)+\bar x$，平均收益为 $\operatorname{IC}\,s_y+(\bar x/s_x)\bar y$。第二项来自固定持仓。交易前冻结尺度，并单列这一部分收益。}
+
+\par\medskip\phantomsection\label{map:IV}{\sffamily\bfseries\color{sea}IV\quad \bi{Which correlation belongs in the gain?}{增量用哪种相关}\hfill \hyperref[sec:20]{\S20}\enspace / \enspace \hyperref[sec:38]{\S38}\par}\bi{For standardized $Y$ and candidate residual $U$, the fitted increment is $U\,\mathbb E[UY]/\mathbb E[U^2]$. Its variance is $\mathbb E[UY]^2/\mathbb E[U^2]$ for a centered residual with positive variance. Residualizing $Y$ as well changes the denominator of the correlation. Use original target variance to report total fit gained.}{目标 $Y$ 已标准化，候选残差 $U$ 已中心化且方差为正。新增拟合值为 $U\,\mathbb E[UY]/\mathbb E[U^2]$，其方差为 $\mathbb E[UY]^2/\mathbb E[U^2]$。若把 $Y$ 也残差化，相关系数的分母会变。报告整体解释度增量时仍用原目标方差。}
+
+\par\medskip\phantomsection\label{map:V}{\sffamily\bfseries\color{sea}V\quad \bi{The break-even fee}{盈亏平衡费率}\hfill \hyperref[sec:26]{\S26}\enspace / \enspace \hyperref[sec:76]{\S76}\par}\bi{If changing the rule adds 0.3 bp gross and 0.15 units of traded notional per unit capital, net improvement is $0.3-0.15c$ bp. It vanishes at $c=2$ bp per traded unit. Counting half the turnover doubles the quoted break-even fee.}{每单位资本换规则后多赚 0.3 基点，成交额增加 0.15，净改善为 $0.3-0.15c$ 基点。每单位成交费用 $c=2$ 基点时增益归零。成交额若只记一半，算出的临界费率就会翻倍。}
+
+\clearpage
+
+{\Large\sffamily\bfseries\color{ink}\bi{Decision guide}{决策速查}\quad VI--X\par}\smallskip
+
+\par\medskip\phantomsection\label{map:VI}{\sffamily\bfseries\color{sea}VI\quad \bi{Two sample sizes}{两种样本量}\hfill \hyperref[sec:30]{\S30}\enspace / \enspace \hyperref[sec:167]{\S167}\par}\bi{For $T$ dates with independent zero-mean measurement errors of variance $v$, their average has variance $Tv/T^2=v/T$. More stocks can reduce $v$. More dates average down the remaining error. Serial covariance adds cross terms, so multiplying two effective counts generally fails.}{若 $T$ 天的测量误差独立、均值为零且方差为 $v$，其平均值的方差为 $Tv/T^2=v/T$。增加股票可降低 $v$，增加日期可平均剩余误差。序列相关会引入交叉项，通常不能将两种有效样本量相乘。}
+
+\par\medskip\phantomsection\label{map:VII}{\sffamily\bfseries\color{sea}VII\quad \bi{What shrinks after residualization?}{残差化缩小了什么}\hfill \hyperref[sec:36]{\S36}\enspace / \enspace \hyperref[sec:43]{\S43}\par}\bi{For a centered score orthogonal to the removed return in the same metric, covariance stays fixed. If return dispersion falls to 80\% of its old value, IC is divided by 0.8. Multiplying by the new dispersion restores the old payoff. A raw score need not preserve covariance.}{若中心化得分在同一内积下与剔除的收益正交，协方差不变。收益标准差降至原来的 80\%，IC 就除以 0.8。乘回新的标准差，收益仍与原来相同。原始得分未必保持协方差。}
+
+\par\medskip\phantomsection\label{map:VIII}{\sffamily\bfseries\color{sea}VIII\quad \bi{A useful signal can dilute an equal mix}{有用的信号也会拖累等权组合}\hfill \hyperref[sec:39]{\S39}\enspace / \enspace \hyperref[sec:191]{\S191}\par}\bi{With independent standardized scores and ICs 0.05 and 0.01, equal mixing gives $0.06/\sqrt{2}\approx0.0424$. The best linear mix gives $\sqrt{0.05^2+0.01^2}\approx0.0510$. Check whether the permissible weights can capture this small improvement.}{两条独立标准化得分的 IC 为 0.05 和 0.01。等权合成得到 $0.06/\sqrt{2}\approx0.0424$，最优线性合成得到 $\sqrt{0.05^2+0.01^2}\approx0.0510$。应先核实允许的权重能否实现这点改善。}
+
+\par\medskip\phantomsection\label{map:IX}{\sffamily\bfseries\color{sea}IX\quad \bi{Is zero exposure feasible?}{零偏离是否可行}\hfill \hyperref[sec:47]{\S47}\enspace / \enspace \hyperref[sec:173]{\S173}\par}\bi{Substitute the benchmark $w=b$ into every constraint. Then $h=w-b=0$, yet the turnover test still requires $\lVert b-w_0\rVert_1\le T$. Failure rules out this witness alone. Minimize turnover under the other limits before declaring infeasibility.}{把基准 $w=b$ 代入所有限制。此时 $h=w-b=0$，换手仍须满足 $\lVert b-w_0\rVert_1\le T$。不满足只排除了这一候选解。应在其余限制下最小化换手，再判断是否无解。}
+
+\par\medskip\phantomsection\label{map:X}{\sffamily\bfseries\color{sea}X\quad \bi{When does a smaller error matter?}{误差缩小多少才有用}\hfill \hyperref[sec:52]{\S52}\enspace / \enspace \hyperref[sec:171]{\S171}\par}\bi{With diagonal risk $V$, expanding the quadratic loss gives $\sum_i e_i^2/(2\lambda V_{ii})$. Halving a forecast error removes three quarters of that term. Prioritize errors in directions where a small forecast change moves substantial capital.}{风险矩阵 $V$ 为对角阵时，展开二次损失得 $\sum_i e_i^2/(2\lambda V_{ii})$。某项预测误差减半，该项损失就减少四分之三。优先检查预测小幅变化便会引起大额调仓的方向。}
+
+\clearpage
+
+{\Large\sffamily\bfseries\color{ink}\bi{Decision guide}{决策速查}\quad XI--XV\par}\smallskip
+
+\par\medskip\phantomsection\label{map:XI}{\sffamily\bfseries\color{sea}XI\quad \bi{Price a data feed}{数据订阅值多少钱}\hfill \hyperref[sec:57]{\S57}\enspace / \enspace \hyperref[sec:164]{\S164}\par}\bi{For an unconstrained scalar position with curvature $k>0$, an incremental conditional forecast with RMS $s$ adds $s^2/(2k)$ before costs. A fee $f$ per period requires $s>\sqrt{2kf}$ for a strict gain. Convert annual fees to the same capital and horizon first.}{无约束单资产问题中，曲率为 $k>0$，条件预测增量的均方根为 $s$，则费前价值为 $s^2/(2k)$。每期费用为 $f$ 时，严格获益要求 $s>\sqrt{2kf}$。先把年费折到同一资本和期限。}
+
+\par\medskip\phantomsection\label{map:XII}{\sffamily\bfseries\color{sea}XII\quad \bi{Which risk forecast was selected?}{选中了哪个风险预测}\hfill \hyperref[sec:64]{\S64}\enspace / \enspace \hyperref[sec:174]{\S174}\par}\bi{For two independent high or low estimates with equal odds, the minimum is high only with probability $1/4$. Adding a third independent estimate lowers that probability to $1/8$. Track forecast errors on fixed portfolios as well as on the winner.}{两个独立估计各有一半概率取高值，最小值取高的概率为 $1/4$。增加第三个同分布独立估计，该概率降到 $1/8$。既要跟踪胜出组合的风险误差，也要留一组固定持仓作对照。}
+
+\par\medskip\phantomsection\label{map:XIII}{\sffamily\bfseries\color{sea}XIII\quad \bi{Which order is new?}{哪部分才是新订单}\hfill \hyperref[sec:69]{\S69}\enspace / \enspace \hyperref[sec:83]{\S83}\par}\bi{For $h$ equal cohorts, subtract successive rolling positions. The common $h-1$ terms cancel, leaving $(w_t-w_{t-h})/h$. Send the net change to execution when mandates permit netting. Charging every surviving cohort again overstates costs.}{对 $h$ 批等额持仓，将相邻滚动仓位相减。重合的 $h-1$ 项抵消，只剩 $(w_t-w_{t-h})/h$。允许轧差时将净变化交给执行端。对存续批次重复收费会高估成本。}
+
+\par\medskip\phantomsection\label{map:XIV}{\sffamily\bfseries\color{sea}XIV\quad \bi{Growth and liquidation}{扩容与退出}\hfill \hyperref[sec:75]{\S75}\enspace / \enspace \hyperref[sec:188]{\S188}\par}\bi{Under $C(Q)=bQ^{3/2}$ for $Q>0$, cost per unit is $b\sqrt Q$. Quadrupling the order doubles unit cost. With fixed daily capacity it also quadruples the unrounded exit time. Test both limits before accepting inflows.}{若 $Q>0$ 且 $C(Q)=bQ^{3/2}$，单位成本为 $b\sqrt Q$。订单增至四倍，单位成本翻倍。日容量固定时，未取整的退出时间也增至四倍。接受申购前要同时检查两项限制。}
+
+\par\medskip\phantomsection\label{map:XV}{\sffamily\bfseries\color{sea}XV\quad \bi{Payoff per order submitted}{每笔提交订单的收益}\hfill \hyperref[sec:81]{\S81}\enspace / \enspace \hyperref[sec:185]{\S185}\par}\bi{A 60\% fill probability and 1 bp conditional gain imply $0.6\times1=0.6$ bp per submission if missed orders pay zero. A 0.5 bp loss on a miss cuts this to $0.6-0.4(0.5)=0.4$ bp. Use the same fallback trade for every venue.}{成交率 60\%，成交后平均赚 1 基点。未成交收益为零时，每次提交赚 $0.6\times1=0.6$ 基点。若未成交损失 0.5 基点，收益降至 $0.6-0.4(0.5)=0.4$ 基点。比较不同场所须采用同一补单规则。}
+
+\clearpage
+
+{\Large\sffamily\bfseries\color{ink}\bi{Decision guide}{决策速查}\quad XVI--XX\par}\smallskip
+
+\par\medskip\phantomsection\label{map:XVI}{\sffamily\bfseries\color{sea}XVI\quad \bi{Who counts twice?}{谁被重复加权}\hfill \hyperref[sec:88]{\S88}\enspace / \enspace \hyperref[sec:150]{\S150}\par}\bi{One date has 500 observations and another has 1,000. Pooled means weight them $1/3$ and $2/3$. Equal date weights require row weights $1/1000$ and $1/2000$. For correlations recompute both means and variances with those weights before normalizing.}{两天分别有 500 和 1,000 行。合并均值给两天的权重是 $1/3$ 和 $2/3$。若按日期等权，每行权重应分别为 $1/1000$ 和 $1/2000$。算相关时要用同一权重重算均值和方差再标准化。}
+
+\par\medskip\phantomsection\label{map:XVII}{\sffamily\bfseries\color{sea}XVII\quad \bi{How much of a tied loss enters the tail?}{并列损失计入多少}\hfill \hyperref[sec:96]{\S96}\enspace / \enspace \hyperref[sec:194]{\S194}\par}\bi{At 95\% confidence suppose 3\% of mass lies strictly above the cutoff and 4\% sits on it. The missing mass is $5\%-3\%=2\%$. Use half of the tied mass. Allocating proportionally within that group gives one reproducible attribution.}{置信水平为 95\%，严格超过阈值的概率为 3\%，恰在阈值的概率为 4\%。还缺 $5\%-3\%=2\%$，所以取并列概率的一半。在组内按概率分配可给出一种可复现的归因。}
+
+\par\medskip\phantomsection\label{map:XVIII}{\sffamily\bfseries\color{sea}XVIII\quad \bi{What does a cash check catch?}{现金对账能发现什么}\hfill \hyperref[sec:99]{\S99}\enspace / \enspace \hyperref[sec:181]{\S181}\par}\bi{Buy $q$ shares at $P$ and mark them at $M$. Cash falls by $qP$ plus fees, securities rise by $qM$. The change is $q(M-P)$ less fees. If the fill price already embeds impact, deducting that impact again creates a false performance shortfall.}{以 $P$ 买入 $q$ 股，按 $M$ 估值。现金减少 $qP$ 加费用，证券增加 $qM$，净变化为 $q(M-P)$ 再减费用。若成交价已含冲击，再扣一次就会虚增业绩损耗。}
+
+\par\medskip\phantomsection\label{map:XIX}{\sffamily\bfseries\color{sea}XIX\quad \bi{Can more history repair a noisy score?}{延长样本能修复测量误差吗}\hfill \hyperref[sec:105]{\S105}\enspace / \enspace \hyperref[sec:169]{\S169}\par}\bi{For independent additive noise with variance equal to signal variance, observed IC equals true IC divided by $\sqrt2$. A true IC of 0.04 becomes about 0.0283. More independent dates sharpen the estimate around this lower value. Check data quality before retiring the forecast.}{独立加性噪声方差等于信号方差时，观测 IC 等于真实 IC 除以 $\sqrt2$。真实 IC 为 0.04 时观测值约为 0.0283。增加独立日期只能把这个较低的值估得更准。停用预测前应检查数据质量。}
+
+\par\medskip\phantomsection\label{map:XX}{\sffamily\bfseries\color{sea}XX\quad \bi{Importance or statistical evidence?}{重要性与统计证据}\hfill \hyperref[sec:112]{\S112}\enspace / \enspace \hyperref[sec:168]{\S168}\par}\bi{Given the controls, two independent copies of a fitted conditional mean with variance $v$ have difference variance $v+v-0=2v$. This gives a squared-error scale under a correct mean model. A significance claim also needs a valid null distribution for the comparison.}{给定控制变量，条件均值的两个独立副本方差均为 $v$，差的方差为 $v+v-0=2v$。均值模型正确时，这给出平方误差尺度。判断显著性还需构造有效的零假设分布。}
+
+\clearpage
+
+{\Large\sffamily\bfseries\color{ink}\bi{Decision guide}{决策速查}\quad XXI--XXV\par}\smallskip
+
+\par\medskip\phantomsection\label{map:XXI}{\sffamily\bfseries\color{sea}XXI\quad \bi{Which pairs enter the variance?}{方差里保留哪些配对}\hfill \hyperref[sec:118]{\S118}\enspace / \enspace \hyperref[sec:167]{\S167}\par}\bi{For $N$ stocks and $T$ dates, a row shares a stock with $T$ rows and a date with $N$ rows, counting itself twice. This leaves $T+N-1$ possible covariances per row. An industry shock persisting overnight can connect further pairs.}{在 $N$ 只股票、$T$ 个日期的完整面板中，每条记录与 $T$ 条同股、与 $N$ 条同日，自身算了两次。每条记录保留 $T+N-1$ 个可能的协方差。跨夜行业冲击还可能连接其他记录。}
+
+\par\medskip\phantomsection\label{map:XXII}{\sffamily\bfseries\color{sea}XXII\quad \bi{Does a premium diversify wealth?}{风险溢价能分散风险吗}\hfill \hyperref[sec:123]{\S123}\enspace / \enspace \hyperref[sec:190]{\S190}\par}\bi{For a zero-cost payoff $F$ with $\mathbb E[MF]=0$ and $\mathbb E[M]>0$, expanding covariance gives $\mathbb E[F]=-\operatorname{Cov}(M,F)/\mathbb E[M]$. Setting $\mathbb E[M]=1$ fixes units. A positive premium can compensate for losses when cash is most valuable.}{零成本收益 $F$ 满足 $\mathbb E[MF]=0$ 且 $\mathbb E[M]>0$ 时，展开协方差得 $\mathbb E[F]=-\operatorname{Cov}(M,F)/\mathbb E[M]$。取 $\mathbb E[M]=1$ 是归一化。正溢价可能补偿现金最宝贵时的亏损。}
+
+\par\medskip\phantomsection\label{map:XXIII}{\sffamily\bfseries\color{sea}XXIII\quad \bi{A lower bound before trading}{交易前的风险下界}\hfill \hyperref[sec:131]{\S131}\enspace / \enspace \hyperref[sec:178]{\S178}\par}\bi{For a forced active exposure $a^\top h=d$ and $V\succ0$, the minimum tracking variance is $d^2/(a^\top V^{-1}a)$ for nonzero $a$. Doubling the forced deviation quadruples the floor. Other constraints can only raise it or leave it unchanged.}{若强制 $a^\top h=d$ 且 $V\succ0$，对非零 $a$，最低跟踪方差为 $d^2/(a^\top V^{-1}a)$。强制偏离翻倍，下界变为四倍。增加其他约束只能抬高或保持这一下界。}
+
+\par\medskip\phantomsection\label{map:XXIV}{\sffamily\bfseries\color{sea}XXIV\quad \bi{How long can a short earn carry?}{空头能持有多久}\hfill \hyperref[sec:139]{\S139}\enspace / \enspace \hyperref[sec:188]{\S188}\par}\bi{With independent daily recall probability $p$, the probability of starting day three still invested is $(1-p)^2$. Expected exposure over three days is $1+(1-p)+(1-p)^2$ days. Apply the borrow charge only while invested and account separately for forced exit.}{每日独立召回概率为 $p$，第三天开始时仍持仓的概率为 $(1-p)^2$。三天预期持仓时间为 $1+(1-p)+(1-p)^2$ 天。只在持仓时计借券费，另计强制退出成本。}
+
+\par\medskip\phantomsection\label{map:XXV}{\sffamily\bfseries\color{sea}XXV\quad \bi{When two contracts share risk}{两份合约共担风险}\hfill \hyperref[sec:144]{\S144}\enspace / \enspace \hyperref[sec:175]{\S175}\par}\bi{If two positions each contribute a standalone volatility of $s$ and have correlation $\rho$, total variance is $2s^2(1+\rho)$. At $\rho=0.5$ true volatility exceeds the independence estimate by a factor of $\sqrt{1.5}$. Recompute after rounding contracts.}{两笔仓位各自波动率为 $s$，相关系数为 $\rho$，合计方差为 $2s^2(1+\rho)$。当 $\rho=0.5$ 时，实际波动率是独立假设估计值的 $\sqrt{1.5}$ 倍。合约取整后还要复算。}
+
+\clearpage
+
+{\Large\sffamily\bfseries\color{ink}\bi{Decision guide}{决策速查}\quad XXVI--XXX\par}\smallskip
+
+\par\medskip\phantomsection\label{map:XXVI}{\sffamily\bfseries\color{sea}XXVI\quad \bi{A smoother price can be stale}{平滑价格的滞后代价}\hfill \hyperref[sec:148]{\S148}\enspace / \enspace \hyperref[sec:187]{\S187}\par}\bi{For independent price noise variance $r$ and efficient increment variance $v$, averaging two prints leaves noise variance $r/2$ and adds lag variance $v/4$. It beats one print exactly if $r/2+v/4<r$, or $v<2r$. Recheck at each sampling frequency.}{独立价格噪声方差为 $r$，有效价格增量方差为 $v$。两笔均价留下 $r/2$ 的噪声方差，增加 $v/4$ 的滞后方差。优于单笔要求 $r/2+v/4<r$，即 $v<2r$。改变采样频率后要重新判断。}
+
+\par\medskip\phantomsection\label{map:XXVII}{\sffamily\bfseries\color{sea}XXVII\quad \bi{What is being shrunk?}{收缩的对象是什么}\hfill \hyperref[sec:154]{\S154}\enspace / \enspace \hyperref[sec:166]{\S166}\par}\bi{In a Gaussian update, prior variance $v$ and independent observation noise variance $s^2$ give precision $1/v+1/s^2$. The observation weight is $(1/s^2)/(1/v+1/s^2)=v/(v+s^2)$. Use dispersion of latent effects for the prior. Raw dispersion already includes noise.}{高斯更新中，先验方差 $v$ 和独立观测噪声方差 $s^2$ 对应总精度 $1/v+1/s^2$。观测权重为 $(1/s^2)/(1/v+1/s^2)=v/(v+s^2)$。先验应反映潜在效应的离散程度，原始观测的离散程度已经包含噪声。}
+
+\par\medskip\phantomsection\label{map:XXVIII}{\sffamily\bfseries\color{sea}XXVIII\quad \bi{Decide how often to look}{先确定检查频率}\hfill \hyperref[sec:165]{\S165}\enspace / \enspace \hyperref[sec:195]{\S195}\par}\bi{Even with independent tests under the null, twelve checks at 5\% give probability $1-0.95^{12}\approx46\%$ of at least one false alarm. Overlapping windows break independence. Use a fixed review date or a procedure valid for repeated looks.}{即使原假设下各检验独立，做十二次 5\% 检验至少一次误报的概率也为 $1-0.95^{12}\approx46\%$。重叠窗口破坏独立性。应固定复核日期或使用适合连续查看的方法。}
+
+\par\medskip\phantomsection\label{map:XXIX}{\sffamily\bfseries\color{sea}XXIX\quad \bi{Will a better fit pay for itself?}{拟合改善能否覆盖费用}\hfill \hyperref[sec:171]{\S171}\enspace / \enspace \hyperref[sec:52]{\S52}\par}\bi{For scalar curvature $k>0$ and incremental cost $c$, a fall in mean squared forecast error of $\Delta$ pays only if $\Delta>2kc$ under the unconstrained quadratic rule. At $k=100$ bp and $c=0.02$ bp, require more than 4 squared bp.}{无约束二次决策中，曲率 $k>0$，额外成本为 $c$，预测均方误差降幅 $\Delta$ 须满足 $\Delta>2kc$ 才能获益。若 $k=100$ 基点且 $c=0.02$ 基点，降幅须超过 4 平方基点。}
+
+\par\medskip\phantomsection\label{map:XXX}{\sffamily\bfseries\color{sea}XXX\quad \bi{A one-day limit or a path guarantee?}{单日限制还是全程保证}\hfill \hyperref[sec:173]{\S173}\enspace / \enspace \hyperref[sec:177]{\S177}\par}\bi{If the conditional breach probability on each surviving day is at most $p$, each survival factor is at least $1-p$. Multiplication gives survival of at least $(1-p)^T$ over $T$ days. A marginal daily guarantee alone cannot justify this product.}{若此前未越界时每天的条件越界概率至多为 $p$，则每日条件存续概率至少为 $1-p$。连乘得 $T$ 天存续概率至少为 $(1-p)^T$。仅有每日边际保证无法推出这一乘积。}
+
+\clearpage
+
+{\Large\sffamily\bfseries\color{ink}\bi{Decision guide}{决策速查}\quad XXXI--XXXIII\par}\smallskip
+
+\par\medskip\phantomsection\label{map:XXXI}{\sffamily\bfseries\color{sea}XXXI\quad \bi{A loss limit follows wealth}{亏损限制随净值变化}\hfill \hyperref[sec:179]{\S179}\enspace / \enspace \hyperref[sec:182]{\S182}\par}\bi{A loss of 8\% leaves 0.92 of peak wealth. Returning to the peak requires $0.92(1+r)=1$, so $r=0.08/0.92\approx8.70\%$. Reducing exposure can protect a floor while extending recovery time.}{亏损 8\% 后净值为高点的 0.92。回到高点要求 $0.92(1+r)=1$，故 $r=0.08/0.92\approx8.70\%$。降低敞口既可能保护底线，也可能延长恢复时间。}
+
+\par\medskip\phantomsection\label{map:XXXII}{\sffamily\bfseries\color{sea}XXXII\quad \bi{Which joint fill rate is worth buying?}{同步成交值多少}\hfill \hyperref[sec:185]{\S185}\enspace / \enspace \hyperref[sec:189]{\S189}\par}\bi{With fixed marginal rates, increasing joint fill probability by $\Delta q$ removes $2\Delta q$ of single fills. At 3 bp per pair and 4 bp per repair, one percentage point is worth $(3+2\times4)0.01=0.11$ bp. Compare this with the extra routing fee.}{边际成交率固定时，联合成交概率增加 $\Delta q$，单腿成交概率减少 $2\Delta q$。双腿赚 3 基点、补救花 4 基点时，联合概率提高一个百分点值 $(3+2\times4)0.01=0.11$ 基点。再与额外路由费比较。}
+
+\par\medskip\phantomsection\label{map:XXXIII}{\sffamily\bfseries\color{sea}XXXIII\quad \bi{What is the alternative use of capital?}{资金还有什么用途}\hfill \hyperref[sec:190]{\S190}\enspace / \enspace \hyperref[sec:195]{\S195}\par}\bi{If continuing a pilot earns 0.70 units including future choices and immediate redeployment earns 0.80 over the same periods, closing gains $0.80-0.70=0.10$. Replace a zero exit value by the attainable alternative only when that opportunity is lost by continuing.}{若试运行含未来选择在内值 0.70 单位，立即转投在同一期间值 0.80，关闭可多得 $0.80-0.70=0.10$。只有继续运行会放弃该机会时，才用可实现的替代价值取代零退出价值。}
+
+\endgroup
+\clearpage
+\phantomsection\label{guide:late}
+\section*{\bi{From data to capital allocation}{从数据到资金配置}}
+\bi{Choose the row by its assumption. The page link opens the derivation. Symbols are local to each row.}{先按适用条件选择公式。点击页码返回推导。每行的符号沿用对应正文。}
+\begingroup\small
+\renewcommand{\arraystretch}{1.52}
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+\bi{Setting}{适用情形}&\bi{Calculation}{计算式}&\bi{Page}{页码}\\\midrule
+\bi{Independent score noise}{独立得分噪声}&$\operatorname{IC}(X,Y)=\operatorname{IC}(F,Y)/\sqrt{1+r}$&\pageref{sec:105}\\
+\bi{Conditional copies}{条件独立副本}&$\mathbb E[(g-g')^2\mid Z]=2\operatorname{Var}(g\mid Z)$&\pageref{sec:112}\\
+\bi{Stable group losses}{组内损失稳定}&$\mathbb E_q[L]=\mathbb E_p[(q_G/p_G)L]$&\pageref{sec:120}\\
+\bi{Zero cost, $\mathbb E[M]=1$}{零成本，$\mathbb E[M]=1$}&$\mathbb E[F]=-\operatorname{Cov}(M,F)$&\pageref{sec:123}\\
+\bi{Equality limits}{等式限制}&$\operatorname{TE}_{\min}^2=d^\top(AV^{-1}A^\top)^{-1}d$&\pageref{sec:131}\\
+\bi{Constant recall rate $p>0$}{恒定召回概率 $p>0$}&$\mathbb E[\Pi]=(a-pC)[1-(1-p)^H]/p$&\pageref{sec:139}\\
+\bi{Uncorrelated legs}{各腿不相关}&$B^2=\sum_i D_i^2\sigma_i^2$&\pageref{sec:144}\\
+\bi{Stationary event rate}{平稳事件速率}&$\bar\lambda=\mu/(1-a/b),\quad 0<a<b$&\pageref{sec:151}\\
+\bi{Exchangeable errors}{误差可交换}&$k=\lceil(n+1)(1-\alpha)\rceil$&\pageref{sec:158}\\
+\bi{Gaussian IID returns}{独立同分布高斯收益}&$\sqrt T\,\hat S=\sqrt n\,\bar R/s$&\pageref{sec:165}\\
+\bi{Common error variance}{贡献项方差相同}&$N_{\rm eff}=1/(p^\top C p)$&\pageref{sec:167}\\
+\bi{Fixed active weights}{固定主动权重}&$\operatorname{Var}(B)=h^\top\Omega h$&\pageref{sec:172}\\
+\bi{Symmetric random walk}{对称随机游走}&$T_j=m^2-j^2,\quad |j|\le m$&\pageref{sec:177}\\
+\bi{Lognormal volume}{对数正态成交量}&$q\le\pi M\exp(s\Phi^{-1}(\alpha))$&\pageref{sec:184}\\
+\bi{Separate exit capacities}{独立使用各项额度}&$R_i(t)=(Q_i-\sum_{s=1}^t c_{is})_+$&\pageref{sec:188}\\
+\bi{One common risk}{一个共同风险源}&$x_i=(a_i-\pi b_i)/k_i$&\pageref{sec:192}\\
+\bottomrule
+\end{tabular*}\end{center}
+\subsection*{\bi{Translating notation between desks}{跨章节核对符号与单位}}
+\bi{Write $h=w-b$ for active holdings and $d=w-w^-$ for the order from current holdings. If $w=b$, active risk vanishes but $d$ can still consume liquidity. A risk limit applies to $h$, a trading fee to $d$.}{主动持仓记为 $h=w-b$，从当前持仓出发的订单记为 $d=w-w^-$。当 $w=b$ 时主动风险为零，$d$ 仍可能消耗流动性。主动风险限制作用于 $h$，交易费用作用于 $d$。}
+\bi{For decimal returns $r$, changing to bp gives $10^4 r$ and covariance $10^8 V$. To express the same objective $\mu^\top h-\lambda h^\top Vh/2$ in bp, divide $\lambda$ by $10^4$. Both terms then scale by $10^4$, leaving the optimizer unchanged.}{小数收益 $r$ 换成基点后为 $10^4 r$，协方差变为 $10^8 V$。若要把同一目标 $\mu^\top h-\lambda h^\top Vh/2$ 写成基点，须把 $\lambda$ 除以 $10^4$。两项就都乘以 $10^4$，最优解不变。}
+\endgroup

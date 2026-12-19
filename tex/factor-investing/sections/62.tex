@@ -1,12 +1,12 @@
 \section{\bi{When to stop expanding a library}{因子库何时停止扩张}}\label{sec:62}
 \bi{Assume independent unit-variance features in a fresh row $x$ with zero means. The true mean is $x^\top b$. In a fixed training design $X^\top X=T I_p$, $p\le T$, observe $Y=Xb+\epsilon$ with centered noise covariance $\sigma^2I$ independent of the new row. For a fixed subset $S$, orthogonality gives $X_S^\top X_{S^c}=0$ and $X_S^\top X_S=T I$. The normal equations therefore reduce to $T\hat b_S=T b_S+X_S^\top\epsilon$. For each included coordinate,}{新样本 $x$ 的特征独立、零均值、单位方差，真实均值为 $x^\top b$。固定训练设计 $X^\top X=T I_p$，$p\le T$，观测 $Y=Xb+\epsilon$，中心化噪声协方差为 $\sigma^2I$，且与新样本独立。对固定子集 $S$，正交性给出 $X_S^\top X_{S^c}=0$ 和 $X_S^\top X_S=T I$。正规方程化为 $T\hat b_S=T b_S+X_S^\top\epsilon$。对每个入选坐标，}
 \begin{equation}
-\hat b_j-b_j=X_j^\top\epsilon/T,\qquad E[(\hat b_j-b_j)^2]=\sigma^2 X_j^\top X_j/T^2=\sigma^2/T.
+\hat b_j-b_j=X_j^\top\epsilon/T,\qquad \mathbb E[(\hat b_j-b_j)^2]=\sigma^2 X_j^\top X_j/T^2=\sigma^2/T.
 \end{equation}
 \bi{For a prespecified subset $S$ set other estimates to zero. Conditional on training, $E_x[xx^\top]=I$ removes cross terms. Average over training noise.}{预先指定子集 $S$，未入选系数置零。给定训练样本后，$E_x[xx^\top]=I$ 消去交叉项。再对训练噪声平均，}
 \begin{equation}
-R(S)=E[(x^\top\hat b-x^\top b)^2]=|S|\sigma^2/T+\sum_{j\notin S}b_j^2.
+R(S)=\mathbb E[(x^\top\hat b-x^\top b)^2]=|S|\sigma^2/T+\sum_{j\notin S}b_j^2.
 \end{equation}
-\bi{Adding $j$ costs $\sigma^2/T$ and removes $b_j^2$. With $\sigma=100$ bp and $T=2500$ the break-even absolute slope is $100/50=2$ bp. Searching on estimated slopes changes the selected noise distribution. Section 32 controls false discoveries. Section 153 quantifies winner bias.}{增加 $j$ 多付 $\sigma^2/T$，少付 $b_j^2$。取 $\sigma=100$ 基点、$T=2500$，绝对斜率的临界值为 $100/50=2$ 基点。按估计斜率筛选会改变入选噪声分布。第 32 节讲如何控制错误发现，第 153 节量化冠军偏差。}
+\bi{Adding $j$ costs $\sigma^2/T$ and removes $b_j^2$. With $\sigma=100$ bp and $T=2500$ the break-even absolute slope is $100/50=2$ bp. Searching on estimated slopes changes the selected noise distribution. \hyperref[sec:32]{Section 32} controls false discoveries. \hyperref[sec:153]{Section 153} quantifies winner bias.}{增加 $j$ 多付 $\sigma^2/T$，少付 $b_j^2$。取 $\sigma=100$ 基点、$T=2500$，绝对斜率的临界值为 $100/50=2$ 基点。按估计斜率筛选会改变入选噪声分布。\hyperref[sec:32]{第 32 节}讲如何控制错误发现，\hyperref[sec:153]{第 153 节}量化冠军偏差。}
 \plotfig{24}{\bi{For eight decreasing true slopes, omitted signal falls as estimation variance grows. Their sum is minimized after three inputs.}{八个真实斜率递减，遗漏信号减少而估计方差增加。两者之和在三个输入处最小。}}
 \bi{The plotted slopes are $(5,4,3,1.9,1.6,1.2,0.8,0.4)$ bp. For the fourth input the change is $4-1.9^2=0.39$ squared bp. Here risk refers to prediction error. To convert to investment utility the scalar curvature must be common across comparisons.}{图中斜率依次为 $(5,4,3,1.9,1.6,1.2,0.8,0.4)$ 基点。第四个输入的边际代价为 $4-1.9^2=0.39$ 平方基点。此处风险指预测误差，换算投资效用还需各方案共用相同标量曲率。}

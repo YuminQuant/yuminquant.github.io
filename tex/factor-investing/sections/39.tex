@@ -1,6 +1,6 @@
 \section{\bi{Equal, nonnegative and signed blends}{等权、非负权重与可正可负的组合}}\label{sec:39}
 
-\bi{Keep the ordering \(a\ge b\ge0\), \(a>0\), \(|\rho|<1\) from Section 38. The benchmark is the stronger score's IC \(a\). A sign restriction here applies to the coefficients of the two scores. The stock portfolio can still contain long and short positions.}{沿用第 38 节的排序 \(a\ge b\ge0\)、\(a>0\)、\(|\rho|<1\)。比较基准是较强得分的 IC，即 \(a\)。这里的符号约束施加在两个得分的组合系数上，最终股票组合仍可同时包含多头和空头。}
+\bi{Keep the ordering \(a\ge b\ge0\), \(a>0\), \(|\rho|<1\) from \hyperref[sec:38]{Section 38}. The benchmark is the stronger score's IC \(a\). A sign restriction here applies to the coefficients of the two scores. The stock portfolio can still contain long and short positions.}{沿用\hyperref[sec:38]{第 38 节}的排序 \(a\ge b\ge0\)、\(a>0\)、\(|\rho|<1\)。比较基准是较强得分的 IC，即 \(a\)。这里的符号约束施加在两个得分的组合系数上，最终股票组合仍可同时包含多头和空头。}
 
 \subsection*{\bi{How much of the second score should enter?}{第二个得分应加入多少？}}
 
@@ -54,7 +54,7 @@
 
 \bi{\textbf{A ceiling for similar scores.} For \(t\ge0\), replacing \(b\) by \(a\) cannot reduce \(I(t)\). The resulting expression peaks at \(t=1\) by the derivative above. Correlation also cannot exceed one, so}{\textbf{相似得分的增益上限。} 对 \(t\ge0\)，将 \(b\) 替换为 \(a\) 不会降低 \(I(t)\)。根据前面的导数，替换后的表达式在 \(t=1\) 达到最大值。相关系数也不能超过一，因此}
 \begin{equation}
- \mathrm{IC}_{\rm nonnegative}
+ \operatorname{IC}_{\rm nonnegative}
  \le\min\left\{1,\frac{2a}{\sqrt{2+2\rho}}\right\}
  =\min\left\{1,a\sqrt{\frac{2}{1+\rho}}\right\}.
 \end{equation}
@@ -62,7 +62,7 @@
 
 \subsection*{\bi{A decision map for two positive signals}{两个正向信号的决策图}}
 
-\bi{Fix \(a=0.05\) and put \(q=b/a\). All points shown for \(0\le\rho\le0.98\), \(0\le q\le1\) satisfy the feasibility condition of Section 38. The boundaries are \(q=\rho\) and \(q=\sqrt{2+2\rho}-1\). On the lower line the candidate adds no linear information.}{固定 \(a=0.05\)，记 \(q=b/a\)。图中 \(0\le\rho\le0.98\)、\(0\le q\le1\) 范围内的点都满足第 38 节的可行性条件。两条边界为 \(q=\rho\) 和 \(q=\sqrt{2+2\rho}-1\)。在下方直线上，候选信号不提供新增线性信息。}
+\bi{Fix \(a=0.05\) and put \(q=b/a\). All points shown for \(0\le\rho\le0.98\), \(0\le q\le1\) satisfy the feasibility condition of \hyperref[sec:38]{Section 38}. The boundaries are \(q=\rho\) and \(q=\sqrt{2+2\rho}-1\). On the lower line the candidate adds no linear information.}{固定 \(a=0.05\)，记 \(q=b/a\)。图中 \(0\le\rho\le0.98\)、\(0\le q\le1\) 范围内的点都满足\hyperref[sec:38]{第 38 节}的可行性条件。两条边界为 \(q=\rho\) 和 \(q=\sqrt{2+2\rho}-1\)。在下方直线上，候选信号不提供新增线性信息。}
 \plotfig{18}{\bi{Above the solid curve an equal split improves IC. Between the curves a small positive weight helps. Below the dashed line improvement requires subtraction.}{实线上方等权组合可提高 IC。两线之间，小幅正权重有效。虚线下方需要负权重才能改善。}}
 \bi{}{\clearpage}
 \begin{center}\small
@@ -81,4 +81,4 @@
 
 \bi{In the first row the gain is only \(0.00013\). In row three the difference direction predicts returns. Here \(t_*=(0.0400-0.0495)/(0.0500-0.0396)\approx-0.9135\). The signed optimum subtracts most of \(X_2\) from \(X_1\), so small differences in scores matter greatly.}{第一行只提高了 \(0.00013\)。第三行中，两个得分的差异方向能预测收益。此时 \(t_*=(0.0400-0.0495)/(0.0500-0.0396)\approx-0.9135\)。最优正负权重组合从 \(X_1\) 中减去了大部分 \(X_2\)，因而得分之间的微小差异会产生很大影响。}
 
-\bi{In row four, \(\rho=0.05\) permits a small positive weight, but an equal split reduces IC to \(0.04140\). The optimal ratio is \(0.0075/0.0495\approx0.152\), equivalent to \(13.2\%\) of total weight on \(X_2\). These population optima use known moments. Before adopting any rule, Section 40 checks which correlations enter the calculation and what happens when they are estimated.}{第四行中，\(\rho=0.05\) 时适合加入少量正权重，但等权会将 IC 降至 \(0.04140\)。最优比值为 \(0.0075/0.0495\approx0.152\)，即 \(X_2\) 占总权重的 \(13.2\%\)。这些总体最优解假设各个矩已知。采用任何规则之前，第 40 节将考察应使用哪种相关系数，以及估计误差会造成什么后果。}
+\bi{In row four, \(\rho=0.05\) permits a small positive weight, but an equal split reduces IC to \(0.04140\). The optimal ratio is \(0.0075/0.0495\approx0.152\), equivalent to \(13.2\%\) of total weight on \(X_2\). These population optima use known moments. Before adopting any rule, \hyperref[sec:40]{Section 40} checks which correlations enter the calculation and what happens when they are estimated.}{第四行中，\(\rho=0.05\) 时适合加入少量正权重，但等权会将 IC 降至 \(0.04140\)。最优比值为 \(0.0075/0.0495\approx0.152\)，即 \(X_2\) 占总权重的 \(13.2\%\)。这些总体最优解假设各个矩已知。采用任何规则之前，\hyperref[sec:40]{第 40 节}将考察应使用哪种相关系数，以及估计误差会造成什么后果。}

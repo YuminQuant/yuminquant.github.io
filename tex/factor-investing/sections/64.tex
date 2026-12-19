@@ -1,7 +1,7 @@
 \section{\bi{Why tracking error can surprise}{跟踪误差为何超出预测}}\label{sec:64}
 \bi{Two candidate active books each have true variance $v$. Their independent estimates equal $v-d$ or $v+d$ with equal probability, $0<d<v$. Both estimates are unbiased before selection. Choose the lower estimate. It equals the high value only when both are high.}{两个候选主动组合的真实方差均为 $v$。两个独立估计各以相同概率取 $v-d$ 或 $v+d$，$0<d<v$。选择前均无偏。选估计较低者，只有两者都高时才取高值。}
 \begin{equation}
-E[\hat v_{\rm chosen}]=\tfrac34(v-d)+\tfrac14(v+d)=v-d/2.
+\mathbb E[\hat v_{\rm chosen}]=\tfrac34(v-d)+\tfrac14(v+d)=v-d/2.
 \end{equation}
 \bi{Use a common annual horizon. In squared percentage points take $v=36,d=20$. A 4 percent forecast occurs three quarters of the time although true tracking error is 6 percent. Expected estimated variance is 26. Taking its square root differs from averaging forecast volatilities.}{统一按年度计，以百分点平方计，取 $v=36,d=20$。真实跟踪误差为百分之六，却有四分之三的概率预测为百分之四。预测方差均值为 26。对它开方与逐次波动率取平均不同。}
 \subsection*{\bi{Two biases in one monitoring statistic}{同一个监测指标里的两种偏差}}

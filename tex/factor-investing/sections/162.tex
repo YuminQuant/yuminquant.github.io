@@ -1,5 +1,5 @@
 \section{\bi{Did the signal fade or did capital respond?}{信号变弱，还是资金涌入}}\label{sec:162}
-\bi{Section 97 measures overlap and Section 128 solves for simultaneous entry. Here ask what the same signal would have earned without competing capital. Let $a_t$ be the expected net edge in bp before rival impact, $q_t$ competing flow in standard units and $\kappa>0$ the loss per unit. A realized payoff satisfies}{第 97 节度量拥挤，第 128 节求同时进场的均衡。这里问若无竞争资金，同一信号原本能赚多少。令 $a_t$ 为竞争冲击前的预期净优势，单位为基点，$q_t$ 为标准单位的竞争流量，$\kappa>0$ 为单位损耗。实现收益满足}
+\bi{Section 97 measures overlap and \hyperref[sec:128]{Section 128} solves for simultaneous entry. Here ask what the same signal would have earned without competing capital. Let $a_t$ be the expected net edge in bp before rival impact, $q_t$ competing flow in standard units and $\kappa>0$ the loss per unit. A realized payoff satisfies}{第 97 节度量拥挤，\hyperref[sec:128]{第 128 节}求同时进场的均衡。这里问若无竞争资金，同一信号原本能赚多少。令 $a_t$ 为竞争冲击前的预期净优势，单位为基点，$q_t$ 为标准单位的竞争流量，$\kappa>0$ 为单位损耗。实现收益满足}
 \begin{equation}
 Y_t=a_t-\kappa q_t+\epsilon_t,\qquad \mathbb E[\epsilon_t\mid a_t,q_t]=0 .
 \end{equation}
@@ -7,7 +7,7 @@ Y_t=a_t-\kappa q_t+\epsilon_t,\qquad \mathbb E[\epsilon_t\mid a_t,q_t]=0 .
 \begin{equation}
 (a_t+cq_t)-(\kappa+c)q_t=a_t-\kappa q_t .
 \end{equation}
-\bi{Thus the same tape admits different impact coefficients. Under Section 156 an external shock $Z$ with $\operatorname{Cov}(Z,a_t+\epsilon_t)=0$ and $\operatorname{Cov}(Z,q_t)\ne0$ gives $\kappa=-\operatorname{Cov}(Z,Y_t)/\operatorname{Cov}(Z,q_t)$ by taking covariances. A demand shock that also reveals fundamentals can violate this condition.}{因此同一份交易记录可对应不同冲击系数。按第 156 节，若外部冲击 $Z$ 满足 $\operatorname{Cov}(Z,a_t+\epsilon_t)=0$ 且 $\operatorname{Cov}(Z,q_t)\ne0$，两边取协方差得 $\kappa=-\operatorname{Cov}(Z,Y_t)/\operatorname{Cov}(Z,q_t)$。同时透露基本面信息的需求冲击可能违反该条件。}
+\bi{Thus the same tape admits different impact coefficients. Under \hyperref[sec:156]{Section 156} an external shock $Z$ with $\operatorname{Cov}(Z,a_t+\epsilon_t)=0$ and $\operatorname{Cov}(Z,q_t)\ne0$ gives $\kappa=-\operatorname{Cov}(Z,Y_t)/\operatorname{Cov}(Z,q_t)$ by taking covariances. A demand shock that also reveals fundamentals can violate this condition.}{因此同一份交易记录可对应不同冲击系数。按\hyperref[sec:156]{第 156 节}，若外部冲击 $Z$ 满足 $\operatorname{Cov}(Z,a_t+\epsilon_t)=0$ 且 $\operatorname{Cov}(Z,q_t)\ne0$，两边取协方差得 $\kappa=-\operatorname{Cov}(Z,Y_t)/\operatorname{Cov}(Z,q_t)$。同时透露基本面信息的需求冲击可能违反该条件。}
 \subsection*{\bi{Delayed entry can look like model instability}{滞后进场也会导致收益振荡}}
 \bi{Hold $a_t=a$ fixed and suppose flow adjusts toward $b(a-\kappa q_t)$ with $b>0$ at speed $0<\lambda\le1$. In this local linear model,}{固定 $a_t=a$，设流量以速度 $0<\lambda\le1$ 向 $b(a-\kappa q_t)$ 调整，其中 $b>0$。在这个局部线性模型中，}
 \begin{equation}

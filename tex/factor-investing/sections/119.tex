@@ -1,11 +1,11 @@
 \section{\bi{New names or new dates?}{预测新股票还是新日期}}\label{sec:119}
 \bi{Consider $Y_{it}=a_i+e_{it}$ with independent centered effects of variances $A,C$. Memorize each training name's mean from $m$ dates. On a later date the new shock is independent. The same stock effect appears on both sides and cancels.}{设 $Y_{it}=a_i+e_{it}$，各效应独立、均值零，方差为 $A,C$。记住各训练股票过去 $m$ 日的均值。预测同一股票另一天时，只有新冲击独立，两边相同的持久分量抵消，}
 \begin{equation}
-Y_{i,m+1}-\bar Y_i=e_{i,m+1}-\bar e_i,\qquad MSE_{\rm seen}=C+C/m .
+Y_{i,m+1}-\bar Y_i=e_{i,m+1}-\bar e_i,\qquad \operatorname{MSE}_{\rm seen}=C+C/m .
 \end{equation}
-\bi{Use zero for a new name. Nothing cancels, so $MSE_{\rm new}=A+C$. Memorization helps on familiar names only when $C/m<A$. A new-name fraction $p$ produces}{新股票预测为零，没有抵消项，故 $MSE_{\rm new}=A+C$。仅当 $C/m<A$ 时记忆才对老股票有利。新股票占比 $p$ 下，}
+\bi{Use zero for a new name. Nothing cancels, so $\operatorname{MSE}_{\rm new}=A+C$. Memorization helps on familiar names only when $C/m<A$. A new-name fraction $p$ produces}{新股票预测为零，没有抵消项，故 $\operatorname{MSE}_{\rm new}=A+C$。仅当 $C/m<A$ 时记忆才对老股票有利。新股票占比 $p$ 下，}
 \begin{equation}
-MSE=(1-p)(C+C/m)+p(A+C).
+\operatorname{MSE}=(1-p)(C+C/m)+p(A+C).
 \end{equation}
 \bi{With $C=10000,A=25,m=500$, errors are 10020 and 10025 squared bp. Date splits estimate performance on the future mix. Hold out names within a forward split to isolate the onboarding cost. Report both before transferring a model to another index.}{取 $C=10000,A=25,m=500$，两种误差为 10020 和 10025 平方基点。日期切分评价未来混合样本。在前推验证中再留出股票，才能单看新股代价。模型跨指数迁移前应报告两者。}
 \bi{Compare both rules on the same target. Predicting zero for every stock costs $A+C$ regardless of coverage. Memorizing familiar names saves $(1-p)(A-C/m)$ on average. With 40 percent new names the saving is $0.6(25-20)=3$ squared bp. This gain relies on persistence of the stock effect.}{在同一个目标总体上比较两条规则。统一预测零的误差为 $A+C$，不受覆盖率影响。记住老股票的均值平均节约 $(1-p)(A-C/m)$。若四成为新股票，节约 $0.6(25-20)=3$ 平方基点。此收益依赖个股效应持续的假设。}

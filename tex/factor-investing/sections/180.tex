@@ -10,10 +10,11 @@ g'(f)=\mathbb E\frac R{1+fR},\qquad g''(f)=-\mathbb E\frac{R^2}{(1+fR)^2}<0 .
 \end{equation}
 \subsection*{\bi{What does the growth optimum buy?}{增长最优仓位是多少}}
 
-\bi{For $R=\pm a$ with up probability $p>1/2$ and $a>0$, multiply by the positive product of denominators on $0<f<1/a$.}{令 $R=\pm a$，上涨概率为 $p>1/2$，$a>0$。在 $0<f<1/a$ 内同乘两个分母的正乘积，}
+\bi{For $R=\pm a$ with up probability $1/2<p<1$ and $a>0$, multiply by the positive product of denominators on $0<f<1/a$.}{令 $R=\pm a$，上涨概率为 $1/2<p<1$，$a>0$。在 $0<f<1/a$ 内同乘两个分母的正乘积，}
 \begin{equation}
 (1-f^2a^2)g'(f)=pa(1-fa)-(1-p)a(1+fa)=a(2p-1-fa).
 \end{equation}
+\bi{Concavity supplies a second check. Each outcome contributes $\log(1+fR)$ with second derivative $-R^2/(1+fR)^2$. Both outcomes have nonzero returns, so their probability-weighted average is strictly concave wherever both wealth factors are positive.}{可用凹性复核。每种结果贡献 $\log(1+fR)$，二阶导数为 $-R^2/(1+fR)^2$。两种收益均非零，故在两个财富乘数都为正时，加权平均严格凹。}
 \bi{Thus the unique growth optimum is $f_*=(2p-1)/a$. With $p=0.505,a=0.01$ it is one. At leverage two the Sharpe is unchanged. Yet $g(1)\approx0.000050$ and $g(2)\approx-0.0000000133$. A twofold position removes almost all expected log growth.}{故唯一增长最优仓位为 $f_*=(2p-1)/a$。取 $p=0.505,a=0.01$，最优为一。杠杆加倍不改变夏普，但 $g(1)\approx0.000050$，$g(2)\approx-0.0000000133$。两倍仓位几乎消耗全部预期对数增长。}
 
 \bi{At this $a$, changing $p$ by 0.002 changes $f_*$ by $2(0.002)/0.01=0.4$. The model assumes known probabilities. Estimate uncertainty and enforce loss and financing limits before sizing.}{在这个 $a$ 下，$p$ 改变 0.002 会使 $f_*$ 改变 $2(0.002)/0.01=0.4$。模型假设概率已知。决定规模前应评估估计误差，并施加亏损及融资限制。}

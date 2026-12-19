@@ -1,6 +1,6 @@
 \section{\bi{A probability limit on style deviations}{以概率约束风格偏离}}\label{sec:173}
 
-\bi{Suppose $B$ from Section 172 is conditionally Gaussian with mean $\mu$ and standard deviation $s>0$. For a two-sided band $[-d,d]$, subtract $\mu$ and divide by $s$ at both ends.}{假设第 172 节的 $B$ 条件服从高斯分布，均值 $\mu$，标准差 $s>0$。对双侧区间 $[-d,d]$，两端都减去 $\mu$ 再除以 $s$，}
+\bi{Suppose $B$ from \hyperref[sec:172]{Section 172} is conditionally Gaussian with mean $\mu$ and standard deviation $s>0$. For a two-sided band $[-d,d]$, subtract $\mu$ and divide by $s$ at both ends.}{假设\hyperref[sec:172]{第 172 节}的 $B$ 条件服从高斯分布，均值 $\mu$，标准差 $s>0$。对双侧区间 $[-d,d]$，两端都减去 $\mu$ 再除以 $s$，}
 \begin{equation}
 P(|B|\le d)=\Phi((d-\mu)/s)-\Phi((-d-\mu)/s).
 \end{equation}
@@ -15,4 +15,4 @@ P(|B|\le d)=\Phi((d-\mu)/s)-\Phi((-d-\mu)/s).
 
 \bi{For ten styles and 5\% total breach probability, assign each tail $0.05/20=0.0025$. This raises $z$ to 2.807 by the union bound, regardless of cross-style dependence. All guarantees depend on calibrated conditional distributions, including after optimization.}{十个风格合计越界概率不超过 5\% 时，每尾分到 $0.05/20=0.0025$。由并集界，$z$ 升至 2.807，无须假设风格独立。保证依赖校准正确的条件分布，优化选仓后也要满足。}
 
-\bi{For a diagnostic compare the standardized realized errors with the assumed law using genuinely later data. A one-day conditional probability for a single decision does not certify a full year of daily compliance. To budget breaches across dates, return to Section 104.}{诊断时应在真正的后续样本上，将实现误差标准化后与假设分布比较。单次决策的单日条件概率不能保证全年逐日合规。若要跨日分配越界概率，回到第 104 节。}
+\bi{For a diagnostic compare the standardized realized errors with the assumed law using genuinely later data. A one-day conditional probability for a single decision does not certify a full year of daily compliance. To budget breaches across dates, return to \hyperref[sec:104]{Section 104}.}{诊断时应在真正的后续样本上，将实现误差标准化后与假设分布比较。单次决策的单日条件概率不能保证全年逐日合规。若要跨日分配越界概率，回到\hyperref[sec:104]{第 104 节}。}

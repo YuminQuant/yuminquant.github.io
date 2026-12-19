@@ -1,7 +1,7 @@
 \section{\bi{Factor returns and regression coefficients}{因子收益与回归系数}}\label{sec:08}
 
 \bi{An IC of $0.05$ is dimensionless. What return did the strategy earn? To answer, specify a portfolio whose positions can be set at the decision date. Section~1 supplied a weighted result. Here we derive the equal-weight identities explicitly and track their units through changes in exposure, regression scale and time aggregation.}
-{IC 为 $0.05$ 是一个无量纲的结果。策略到底赚了多少？要回答这个问题，先给出决策日即可确定的仓位。第 1 节已有加权结果。下面逐步推导等权情形，并追踪调整敞口、回归尺度与时间汇总方式后各个量的单位。}
+{IC 为 $0.05$ 是一个无量纲的结果。策略到底赚了多少？要回答这个问题，先给出决策日即可确定的仓位。\hyperref[sec:01]{第 1 节}已有加权结果。下面逐步推导等权情形，并追踪调整敞口、回归尺度与时间汇总方式后各个量的单位。}
 
 \subsection*{\bi{From scores to positions}{从得分到仓位}}
 \bi{At $t$, observe scores $F_{i,t}$ for $n$ stocks. For positive total-return prices $X_{i,t}$ that incorporate distributions, the holding-period return is $R_{i,t+1}=X_{i,t+1}/X_{i,t}-1$. Use the same stocks throughout. Suppress time subscripts by writing $F=F_t$ and $R=R_{t+1}$. For any columns $x,y$ use}
@@ -32,7 +32,7 @@
  \end{aligned}
 \end{equation}
 \bi{The identity is realized after the holding interval. Neither realized IC nor realized dispersion is an input to the positions. A common nonzero return cancels. If every return is identical, the portfolio earns zero and IC is undefined. At $0.05$ IC and $2\%$ dispersion the linear trade earns $10$ bp. The $35.1$ bp in Section~6 describes another trade under additional assumptions.}
-{这是持有期结束后成立的实现值恒等式。建仓无需知道实现 IC 或实现收益离散度。非零的共同收益会抵消。若所有收益相同，组合收益为零，IC 无定义。当 IC 为 $0.05$、离散度为 $2\%$ 时，线性组合赚取 $10$ bp。第 6 节的 $35.1$ bp 则对应附加模型假设下的另一种交易。}
+{这是持有期结束后成立的实现值恒等式。建仓无需知道实现 IC 或实现收益离散度。非零的共同收益会抵消。若所有收益相同，组合收益为零，IC 无定义。当 IC 为 $0.05$、离散度为 $2\%$ 时，线性组合赚取 $10$ bp。\hyperref[sec:06]{第 6 节}的 $35.1$ bp 则对应附加模型假设下的另一种交易。}
 
 \subsection*{\bi{Which exposure is fixed?}{固定了哪种敞口？}}
 \bi{Gross exposure is $G=\sum_i|w_i|=n^{-1}\sum_i|f_i|$. By Cauchy--Schwarz it is at most the root mean square of $f$, which is one. It need not be the same on different dates. Scaling to one unit gross gives}
@@ -72,7 +72,7 @@
  =\operatorname{IC}_t\sigma_{R,t+1}.
 \end{equation}
 \bi{Adding controls replaces the score by its residual and changes the exposure normalization, as Section~9 shows.}
-{加入控制变量后，得分将由其残差替代，敞口归一化也会改变。第 9 节将推导具体权重。}
+{加入控制变量后，得分将由其残差替代，敞口归一化也会改变。\hyperref[sec:09]{第 9 节}将推导具体权重。}
 
 \subsection*{\bi{A positive mean IC and a negative return}{平均 IC 为正，组合收益却为负}}
 \bi{For the same $T$ valid dates let $s_t=\sigma_{R,t+1}$ use divisor $n$ and let $\langle x\rangle=T^{-1}\sum_t x_t$. Add and subtract the means of both variables. The two terms linear in deviations sum to zero.}
@@ -138,3 +138,5 @@
 \end{tabular}
 \end{center}
 \bi{A check on units helps here. The research weight of stock F is about 24.4 percent only because the example has six names. Multiplying the entire trade by one tenth reduces its loss from 12.20 to 1.22 bp. Rankings and both correlations stay fixed. Use the actual portfolio scale before quoting the money at risk.}{注意仓位单位。这个六股算例里，股票 F 的研究权重约为百分之 24.4。把组合整体缩至十分之一，这次冲击的损失就从 12.20 降到 1.22 基点，排序和各项相关系数均不变。报告风险金额前还要代入实际投资规模。}
+
+\bi{To translate a sample standard deviation, let $S$ be the sum of squared deviations. Then $\sqrt{S/n}=\sqrt{(n-1)/n}\sqrt{S/(n-1)}$. Pearson IC is unchanged under consistent divisors. In a payoff identity the dispersion and positions must use matching conventions.}{设离差平方和为 $S$，则 $\sqrt{S/n}=\sqrt{(n-1)/n}\sqrt{S/(n-1)}$。统一改变分母不会改变皮尔逊 IC，但在收益恒等式中，标准差和持仓的口径必须配套。}

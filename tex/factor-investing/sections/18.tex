@@ -14,7 +14,7 @@
 \begin{aligned}
  \operatorname{Cov}(S,Y)&=\mathbb E[w^\top FY]=w^\top c,\\
  \operatorname{Var}(S)&=\mathbb E[w^\top FF^\top w]=w^\top\Sigma w,\\
- \mathrm{IC}(w)&=\frac{w^\top c}{\sqrt{w^\top\Sigma w}}.
+ \operatorname{IC}(w)&=\frac{w^\top c}{\sqrt{w^\top\Sigma w}}.
 \end{aligned}
 \end{equation}
 \bi{A positive rescaling multiplies numerator and denominator equally. The entries of $w$ weight forecasts. Turning the composite into asset holdings still requires a separate rule, such as a cross-sectional linear position or a time-series threshold.}{乘以正数时分子、分母同比例变化。$w$ 的元素是预测信号的权重。组合分数如何变成资产仓位，仍需另行指定规则，例如截面线性仓位或时序阈值策略。}
@@ -85,4 +85,4 @@
  \frac{c_1+c_2}{\sqrt{2+2\rho}}>c_1
  \iff c_2>c_1\big(\sqrt{2+2\rho}-1\big).
 \end{equation}
-\bi{At $\rho=0.8$, $c_1=0.05$ the cutoff is about $0.0449$. A second IC of $0.02$ lowers the blend to $0.0369$. Section 19 shows why subtracting some of that second signal can help. Part VIII compares the exact boundaries for equal, nonnegative and signed combinations.}{若 $\rho=0.8$、$c_1=0.05$，门槛约为 $0.0449$。第二个 IC 仅为 $0.02$ 时，组合 IC 降至 $0.0369$。第 19 节将解释为何减去部分第二信号反而能改善预测。第八部分会比较等权、非负权和允许负权三种规则的精确边界。}
+\bi{At $\rho=0.8$, $c_1=0.05$ the cutoff is about $0.0449$. A second IC of $0.02$ lowers the blend to $0.0369$. \hyperref[sec:19]{Section 19} shows why subtracting some of that second signal can help. Part VIII compares the exact boundaries for equal, nonnegative and signed combinations.}{若 $\rho=0.8$、$c_1=0.05$，门槛约为 $0.0449$。第二个 IC 仅为 $0.02$ 时，组合 IC 降至 $0.0369$。\hyperref[sec:19]{第 19 节}将解释为何减去部分第二信号反而能改善预测。第八部分会比较等权、非负权和允许负权三种规则的精确边界。}

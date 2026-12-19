@@ -2,6 +2,6 @@
 \bi{Let the print be $P_t=M_t+sQ_t/2$ with constant spread $s$. Efficient price increments are independent, centered with variance $v>0$. Trade signs $Q_t$ are independent fair signs independent of those increments.}{设成交价 $P_t=M_t+sQ_t/2$，价差 $s$ 固定。有效价格增量独立、均值零、方差 $v>0$。成交方向 $Q_t$ 为独立等概率正负号，与增量独立。}
 \bi{Consecutive changes share only $Q_t$, once positive and once negative. Independence gives $\operatorname{Var}(Q_t-Q_{t-1})=1+1-2(0)=2$.}{相邻变动只共享 $Q_t$，一次为正一次为负。独立性给出 $\operatorname{Var}(Q_t-Q_{t-1})=1+1-2(0)=2$，}
 \begin{equation}
-\begin{aligned}\Delta P_t&=\Delta M_t+s(Q_t-Q_{t-1})/2,\\ \operatorname{Cov}(\Delta P_t,\Delta P_{t+1})&=-s^2 E[Q_t^2]/4=-s^2/4,\\ IC(-\Delta P_t,\Delta P_{t+1})&=\frac{s^2/4}{v+s^2/2}.\end{aligned}
+\begin{aligned}\Delta P_t&=\Delta M_t+s(Q_t-Q_{t-1})/2,\\ \operatorname{Cov}(\Delta P_t,\Delta P_{t+1})&=-s^2 \mathbb E[Q_t^2]/4=-s^2/4,\\ \operatorname{IC}(-\Delta P_t,\Delta P_{t+1})&=\frac{s^2/4}{v+s^2/2}.\end{aligned}
 \end{equation}
 \bi{For $s=2,v=18$ in ticks and squared ticks this is $1/20=0.05$. The signal has zero covariance with the next efficient move. Under immediate crossing at an unchanged spread a round trip costs two ticks before fees.}{按跳和跳的平方取 $s=2,v=18$，结果为 $1/20=0.05$。信号与下一期有效价格变动的协方差为零。价差不变时双向主动成交，另计费用前就付出两跳。}

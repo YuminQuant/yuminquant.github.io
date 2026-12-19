@@ -19,9 +19,9 @@
 
 \bi{Choose the candidate $L$ and $h$ values before examining the test block. Let $\mathcal T$ contain the dates usable for every pair, after the longest warm-up and excluding incomplete forward windows. Write $x_t=x_t^{(L)}$ and $y_t=y_t^{(h)}$ within a cell. Pearson IC centers the two series. Cosine IC (CosIC) leaves the origin fixed. Compute both over the same $\mathcal T$, with positive denominators.}{在查看测试期之前选定 $L$ 和 $h$ 的候选值。将最长预热期和未来窗口不完整的日期剔除，得到所有组合都能使用的日期集合 $\mathcal T$。在一个单元格内简写 $x_t=x_t^{(L)}$、$y_t=y_t^{(h)}$。皮尔逊 IC 对两个序列做中心化，余弦 IC（CosIC）保留原点。在相同的 $\mathcal T$ 上计算两者，并要求各自的分母为正。}
 \begin{equation}
- \mathrm{IC}_{L,h}=\operatorname{Corr}_{t\in\mathcal T}(x_t,y_t),
+ \operatorname{IC}_{L,h}=\operatorname{Corr}_{t\in\mathcal T}(x_t,y_t),
  \qquad
- \mathrm{CosIC}_{L,h}=
+ \operatorname{CosIC}_{L,h}=
  \frac{\sum_{t\in\mathcal T}x_ty_t}
  {\sqrt{\sum_{t\in\mathcal T}x_t^2}\sqrt{\sum_{t\in\mathcal T}y_t^2}}.
 \end{equation}

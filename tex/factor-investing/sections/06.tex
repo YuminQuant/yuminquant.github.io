@@ -1,7 +1,7 @@
 \section{\bi{Portfolio sorting and quantile returns}{组合排序与分位数组合收益}}\label{sec:06}
 
 \bi{Can we forecast a decile spread from an IC? Section~4 showed why a single correlation cannot describe an arbitrary response curve. Here we supply two extra pieces of information, a distribution for the score and a shape for its conditional payoff. The result is a population benchmark for the finite sorts of Section~5.}
-{能否从 IC 推算十分组收益差？第 4 节说明了单个相关系数为何无法刻画任意响应曲线。现在增加两条信息，即得分的分布和条件收益的函数形式。所得总体结果可以作为第 5 节有限样本排序的比较基准。}
+{能否从 IC 推算十分组收益差？\hyperref[sec:04]{第 4 节}说明了单个相关系数为何无法刻画任意响应曲线。现在增加两条信息，即得分的分布和条件收益的函数形式。所得总体结果可以作为\hyperref[sec:05]{第 5 节}有限样本排序的比较基准。}
 
 \subsection*{\bi{A conditional mean in the upper tail}{上尾的条件均值}}
 \bi{Take $X$ to be a standard normal score. Let $Y$ be the forward return with mean $\mu_Y$, standard deviation $0<\sigma_Y<\infty$ and correlation $\rho=\operatorname{Corr}(X,Y)$. Assume a linear conditional mean. Its intercept must be $\mu_Y$ because $\mathbb E[X]=0$. Its slope must be $\operatorname{Cov}(X,Y)/\operatorname{Var}(X)=\rho\sigma_Y$, so}
@@ -53,7 +53,7 @@
 \end{tabular}
 \end{center}
 \bi{For $\rho=0.05$ and $\sigma_Y=2\%$, the predicted decile spread before costs is $3.510(0.05)(2\%)=35.1$ bp, or $17.55$ bp per unit gross. The last column multiplies the spread multiplier by $q$. In a timing experiment we take one long unit on an upper-tail observation, one short unit in the lower tail and zero otherwise. The mean per opportunity becomes $q\Delta_q$. Section~13 returns to the cost of waiting for a more extreme reading.}
-{当 $\rho=0.05$、$\sigma_Y=2\%$ 时，预测的成本前十分组收益差为 $3.510(0.05)(2\%)=35.1$ bp，单位总敞口为 $17.55$ bp。最后一列将收益差倍数乘以 $q$。在择时实验中，落入上尾时做多一单位，落入下尾时做空一单位，其余时间空仓。每次机会的平均收益变为 $q\Delta_q$。第 13 节将继续讨论等待极端信号的代价。}
+{当 $\rho=0.05$、$\sigma_Y=2\%$ 时，预测的成本前十分组收益差为 $3.510(0.05)(2\%)=35.1$ bp，单位总敞口为 $17.55$ bp。最后一列将收益差倍数乘以 $q$。在择时实验中，落入上尾时做多一单位，落入下尾时做空一单位，其余时间空仓。每次机会的平均收益变为 $q\Delta_q$。\hyperref[sec:13]{第 13 节}将继续讨论等待极端信号的代价。}
 
 \subsection*{\bi{What concentration costs in residual risk}{集中持仓的残差风险代价}}
 \bi{Suppose $nq$ is an integer and each leg holds exactly $nq$ names. Conditional on all scores, suppose the residuals have common variance $\sigma_e^2$ and zero pairwise covariances. Each position has absolute weight $1/(nq)$. The residual contribution $S_e$ to the spread has conditional variance}

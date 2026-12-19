@@ -29,9 +29,9 @@
 
 \subsection*{\bi{Which principal components predict the target?}{哪些主成分可以预测目标？}}
 
-\bi{For every $\lambda_j>0$, standardize the principal component as $Z_j=v_j^\top F/\sqrt{\lambda_j}$. Since $v_i^\top\Sigma v_j=\lambda_j v_i^\top v_j$, these variables have unit variance and zero pairwise covariance. Using Section 19 in this basis, the best squared IC is}{对每个 $\lambda_j>0$，将主成分标准化为 $Z_j=v_j^\top F/\sqrt{\lambda_j}$。由于 $v_i^\top\Sigma v_j=\lambda_j v_i^\top v_j$，这些变量的方差为一，且两两协方差为零。将第 19 节的结果应用于此坐标系，最优 IC 的平方为}
+\bi{For every $\lambda_j>0$, standardize the principal component as $Z_j=v_j^\top F/\sqrt{\lambda_j}$. Since $v_i^\top\Sigma v_j=\lambda_j v_i^\top v_j$, these variables have unit variance and zero pairwise covariance. Using \hyperref[sec:19]{Section 19} in this basis, the best squared IC is}{对每个 $\lambda_j>0$，将主成分标准化为 $Z_j=v_j^\top F/\sqrt{\lambda_j}$。由于 $v_i^\top\Sigma v_j=\lambda_j v_i^\top v_j$，这些变量的方差为一，且两两协方差为零。将\hyperref[sec:19]{第 19 节}的结果应用于此坐标系，最优 IC 的平方为}
 \begin{equation}
- \mathrm{IC}_*^2=\sum_{j:\lambda_j>0}\operatorname{Corr}(Z_j,Y)^2
+ \operatorname{IC}_*^2=\sum_{j:\lambda_j>0}\operatorname{Corr}(Z_j,Y)^2
  =\sum_{j:\lambda_j>0}\frac{(v_j^\top c)^2}{\lambda_j}.
 \end{equation}
 \bi{Principal component analysis (PCA) ranks directions by score variance $\lambda_j$. The terms in this sum rank contributions to explained target variance. They can disagree even with two signals.}{主成分分析（PCA）按信号方差 $\lambda_j$ 排序。上式各项衡量的是对目标方差解释量的贡献。即使只有两个信号，两种排序也可能相反。}
@@ -47,8 +47,8 @@ $(F_1-F_2)/\sqrt2$&0.02&1\%&0.10\\
 \end{tabular}
 \end{center}
 
-\bi{Keeping $99\%$ of signal variance would erase the entire forecast. Yet the difference is fragile. An error in $v_j^\top c$ enters the coefficient divided by $\lambda_j$. The same absolute error is amplified $1.98/0.02=99$ times as much in the difference as in the sum. Section 22 examines the trade-off between losing real information and reducing estimation error.}{保留 $99\%$ 的信号方差会丢掉全部预测能力。但差方向也很脆弱，$v_j^\top c$ 的误差要除以 $\lambda_j$ 才进入系数。相同的绝对误差在差方向上的放大程度是和方向的 $1.98/0.02=99$ 倍。第 22 节讨论损失真实信息与降低估计误差之间的权衡。}
+\bi{Keeping $99\%$ of signal variance would erase the entire forecast. Yet the difference is fragile. An error in $v_j^\top c$ enters the coefficient divided by $\lambda_j$. The same absolute error is amplified $1.98/0.02=99$ times as much in the difference as in the sum. \hyperref[sec:22]{Section 22} examines the trade-off between losing real information and reducing estimation error.}{保留 $99\%$ 的信号方差会丢掉全部预测能力。但差方向也很脆弱，$v_j^\top c$ 的误差要除以 $\lambda_j$ 才进入系数。相同的绝对误差在差方向上的放大程度是和方向的 $1.98/0.02=99$ 倍。\hyperref[sec:22]{第 22 节}讨论损失真实信息与降低估计误差之间的权衡。}
 
 \bi{For the predictive role of small components, see Jolliffe (1982), \emph{A Note on the Use of Principal Components in Regression}.}{关于小主成分的预测作用，参见 Jolliffe（1982），\emph{A Note on the Use of Principal Components in Regression}。}
 
-\bi{This decomposition has one target. If the library predicts several horizons, separate regressions can count the same information repeatedly. Section 155 whitens the target block too and asks how many distinct linear combinations of payoffs the library predicts.}{这个分解只有一个目标。若因子库同时预测多个期限，分别回归可能重复计算同一信息。第 155 节将收益也作白化，考察因子库能够预测多少种不同的收益线性组合。}
+\bi{This decomposition has one target. If the library predicts several horizons, separate regressions can count the same information repeatedly. \hyperref[sec:155]{Section 155} whitens the target block too and asks how many distinct linear combinations of payoffs the library predicts.}{这个分解只有一个目标。若因子库同时预测多个期限，分别回归可能重复计算同一信息。\hyperref[sec:155]{第 155 节}将收益也作白化，考察因子库能够预测多少种不同的收益线性组合。}

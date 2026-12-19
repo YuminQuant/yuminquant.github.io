@@ -1,6 +1,6 @@
 \section{\bi{Which weights should the regression use?}{中性化回归该用什么权重？}}\label{sec:46}
 
-\bi{Keep the budget in Section 45. Write \(V=D+XFX^\top\), with \(D\) positive diagonal and \(F\) positive semidefinite. Assume these \(X\) cover all common risks in this model. Set \(d=X^\top h\). Risk splits as \(h^\top Vh=h^\top Dh+d^\top Fd\). Accepting style risk can reduce specific risk. Substitute in the first-order condition.}{保留第 45 节的资金约束。设 \(V=D+XFX^\top\)，其中 \(D\) 为正对角阵，\(F\) 半正定。这里假定 \(X\) 覆盖模型中的全部共同风险。令 \(d=X^\top h\)，风险分解为 \(h^\top Vh=h^\top Dh+d^\top Fd\)。承担一部分风格风险可能换来更低的特异风险。代入一阶条件得}
+\bi{Keep the budget in \hyperref[sec:45]{Section 45}. Write \(V=D+XFX^\top\), with \(D\) positive diagonal and \(F\) positive semidefinite. Assume these \(X\) cover all common risks in this model. Set \(d=X^\top h\). Risk splits as \(h^\top Vh=h^\top Dh+d^\top Fd\). Accepting style risk can reduce specific risk. Substitute in the first-order condition.}{保留\hyperref[sec:45]{第 45 节}的资金约束。设 \(V=D+XFX^\top\)，其中 \(D\) 为正对角阵，\(F\) 半正定。这里假定 \(X\) 覆盖模型中的全部共同风险。令 \(d=X^\top h\)，风险分解为 \(h^\top Vh=h^\top Dh+d^\top Fd\)。承担一部分风格风险可能换来更低的特异风险。代入一阶条件得}
 \begin{equation}
  \lambda Dh=\alpha-\nu\mathbf1-\lambda XFd,\qquad
  \lambda h=D^{-1}(\alpha-\nu\mathbf1-\lambda XFd).

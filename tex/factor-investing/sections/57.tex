@@ -1,7 +1,7 @@
 \section{\bi{What is a new observation worth?}{新增信息值多少钱？}}\label{sec:57}
-\bi{For square-integrable returns $r$ let $\mathcal F_0\subseteq\mathcal F_1$ be the old and enlarged entry information. Set $\mu_i=E[r\mid\mathcal F_i]$ and $\delta=\mu_1-\mu_0$. Conditioning twice gives}{设收益 $r$ 平方可积，$\mathcal F_0\subseteq\mathcal F_1$ 为扩充前后的建仓信息。令 $\mu_i=E[r\mid\mathcal F_i]$，$\delta=\mu_1-\mu_0$。两次取条件期望得到}
+\bi{For square-integrable returns $r$ let $\mathcal F_0\subseteq\mathcal F_1$ be the old and enlarged entry information. Set $\mu_i=\mathbb E[r\mid\mathcal F_i]$ and $\delta=\mu_1-\mu_0$. Conditioning twice gives}{设收益 $r$ 平方可积，$\mathcal F_0\subseteq\mathcal F_1$ 为扩充前后的建仓信息。令 $\mu_i=\mathbb E[r\mid\mathcal F_i]$，$\delta=\mu_1-\mu_0$。两次取条件期望得到}
 \begin{equation}
-E[\delta\mid\mathcal F_0]=E[E[r\mid\mathcal F_1]\mid\mathcal F_0]-\mu_0=\mu_0-\mu_0=0.
+\mathbb E[\delta\mid\mathcal F_0]=\mathbb E[\mathbb E[r\mid\mathcal F_1]\mid\mathcal F_0]-\mu_0=\mu_0-\mu_0=0.
 \end{equation}
 \bi{Keep the same deterministic curvature $H\succ0$ throughout. Substituting $h=H^{-1}\mu$ into $\mu^\top h-h^\top Hh/2$ gives the maximum $v(\mu)=\mu^\top H^{-1}\mu/2$. Expand the difference.}{始终固定确定性曲率 $H\succ0$。把 $h=H^{-1}\mu$ 代入 $\mu^\top h-h^\top Hh/2$，得最大值 $v(\mu)=\mu^\top H^{-1}\mu/2$。展开差值，}
 \begin{equation}
@@ -9,8 +9,10 @@ v(\mu_1)-v(\mu_0)=\mu_0^\top H^{-1}\delta+\tfrac12\delta^\top H^{-1}\delta.
 \end{equation}
 \bi{The first term has conditional mean zero because its coefficient is already known. Averaging leaves}{第一项的系数已知，故其条件均值为零。再取期望得}
 \begin{equation}
-E[\Delta v]=\tfrac12 E[\delta^\top H^{-1}\delta]\ge0.
+\mathbb E[\Delta v]=\tfrac12 \mathbb E[\delta^\top H^{-1}\delta]\ge0.
 \end{equation}
-\bi{The comparison uses a common risk penalty even if new information changes conditional variance. Equality requires $\delta=0$ almost surely by positive definiteness. If a fitted update has error $e$ while the old forecast is exact, subtract $E[e^\top H^{-1}e]/2$ by Section 52. Estimation can exhaust the gain.}{即使新信息改变条件方差，这里的比较也固定风险惩罚。正定性要求等号仅在 $\delta=0$ 几乎处处成立时取得。若旧预测准确，新估计误差为 $e$，由第 52 节还须减去 $E[e^\top H^{-1}e]/2$。估计代价能耗尽全部收益。}
+\bi{The comparison uses a common risk penalty even if new information changes conditional variance. Equality requires $\delta=0$ almost surely by positive definiteness. If a fitted update has error $e$ while the old forecast is exact, subtract $\mathbb E[e^\top H^{-1}e]/2$ by \hyperref[sec:52]{Section 52}. Estimation can exhaust the gain.}{即使新信息改变条件方差，这里的比较也固定风险惩罚。正定性要求等号仅在 $\delta=0$ 几乎处处成立时取得。若旧预测准确，新估计误差为 $e$，由\hyperref[sec:52]{第 52 节}还须减去 $\mathbb E[e^\top H^{-1}e]/2$。估计代价能耗尽全部收益。}
 \subsection*{\bi{How large can the fitted error be?}{估计误差可以多大？}}
 \bi{In one direction take $H=4$ and equally likely innovations of $\pm2$. The oracle gain is $4/8=0.5$. If the fitted update is $k\delta$, the error is $(k-1)\delta$. Subtracting its squared cost leaves $[1-(k-1)^2]/2$. Thus a correct direction still loses against ignoring the update for $k>2$.}{单一方向取 $H=4$，新息等概率为 $\pm2$。理想增益为 $4/8=0.5$。若估计更新为 $k\delta$，误差为 $(k-1)\delta$。扣去平方代价剩 $[1-(k-1)^2]/2$。即使方向正确，$k>2$ 时仍不如忽略更新。}
+
+\bi{For a fixed signal fee, compare the fee with the expected gain before seeing the signal. Keeping only dates with large realized forecast revisions selects on the very information being priced and can overstate the subscription value.}{订阅费固定时，要在看到新信号前比较期望增益与费用。若只保留预测大幅修订的日期，筛选就用了正在定价的信息，容易高估订阅价值。}

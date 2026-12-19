@@ -35,9 +35,10 @@
 \raggedbottom\setlength{\emergencystretch}{2em}
 \widowpenalty=8000\clubpenalty=8000
 \allowdisplaybreaks[2]
+\input{routes}
 \newcommand{\chapterstart}[3]{\clearpage\markboth{#2}{}\phantomsection
 \addcontentsline{toc}{part}{#1\space #2}
-{\sffamily\bfseries\large\color{rust} PART #1\par}
+{\sffamily\bfseries\large\color{rust} PART #1\hfill{\small\color{sea}\csname route#1\endcsname}\par}
 {\sffamily\bfseries\huge\color{ink}#2\par}
 {\color{sea}\rule{20mm}{2pt}\par}
 {\large\color{slate}#3\par}\vspace{6pt}}
@@ -63,6 +64,7 @@
 \renewcommand{\contentsname}{\bi{Contents}{目录}}
 \markboth{\contentsname}{}{\setlength{\parskip}{1pt}\linespread{.98}\selectfont\tableofcontents}
 \input{parts}
+\input{decision-guide}
 \input{math-guide}
 \input{back}
 \end{document}
