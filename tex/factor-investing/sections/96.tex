@@ -11,7 +11,7 @@ P(L>t)\le1-a\le P(L\ge t).
 \begin{equation}
 bF=\sum_{L_j>t}p_jL_j+[b-P(L>t)]t=\int_a^1Q(u)\,du.
 \end{equation}
-\bi{Thus minimizing $F$ also over a linear feasible set is a linear program after replacing each hinge by $z_j\ge0,\ z_j\ge L_j-t$. Positive coefficients force the smallest feasible slack.}{故在线性约束下同时最小化 $F$ 时，可用 $z_j\ge0,\ z_j\ge L_j-t$ 替换折线项，得到线性规划。正系数使辅助变量取最小可行值。}
+\bi{Since $F$ has a minimum at this threshold for each fixed portfolio, minimizing $F$ over both the threshold and a linearly constrained portfolio is a linear program after replacing each hinge by $z_j\ge0,\ z_j\ge L_j-t$. Positive coefficients force the smallest feasible slack.}{因此每个给定组合在该阈值处使 $F$ 最小。在线性约束下同时选择阈值和持仓使 $F$ 最小时，可用 $z_j\ge0,\ z_j\ge L_j-t$ 替换折线项，得到线性规划。正系数使辅助变量取最小可行值。}
 \subsection*{\bi{Which names contributed?}{哪些股票贡献了风险？}}
 \bi{Assign probability mass $m_j=p_j$ above the threshold, zero below, and distribute the remainder among ties with $0\le m_j\le p_j$. For any portfolio, weighting losses by these masses cannot exceed its worst $b$ mass average after division by $b$, since moving mass uphill only increases the sum. Equality holds here. Hence $g=-\sum_j m_j r_j/b$ supports ES from below, and}{临界值以上取 $m_j=p_j$，以下取零，剩余质量在并列情景中分摊，满足 $0\le m_j\le p_j$。对任意组合，把概率质量移向更高损失只会增加加权和，故除以 $b$ 后不超过最坏 $b$ 概率的平均损失。当前持仓取等号。因此 $g=-\sum_j m_j r_j/b$ 是期望短缺的支撑次梯度，且}
 \begin{equation}

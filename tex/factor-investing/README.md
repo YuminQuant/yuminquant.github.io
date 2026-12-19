@@ -30,6 +30,8 @@ The outputs are `main-en.pdf` and `main-zh.pdf`. On a smaller installation inclu
 
 在本目录执行 `make all` 编译两种语言。章节正文放在同一源文件，修改推导时应同时更新前后的两种文字、数值表和相关练习。图表用不同语言标注时，中文文件以 `-zh.pdf` 结尾。封面沿用原插图，两版封面文字均在 `cover.tex` 中排版。
 
+The worked ledger in `trade-guide.tex` connects the opening IC to realized cash. `math-guide.tex` supplies three linked primers on portfolio arithmetic, gradients and conditional averages.
+
 ## Numerical and layout checks
 
 Python with NumPy runs the synthetic examples. Matplotlib and TeX Live's `kpsewhich` are needed to redraw charts. The optional PDF audit uses PyMuPDF 1.24.14 or later.
@@ -41,11 +43,11 @@ make all
 python3 scripts/audit.py
 ```
 
-The audit renders all pages, checks internal destinations, reference links, section order, figure captions and equation numbers, and refreshes `COVERAGE.md`. It uses locally compiled PDFs when present, otherwise the published PDFs. Review the charts and the example values before replacing the published files.
+The audit compares inline math in bilingual blocks across the book, renders all pages, checks internal destinations, reference links, section order, figure captions and equation numbers, and refreshes `COVERAGE.md`. It uses locally compiled PDFs when present, otherwise the published PDFs. Review the charts and the example values before replacing the published files.
 
 ```sh
 cp main-en.pdf ../../assets/factors/the-mathematics-of-factor-investing.pdf
 cp main-zh.pdf ../../assets/factors/the-mathematics-of-factor-investing-zh.pdf
 ```
 
-发布前核对两种语言的物理页码。更新 `writing/index.html` 和 `writing/factor-investing.html` 中的页数、十八部分链接、千只股票案例、决策图及估计误差例子的跳转位置。第 28、38 至 40 节的交互程序位于 `assets/factors/`。数值变化时还要复核网页表格和交互示例。
+检查脚本会逐段比对中英文行内公式，允许语序不同。发布前核对两种语言的物理页码。更新 `writing/index.html` 和 `writing/factor-investing.html` 中的页数、开篇对账、推导阅读指南、十八部分链接、千只股票案例、决策图及估计误差例子的跳转位置。第 28、38 至 40 节的交互程序位于 `assets/factors/`。数值变化时还要复核网页表格和交互示例。

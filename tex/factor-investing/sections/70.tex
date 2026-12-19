@@ -1,23 +1,58 @@
 \section{\bi{Persistence and the speed of adjustment}{持续性与最优调整速度}}\label{sec:70}
-\bi{Given inherited position $u$ and forecast $s$, maximize the discounted sum of $sw-qw^2/2-\eta(w-u)^2/2$, where $q,\eta>0$, $0<\beta<1$ is the discount factor and tomorrow inherits $w$. Let $s'=\rho s+\epsilon$, $|\rho|<1$, with independent centered innovations of fixed finite variance. Restrict to adapted positions with $E\sum_{t\ge0}\beta^t w_t^2<\infty$.}{已知旧仓 $u$ 与预测 $s$，最大化 $sw-qw^2/2-\eta(w-u)^2/2$ 的贴现和，$q,\eta>0$，贴现因子 $0<\beta<1$，明日继承 $w$。设 $s'=\rho s+\epsilon$，$|\rho|<1$，独立新息均值为零、方差固定且有限。限于适应信息且满足 $E\sum_{t\ge0}\beta^t w_t^2<\infty$ 的持仓。}
-\subsection*{\bi{Complete the Bellman square}{对贝尔曼方程配方}}
-\bi{Try $V(u,s)=-Pu^2/2+Bus+G(s)$. Add $\beta E[V(w,s')\mid s]$ to immediate reward. Collect terms in $w$.}{试取 $V(u,s)=-Pu^2/2+Bus+G(s)$。即时收益加 $\beta E[V(w,s')\mid s]$，合并 $w$ 的同次项。}
+\bi{We inherit $u$, observe a forecast $s$ and choose a position $w$. Today we earn the forecast payoff, pay a risk penalty and pay for changing inventory. Tomorrow we inherit $w$. The forecast evolves as $s'=\rho s+\epsilon$ with $|\rho|<1$. Innovations are independent of the past and identically distributed with mean zero and variance $\sigma_\epsilon^2<\infty$.}{我们继承旧仓 $u$，看到预测 $s$ 后选择持仓 $w$。今天获得预测收益，承担风险惩罚和调仓费用。明天的旧仓就是 $w$。预测按 $s'=\rho s+\epsilon$ 演化，$|\rho|<1$。每期新息独立于过去，分布相同，均值为零，方差为 $\sigma_\epsilon^2<\infty$。}
+\bi{For $q,\eta>0$ and $0<\beta<1$, maximize $E\sum_{t\ge0}\beta^t R_t$ over positions using only current and past information with $E\sum_{t\ge0}\beta^t w_t^2<\infty$. The latter restriction rules out exploding discounted exposure. Start at fixed $w_{-1}=u,s_0=s$.}{取 $q,\eta>0$ 及 $0<\beta<1$。只用当期与过去的信息决策，在满足 $E\sum_{t\ge0}\beta^t w_t^2<\infty$ 的持仓中最大化 $E\sum_{t\ge0}\beta^t R_t$。前一条件排除贴现后仍过大的仓位。初值 $w_{-1}=u,s_0=s$ 固定。}
 \begin{equation}
-D=q+\eta+\beta P,\quad L=1+\beta\rho B,\quad F(w)=-Dw^2/2+(\eta u+Ls)w.
+R_t=s_tw_t-\tfrac q2 w_t^2-\tfrac\eta2(w_t-w_{t-1})^2.
 \end{equation}
-\bi{For $D>0$ the vertex is $(\eta u+Ls)/D$ and the maximum is $(\eta u+Ls)^2/(2D)$. Include the constant $-\eta u^2/2$ and match coefficients of $u^2$ and $us$.}{若 $D>0$，顶点为 $(\eta u+Ls)/D$，最大值为 $(\eta u+Ls)^2/(2D)$。把常数 $-\eta u^2/2$ 加回，比较 $u^2$ 和 $us$ 的系数，}
+\subsection*{\bi{Separate today's choice from tomorrow's value}{先分清今天的决策和明天的价值}}
+\bi{Try a remaining value $V(u,s)=-Pu^2/2+Bus+G(s)$. We will verify this guess. Add discounted future value to current reward. Since today's $w$ is known and the next innovation has mean zero, $E_t[ws']=w\rho s$.}{试设剩余价值为 $V(u,s)=-Pu^2/2+Bus+G(s)$，稍后验证。把明天的价值贴现后加到今天的收益。由于今天的 $w$ 已知，下一期新息均值为零，故 $E_t[ws']=w\rho s$。}
 \begin{equation}
-P=\eta-\eta^2/D,\quad B=\eta L/D,\quad a=\eta/D,\quad L=1+\beta\rho a L.
+\begin{aligned}
+R_t+\beta E_t V(w,s')&=sw-\tfrac q2w^2-\tfrac\eta2(w^2-2uw+u^2)\\
+ &\quad+\beta[-Pw^2/2+B\rho ws+E_tG(s')]\\
+ &=-\tfrac\eta2u^2+\beta E_tG(s')-\tfrac D2 w^2+(\eta u+Ls)w,\\
+D&=q+\eta+\beta P,\qquad L=1+\beta\rho B .
+\end{aligned}
 \end{equation}
-\bi{Thus $P=\eta(1-a)$ and $L=(1-\beta\rho a)^{-1}$. Replace $D$ by $\eta/a$ and multiply its defining equation by $a$.}{于是 $P=\eta(1-a)$，$L=(1-\beta\rho a)^{-1}$。把 $D$ 换为 $\eta/a$，定义式两边同乘 $a$ 得}
+\bi{Only the last two terms in the third line depend on the choice. Put $m=\eta u+Ls$. For $D>0$ the negative square is largest at zero.}{第三行只有最后两项随选择而变。令 $m=\eta u+Ls$。当 $D>0$ 时，负的平方项在括号为零时最大。}
 \begin{equation}
-\beta\eta a^2-[q+(1+\beta)\eta]a+\eta=0,\qquad w^*=au+\frac{a s}{\eta(1-\beta\rho a)}.
+-\tfrac D2 w^2+mw=-\tfrac D2(w-m/D)^2+\frac{m^2}{2D},\quad w^*=\frac mD .
 \end{equation}
-\bi{The quadratic is positive at zero and equals $-q$ at one. Its positive leading coefficient puts the second root above one. Take the unique root in $(0,1)$. The remaining equation $G(s)=L^2s^2/(2D)+\beta E[G(s')\mid s]$ is solved by summing the discounted first term over future states. This converges because $E_s[s_j^2]\le s^2+\operatorname{Var}(\epsilon)/(1-\rho^2)$.}{二次式在零为正，在一为 $-q$。首项系数为正，另一根大于一。取 $(0,1)$ 内唯一根。余式 $G(s)=L^2s^2/(2D)+\beta E[G(s')\mid s]$ 的解为首项沿未来状态贴现求期望再求和。由于 $E_s[s_j^2]\le s^2+\operatorname{Var}(\epsilon)/(1-\rho^2)$，该和收敛。}
-\subsection*{\bi{Verify the infinite horizon}{核验无限期解}}
-\bi{Write $R_t$ for the immediate reward and $V_t=V(w_{t-1},s_t)$. Subtracting the completed square from its maximum gives}{记即时收益为 $R_t$，$V_t=V(w_{t-1},s_t)$。配方后的最大值减去当前值给出}
+\bi{To reproduce the guess, expand $m^2=\eta^2u^2+2\eta Lus+L^2s^2$. Match the coefficients of $u^2$, $us$ and the part independent of $u$.}{要使最大值等于原来的猜测，展开 $m^2=\eta^2u^2+2\eta Lus+L^2s^2$。依次比较 $u^2$、$us$ 和不含 $u$ 的部分。}
 \begin{equation}
-V_t-R_t-\beta E_t[V_{t+1}]=\tfrac{D}{2}(w_t-w_t^*)^2.
+-\tfrac P2=-\tfrac\eta2+\tfrac{\eta^2}{2D},\quad B=\eta L/D,\quad G(s)=\tfrac{L^2s^2}{2D}+\beta E_tG(s').
 \end{equation}
-\bi{Here $w_t^*$ uses the actual inherited position. Multiply by $\beta^t$, take expectations and sum. Adjacent continuation values cancel. The terminal expectation vanishes since $G$ grows at most quadratically, $\beta^t E[w_t^2]\to0$ by admissibility and $2|us|\le u^2+s^2$. The proposed recursion itself has bounded second moments by summing geometric weights $a^j$ in the $L^2$ triangle inequality. It attains zero gap, proving optimality.}{其中 $w_t^*$ 使用实际继承的持仓。乘 $\beta^t$，取期望再求和，相邻延续价值相消。因 $G$ 至多二次增长，可容许性保证 $\beta^t E[w_t^2]\to0$，且 $2|us|\le u^2+s^2$，终值期望的贴现项趋零。候选递推本身用 $L^2$ 三角不等式对几何权重 $a^j$ 求和可知二阶矩有界。它逐步差额均为零，故为最优。}
-\bi{Rearrange the root equation to $q/\eta=(1-a)(1-\beta a)/a$. The right side has derivative $\beta-1/a^2<0$, so higher costs raise $a$. Persistence $\rho$ changes the coefficient on news, leaving the inventory coefficient fixed in this model.}{整理根方程得 $q/\eta=(1-a)(1-\beta a)/a$，右边导数 $\beta-1/a^2<0$，故费用上升使 $a$ 增大。在此模型中，持续性 $\rho$ 改变新信息的系数，旧仓系数不变。}
+\bi{Let $a=\eta/D$. Then $P=\eta(1-a)$ and $B=aL$. Substitute into the definitions of $D,L$.}{令 $a=\eta/D$，则 $P=\eta(1-a)$，$B=aL$。代回 $D,L$ 的定义，}
+\begin{equation}
+\begin{aligned}
+\eta/a=q+\eta+\beta\eta(1-a)&\ \Longrightarrow\ \beta\eta a^2-[q+(1+\beta)\eta]a+\eta=0,\\
+L=1+\beta\rho aL&\ \Longrightarrow\ L=1/(1-\beta\rho a).
+\end{aligned}
+\end{equation}
+\clearpage
+\subsection*{\bi{Which root can we use?}{二次方程选哪一个根？}}
+\bi{The polynomial equals $\eta>0$ at zero and $-q<0$ at one. It tends to positive infinity, so one root lies in $(0,1)$ and the other exceeds one. Take the smaller root. Then $D=\eta/a>0$ and $|\beta\rho a|<1$. Substituting into the vertex gives}{多项式在零处为 $\eta>0$，在一处为 $-q<0$，最终趋向正无穷。因此一根在 $(0,1)$ 内，另一根大于一。取较小根，此时 $D=\eta/a>0$ 且 $|\beta\rho a|<1$。代回顶点得}
+\begin{equation}
+w_t^*=a w_{t-1}+b s_t,\qquad b=\frac{L}{D}=\frac{a}{\eta(1-\beta\rho a)}.
+\end{equation}
+\bi{For example, $q=0.6,\eta=1,\beta=0.8$ give $0.8a^2-2.4a+1=0$. The roots are $(2.4\pm\sqrt{2.4^2-4(0.8)})/1.6=(2.4\pm1.6)/1.6$, giving $0.5,2.5$. At $\rho=0.5$, $b=0.5/(1-0.2)=0.625$. With two old units and one unit of forecast, the new position is $0.5(2)+0.625=1.625$.}{例如 $q=0.6,\eta=1,\beta=0.8$ 时，$0.8a^2-2.4a+1=0$，由求根公式得 $(2.4\pm\sqrt{2.4^2-4(0.8)})/1.6=(2.4\pm1.6)/1.6$，两根为 $0.5,2.5$。若 $\rho=0.5$，则 $b=0.5/(1-0.2)=0.625$。旧仓两单位，预测一单位，目标仓位为 $0.5(2)+0.625=1.625$。}
+\bi{The order is $1.625-2=-0.375$. A positive forecast still leads to a sale because we already hold more than we want. If $\rho=0$, the same calculation gives $b=0.5$, so we sell $0.5$. A more persistent forecast makes it worth keeping inventory for tomorrow.}{订单为 $1.625-2=-0.375$。预测为正却要卖出，因为旧仓已经超过目标。若 $\rho=0$，同理得 $b=0.5$，要卖出 $0.5$。信号持续性更强时，今天值得为明天多留一些仓位。}
+\subsection*{\bi{Why the infinite sum is legitimate}{为什么可以一直加下去}}
+\bi{Squaring the state recursion kills the mixed term in expectation. Starting at $s$, iterate $E_s s_{j+1}^2=\rho^2E_s s_j^2+\sigma_\epsilon^2$. The finite geometric sum gives}{将状态递推平方，混合项取期望为零。从 $s$ 出发反复代入 $E_s s_{j+1}^2=\rho^2E_s s_j^2+\sigma_\epsilon^2$，利用有限等比数列求和得}
+\begin{equation}
+E_s s_j^2=\rho^{2j}s^2+\sigma_\epsilon^2\frac{1-\rho^{2j}}{1-\rho^2}\le s^2+\frac{\sigma_\epsilon^2}{1-\rho^2}=:K_s .
+\end{equation}
+\bi{Set $G(s)=L^2\sum_{j\ge0}\beta^j E_s s_j^2/(2D)$. Its upper bound is $L^2K_s/[2D(1-\beta)]$. Splitting off the first term verifies the recursion for $G$. For the proposed policy, write $\|X\|_2=\sqrt{E[X^2]}$. Iterating the triangle inequality gives}{取 $G(s)=L^2\sum_{j\ge0}\beta^j E_s s_j^2/(2D)$，上界为 $L^2K_s/[2D(1-\beta)]$。拆出首项，余项先给定下一期状态再平均，就得到 $G$ 的递推。对候选策略，记 $\|X\|_2=\sqrt{E[X^2]}$。反复使用三角不等式得}
+\[
+\|w_t\|_2\le a\|w_{t-1}\|_2+|b|\sqrt{K_s}
+\le a^{t+1}|u|+|b|\sqrt{K_s}/(1-a).
+\]
+\bi{Bounded second moments imply admissibility. For any admissible policy write $V_t=V(w_{t-1},s_t)$. The square in (70.3) gives the one-step gap. Multiply by $\beta^t$, average and add. All intermediate values appear once with each sign.}{二阶矩有界，因此满足可容许条件。对任一可容许策略记 $V_t=V(w_{t-1},s_t)$。式 (70.3) 的平方项给出单步差额。乘 $\beta^t$、取期望再求和，中间价值各以正负号出现一次，恰好抵消。}
+\begin{equation}
+\begin{aligned}
+V_t-R_t-\beta E_tV_{t+1}&=D(w_t-w_t^*)^2/2,\\
+V_0-E\sum_{t=0}^T\beta^tR_t-\beta^{T+1}EV_{T+1}
+&=\tfrac D2\sum_{t=0}^T\beta^t E[(w_t-w_t^*)^2]\ge0 .
+\end{aligned}
+\end{equation}
+\bi{A convergent nonnegative series has terms tending to zero, so $\beta^T E[w_T^2]\to0$. The bound on $G$ and $2|us|\le u^2+s^2$ then make the discounted terminal term vanish. The same bounds ensure the rewards are absolutely summable in discounted expectation. Thus $V_0$ bounds every policy and equality holds for the proposed rule.}{非负级数收敛意味着通项趋零，故 $\beta^T E[w_T^2]\to0$。结合 $G$ 的上界和 $2|us|\le u^2+s^2$，贴现终值也趋零。同一组界保证贴现收益的绝对值期望可求和。故 $V_0$ 是所有策略的上界，候选规则逐期取等号。}

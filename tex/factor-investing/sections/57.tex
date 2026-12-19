@@ -11,6 +11,6 @@ v(\mu_1)-v(\mu_0)=\mu_0^\top H^{-1}\delta+\tfrac12\delta^\top H^{-1}\delta.
 \begin{equation}
 E[\Delta v]=\tfrac12 E[\delta^\top H^{-1}\delta]\ge0.
 \end{equation}
-\bi{Equality requires $\delta=0$ almost surely by positive definiteness. If a fitted update has error $e$ while the old forecast is exact, subtract $E[e^\top H^{-1}e]/2$ by Section 52. Estimation can exhaust the gain.}{正定性要求等号仅在 $\delta=0$ 几乎处处成立时取得。若旧预测准确，新估计误差为 $e$，由第 52 节还须减去 $E[e^\top H^{-1}e]/2$。估计代价能耗尽全部收益。}
+\bi{The comparison uses a common risk penalty even if new information changes conditional variance. Equality requires $\delta=0$ almost surely by positive definiteness. If a fitted update has error $e$ while the old forecast is exact, subtract $E[e^\top H^{-1}e]/2$ by Section 52. Estimation can exhaust the gain.}{即使新信息改变条件方差，这里的比较也固定风险惩罚。正定性要求等号仅在 $\delta=0$ 几乎处处成立时取得。若旧预测准确，新估计误差为 $e$，由第 52 节还须减去 $E[e^\top H^{-1}e]/2$。估计代价能耗尽全部收益。}
 \subsection*{\bi{How large can the fitted error be?}{估计误差可以多大？}}
 \bi{In one direction take $H=4$ and equally likely innovations of $\pm2$. The oracle gain is $4/8=0.5$. If the fitted update is $k\delta$, the error is $(k-1)\delta$. Subtracting its squared cost leaves $[1-(k-1)^2]/2$. Thus a correct direction still loses against ignoring the update for $k>2$.}{单一方向取 $H=4$，新息等概率为 $\pm2$。理想增益为 $4/8=0.5$。若估计更新为 $k\delta$，误差为 $(k-1)\delta$。扣去平方代价剩 $[1-(k-1)^2]/2$。即使方向正确，$k>2$ 时仍不如忽略更新。}

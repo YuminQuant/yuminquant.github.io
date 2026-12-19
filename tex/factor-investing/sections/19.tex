@@ -17,7 +17,7 @@
  w_*=\frac{\Sigma^{-1}c}{\sqrt{c^\top\Sigma^{-1}c}},
  \qquad \mathrm{IC}_*=\sqrt{c^\top\Sigma^{-1}c}.
 \end{equation}
-\bi{If $c=0$, every admissible composite has zero IC. When $\Sigma=I$ and $c\ne0$, weighting by individual ICs is optimal. Equal weights also work if the ICs are equal and positive and every row of $\Sigma$ has the same sum. Then $\Sigma\mathbf1$ is proportional to $c$, so $\Sigma^{-1}c$ points along $\mathbf1$.}{若 $c=0$，所有可行组合的 IC 都为零。若 $\Sigma=I$ 且 $c\ne0$，按各自 IC 加权即为最优。若各 IC 相等且为正，且 $\Sigma$ 各行之和相同，等权也最优。这时 $\Sigma\mathbf1$ 与 $c$ 成比例，故 $\Sigma^{-1}c$ 沿全一向量方向。}
+\bi{If $c=0$, every admissible composite has zero IC. When $\Sigma=I$ and $c\ne0$, weighting by individual ICs is optimal. Equal weights also work if the ICs are equal and positive and every row of $\Sigma$ has the same sum. Then $\Sigma\mathbf1$ is proportional to $c$, so $\Sigma^{-1}c$ points along $\mathbf1$.}{若 $c=0$，所有可行组合的 IC 都为零。若 $\Sigma=I$ 且 $c\ne0$，按各自 IC 加权即为最优。若各 IC 相等且为正，且 $\Sigma$ 各行之和相同，等权也最优。这时 $\Sigma\mathbf1$ 与 $c$ 成比例，故 $\Sigma^{-1}c$ 沿全一向量 $\mathbf1$ 的方向。}
 
 \subsection*{\bi{Least squares also selects the scale}{最小二乘还决定预测尺度}}
 
@@ -71,7 +71,7 @@
  \le\sqrt{b_{\mathrm c}^\top\Sigma b_{\mathrm c}}
  =\sqrt{b_{\mathrm c}^\top c}.
 \end{equation}
-\bi{Choose $w=b_{\mathrm c}$ when nonzero. If $b_{\mathrm c}=0$, every feasible positive-variance score has zero IC. Substitution gives the precise reduction in explained variance.}{若 $b_{\mathrm c}\ne0$，取 $w=b_{\mathrm c}$ 即可达到上界。若 $b_{\mathrm c}=0$，所有正方差的可行信号 IC 均为零。代入便得到可解释方差的精确损失。}
+\bi{Choose $w=b_{\mathrm c}$ when $b_{\mathrm c}\ne0$. If $b_{\mathrm c}=0$, every feasible positive-variance score has zero IC. Substitution gives the precise reduction in explained variance.}{若 $b_{\mathrm c}\ne0$，取 $w=b_{\mathrm c}$ 即可达到上界。若 $b_{\mathrm c}=0$，所有正方差的可行信号 IC 均为零。代入便得到可解释方差的精确损失。}
 \begin{equation}
  \mathrm{IC}_{\mathrm c}^2
  =\mathrm{IC}_*^2-

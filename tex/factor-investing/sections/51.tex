@@ -1,8 +1,9 @@
 \section{\bi{When accuracy and profit disagree}{预测精度与盈利为何背离}}\label{sec:51}
-\bi{Take two orthonormal self-financing spreads with mean $\mu=(3,4)^\top$ bp and covariance $V=\operatorname{diag}(100^2,200^2)$ in squared bp. Draw a coordinate uniformly. Multiply its score and return by the same independent fair sign. Both means vanish. For score vector $s\ne0$ the three second moments are}{取两个正交归一、自融资的价差，均值为 $\mu=(3,4)^\top$ 基点，协方差为 $V=\operatorname{diag}(100^2,200^2)$ 平方基点。等概率抽一个坐标，给得分和收益同乘独立的等概率正负号，二者均值为零。对得分向量 $s\ne0$，三个二阶矩为}
+\bi{Take two orthonormal self-financing spreads with mean $\mu=(3,4)^\top$ bp and covariance $V=\operatorname{diag}(100^2,200^2)$ in squared bp. In the following population calculation, hold the forecast fixed before returns. Draw a coordinate uniformly. Multiply its score and return by the same independent fair sign. Both means vanish. For score vector $s\ne0$ the three second moments are}{取两个正交归一、自融资的价差，均值为 $\mu=(3,4)^\top$ 基点，协方差为 $V=\operatorname{diag}(100^2,200^2)$ 平方基点。以下计算总体相关，事前固定得分，等概率抽一个坐标，给得分和收益同乘独立的等概率正负号，二者均值为零。对得分向量 $s\ne0$，三个二阶矩为}
 \begin{equation}
 E[S^2]=s^\top s/2,\quad E[SY]=s^\top\mu/2,\quad E[Y^2]=(\operatorname{tr}V+\mu^\top\mu)/2.
 \end{equation}
+\bi{For coordinate $j$ the signed observation is $(S,Y)=(Ds_j,Dr_j)$ with $D^2=1$. Thus $E[SY\mid j]=s_j\mu_j$ and $E[Y^2\mid j]=V_{jj}+\mu_j^2$. The denominator uses $100^2+200^2+3^2+4^2=50025$ after the common factor of one half cancels.}{给定坐标 $j$，带符号的观测为 $(S,Y)=(Ds_j,Dr_j)$，其中 $D^2=1$。故 $E[SY\mid j]=s_j\mu_j$ 且 $E[Y^2\mid j]=V_{jj}+\mu_j^2$。约去共同因子二分之一后，分母用到 $100^2+200^2+3^2+4^2=50025$。}
 \bi{Divide the cross moment by both deviations. Separately set $h=cV^{-1}s$ with $c>0$ and $h^\top Vh=c^2s^\top V^{-1}s=1$ to compare profits at one bp of risk.}{交叉矩除以两个标准差得相关系数。另令 $h=cV^{-1}s$，取 $c>0$ 且 $h^\top Vh=c^2s^\top V^{-1}s=1$，在一个基点的风险下比较盈利。}
 \begin{equation}
 IC=\frac{s^\top\mu}{\sqrt{50025s^\top s}},\qquad h^\top\mu=\frac{s^\top V^{-1}\mu}{\sqrt{s^\top V^{-1}s}}.

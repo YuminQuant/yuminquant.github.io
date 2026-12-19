@@ -1,6 +1,6 @@
 \section{\bi{The shape of a no-trade region}{无交易区的形状}}\label{sec:73}
 \bi{For order $d$ maximize $g^\top d-d^\top H d/2-\sum c_i|d_i|$ subject to $Ad=0$, with $H\succ0,c_i\ge0$. Here $g$ is marginal value at current holdings and $H$ includes quadratic impact. At zero the absolute penalty has subgradient box $[-c,c]$ since $zx\le c_i|x|$ for all real $x$ exactly when $|z|\le c_i$.}{对订单 $d$，在 $Ad=0$ 下最大化 $g^\top d-d^\top H d/2-\sum c_i|d_i|$，$H\succ0,c_i\ge0$。$g$ 为当前持仓的边际价值，$H$ 含二次冲击。绝对值惩罚在零点的次梯度是盒子 $[-c,c]$，因为对一切实数 $x$ 有 $zx\le c_i|x|$ 当且仅当 $|z|\le c_i$。}
-\bi{By convex optimality on the linear subspace, zero is optimal exactly when the negative smooth gradient plus a subgradient and an equality normal sum to zero. Equivalently,}{由线性子空间上的凸最优性条件，零为最优当且仅当负的光滑收益梯度、费用次梯度与等式法向之和为零。等价地，}
+\bi{The gradient of the quadratic penalty at zero vanishes. A budget price can absorb any gain normal to the feasible directions. By the convex subgradient optimality condition on this linear subspace, zero is optimal exactly when the negative smooth gradient plus a subgradient and an equality normal sum to zero. Equivalently,}{二次惩罚在零处梯度为零。与可行交易方向垂直的收益可由预算的影子价格吸收。由线性子空间上的凸函数次梯度最优性条件，零为最优当且仅当负的光滑收益梯度、费用次梯度与等式法向之和为零。等价地，}
 \begin{equation}
 -g+z+A^\top\nu=0,\quad |z_i|\le c_i\quad\Longleftrightarrow\quad g\in[-c,c]+\operatorname{range}(A^\top).
 \end{equation}

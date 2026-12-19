@@ -1,5 +1,5 @@
 \section{\bi{Zero correlation and shared crashes}{零相关与共同暴跌}}\label{sec:93}
-\bi{Let $X$ be uniform on $[-1,1]$ and multiply it by an independent fair sign $S$ to get $Y=SX$. Symmetry makes both margins uniform with zero means. Independence gives}{设 $X$ 在 $[-1,1]$ 上均匀，乘独立的等概率符号 $S$ 得到 $Y=SX$。由对称性，二者边际均匀且均值为零。由独立性，}
+\bi{Measure both returns in units of 100 bp. This bounded model isolates dependence. Let $X$ be uniform on $[-1,1]$ and multiply it by an independent fair sign $S$ to get $Y=SX$. Symmetry makes both margins uniform with zero means. Independence gives}{以 100 基点为一个收益单位。这里用有界模型单独研究依赖结构。设 $X$ 在 $[-1,1]$ 上均匀，乘独立的等概率符号 $S$ 得到 $Y=SX$。由对称性，二者边际均匀且均值为零。由独立性，}
 \begin{equation}
 E[XY]=E[S]E[X^2]=0,\quad E[X^2]=\int_{-1}^1x^2\,dx/2=1/3=E[Y^2].
 \end{equation}
@@ -9,4 +9,4 @@ P(X\le a,Y\le a)=P(S=1)P(X\le a)=u/2.
 \end{equation}
 \bi{Under independence the probability would be $u^2$. At one percent these are 0.005 and 0.0001. Conditional crash probability is fifty times as large despite the same covariance matrix.}{独立时对应概率为 $u^2$。在百分之一分位处，两者分别为 0.005 和 0.0001。即使协方差矩阵相同，条件共同暴跌概率也相差五十倍。}
 \subsection*{\bi{What diversification still delivers}{分散仍然保留什么}}
-\bi{For $P=(X+Y)/2$ the negative sign gives zero, while the positive sign gives $X$. Its variance is $(1/2)(1/3)=1/6$, exactly the covariance prediction. Its probability of losing more than 0.98 is $0.5(0.01)=0.005$. The second moment alone cannot identify this probability.}{对 $P=(X+Y)/2$，负号时为零，正号时为 $X$。方差 $(1/2)(1/3)=1/6$，与协方差预测完全一致。亏损超过 0.98 的概率为 $0.5(0.01)=0.005$。只知道二阶矩无法确定该概率。}
+\bi{For $P=(X+Y)/2$ the negative sign gives zero, while the positive sign gives $X$. Its variance is $(1/2)(1/3)=1/6$, exactly the covariance prediction. Its probability of losing more than 98 bp is $0.5(0.01)=0.005$. The second moment alone cannot identify this probability.}{对 $P=(X+Y)/2$，负号时为零，正号时为 $X$。方差 $(1/2)(1/3)=1/6$，与协方差预测完全一致。亏损超过 98 基点的概率为 $0.5(0.01)=0.005$。只知道二阶矩无法确定该概率。}

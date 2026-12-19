@@ -59,6 +59,10 @@ def decisions():
 
 
 def risk_models():
+    estimates = np.array(list(product([16., 56.], repeat=2)))
+    fixed = np.mean(36/estimates[:, 0])
+    selected = np.mean(36/estimates.min(axis=1))
+    check([fixed, selected, selected-fixed], [1.446, 1.848, .402], .0005)
     for count, expected in [(2, 26), (3, 21)]:
         check(np.mean([min(x) for x in product([16, 56], repeat=count)]), expected)
     check(np.linalg.cond(.8*np.diag([.25, 2.25])+.2*np.eye(2)), 5)
@@ -81,12 +85,14 @@ def risk_models():
 def dynamics():
     # Solve a long deterministic conditional-mean path with a free terminal
     # position. Its first action converges to the stationary feedback rule.
-    for beta, q, eta, rho in [(.95, 1, 5, .9), (.5, 3, 2, -.4), (.99, 1, 12, .3)]:
+    for beta, q, eta, rho in [(.8, .6, 1, .5), (.95, 1, 5, .9), (.5, 3, 2, -.4), (.99, 1, 12, .3)]:
         n = 150
-        u, s = .6, 2.
+        u, s = (2., 1.) if beta == .8 else (.6, 2.)
         m = q+(1+beta)*eta
         a = 2*eta/(m+sqrt(m*m-4*beta*eta*eta))
         w = a*u+a*s/(eta*(1-beta*rho*a))
+        if beta == .8:
+            check([a, w], [.5, 1.625])
         system = (m*np.eye(n) - np.diag(np.full(n-1, eta), -1)
                   - np.diag(np.full(n-1, beta*eta), 1))
         system[-1, -1] -= beta*eta
@@ -112,7 +118,7 @@ def trading():
     check(np.linalg.eigvalsh([[1, 1.2], [1.2, 1]])[0], -.2)
     profit = x*(1-np.sqrt(x))
     check(x[np.argmax(profit)], 4/9, 5e-5)
-    assert 0 < np.argmax(profit/np.sqrt(x*x+.04)) < np.argmax(profit)
+    assert 0 < np.argmax(profit/np.sqrt((20*x)**2+4**2)) < np.argmax(profit)
     check(np.average([12, -8], weights=[.2, .8]), -4)
     check(np.average([12, -8], weights=[.8, .2]), 8)
     check(100*.08-(60*.05+20*.02-.2), 80*.02+60*.01+20*.04+20*.08+.2)
@@ -130,7 +136,20 @@ def trading():
 
 
 def states():
-    check(.05*(2*.7-1), .02)
+    # Enumerate the report table in §87. Cross each count with both signs
+    # of X and both noise realizations, giving the stated conditional moments.
+    counts = np.array([[90, 10], [50, 50]])
+    S, Z = np.repeat(np.array(list(product([1, -1], repeat=2))),
+                     counts.ravel(), axis=0).T
+    X, noise = np.tile(list(product([1., -1.], repeat=2)), (S.size, 1)).T
+    S, Z = np.repeat(S, 4), np.repeat(Z, 4)
+    y = 4*S*X + sqrt(9984)*noise
+    pos, neg = [S[Z == z].mean() for z in (1, -1)]
+    check([pos, neg, -neg/pos], [2/7, -2/3, 7/3])
+    fitted = 4*X*np.where(Z == 1, pos, neg)
+    check(np.corrcoef([X, X*Z, fitted, y])[:-1, -1],
+          [0, .016, .04*sqrt(4/21)])
+    check(np.var(fitted)/np.var(4*X*S), 4/21)
     check(-1.5/sqrt(50000), -.00671, 5e-6)
     # Enumerate the full factorial population rather than assuming a group effect.
     g, u, v = np.array(list(product([-1., 1.], repeat=3))).T
@@ -169,7 +188,8 @@ def tails_and_accounting():
     G = Q.T @ np.diag([1., 9.]) @ Q
     check(G, [[10, 8], [8, 10]])
     check(np.array([1, -.8]) @ G @ [1, -.8]/2, 1.8)
-    check(np.sum(.8**np.arange(160)), 5)
+    for feedback, total in [(.3+.5, 5), (.3+.5/2, 2.22)]:
+        check(np.sum(feedback**np.arange(160)), total, .005)
     check(.04*np.array([150, 100])+[-1, -2]-np.array([1, 1.5]), [4, .5])
     check(np.array([1, 1.1]) @ [[12, -2], [-8, -2]], [3.2, -4.2])
     table = np.array([[3, 1], [5, 2]])

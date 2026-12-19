@@ -1,0 +1,24 @@
+\clearpage
+\markboth{\bi{A trade in numbers}{从信号到对账}}{}
+\phantomsection\pdfbookmark[0]{\bi{Where did the ten basis points go?}{十个基点去了哪里？}}{thread}
+\section*{\bi{Where did the ten basis points go?}{十个基点去了哪里？}}
+\bi{Keep the 100 stocks on page 2. Imagine comparing a research report with the closing account. Each line below changes one thing. All figures describe a constructed day, with the same opening capital, stock universe and return interval.}{沿用第 2 页的 100 只股票。现在把研究报告放到账户报表旁边，每次只改变一项。以下是构造的单日账目，各行都用相同的期初本金、股票池和收益区间。}
+
+\subsection*{\bi{Before entry, what position can I afford?}{下单前，能持有多少仓位？}}
+\bi{The centered scores $f_i$ have standard deviation one. Suppose the average absolute score is 0.8. The research weights $f_i/100$ therefore have gross exposure $\sum_i |f_i|/100=0.8$. If I can allocate only 0.4 of capital across the two sides, each weight must be multiplied by $0.4/0.8=1/2$. This decision uses scores and a budget, all known now.}{中心化得分 $f_i$ 的标准差为一。假设得分绝对值的均值为 0.8。研究仓位取 $f_i/100$，所以总敞口为 $\sum_i |f_i|/100=0.8$。若多空两侧合计只能用本金的 0.4，每个权重都要乘 $0.4/0.8=1/2$。此时只需要已经知道的得分和预算。}
+
+\subsection*{\bi{After the close, what did that decision earn?}{收盘后，这个决策赚了多少？}}
+\bi{Now we can compute realized IC and dispersion. A return of $2\%$ is $0.02$ in decimal units or $0.02\times10000=200$ bp. Section 8 derives the first line. In this example fills occur at the start of the return interval. The execution line measures only the effect of different holdings. Fees are paid separately.}{这时才能计算实现 IC 和离散度。$2\%$ 写成小数为 $0.02$，即 $0.02\times10000=200$ 基点。第一行的恒等式见第 8 节。本例在收益区间开始时成交，执行一行只计算实际持仓与目标的差异，费用另扣。}
+\begin{center}\small\renewcommand{\arraystretch}{1.35}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}\toprule
+\bi{Step}{步骤}&\bi{Calculation in bp}{计算（基点）}&\bi{Running bp}{累计基点}&\bi{Section}{章节}\\\midrule
+\bi{Research portfolio}{研究组合}&$0.05\times200$&10.0&\hyperref[sec:08]{8}\\
+\bi{Scale to budget}{调整至预算}&$10\times(0.4/0.8)$&5.0&\hyperref[sec:53]{53}\\
+\bi{Risk limits}{风险约束}&$5.0-1.0$&4.0&\hyperref[sec:59]{59}\\
+\bi{Partial fills}{部分成交}&$4.0-0.5$&3.5&\hyperref[sec:81]{81}\\
+\bi{Fees paid}{实付费用}&$3.5-0.4\times4$&1.9&\hyperref[sec:99]{99}\\\bottomrule
+\end{tabular*}\end{center}
+\bi{The 1.0 and 0.5 bp differences are assumed realized holdings effects. They can have either sign. The last row assumes purchases plus sales of 0.4 times capital at 4 bp per unit traded. Traded amount measures change in holdings. Its equality to the budget here is a coincidence.}{这里假设风险限制和部分成交分别使实现收益减少 1.0 和 0.5 基点，两项也可能为正。最后一行假设买卖金额合计为本金的 0.4，每单位成交费率为 4 基点。成交额衡量的是仓位变化，这里恰好等于敞口预算。}
+
+\bi{On 100 million yuan, one bp is $100000000/10000=10000$ yuan. The account earned 19,000 yuan. If the ledger differs, check the fill clock and fee base first. To decide whether the signal is worth retaining, repeat the comparison on later dates with the uncertainty checks of Parts VI and XVIII.}{本金一亿元时，一个基点为 $100000000/10000=10000$ 元，净收益是 19,000 元。若账目不符，先查成交时点和费率分母。若要判断信号是否值得保留，再按第六和第十八部分的方法，在后续日期重复比较并估计不确定性。}
+\clearpage

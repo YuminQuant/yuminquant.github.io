@@ -5,7 +5,7 @@
 \end{equation}
 \bi{The first contrast changes today's rule only. The second prices inherited inventory under B. Reversing the reference produces another exact split. Average the two splits for a symmetric allocation as in Section 61. Only use states in which both actions can be evaluated.}{首项只换当天规则，次项按 B 衡量继承库存。交换参照也得到精确分解。按第 61 节平均两种分解即可对称分配。只使用两个动作都能评价的状态。}
 \subsection*{\bi{Can the tape answer the question?}{历史行情能否回答反事实问题？}}
-\bi{For a finite action set let $Y(a)$ be potential net reward and $A$ the logged action. Assume observed $Y=Y(A)$, conditional independence $Y(a)\perp A\mid X$ and known positive logging probability $p_a(X)$ on the desired action. Then}{在有限动作集上，$Y(a)$ 为潜在净收益，$A$ 为记录的动作。假设观测 $Y=Y(A)$，条件独立 $Y(a)\perp A\mid X$，目标动作的记录概率 $p_a(X)$ 已知且为正，则}
+\bi{A replay assumes a fill rule. To see what logged trades alone could identify, let $X$ be the recorded state at submission, including inventory. For a finite action set let $Y(a)$ be potential net reward and $A$ the logged action. Assume observed $Y=Y(A)$, conditional independence $Y(a)\perp A\mid X$ and known positive logging probability $p_a(X)$ on the desired action. Then}{回放依赖成交假设。若只靠订单记录能够识别什么？记 $X$ 为提交时记录的状态，包括当时的持仓。在有限动作集上，$Y(a)$ 为潜在净收益，$A$ 为记录的动作。假设观测 $Y=Y(A)$，条件独立 $Y(a)\perp A\mid X$，目标动作的记录概率 $p_a(X)$ 已知且为正，则}
 \begin{equation}
 \begin{aligned}E\left[\frac{\mathbf1_{\{A=a\}}Y}{p_a(X)}\mid X\right]&=\frac{P(A=a\mid X)}{p_a(X)}E[Y(a)\mid A=a,X]\\&=E[Y(a)\mid X].\end{aligned}
 \end{equation}

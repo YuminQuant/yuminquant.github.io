@@ -1,6 +1,6 @@
 \section{\bi{Queue position and order imbalance}{队列位置与订单簿不平衡}}\label{sec:86}
 \bi{At the best bid let $b$ and $a$ denote displayed bid and ask depth with $b+a>0$. Imbalance $I=(b-a)/(b+a)$ may index both order flow and price drift. Assume a unit order behind $q$ units in FIFO priority. Conditional on frozen state, each removal advances the queue by one unit and unit marketable trades consume the queue as a Poisson process with rate $\lambda(I)$. Ignore cancellations and price changes during the window.}{设最优买卖档显示深度为 $b$ 与 $a$，$b+a>0$。不平衡度 $I=(b-a)/(b+a)$ 可同时影响订单流与价格漂移。假设一单位买单按时间优先排在 $q$ 单位之后。状态固定时，每次移除推进一单位，主动卖单到达服从强度 $\lambda(I)$ 的泊松过程。窗口内忽略撤单和报价变化。}
-\bi{A fill by $T$ requires at least $q+1$ effective removals, the last an execution. With $z=\lambda(I)T$, subtract the complementary probabilities.}{在 $T$ 内成交至少需要 $q+1$ 次有效移除，最后一次必须是成交。设 $z=\lambda(I)T$，扣除补事件概率，}
+\bi{A fill by $T$ requires at least $q+1$ effective removals, the last an execution. For $N$ removals and $z=\lambda(I)T$, the assumed Poisson law gives $P(N=j)=e^{-z}z^j/j!$. A miss is exactly $N\le q$. Subtract that probability from one. Increasing $q$ by one removes exactly the case $N=q+1$.}{在 $T$ 内成交至少需要 $q+1$ 次有效移除，最后一次必须是成交。记移除次数为 $N$，$z=\lambda(I)T$。泊松假设给出 $P(N=j)=e^{-z}z^j/j!$。未成交等价于 $N\le q$，故用一减去该概率。队列前方的 $q$ 增加一时，恰好少了 $N=q+1$ 这一种成交情形。}
 \begin{equation}
 p_q=1-e^{-z}\sum_{j=0}^q z^j/j!,\qquad p_q-p_{q+1}=e^{-z}z^{q+1}/(q+1)!.
 \end{equation}

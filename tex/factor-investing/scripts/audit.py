@@ -28,25 +28,42 @@ def equations(d):
                 found.append(txt)
     return found
 
-# Check inline math on either side of each bilingual prose pair, allowing
-# different grammatical order. Tables share cells outside the two branches.
-for src in [*(root/"sections"/f"{n}.tex" for n in range(51,105)),
-            *(root/f"lab{n}.tex" for n in range(10,19))]:
-    for line_no,line in enumerate(src.read_text(encoding="utf-8").splitlines(),1):
-        if not line.startswith((r"\bi{", r"\plotfig{")) or r"}&" in line:
-            continue
-        pair = line.split(r"\bi{",1)[1].rsplit("}", 1)[0]
-        depth = 1
-        for k,ch in enumerate(pair):
-            if ch == "{":
-                depth += 1
-            elif ch == "}":
-                depth -= 1
-            if depth == 0:
-                break
-        assert pair[k:k+2] == "}{", (src,line_no)
-        get_math = lambda s: sorted(re.findall(r"\$[^$]+\$", s))
-        assert get_math(pair[:k]) == get_math(pair[k+2:]), (src, line_no)
+# Compare the two arguments of each bilingual block, including multiline
+# paragraphs, headings and table cells. Word order may change. Multiplicity
+# matters, so keep repeated expressions and ignore literal escaped braces.
+def bilingual_pairs(src):
+    raw = src.read_text(encoding="utf-8")
+    for match in re.finditer(r"\\bi\{", raw):
+        start = match.end()
+        location = (src, raw.count("\n", 0, match.start()) + 1)
+        pieces = []
+        for arg in range(2):
+            depth = 1
+            for j in range(start, len(raw)):
+                ch = raw[j]
+                if ch in "{}" and raw[j-1] != "\\":
+                    depth += 1 if ch == "{" else -1
+                    if depth == 0:
+                        break
+            assert depth == 0, location
+            pieces.append(raw[start:j])
+            if arg == 0:
+                opening = re.match(r"\s*\{", raw[j+1:])
+                assert opening, location
+                start = j + 1 + opening.end()
+        yield location, pieces
+
+
+def inline_math(prose):
+    return sorted(re.findall(r"\$[^$]+\$", prose))
+
+
+pair_count = 0
+for src in [*root.glob("*.tex"), *(root/"sections").glob("*.tex")]:
+    for location, (left, right) in bilingual_pairs(src):
+        assert inline_math(left) == inline_math(right), location
+        pair_count += 1
+print(pair_count, "bilingual blocks checked for matching inline math")
 if original:
     assert len(original)==78 and len(urls(original))==19
     assert len(sections(original))==40
@@ -89,7 +106,9 @@ for (i,p),(j,q) in zip(captions(en),captions(zh)):
     lines.append(f"|{i}|{p}|{q}|")
 lines+=["","## Front and back matter / 前后附录","",
         "- Overview and reading guide / 导读与阅读指南 (2–3)",
-        f"- Contents / 目录 (EN 4–{sections(en)[0][1]-1}, 中文 4–{sections(zh)[0][1]-1})"]
+        "- A trade in numbers / 从信号到对账 (4)",
+        f"- Contents / 目录 (EN 5–{sections(en)[0][1]-1}, 中文 5–{sections(zh)[0][1]-1})",
+        f"- Mathematical reading guide / 推导阅读指南 (EN {en.get_toc()[-7][2]}–{en.get_toc()[-5][2]}, 中文 {zh.get_toc()[-7][2]}–{zh.get_toc()[-5][2]})"]
 for index,((_,a,p),(_,b,q)) in enumerate(zip(en.get_toc()[-4:],zh.get_toc()[-4:])):
     if index==1:
         lines.append(f"- Decision formulas / 投资决策公式 (EN {p-1}, 中文 {q-1})")

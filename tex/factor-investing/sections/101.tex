@@ -1,5 +1,5 @@
 \section{\bi{Separating forecasts from realized sources}{拆分预测与实现收益来源}}\label{sec:101}
-\bi{Freeze industry indicators $B$, style exposures $X$ and holdings $h$ before returns. Fit a specified identified model as in Section 34. Write realized returns as $r=Bf+Xg+u$, with entry forecasts $\hat f,\hat g,\hat u$. Add and subtract each forecast.}{在收益实现前冻结行业指示矩阵 $B$、风格暴露 $X$ 和持仓 $h$。按第 34 节指定可识别模型。实现收益为 $r=Bf+Xg+u$，建仓预测为 $\hat f,\hat g,\hat u$。逐项加减预测，}
+\bi{Freeze industry indicators $B$, style exposures $X$ and holdings $h$ before returns. Fit a specified identified model as in Section 34. Write realized returns as $r=Bf+Xg+u$, with entry forecasts $\hat f,\hat g,\hat u$. For example $h^\top Bf=(B^\top h)^\top[\hat f+(f-\hat f)]$. The first term is already inside the forecast. Split style and specific returns in the same way.}{在收益实现前冻结行业指示矩阵 $B$、风格暴露 $X$ 和持仓 $h$。按第 34 节指定可识别模型。实现收益为 $r=Bf+Xg+u$，建仓预测为 $\hat f,\hat g,\hat u$。例如 $h^\top Bf=(B^\top h)^\top[\hat f+(f-\hat f)]$。第一项已计入预测。风格和特异收益按相同方法拆分，}
 \begin{equation}
 \begin{aligned}h^\top r&=\underbrace{h^\top(B\hat f+X\hat g+\hat u)}_{\text{\bi{forecast}{预测}}}\\&\quad+(B^\top h)^\top(f-\hat f)+(X^\top h)^\top(g-\hat g)+h^\top(u-\hat u).\end{aligned}
 \end{equation}

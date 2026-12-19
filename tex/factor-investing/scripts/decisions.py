@@ -107,7 +107,7 @@ save(a, 29)
 x = np.linspace(0, 1, 1601)
 r = 1-np.sqrt(x)
 p = x*r
-s = p/np.sqrt(x*x+.04)
+s = p/np.sqrt((20*x)**2+4**2)
 a = axes('$A/A_0$', r'$y/\sup y$')
 for y, label, col in zip([r, p, s], ['$r$', '$P$', '$S$'], [sea, rust, ink]):
     a.plot(x, y/max(y), label=label)

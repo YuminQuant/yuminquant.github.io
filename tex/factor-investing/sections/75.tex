@@ -1,5 +1,5 @@
 \section{\bi{How impact scales with capital}{冲击如何随资金增长}}\label{sec:75}
-\bi{Let capital be $A>0$, signed trade weights $d_i$ and market turnover in cash over the execution window $V_i>0$. Absolute traded cash is $Q_i=A|d_i|$. Assume average impact per dollar $I_i=k_i(Q_i/V_i)^\gamma$, $k_i\ge0,\gamma>0$. Multiply by traded cash, sum and divide by capital.}{设资金为 $A>0$，有向交易权重为 $d_i$，执行窗口市场成交金额为 $V_i>0$。成交金额绝对值为 $Q_i=A|d_i|$。假设每元平均冲击 $I_i=k_i(Q_i/V_i)^\gamma$，其中 $k_i\ge0,\gamma>0$。乘成交额后求和，再除以资金，}
+\bi{Let capital be $A>0$, signed trade weights $d_i$ and market turnover in cash over the execution window $V_i>0$. Absolute traded cash is $Q_i=A|d_i|$. Assume average impact per dollar $I_i=k_i(Q_i/V_i)^\gamma$, $k_i\ge0,\gamma>0$. Here $I_i$ is a cost rate. Multiplying by cash gives $Q_i I_i=k_iQ_i^{1+\gamma}V_i^{-\gamma}$. Divide by capital and use $Q_i^{1+\gamma}/A=A^\gamma |d_i|^{1+\gamma}$.}{设资金为 $A>0$，有向交易权重为 $d_i$，执行窗口市场成交金额为 $V_i>0$。成交金额绝对值为 $Q_i=A|d_i|$。假设每元平均冲击 $I_i=k_i(Q_i/V_i)^\gamma$，其中 $k_i\ge0,\gamma>0$。这里 $I_i$ 是费率。乘成交额得到金额 $Q_i I_i=k_iQ_i^{1+\gamma}V_i^{-\gamma}$。除以资金并代入 $Q_i^{1+\gamma}/A=A^\gamma |d_i|^{1+\gamma}$ 得}
 \begin{equation}
 C(A,d)=\frac{\sum_i Q_iI_i}{A}=A^\gamma\sum_i k_i V_i^{-\gamma}|d_i|^{1+\gamma}.
 \end{equation}

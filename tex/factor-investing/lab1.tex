@@ -11,31 +11,36 @@
 \bi{Stock}{股票}&A&B&C&D&E&F\\\midrule
 $x$&$-9$&$-2$&$-1$&1&2&9\\
 $g(x)$&$-2$&$-2$&$-1$&1&2&2\\
-$y$ (bp)&$-2$&$-2$&$-1$&1&2&2\\
+$y$ (bp)&60&$-120$&110&$-130$&10&70\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\bi{\textbf{Solution.} All three rows are centered. The original squared lengths are $x^\top x=172$ and $y^\top y=18$. Their inner product is $2(18+4+1)=46$. For ranks, the tied stocks occupy places one and two, then five and six. Give them midranks $1.5$ and $5.5$ respectively. Subtracting the common rank mean $3.5$ gives}
-{\textbf{解答。}三行均值都为零。原始向量的长度平方为 $x^\top x=172$ 和 $y^\top y=18$，内积为 $2(18+4+1)=46$。计算收益秩时，两个并列组分别占据第一、二名和第五、六名，故赋予平均秩 $1.5$ 和 $5.5$。减去共同秩均值 $3.5$ 得}
+\bi{\textbf{Solution.} All three rows sum to zero. Write $g=g(x)$. Pairing A with F, B with E, and C with D gives return differences $10,130,-240$ bp. Only the first pair changes score magnitude.}{\textbf{解答。}三行合计都为零。记 $g=g(x)$。将 A 与 F、B 与 E、C 与 D 配对，高分股减低分股的收益差依次为 $10,130,-240$ 基点。仅第一对的得分幅度发生变化。}
 \[
- r_x=(-2.5,-1.5,-0.5,0.5,1.5,2.5)^\top,\qquad
- r_y=(-2,-2,-0.5,0.5,2,2)^\top .
+\begin{aligned}
+x^\top y&=9(10)+2(130)-240=110,\qquad x^\top x=2(81+4+1)=172,\\
+g^\top y&=2(10)+2(130)-240=40,\qquad g^\top g=2(4+4+1)=18,\\
+y^\top y&=60^2+120^2+110^2+130^2+10^2+70^2=52000 .
+\end{aligned}
 \]
-\bi{The rank inner product is $16.5$, equal to $r_y^\top r_y$, and $r_x^\top r_x=17.5$. Thus}
-{秩向量的内积为 $16.5$，等于 $r_y^\top r_y$，另有 $r_x^\top r_x=17.5$。所以}
+\bi{Divide each cross product by the two lengths. For ranks, sort the returns as D, B, E, A, F, C. Clipping ties A with B and E with F. Give each tie its mean rank and subtract 3.5 from all ranks.}{交叉乘积除以两个长度。收益从低到高为 D、B、E、A、F、C。缩尾后 A 与 B、E 与 F 分别并列。对并列项取平均秩，再将各秩减去 3.5。}
 \[
- \operatorname{IC}(x,y)=\frac{46}{\sqrt{172\cdot18}}\simeq0.8267,\qquad
- \operatorname{RankIC}(x,y)=\sqrt{\frac{16.5}{17.5}}\simeq0.9710 .
+\begin{aligned}
+r_x&=(-2.5,-1.5,-0.5,0.5,1.5,2.5)^\top,\\
+r_g&=(-2,-2,-0.5,0.5,2,2)^\top,\qquad
+r_y=(0.5,-1.5,2.5,-2.5,-0.5,1.5)^\top .
+\end{aligned}
 \]
-\bi{Both coefficients become one after clipping because $g(x)=y$ numerically. No pair has reversed order. A change in the tie structure explains the rise in RankIC. Now impose the same unit gross exposure in both trades.}
-{由于 $g(x)$ 与 $y$ 数值完全一致，缩尾后两个相关系数都变成一。没有任何一对股票的顺序反转，RankIC 的上升来自并列关系的改变。现在让两个组合都持有一单位总敞口。}
-\[
- R_{\rm raw}=\frac{46}{24}\simeq1.9167\ \mathrm{bp},
- \qquad R_{\rm capped}=\frac{18}{10}=1.8\ \mathrm{bp}.
-\]
-\bi{The cap reduces the combined absolute weight on A and F from $18/24$ to $4/10$. Some capital goes to C and D, which earn just one bp per unit on the correct side. The better fit earned less on this date. A decision to keep the cap needs later dates and the associated risk and trading costs.}
-{缩尾将 A 与 F 合计的绝对权重从 $18/24$ 降至 $4/10$，部分资金转向了 C 和 D。即使方向正确，这两只股票每单位也只赚一个基点。当天拟合更好的组合收益反而更低。要决定是否保留缩尾规则，仍需检验后续日期的收益、风险和交易成本。}
+\bi{The rank inner products are both $1.5$ since $(r_g-r_x)^\top r_y=(0.5+1.5-0.5-1.5)/2=0$. Squared rank lengths are $17.5,16.5,17.5$ respectively. For unit gross exposure divide the score by its absolute sum, 24 or 10.}{秩内积均为 $1.5$，因为 $(r_g-r_x)^\top r_y=(0.5+1.5-0.5-1.5)/2=0$。三个秩向量长度平方依次为 $17.5,16.5,17.5$。单位总敞口要求得分除以其绝对值之和，即 24 或 10。}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+&\bi{Raw}{原始}&\bi{Capped}{缩尾后}\\\midrule
+IC &$110/\sqrt{172(52000)}\approx0.0368$&$40/\sqrt{18(52000)}\approx0.0413$\\
+RankIC &$1.5/17.5\approx0.0857$&$1.5/\sqrt{16.5(17.5)}\approx0.0883$\\
+\bi{Payoff}{收益} (bp)&$110/24\approx4.58$&$40/10=4.00$\\\bottomrule
+\end{tabular}\end{center}
+\bi{RankIC rises entirely through its denominator. At unit gross, the first pair earns 5 bp per unit and the other pairs together earn $(260-240)/6=3.33$ bp per unit after rounding. Cutting the first pair's share from $18/24$ to $4/10$ lowers the payoff. This one date illustrates a normalization effect, not evidence for selecting a cap.}{秩 IC 上升完全来自分母变化。第一对每单位总敞口赚 5 基点，其余两对合计每单位约赚 $(260-240)/6=3.33$ 基点。第一对占比从 $18/24$ 降至 $4/10$，组合收益因此下降。该截面用于说明归一化的影响，不能据此选择缩尾门槛。}
 
 \clearpage
 \subsection*{\bi{2. When should we reverse a signal?}{2. 得分方向取决于市场状态：何时该反向交易？}}
@@ -56,17 +61,17 @@ $B$&\bi{Report accuracy flag}{判断的对错标记}&\bi{Correct, $P=Z$}{正确�
 \end{tabular}\end{center}
 
 \guideheading{\bi{Why introduce $B$?}{为什么还要引入 $B$？}}
-\bi{The sign $B$ records whether the model flipped the true state. It equals $+1$ with probability 0.75 and $-1$ with probability 0.25. Multiplication by $+1$ keeps a sign and multiplication by $-1$ reverses it. This gives a compact model for the report,}
-{$B$ 用来记录模型有没有把真实方向报反。判断正确时 $B=+1$，概率为 75\%。判断错误时 $B=-1$，概率为 25\%。乘以正一保留原符号，乘以负一翻转符号，因此可以把报告的生成过程写成}
+\bi{The sign $B$ records whether the model flipped the true state. We have $B=+1$ with probability 0.75 and $B=-1$ with probability 0.25. Multiplication by $+1$ keeps a sign and multiplication by $-1$ reverses it. This gives a compact model for the report,}
+{$B$ 用来记录模型有没有把真实方向报反。判断正确时 $B=+1$，概率为 75\%。判断错误时 $B=-1$，概率为 25\%。乘以 $+1$ 保留原符号，乘以 $-1$ 翻转符号，因此可以把报告的生成过程写成}
 \[
  P=ZB=\begin{cases}Z & B=+1,\\-Z & B=-1.\end{cases}
 \]
-\bi{For example, if the true state is reversal ($Z=-1$) but the model reports continuation ($P=+1$), then $B=-1$. At entry we see the report without knowing whether it is correct. We could record $B=PZ$ afterwards.}
+\bi{For example, if the true state is reversal ($Z=-1$) but the model reports continuation ($P=+1$), then $B=-1$. At entry we see the report without knowing whether it is correct. After observing $Z$ we can record $B=PZ$.}
 {例如，真实状态是反转（$Z=-1$），模型却报延续（$P=+1$），这次就记 $B=-1$。开仓时只能看到报告，不知道这次报告对不对。收盘后知道了 $Z$，才能用 $B=PZ$ 给这次判断打分。}
 
 \guideheading{\bi{How does the state affect returns?}{市场状态怎样影响收益？}}
-\bi{Let $Y$ be the asset return from entry to the close, in basis points (bp). Assume $X$ and $Z$ each take either sign with equal probability. The noise $\epsilon$ has mean zero and variance 84 bp$^2$. Assume $X,Z,B,\epsilon$ are mutually independent.}
-{记 $Y$ 为标的从开仓到收盘的收益，单位为基点（bp）。设 $X$ 和 $Z$ 各自等概率取正负一，噪声 $\epsilon$ 的均值为零、方差为 84 平方基点。假设 $X,Z,B,\epsilon$ 四者相互独立。收益模型为}
+\bi{Let $Y$ be the asset return from entry to the close, in basis points (bp). Assume $X$ and $Z$ each take either sign with equal probability. The noise $\epsilon$ has mean zero and variance 9984 bp$^2$. Assume $X,Z,B,\epsilon$ are mutually independent.}
+{记 $Y$ 为标的从开仓到收盘的收益，单位为基点（bp）。设 $X$ 和 $Z$ 各自等概率取正负一，噪声 $\epsilon$ 的均值为零、方差为 9984 基点$^2$。假设 $X,Z,B,\epsilon$ 四者相互独立。收益模型为}
 \[
  Y=4XZ+\epsilon .
 \]
@@ -74,27 +79,27 @@ $B$&\bi{Report accuracy flag}{判断的对错标记}&\bi{Correct, $P=Z$}{正确�
 {若 $X=+1$，则 $Z=+1$ 时预期收益为 $+4$ bp，$Z=-1$ 时为 $-4$ bp。即使判断对了状态，噪声仍可能造成亏损。}
 
 \guideheading{\bi{Questions}{问题}}
-\bi{Find the conditional mean return and maximum Pearson IC given $X$ alone, then $X,Z$ as a hypothetical benchmark, then $X,P$ at entry. Is replacing $Z$ by $P$ in $4XZ$ enough?}
+\bi{Find the conditional mean return and maximum Pearson IC given $X$ alone, then $X$ and $Z$ as a hypothetical benchmark, then $X$ and $P$ at entry. Is replacing $Z$ by $P$ in $4XZ$ enough?}
 {分别在只知道 $X$、假设提前知道 $X$ 和 $Z$、实际开仓时知道 $X$ 和 $P$ 三种情况下，求条件期望收益和最高皮尔逊 IC。把 $4XZ$ 里的 $Z$ 直接换成 $P$ 是否合理？}
 
 \clearpage
 \subsection*{\bi{Solution: start with a buy signal}{解答：先看一次买入信号}}
-\guideheading{\bi{1. The signal alone}{1. 只知道交易信号 $X$}}
+\guideheading{\bi{1. The signal $X$ alone}{1. 只知道交易信号 $X$}}
 \bi{Given $X=+1$, the two states are equally likely, so expected return is $(4-4)/2=0$ bp. Given $X=-1$, the terms swap and still cancel. Thus $\mathbb E[Y\mid X]=0$. Every nonconstant score based on $X$ alone has zero IC. The same holds for $Z$ alone. Adding them as $aX+bZ$ with fixed coefficients also gives zero covariance with $Y$.}
 {已知 $X=+1$，两种状态各占一半，预期收益为 $(4-4)/2=0$ bp。换成 $X=-1$，两项互换，仍然抵消。因此 $\mathbb E[Y\mid X]=0$，任何仅用 $X$ 构造的非常数得分与收益的相关系数都为零。单用 $Z$ 也如此，所以取固定系数做加法 $aX+bZ$ 与 $Y$ 的协方差仍为零。}
 
-\guideheading{\bi{2. The true state as a benchmark}{2. 假设提前知道真实状态 $Z$}}
+\guideheading{\bi{2. The true state $Z$ as a benchmark}{2. 假设提前知道真实状态 $Z$}}
 \bi{Knowing $Z$ tells us whether to keep or reverse $X$. Only noise remains unknown, so the conditional mean is $4XZ$. The product $XZ$ takes either sign equally often in probability, giving mean zero and variance one. Independence gives the return standard deviation}
 {知道 $Z$ 就知道该顺着还是反着 $X$ 做。只有噪声未知，条件均值为 $4XZ$。乘积 $XZ$ 等概率取正负一，均值为零、方差为一。由独立性，收益标准差为}
 \[
  \sigma_Y=\sqrt{4^2\operatorname{Var}(XZ)+\operatorname{Var}(\epsilon)}
- =\sqrt{16+84}=10\ \mathrm{bp}.
+ =\sqrt{16+9984}=100\ \mathrm{bp}.
 \]
-\bi{By Section 4, maximum IC equals the standard deviation of the conditional mean divided by $\sigma_Y$. The predictable part has standard deviation 4 bp, so the benchmark is $4/10=0.40$. This uses information unavailable at entry.}
-{由第 4 节，最高 IC 等于条件均值的标准差除以 $\sigma_Y$。可预测部分的标准差为 4 bp，故理论基准为 $4/10=0.40$。开仓时还拿不到这份信息。}
+\bi{By Section 4, maximum IC equals the standard deviation of the conditional mean divided by $\sigma_Y$. The predictable part has standard deviation 4 bp, so the benchmark is $4/100=0.04$. This uses information unavailable at entry.}
+{由第 4 节，最高 IC 等于条件均值的标准差除以 $\sigma_Y$。可预测部分的标准差为 4 bp，故理论基准为 $4/100=0.04$。开仓时还拿不到这份信息。}
 
-\guideheading{\bi{3. The report actually available at entry}{3. 实际开仓时，看到报告 $P=+1$ 意味着什么？}}
-\bi{Consider 200 cases in their expected proportions. Of 100 true continuations, 75 are reported correctly. Of 100 true reversals, 25 are mistakenly reported as continuations. This gives 100 positive reports. The probability of true continuation among them is}
+\guideheading{\bi{3. What does a report of $P=+1$ mean at entry?}{3. 实际开仓时，看到报告 $P=+1$ 意味着什么？}}
+\bi{Consider 200 cases in their expected proportions. Of 100 true continuations, 75 are reported correctly. Of 100 true reversals, 25 are mistakenly reported as continuations. This gives $75+25=100$ positive reports. The probability of true continuation among them is}
 {按模型的期望比例看 200 次判断。真实延续的 100 次里，预计 75 次报延续。真实反转的 100 次里，预计 25 次也误报延续。只看这 $75+25=100$ 次报延续的情况，其中真正延续的概率是}
 \[
  \Pr(Z=+1\mid P=+1)=\frac{75}{75+25}=0.75 .
@@ -103,8 +108,8 @@ $B$&\bi{Report accuracy flag}{判断的对错标记}&\bi{Correct, $P=Z$}{正确�
 {若信号提示买入，预期收益就是 $0.75(4)+0.25(-4)=2$ bp。关键是判断错误时平均亏 4 bp。若报告为负，结果反向。由对称性，$\mathbb E[Z\mid P]=0.75P-0.25P=P/2$。观察 $X$ 不会额外透露 $Z$ 的信息。}
 \[
  \mathbb E[Y\mid X,P]=4X(P/2)=2XP,\qquad
- \mathrm{IC}_{\max}=\frac{\operatorname{SD}(2XP)}{10}=\frac2{10}=0.20 .
+ \mathrm{IC}_{\max}=\frac{\operatorname{SD}(2XP)}{100}=\frac2{100}=0.02 .
 \]
 \guideheading{\bi{4. Why not forecast $4XP$?}{4. 为什么不能直接用 $4XP$ 预测收益？}}
-\bi{Doubling $2XP$ preserves IC but doubles the calibrated return. For a conditional mean, mean squared error (MSE) equals total variance minus explained variance. It is $100-16=84$ with the true state and $100-4=96$ at entry. The entry residual has conditional mean zero, so using $4XP$ adds $\mathbb E[(4XP-2XP)^2]=4$, raising MSE to 100 bp$^2$. Backtest the report available at entry.}
-{把 $2XP$ 放大一倍不改变 IC，却把收益幅度高估了一倍。条件均值预测的均方误差等于总方差减去已解释方差。知道真实状态时为 $100-16=84$，开仓时为 $100-4=96$。由于开仓预测残差的条件均值为零，改用 $4XP$ 会多出 $\mathbb E[(4XP-2XP)^2]=4$，均方误差增至 100 平方基点。回测应使用开仓时真实可见的报告。}
+\bi{Doubling $2XP$ preserves IC but doubles the forecast relative to the conditional mean. For a conditional mean, mean squared error (MSE) equals total variance minus explained variance. It is $10000-16=9984$ with the true state and $10000-4=9996$ at entry. The entry residual has conditional mean zero, so using $4XP$ adds $\mathbb E[(4XP-2XP)^2]=4$, raising MSE to 10000 bp$^2$. Backtest the report available at entry.}
+{把 $2XP$ 放大一倍不改变 IC，却把收益幅度高估了一倍。条件均值预测的均方误差等于总方差减去已解释方差。知道真实状态时为 $10000-16=9984$，开仓时为 $10000-4=9996$。由于开仓预测残差的条件均值为零，改用 $4XP$ 会多出 $\mathbb E[(4XP-2XP)^2]=4$，均方误差增至 10000 基点$^2$。回测应使用开仓时真实可见的报告。}

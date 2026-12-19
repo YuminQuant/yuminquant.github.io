@@ -4,9 +4,14 @@
 \begin{equation}
 \begin{aligned}0&=\eta(x_j-x_{j-1})+\eta(x_j-x_{j+1})+r x_j,\\x_{j+1}-(2+r/\eta)x_j+x_{j-1}&=0.\end{aligned}
 \end{equation}
-\bi{Try $x_j=z^j$. Dividing by $z^{j-1}$ gives $z^2-(2+r/\eta)z+1=0$. For $r>0$ the roots are reciprocal $e^{\pm k}$ where $\cosh k=1+r/(2\eta)$. The combination vanishing at $N$ is proportional to $\sinh(k(N-j))$. Normalizing at zero gives}{试取 $x_j=z^j$，除以 $z^{j-1}$ 得 $z^2-(2+r/\eta)z+1=0$。若 $r>0$，两根互为倒数 $e^{\pm k}$，且 $\cosh k=1+r/(2\eta)$。在 $N$ 处为零的组合正比于 $\sinh(k(N-j))$。用初值归一化得}
+\bi{Try $x_j=z^j$. Dividing by $z^{j-1}$ gives $z^2-(2+r/\eta)z+1=0$. For $r>0$ the roots are reciprocal $e^{\pm k}$ where $\cosh k=1+r/(2\eta)$. }{试取 $x_j=z^j$，除以 $z^{j-1}$ 得 $z^2-(2+r/\eta)z+1=0$。若 $r>0$，两根互为倒数 $e^{\pm k}$，且 $\cosh k=1+r/(2\eta)$。}
+\bi{To see the boundary calculation, define $\cosh k=(e^k+e^{-k})/2$ and $\sinh k=(e^k-e^{-k})/2$. The recurrence has two free initial values. Its two independent solutions combine as $x_j=Ae^{kj}+Be^{-kj}$. Set $x_N=0$ to get $A=-Be^{-2kN}$. Hence}{为核对端点计算，定义 $\cosh k=(e^k+e^{-k})/2$ 与 $\sinh k=(e^k-e^{-k})/2$。递推有两个自由初值，两个独立解可组合为 $x_j=Ae^{kj}+Be^{-kj}$。令 $x_N=0$ 得 $A=-Be^{-2kN}$。故}
+\[
+x_j=B(e^{-kj}-e^{k(j-2N)})=2Be^{-kN}\sinh(k(N-j)).
+\]
+\bi{Divide by the same expression at $j=0$ and use $x_0=X$.}{除以 $j=0$ 时的同一表达式，再代入 $x_0=X$。}
 \begin{equation}
 x_j=X\,\frac{\sinh(k(N-j))}{\sinh(kN)}.
 \end{equation}
-\bi{Any nonzero fixed-endpoint perturbation has positive sum of squared differences, proving strict convexity. As $k\to0$, $\sinh(ku)/k\to u$, so the risk-free schedule sells $X/N$ each period.}{任何非零且端点固定的扰动都有正的差分平方和，故严格凸。当 $k\to0$，$\sinh(ku)/k\to u$，无风险惩罚时每期卖出 $X/N$。}
+\bi{Any nonzero fixed-endpoint perturbation has positive sum of squared differences, proving strict convexity. As $k\to0$, $\sinh(ku)/k\to u$, so the schedule without a risk penalty sells $X/N$ each period.}{任何非零且端点固定的扰动都有正的差分平方和，故严格凸。当 $k\to0$，$\sinh(ku)/k\to u$，无风险惩罚时每期卖出 $X/N$。}
 \plotfig{31}{\bi{Remaining inventory over ten intervals. Larger risk relative to impact moves sales earlier.}{十期的剩余库存。风险相对冲击越大，卖出越早。}}

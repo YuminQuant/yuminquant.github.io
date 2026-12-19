@@ -1,5 +1,5 @@
 \section{\bi{When to stop expanding a library}{因子库何时停止扩张}}\label{sec:62}
-\bi{Assume independent unit-variance features in a fresh row $x$ with zero means. The true mean is $x^\top b$. In a fixed training design $X^\top X=T I_p$, $p\le T$, observe $Y=Xb+\epsilon$ with centered noise covariance $\sigma^2I$ independent of the new row. For each included coordinate,}{新样本 $x$ 的特征独立、零均值、单位方差，真实均值为 $x^\top b$。固定训练设计 $X^\top X=T I_p$，$p\le T$，观测 $Y=Xb+\epsilon$，中心化噪声协方差为 $\sigma^2I$，且与新样本独立。对每个入选坐标，}
+\bi{Assume independent unit-variance features in a fresh row $x$ with zero means. The true mean is $x^\top b$. In a fixed training design $X^\top X=T I_p$, $p\le T$, observe $Y=Xb+\epsilon$ with centered noise covariance $\sigma^2I$ independent of the new row. For a fixed subset $S$, orthogonality gives $X_S^\top X_{S^c}=0$ and $X_S^\top X_S=T I$. The normal equations therefore reduce to $T\hat b_S=T b_S+X_S^\top\epsilon$. For each included coordinate,}{新样本 $x$ 的特征独立、零均值、单位方差，真实均值为 $x^\top b$。固定训练设计 $X^\top X=T I_p$，$p\le T$，观测 $Y=Xb+\epsilon$，中心化噪声协方差为 $\sigma^2I$，且与新样本独立。对固定子集 $S$，正交性给出 $X_S^\top X_{S^c}=0$ 和 $X_S^\top X_S=T I$。正规方程化为 $T\hat b_S=T b_S+X_S^\top\epsilon$。对每个入选坐标，}
 \begin{equation}
 \hat b_j-b_j=X_j^\top\epsilon/T,\qquad E[(\hat b_j-b_j)^2]=\sigma^2 X_j^\top X_j/T^2=\sigma^2/T.
 \end{equation}

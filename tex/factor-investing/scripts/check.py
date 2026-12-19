@@ -256,7 +256,50 @@ def inference():
     print("Section 33: label maturity and paired comparison OK")
 
 
+def reading_examples():
+    # Opening ledger and matrix primer
+    pnl = .05*200
+    scaled = pnl*.4/.8
+    ledger = scaled + np.cumsum([0, -1, -.5, -.4*4])
+    check([pnl, *ledger], [10, 5, 4, 3.5, 1.9])
+    check(ledger[-1]*1e8/1e4, 19000)
+    h = np.array([.1, -.1])
+    var = h @ [[10000, 6000], [6000, 22500]] @ h
+    check(var, 205)
+    check(sqrt(var), 14.32, 2)
+
+    # Practice I. Use average ranks for ties after clipping.
+    def midrank(a):
+        return np.array([(a < v).sum()+.5*((a == v).sum()+1) for v in a])
+    x = np.array([-9, -2, -1, 1, 2, 9])
+    y = np.array([60, -120, 110, -130, 10, 70])
+    for score, ic, rank_ic, gross in [(x, .0368, .0857, 4.58),
+                                      (x.clip(-2, 2), .0413, .0883, 4.)]:
+        check(corr(score, y), ic, 4)
+        check(corr(midrank(score), midrank(y)), rank_ic, 4)
+        check(score @ y/abs(score).sum(), gross, 2)
+
+    x, state, noise, report_index = np.indices((2, 2, 2, 4)).reshape(4, -1)*2-1
+    report = np.where(report_index == -1, -state, state)
+    y = 4*x*state + sqrt(9984)*noise
+    for forecast, ic, mse in [(4*x*state, .04, 9984), (2*x*report, .02, 9996),
+                              (4*x*report, .02, 10000)]:
+        check(corr(forecast, y), ic)
+        check(np.mean((y-forecast)**2), mse)
+
+    # Practice II. Same IC, opposite outcomes for concentrated portfolios.
+    x = np.arange(-5, 6, 2)
+    q = np.array([1, -2, 1, -1, 2, -1])
+    for y, outer, pair in [(2*x+100*q, -90, 58), (2*x-100*q, 110, -42)]:
+        check(corr(x, y), .0482, 4)
+        check((y[-1]-y[0])/2, outer)
+        check((y[-2:].sum()-y[:2].sum())/4, pair)
+        check(x @ y/abs(x).sum(), 7.78, 2)
+    print("Reading examples and Practices I-II OK")
+
+
 if __name__ == "__main__":
+    reading_examples()
     score_diagnostics()
     stock_panel()
     trading()

@@ -4,7 +4,7 @@
 {十分组收益差可能来自另一个与得分相关的股票特征。在基于特征的 Fama--MacBeth 回归中，先在每个日期分别拟合截面，再沿时间维度对斜率取平均。这样，统计推断的观测单位就是日期。即使股票池扩大，各有效日期的权重仍相同。}
 
 \subsection*{\bi{The daily regression and its units}{逐日回归及其单位}}
-\bi{At time $t$, let $f_{i,t}$ be a score standardized across stocks and let $z_{i,t}$ be a column of controls known at the same time. For example, include log market capitalization and industry indicators with one category omitted to avoid collinearity with the intercept. Fit by ordinary least squares (OLS)}
+\bi{At time $t$, let $f_{i,t}$ be a score for stock $i$ standardized across stocks and let $z_{i,t}$ be a column of controls known at the same time. For example, include log market capitalization and industry indicators with one category omitted to avoid collinearity with the intercept. Fit by ordinary least squares (OLS)}
 {令 $f_{i,t}$ 为时点 $t$ 股票 $i$ 经截面标准化后的得分，$z_{i,t}$ 为当时已知的控制变量列向量。例如，可纳入市值的对数和行业指示变量，并省去一个行业以避免与截距共线。使用普通最小二乘法（OLS）拟合}
 \begin{equation}
  R_{i,t+1}=a_t+b_t f_{i,t}+z_{i,t}^{\top}\gamma_t+u_{i,t+1}.
@@ -67,7 +67,7 @@ Pearson IC&0.0439&0.0071&6.23\\
 {每个历史时点 $s$ 的三个输入都已经是组合收益或收益差。按 \href{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/f-f_factors.html}{Fama--French 的构造方法}，MKT 为市场组合收益减无风险利率，SMB 为小盘组合减大盘组合的收益差，HML 为高账面市值比组合减低账面市值比组合的收益差。所有股票共用这三条时间序列。}
 
 \bi{An asset-pricing test may first need to estimate risk loadings. Write $R^e_{i,s}$ for an asset's excess return at date $s$ and $g_s$ for a $K$-vector of factor returns. On date $t$, choose a historical window $\mathcal H_t$ containing only data available by $t$. Fit for each asset a time-series intercept $a_i$ and loading vector $b_i$ by}
-{资产定价检验可能需要先估计风险暴露。用 $R^e_{i,s}$ 表示资产在日期 $s$ 的超额收益，$g_s$ 表示 $K$ 维因子收益向量。到日期 $t$，选取只包含届时可用数据的历史窗口 $\mathcal H_t$，对每只资产分别估计时间序列截距 $a_i$ 和暴露向量 $b_i$，}
+{资产定价检验可能需要先估计风险暴露。用 $R^e_{i,s}$ 表示资产在日期 $s$ 的超额收益，$g_s$ 表示 $K$ 维因子收益向量。到日期 $t$，选取只包含截至 $t$ 可用数据的历史窗口 $\mathcal H_t$，对每只资产分别估计时间序列截距 $a_i$ 和暴露向量 $b_i$，}
 \begin{equation}
  R^e_{i,s}=a_i+b_i^\top g_s+\epsilon_{i,s},\qquad s\in\mathcal H_t .
 \end{equation}
@@ -92,8 +92,8 @@ Pearson IC&0.0439&0.0071&6.23\\
  \hat\lambda_{t+1}=(\hat B_t^\top M_t\hat B_t)^{-1}
  \hat B_t^\top M_t R^e_{t+1}.
 \end{equation}
-\bi{Repeat over $T$ dates and test the mean $\bar\lambda=T^{-1}\sum_t\hat\lambda_{t+1}$ using the slope inference above. For example, at an average HML price of 2 bp per period, a beta difference of 0.5 implies a fitted spread of 1 bp for otherwise equal exposures. The 2 bp is an estimated price per unit of beta. It need not match the realized HML return in any given period.}
-{逐期重复，再按前面检验平均斜率的方法检验 $\bar\lambda=T^{-1}\sum_t\hat\lambda_{t+1}$。例如，若 HML 的平均风险价格为每期 2 bp，其他暴露相同的两只股票，HML 贝塔相差 0.5，对应的平均拟合收益差就是 $0.5\times2=1$ bp。这里的 2 bp 是每单位贝塔的估计补偿，不必等于某一期 HML 组合的实际收益。}
+\bi{Repeat over $T$ dates and test the mean $\bar\lambda=T^{-1}\sum_t\hat\lambda_{t+1}$ using the slope inference above. For example, at an average HML price of 2 bp per period, a beta difference of 0.5 implies a fitted spread of $0.5\times2=1$ bp for otherwise equal exposures. The 2 bp is an estimated price per unit of beta. It need not match the realized HML return in any given period.}
+{重复 $T$ 期，再按前面检验平均斜率的方法检验 $\bar\lambda=T^{-1}\sum_t\hat\lambda_{t+1}$。例如，若 HML 的平均风险价格为每期 2 bp，其他暴露相同的两只股票，HML 贝塔相差 0.5，对应的平均拟合收益差就是 $0.5\times2=1$ bp。这里的 2 bp 是每单位贝塔的估计补偿，不必等于某一期 HML 组合的实际收益。}
 
 \bi{The earlier characteristic test starts from observed scores, omits the first fit and by itself cannot establish that a risk exposure earns a premium. The price test has a further source of uncertainty because the regressors are estimated.}
 {前面的特征检验直接从可观测得分开始，省去第一步拟合，仅凭该检验还无法证明某个风险暴露具有风险溢价。风险价格检验另有一层不确定性，因为解释变量本身来自估计。}

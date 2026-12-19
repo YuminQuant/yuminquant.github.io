@@ -69,7 +69,7 @@
 \input{lab9}
 
 \addtocontents{toc}{\protect\newpage}
-\chapterstart{X}{\bi{Forecasts and economic value}{预测的经济价值}}{\bi{Two models disagree on a spread. Price the error before choosing a training loss.}{两个模型对一组价差的判断不同。先算错误的代价，再选训练目标。}}
+\chapterstart{X}{\bi{Forecasts and economic value}{预测的经济价值}}{\bi{Part IX showed that constraints can change a trade. Now ask which forecast errors are costly enough to justify retraining the model.}{第九部分解释了约束如何改变持仓。现在反过来问，哪些预测错误代价够大，值得重新训练模型？}}
 \readsection{51}
 \nextsec{52}
 \nextsec{53}
@@ -77,7 +77,7 @@
 \nextsec{55}
 \nextsec{56}
 \input{lab10}
-\chapterstart{XI}{\bi{The marginal value of alpha}{新增因子的边际价值}}{\bi{Give the desk one more observation. Trace what changes in its estimate, its order and its attainable utility.}{给交易员一条新信息。依次检查预测、订单和可实现效用发生了什么变化。}}
+\chapterstart{XI}{\bi{The marginal value of alpha}{新增因子的边际价值}}{\bi{Before paying for another data feed, ask whether the information changes a trade the portfolio is allowed to make.}{新增一份数据要花钱。付费之前，先判断这些信息能否改变组合实际允许的交易。}}
 \readsection{57}
 \nextsec{58}
 \nextsec{59}
@@ -85,7 +85,7 @@
 \nextsec{61}
 \nextsec{62}
 \input{lab11}
-\chapterstart{XII}{\bi{Risk model uncertainty}{风险模型的不确定性}}{\bi{Freeze the true covariance and vary the estimate. The selected position moves with the error that the desk is trying to measure.}{固定真实协方差，只改变估计值。被选中的持仓会随研究员想测量的误差一起变化。}}
+\chapterstart{XII}{\bi{Risk model uncertainty}{风险模型的不确定性}}{\bi{So far we priced a new forecast with a fixed risk matrix. What if the optimizer favors the positions whose risk we estimated least accurately?}{前面以给定的风险矩阵为新预测定价。若优化器偏好那些被低估了风险的仓位，判断会怎样改变？}}
 \readsection{63}
 \nextsec{64}
 \nextsec{65}
@@ -93,7 +93,7 @@
 \nextsec{67}
 \nextsec{68}
 \input{lab12}
-\chapterstart{XIII}{\bi{Dynamic trading}{多周期组合优化}}{\bi{A forecast covers five days. An order can be revised tomorrow. To connect these clocks, carry inventory into the next decision.}{预测覆盖五天，明天却能改订单。把库存带入下一次决策，才能把两个时钟连接起来。}}
+\chapterstart{XIII}{\bi{Dynamic trading}{多周期组合优化}}{\bi{Even with a good risk estimate, moving to the preferred portfolio costs money. How much should we trade today if tomorrow brings another forecast?}{即使风险估得准，调到理想仓位也要花钱。明天还会有新预测，今天应该先交易多少？}}
 \readsection{69}
 \nextsec{70}
 \nextsec{71}
@@ -101,7 +101,7 @@
 \nextsec{73}
 \nextsec{74}
 \input{lab13}
-\chapterstart{XIV}{\bi{Liquidity, impact and capacity}{流动性、冲击与容量}}{\bi{Keep a trade list fixed first. Then allow the desk to resize, split and net orders. Capacity depends on which decisions remain open.}{先固定交易清单，再允许调整规模、拆分和抵消。容量取决于哪些决策仍可改变。}}
+\chapterstart{XIV}{\bi{Liquidity, impact and capacity}{流动性、冲击与容量}}{\bi{A trading rule specifies weights. Convert those weights to cash and ask when a larger account starts to consume too much liquidity.}{调仓规则给出权重。把权重换成买卖金额后，管理规模增大到何时会消耗太多流动性？}}
 \readsection{75}
 \nextsec{76}
 \nextsec{77}
@@ -110,7 +110,7 @@
 \nextsec{80}
 \input{lab14}
 \addtocontents{toc}{\protect\newpage}
-\chapterstart{XV}{\bi{The mathematics of execution}{执行算法的数学原理}}{\bi{An order can earn a spread, miss a rally or move its own price. Use the decision time, the fill and the final mark consistently.}{订单可能赚到价差、错过上涨，也可能影响成交价。统一决策、成交与期末估值三个时点。}}
+\chapterstart{XV}{\bi{The mathematics of execution}{执行算法的数学原理}}{\bi{An affordable order may never fill. Compare waiting, crossing the spread and splitting the order using the same decision price.}{付得起交易费的订单也未必成交。以同一决策价格为基准，比较等待、主动成交和分批执行的代价。}}
 \readsection{81}
 \nextsec{82}
 \nextsec{83}
@@ -118,7 +118,7 @@
 \nextsec{85}
 \nextsec{86}
 \input{lab15}
-\chapterstart{XVI}{\bi{Conditional alpha and market states}{条件预测与市场状态}}{\bi{An oracle sees the state. A trader sees a noisy proxy and learns yesterday's outcome late. Measure what survives that delay.}{理想模型知道真实状态，交易员只有带噪代理变量，还要等待标签到期。状态信息的价值能保留多少？}}
+\chapterstart{XVI}{\bi{Conditional alpha and market states}{条件预测与市场状态}}{\bi{Execution revealed that the trades we see depend on market conditions. What if those conditions also change the value of the signal itself?}{成交结果受市场状态影响。如果状态还会改变信号本身的价值，应该怎样调整仓位？}}
 \readsection{87}
 \nextsec{88}
 \nextsec{89}
@@ -126,7 +126,7 @@
 \nextsec{91}
 \nextsec{92}
 \input{lab16}
-\chapterstart{XVII}{\bi{Tail risk and crowding}{尾部风险与交易拥挤}}{\bi{A pair of books can be uncorrelated, lose together and demand liquidity from the same names. Test each claim separately.}{两个组合可以线性不相关，同时亏损，又争用同一批股票的流动性。这三件事需要分别检验。}}
+\chapterstart{XVII}{\bi{Tail risk and crowding}{尾部风险与交易拥挤}}{\bi{The state that matters most may be the one in which many managers sell together. How much protection did a low correlation really buy?}{最值得关注的状态，可能是多位管理人同时卖出的时候。平时的低相关在此时还能提供多少保护？}}
 \readsection{93}
 \nextsec{94}
 \nextsec{95}
@@ -134,7 +134,7 @@
 \nextsec{97}
 \nextsec{98}
 \input{lab17}
-\chapterstart{XVIII}{\bi{Attribution and diagnostics}{组合归因与研究诊断}}{\bi{Start with a cash discrepancy. Reconcile it first, then ask which model change would have helped on information available at the time.}{从金额差异出发，先核对损益，再问利用当时可得信息，哪项模型调整可能有帮助。}}
+\chapterstart{XVIII}{\bi{Attribution and diagnostics}{组合归因与研究诊断}}{\bi{A bad day could reflect a weak forecast, a shared shock or an unfilled order. Reconcile the account before deciding what to change.}{亏损可能来自预测失准、共同冲击或订单未成交。先把账对上，再决定要改动哪一个环节。}}
 \readsection{99}
 \nextsec{100}
 \nextsec{101}

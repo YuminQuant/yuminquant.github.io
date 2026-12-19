@@ -3,6 +3,7 @@
 \begin{equation}
 B_j=\sum_{k=j}^{N-1}a\rho^{k-1}=a\rho^{j-1}\frac{1-\rho^{N-j}}{1-\rho},\qquad B_N=0.
 \end{equation}
+\bi{For example, with three slots the first buys earn $a+a\rho$, the second earn $a\rho$, and the last earn zero before costs. In general subtract $\rho B_j$ from $B_j$. The middle terms cancel, leaving $a\rho^{j-1}-a\rho^{N-1}$.}{例如三段时，首段买入扣费前赚 $a+a\rho$，次段赚 $a\rho$，末段为零。一般地，把 $B_j$ 与 $\rho B_j$ 错位相减，中间项抵消，剩 $a\rho^{j-1}-a\rho^{N-1}$。}
 \bi{Maximize $\sum_j(B_j v_j-\eta v_j^2)$ with nonnegative purchases totaling $Q$, $\eta>0$. For budget price $\nu$, each vertex solves $B_j-2\eta v_j-\nu=0$ and negative vertices clip to zero. Summing over positive slots $S$ gives}{在买量非负且合计为 $Q$ 时最大化 $\sum_j(B_j v_j-\eta v_j^2)$，$\eta>0$。给定预算价格 $\nu$，各顶点满足 $B_j-2\eta v_j-\nu=0$，负值截到零。对正买量时段集合 $S$ 求和，}
 \begin{equation}
 v_j=\frac{(B_j-\nu)_+}{2\eta},\quad 2\eta Q=\sum_{j\in S}B_j-|S|\nu,\quad \nu=\frac{\sum_{j\in S}B_j-2\eta Q}{|S|}.

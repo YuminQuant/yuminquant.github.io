@@ -1,11 +1,11 @@
 \section{\bi{Conditional means and optimal scores}{条件均值与最优得分}}\label{sec:04}
 
 \bi{Suppose $X$ denotes all information observed at entry, possibly a vector, and $Y$ is the later payoff. Keep $Y$ fixed in economic units. Among all measurable scores $g(X)$ with positive finite variance, which has the highest population correlation with $Y$? Assume $0<\operatorname{Var}(Y)<\infty$ and that at least one admissible score exists. Changing the payoff itself would define another problem.}
-{设 $X$ 为开仓时观察到的全部信息，可以是向量，$Y$ 为随后实现的收益，保持其经济计量单位不变。在所有方差有限且为正的可测得分 $g(X)$ 中，哪个与 $Y$ 的总体相关系数最高？假设 $0<\operatorname{Var}(Y)<\infty$ 且至少有一个合格得分。若连收益本身也一起变换，研究问题就变了。}
+{设 $X$ 为开仓时观察到的全部信息，可以是向量，$Y$ 为随后实现的收益，固定 $Y$ 的经济计量单位。在所有方差有限且为正的可测得分 $g(X)$ 中，哪个与 $Y$ 的总体相关系数最高？假设 $0<\operatorname{Var}(Y)<\infty$ 且至少有一个合格得分。若连收益本身也一起变换，研究问题就变了。}
 
 \subsection*{\bi{Projection onto the available information}{向已有信息投影}}
-\bi{Define the conditional mean $m(X)=\mathbb E[Y\mid X]$ and residual $e=Y-m(X)$. Conditional Jensen's inequality gives $m(X)^2\leq\mathbb E[Y^2\mid X]$, so taking expectations shows $\mathbb E[m^2]\leq\mathbb E[Y^2]$. Both $m$ and $e$ have finite second moments. For every square-integrable function $a(X)$, Cauchy--Schwarz ensures $\mathbb E|ae|<\infty$. Now condition on $X$.}
-{定义条件均值 $m(X)=\mathbb E[Y\mid X]$ 和残差 $e=Y-m(X)$。条件詹森不等式给出 $m(X)^2\leq\mathbb E[Y^2\mid X]$，两边取期望得 $\mathbb E[m^2]\leq\mathbb E[Y^2]$。所以 $m$ 和 $e$ 的二阶矩都有限。对任意平方可积函数 $a(X)$，柯西与施瓦茨不等式保证 $\mathbb E|ae|<\infty$。接下来对 $X$ 取条件期望。}
+\bi{For a five-observation example see \hyperref[guide:cond]{Guide C}. Define the conditional mean $m(X)=\mathbb E[Y\mid X]$ and residual $e=Y-m(X)$. Conditional Jensen's inequality gives $m(X)^2\leq\mathbb E[Y^2\mid X]$, so taking expectations shows $\mathbb E[m^2]\leq\mathbb E[Y^2]$. Both $m$ and $e$ have finite second moments. For every square-integrable function $a(X)$, Cauchy--Schwarz ensures $\mathbb E|ae|<\infty$. Now condition on $X$.}
+{先看\hyperref[guide:cond]{附页 C} 中五条观测的例子。定义条件均值 $m(X)=\mathbb E[Y\mid X]$ 和残差 $e=Y-m(X)$。条件詹森不等式给出 $m(X)^2\leq\mathbb E[Y^2\mid X]$，两边取期望得 $\mathbb E[m^2]\leq\mathbb E[Y^2]$。所以 $m$ 和 $e$ 的二阶矩都有限。对任意平方可积函数 $a(X)$，柯西与施瓦茨不等式保证 $\mathbb E|ae|<\infty$。接下来对 $X$ 取条件期望。}
 \begin{equation}
  \mathbb E[e\mid X]=m(X)-m(X)=0,\qquad
  \mathbb E[ae]=\mathbb E[a(X)\mathbb E[e\mid X]]=0.
@@ -39,7 +39,7 @@
 \bi{Only $g=m$ almost surely eliminates the second term. Taking $g=\mathbb E[Y]$ gives $\operatorname{Var}(Y)=\mathbb E[\operatorname{Var}(Y\mid X)]+\operatorname{Var}(m)$. The proportional reduction in mean squared error from replacing the constant forecast by $m$ is exactly $\eta^2$.}
 {只有 $g=m$ 几乎处处成立时，第二项才为零。取 $g=\mathbb E[Y]$ 得 $\operatorname{Var}(Y)=\mathbb E[\operatorname{Var}(Y\mid X)]+\operatorname{Var}(m)$。因此用 $m$ 替代常数均值预测，均方误差的相对降幅恰好是 $\eta^2$。}
 
-\bi{The population bound is unknown. With distinct training inputs, a flexible map can memorize their realized returns and obtain sample IC one even under independence. Fit on earlier data and inspect calibration, correlation and trading payoff on a later block. Durrett, Section~4.1, develops the conditional expectation used here.}
+\bi{The population bound is unknown. With distinct training inputs, a flexible map can memorize their realized returns and obtain sample IC one even if $X$ and $Y$ are independent. Fit on earlier data and inspect calibration, correlation and trading payoff on a later block. Durrett, Section~4.1, develops the conditional expectation used here.}
 {总体上界通常未知。训练集中的输入若互不相同，灵活的函数可以记住每一笔实现收益，即使 $X$ 和 $Y$ 独立，也能让样本内 IC 达到一。应在较早数据上拟合，在较晚的独立评估区间检查校准、相关性与交易收益。条件期望的理论可参阅 Durrett 第 4.1 节。}
 
 \subsection*{\bi{A predictable payoff with zero linear IC}{线性 IC 为零，收益仍然可预测}}
@@ -59,7 +59,7 @@
  \operatorname{IC}(X^2,Y)=\sqrt{\frac{4/45}{400(4/45)}}=0.0500 .
  \end{aligned}
 \end{equation}
-\bi{Again only one part in 400 of variance is predictable. The outer deciles are mirror images. In the upper decile, $\mathbb E[X^2\mid X>0.8]=(1-0.8^3)/(3\cdot0.2)$, so the expected payoff is $0.48$. The lower decile also earns $0.48$ in expectation. Their difference vanishes. Pooling by $|X|$ reveals the structure. Plot every group mean with uncertainty before choosing a linear, absolute-value or signed nonlinear score. If the shape suggested the map, reserve fresh data to validate it.}
+\bi{Again only $1/400$ of the variance is predictable. The outer deciles are mirror images. In the upper decile, $\mathbb E[X^2\mid X>0.8]=(1-0.8^3)/(3\cdot0.2)$, so the expected payoff is $0.48$. The lower decile also earns $0.48$ in expectation. Their difference vanishes. Pooling by $|X|$ reveals the structure. Plot every group mean with uncertainty before choosing a linear, absolute-value or signed nonlinear score. If the shape suggested the map, reserve fresh data to validate it.}
 {可预测方差占比仍只有 $1/400$。两个极端十分组互为镜像。最高组中 $\mathbb E[X^2\mid X>0.8]=(1-0.8^3)/(3\cdot0.2)$，所以期望收益为 $0.48$。最低组期望收益也是 $0.48$，两者之差为零。按 $|X|$ 重新分组就能识别这种结构。选择线性、绝对值或保留符号的非线性得分之前，应画出各组均值及其不确定性。若变换来自观察到的曲线形状，就要留出新数据验证。}
 
 \subsection*{\bi{The information cost of grouping}{分组损失了多少预测信息}}
@@ -76,7 +76,7 @@
 {若输入为常量，约定 $\eta=0$。等号成立当且仅当可以从 $Z$ 几乎处处恢复 $m_X$。若变换一一对应且逆函数可测，就没有损失。若真实条件均值在每组内部恒定，分组也无损。压缩后观测 IC 提高，可能源于函数形式更加合适，也可能源于有限样本估计更加稳定。}
 
 \bi{To quantify the loss, take $X$ uniform on $[-1,1]$ and $Y=bX+\epsilon$ with $b\neq0$, $\mathbb E[\epsilon\mid X]=0$ and finite noise variance. Divide the range into $K$ equal intervals. Inside any interval, variance equals squared width divided by twelve.}
-{为量化损失，设 $X$ 在 $[-1,1]$ 上均匀分布，$Y=bX+\epsilon$，其中 $b\ne0$，$\mathbb E[\epsilon\mid X]=0$，噪声方差有限。将取值范围等分为 $K$ 个区间。每个区间内的方差等于区间宽度平方除以十二。}
+{为量化损失，设 $X$ 在 $[-1,1]$ 上均匀分布，$Y=bX+\epsilon$，其中 $b\neq0$，$\mathbb E[\epsilon\mid X]=0$，噪声方差有限。将取值范围等分为 $K$ 个区间。每个区间内的方差等于区间宽度平方除以十二。}
 \begin{equation}
  \begin{aligned}
  \operatorname{Var}(X\mid Z)&=(2/K)^2/12=1/(3K^2),\\

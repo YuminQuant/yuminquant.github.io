@@ -4,8 +4,8 @@
 {设想所有股票的收益率都增加两个百分点。若多空两侧的头寸金额相等，组合收益就保持不变。再设想同一个市场每期收益率都增加两个百分点。平均持有多头仓位的择时策略会从中获益。要理解这两种结果，先要知道每一行代表什么，以及我们持有什么仓位。}
 
 \subsection*{\bi{Alignment and scale}{方向与尺度}}
-\bi{Let $x,y,w\in\mathbb R^n$ be columns of scores known at entry, subsequent returns and positions per unit of reference capital. The superscript $\top$ means transpose. Define the Euclidean inner product $w^\top y=\sum_{i=1}^n w_i y_i$ and length $\|w\|=\sqrt{w^\top w}$. For nonzero columns the angle $\theta$ between the position and return vectors satisfies}
-{设 $x,y,w\in\mathbb R^n$ 分别为开仓时已知的得分、随后实现的收益率和每单位基准资金对应的仓位，均为列向量。上标 $\top$ 表示转置。欧氏内积为 $w^\top y=\sum_{i=1}^n w_i y_i$，长度为 $\|w\|=\sqrt{w^\top w}$。若仓位向量和收益向量都非零，两者的夹角 $\theta$ 满足}
+\bi{Let $x,y,w\in\mathbb R^n$ be columns of scores known at entry, subsequent returns and positions per unit of reference capital. For a worked multiplication see \hyperref[guide:math]{Guide A}. The superscript $\top$ means transpose. Define the Euclidean inner product $w^\top y=\sum_{i=1}^n w_i y_i$ and length $\|w\|=\sqrt{w^\top w}$. For nonzero columns the angle $\theta$ between the position and return vectors satisfies}
+{设 $x,y,w\in\mathbb R^n$ 分别为开仓时已知的得分、随后实现的收益率和每单位基准资金对应的仓位，均为列向量。手算示例见\hyperref[guide:math]{附页 A}。上标 $\top$ 表示转置。欧氏内积为 $w^\top y=\sum_{i=1}^n w_i y_i$，长度为 $\|w\|=\sqrt{w^\top w}$。若仓位向量和收益向量都非零，两者的夹角 $\theta$ 满足}
 \begin{equation}
  w^\top y=\|w\|\|y\|\cos\theta.
 \end{equation}
@@ -14,7 +14,7 @@
 
 \subsection*{\bi{Removing a common level}{剔除共同水平}}
 \bi{Write $\mathbf 1$ for the $n$-vector of ones and $I$ for the $n\times n$ identity matrix. The mean is $\bar x=\mathbf 1^\top x/n$. Define the centering matrix $M=I-\mathbf 1\mathbf 1^\top/n$. Subtracting the mean leaves a column whose entries sum to zero. Centering it again has no effect. Algebraically,}
-{用 $\mathbf 1$ 表示 $n$ 维全一列向量，$I$ 表示 $n$ 阶单位矩阵。均值为 $\bar x=\mathbf 1^\top x/n$。定义中心化矩阵 $M=I-\mathbf 1\mathbf 1^\top/n$。减去均值后，各元素之和为零，第二次中心化不会再改变结果。写成矩阵形式，}
+{用 $\mathbf 1$ 表示 $n$ 维全一列向量，$I$ 表示 $n\times n$ 单位矩阵。均值为 $\bar x=\mathbf 1^\top x/n$。定义中心化矩阵 $M=I-\mathbf 1\mathbf 1^\top/n$。减去均值后，各元素之和为零，第二次中心化不会再改变结果。写成矩阵形式，}
 \begin{equation}
  \begin{aligned}
  Mx&=x-\bar x\mathbf 1,\qquad \mathbf 1^\top Mx=0,\qquad M^\top=M,\\
@@ -72,7 +72,7 @@
 
 \subsection*{\bi{Six stocks and a sign reversal}{六只股票的符号反转}}
 \bi{Consider three pairs with scores $(-1,0,1)$ and pair mean returns $(0,40,10)$ in basis points (bp). One bp equals $0.01\%$. Each pair contains two stocks, one $100$ bp above its mean and one $100$ bp below. Split each pair's weight equally. For pair means $m_j$ and pair weights $p_j$, the within-pair deviations cancel in the covariance but add $100^2$ to the variance.}
-{有三对股票，每对的得分依次为 $(-1,0,1)$，组内平均收益为 $(0,40,10)$ 个基点（bp），每基点等于 $0.01\%$。每对中的两只股票分别比均值高、低 $100$ bp，平分该对权重。记各对均值为 $m_j$，权重为 $p_j$，则对内偏差在协方差中相互抵消，却给方差增加了 $100^2$。}
+{有三对股票，每对的得分依次为 $(-1,0,1)$，组内平均收益为 $(0,40,10)$ 个基点（bp），每基点等于 $0.01\%$。每对中的两只股票一只比均值高 $100$ bp，另一只低 $100$ bp，平分该对权重。记各对均值为 $m_j$，权重为 $p_j$，则对内偏差在协方差中相互抵消，却给方差增加了 $100^2$。}
 \begin{equation}
  \sigma_{y,p}^2=\sum_j p_j(m_j-\mu_{y,p})^2+100^2,\qquad
  w^\top y=\frac{\sum_j p_j x_jm_j-\mu_{x,p}\mu_{y,p}}{\sigma_{x,p}} .

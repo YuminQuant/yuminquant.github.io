@@ -33,11 +33,11 @@ P^2/\sigma^2&=\rho^2 X^4+2\rho\sqrt{1-\rho^2}X^3Z+(1-\rho^2)X^2Z^2 .
 \end{equation}
 \bi{At $\rho=1$ the payoffs are $\sigma X^2$ and $\sigma|X|$. Both win almost surely. The latter has less dispersion relative to its mean. The crossover reflects the fourth moment of the score, so a different tail law can move it.}{当 $\rho=1$ 时，收益分别为 $\sigma X^2$ 和 $\sigma|X|$，两者几乎必然获胜。后者相对于均值的离散程度较小。交叉点取决于信号四阶矩，尾部分布变化会改变它。}
 \subsection*{\bi{Which series should be annualized?}{年化时应该使用哪条序列？}}
-\bi{Let stationary excess payoffs $P_t$ have mean $m$, positive standard deviation $s$ and autocorrelation $a(k)$ at lag $k$. For an arithmetic sum over $N$ periods the mean is $Nm$. In the covariance matrix the main diagonal contains $N$ copies of $s^2$. Each of the two diagonals at distance $k$ contains $N-k$ copies of $s^2 a(k)$. Thus}{设平稳超额收益 $P_t$ 的均值为 $m$，标准差为 $s>0$，滞后 $k$ 期自相关为 $a(k)$。将 $N$ 期收益算术相加，均值为 $Nm$。协方差矩阵主对角线上有 $N$ 个 $s^2$，距主对角线 $k$ 格的两条对角线各有 $N-k$ 个 $s^2a(k)$。因此}
+\bi{Let stationary excess payoffs $P_t$ have mean $m$, standard deviation $s>0$ and autocorrelation $a(k)$ at lag $k$. For an arithmetic sum over $N$ periods the mean is $Nm$. In the covariance matrix the main diagonal contains $N$ copies of $s^2$. Each of the two diagonals at distance $k$ contains $N-k$ copies of $s^2a(k)$. Thus}{设平稳超额收益 $P_t$ 的均值为 $m$，标准差为 $s>0$，滞后 $k$ 期自相关为 $a(k)$。将 $N$ 期收益算术相加，均值为 $Nm$。协方差矩阵主对角线上有 $N$ 个 $s^2$，距主对角线 $k$ 格的两条对角线各有 $N-k$ 个 $s^2a(k)$。因此}
 \begin{equation}
  \operatorname{Var}\left(\sum_{t=1}^N P_t\right)
  =s^2\left[N+2\sum_{k=1}^{N-1}(N-k)a(k)\right],\quad
  \mathrm{SR}_N=\frac{\sqrt N\,\mathrm{SR}_1}
  {\sqrt{1+2\sum_{k=1}^{N-1}(1-k/N)a(k)}}.
 \end{equation}
-\bi{The ratio requires positive aggregate variance. With $N=2$ and $a(1)=0.5$ the multiplier is $\sqrt{2/1.5}=1.155$. Using $\sqrt{2}$ would count shared fluctuations twice as independent risk opportunities. Use realized portfolio payoff autocorrelation here, even if the score itself changes slowly. See Lo (2002). Section 25 repeats the covariance count across bets instead of time.}{比率要求合计方差为正。当 $N=2$ 且 $a(1)=0.5$ 时，倍数为 $\sqrt{2/1.5}=1.155$。若用 $\sqrt 2$，就把共同波动当成了两次独立的风险机会。即使信号变化缓慢，这里仍应使用组合实际收益的自相关。参见 Lo（2002）。下一节把同样的协方差计数方法用于不同交易机会。}
+\bi{The ratio requires positive aggregate variance. With $N=2$ and $a(1)=0.5$ the multiplier is $\sqrt{2/1.5}=1.155$. Using $\sqrt{2}$ would count shared fluctuations twice as independent risk opportunities. Use realized portfolio payoff autocorrelation here, even if the score itself changes slowly. See Lo (2002). Section 25 repeats the covariance count across bets instead of time.}{比率要求合计方差为正。当 $N=2$ 且 $a(1)=0.5$ 时，倍数为 $\sqrt{2/1.5}=1.155$。若用 $\sqrt{2}$，就把共同波动当成了两次独立的风险机会。即使信号变化缓慢，这里仍应使用组合实际收益的自相关。参见 Lo（2002）。下一节把同样的协方差计数方法用于不同交易机会。}

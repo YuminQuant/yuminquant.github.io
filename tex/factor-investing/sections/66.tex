@@ -5,7 +5,7 @@
 \end{equation}
 \bi{The oracle eigenvalue is the true variance along the estimated direction. It need not equal any population eigenvalue. Estimate that variance on independent later returns for diagnosis, keeping a final test separate.}{理想替换值是估计方向上的真实方差，它未必等于任何总体特征值。可用独立的后续收益诊断该方差，另留最终测试期。}
 \subsection*{\bi{A floor for the inverse}{给逆矩阵加保护}}
-\bi{For $S\succeq0$, target $\tau I$ with $\tau>0$ and mix $0<r\le1$, each sample eigenvalue $s_i$ becomes $(1-r)s_i+r\tau$. The smallest is at least $r\tau$. Dividing the extreme eigenvalues gives}{设 $S\succeq0$，目标为 $\tau I$，$\tau>0$，混合系数 $0<r\le1$。样本特征值 $s_i$ 变为 $(1-r)s_i+r\tau$，最小值至少为 $r\tau$。最大值除以最小值得}
+\bi{For $S\succeq0$, target $\tau I$ with $\tau>0$ and mix $0<r\le1$, each sample eigenvalue $s_i$ becomes $(1-r)s_i+r\tau$. This follows by applying $(1-r)S+r\tau I$ to each sample eigenvector. The smallest is at least $r\tau$. Dividing the extreme eigenvalues gives}{设 $S\succeq0$，目标为 $\tau I$，$\tau>0$，混合系数 $0<r\le1$。样本特征值 $s_i$ 变为 $(1-r)s_i+r\tau$，这是将 $(1-r)S+r\tau I$ 作用于每个样本特征向量的结果。最小值至少为 $r\tau$。最大值除以最小值得}
 \begin{equation}
 \kappa_2=\frac{(1-r)s_{\max}+r\tau}{(1-r)s_{\min}+r\tau}.
 \end{equation}

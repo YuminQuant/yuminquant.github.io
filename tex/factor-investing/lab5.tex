@@ -28,7 +28,7 @@ $|\Delta w_B|$&1&0&0&0&1\\
  \end{aligned}
 \]
 \bi{The correct call on bar three improves gross payoff by $6$ bp. The round trip into and out of the short costs $4c$. The incremental decision breaks even at $c=1.5$ bp. Rule A breaks even against cash at $11/6\simeq1.83$ bp, and rule B at $5/2=2.5$ bp. These three thresholds answer three different questions.}
-{第三期判断正确使毛收益增加 $6$ bp。切换为空头再切回多头共花费 $4c$。这次额外决策的盈亏平衡费率为 $1.5$ bp。相对空仓，规则 A 的盈亏平衡费率为 $11/6\simeq1.83$ bp，规则 B 为 $5/2=2.5$ bp。三个阈值分别回答不同的问题。}
+{第三期判断正确使毛收益增加 $6$ bp。切换为空头再切回多头共花费 $4c$。这次额外决策的盈亏平衡费率为 $c=1.5$ bp。相对空仓，规则 A 的盈亏平衡费率为 $11/6\simeq1.83$ bp，规则 B 为 $5/2=2.5$ bp。三个阈值分别回答不同的问题。}
 
 \bi{At $c=2$, A earns $-1$ bp and B earns $1$ bp. Cash earns zero under the stated convention. Dropping both opening and closing charges would leave the paired difference unchanged but raise each reported payoff by $4$ bp. That mistake would even reverse the conclusion for A versus cash.}
 {当 $c=2$ 时，A 收益为 $-1$ bp，B 收益为 $1$ bp，按约定现金收益为零。若同时漏掉首次建仓和最终平仓费用，配对收益差保持不变，但报告的两条收益都将多出 $4$ bp。这一错误甚至会逆转 A 相对空仓的结论。}
@@ -39,7 +39,7 @@ $|\Delta w_B|$&1&0&0&0&1\\
 \clearpage
 \subsection*{\bi{2. A spread with different fees on the two legs}{2. 两侧费率不同的配对交易}}
 
-\bi{\textbf{Problem.} A dollar-neutral strategy holds $x$ units of stock A and $-x$ of stock B. Their conditional expected returns are $5$ and $1$ bp, their standard deviations are both $10$ bp and their return correlation is $0.8$. Trading a unit of A costs $1.50$ bp and trading B costs $0.75$ bp. For a single rebalance, maximize expected payoff less a variance penalty and trading costs. The penalty coefficient is $\lambda=0.10$ per bp and the penalty equals $\lambda/2$ times portfolio variance. Find the targets from current spread holdings $u=0$, $0.7$ and $2$. Assume unrestricted positions and no terminal liquidation.}
+\bi{\textbf{Problem.} A dollar-neutral strategy holds $x$ units of stock A and $-x$ of stock B. Their conditional expected returns are $5$ and $1$ bp, their standard deviations are both $10$ bp and their return correlation is $0.8$. Trading a unit of A costs $1.50$ bp and trading B costs $0.75$ bp. For a single rebalance, maximize expected payoff less a variance penalty and trading costs. The penalty coefficient is $\lambda=0.10$ per bp and the penalty equals $\lambda/2$ times portfolio variance. Find the targets from current spread holdings $u$ of $0$, $0.7$ and $2$. Assume unrestricted positions and no terminal liquidation.}
 {\textbf{问题。}一个金额中性策略持有 $x$ 单位股票 A 和 $-x$ 单位股票 B。两者条件预期收益分别为 $5$ 和 $1$ bp，标准差均为 $10$ bp，收益相关系数为 $0.8$。交易一单位 A 收费 $1.50$ bp，交易一单位 B 收费 $0.75$ bp。只考虑一次调仓，最大化扣除方差惩罚与交易费用后的预期收益。惩罚系数为 $\lambda=0.10$ 每基点，惩罚项等于组合方差乘以 $\lambda/2$。若当前价差仓位 $u$ 分别为 $0$、$0.7$ 和 $2$，最优目标各是多少？假设仓位不受限制，且期末无需平仓。}
 
 \bi{\textbf{Solution.} The traded return per unit of spread is $R_A-R_B$. Its expected value is $\alpha=4$ bp. The covariance between legs is $0.8(10)(10)=80$ squared bp. Consequently the variance $v$ per unit of spread is}

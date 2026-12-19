@@ -7,6 +7,7 @@ Hh+A^\top\nu=s,\quad Ah=b\ \Longrightarrow\ H\,dh+A^\top d\nu=ds,\quad A\,dh=0.
 \begin{equation}
 dh=J\,ds,\qquad J=H^{-1}-H^{-1}A^\top B^{-1}AH^{-1}.
 \end{equation}
+\bi{To check the fixed-face assumption, solve $h=H^{-1}(s-A^\top\nu)$ in $Ah=b$. This yields $\nu=B^{-1}(AH^{-1}s-b)$. Both $h$ and $\nu$ are affine in the forecast. For finitely many constraints, sufficiently small changes preserve the strict signs of all slack and active inequality prices. Equality multipliers have no sign condition.}{检验局部约束面不变的条件时，将 $h=H^{-1}(s-A^\top\nu)$ 代入 $Ah=b$，得 $\nu=B^{-1}(AH^{-1}s-b)$。$h$ 与 $\nu$ 都是预测的仿射函数。若约束有限，足够小的扰动会保持严格为正的松弛量和活跃不等式乘子的符号。等式乘子无符号限制。}
 \subsection*{\bi{Back to the model}{把梯度传回模型}}
 \bi{For loss $\ell=h^\top Hh/2-y^\top h$ symmetry gives $d\ell=(Hh-y)^\top dh$. If $s=s(\theta)$ has Jacobian $D$, substitution of $ds=D\,d\theta$ yields}{实现损失为 $\ell=h^\top Hh/2-y^\top h$。由对称性得 $d\ell=(Hh-y)^\top dh$。若 $s=s(\theta)$ 的雅可比矩阵为 $D$，代入 $ds=D\,d\theta$ 得}
 \begin{equation}

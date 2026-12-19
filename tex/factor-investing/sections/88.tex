@@ -1,5 +1,5 @@
 \section{\bi{Daily versus pooled correlations}{逐日相关与合并相关}}\label{sec:88}
-\bi{Sample date $t$ with probability $\pi_t$ then a name within it. Demean both variables each date. Write within-date deviations $s_t,u_t>0$ and correlations $c_t$. Conditional second moments are $s_t^2,u_t^2,c_ts_tu_t$. Average these moments before dividing.}{以概率 $\pi_t$ 抽日期 $t$，再抽该日股票。两个变量逐日去均值。记日内截面标准差 $s_t,u_t>0$，相关系数 $c_t$。条件二阶矩为 $s_t^2,u_t^2,c_ts_tu_t$。先平均各矩再相除，}
+\bi{Section 8 averages a payoff. Here a researcher stacks observations to evaluate one correlation. Sample date $t$ with probability $\pi_t$ then a name within it. Demean both variables each date. Write within-date deviations $s_t,u_t>0$ and correlations $c_t$. Conditional second moments are $s_t^2,u_t^2,c_ts_tu_t$. Average these moments before dividing.}{第 8 节平均的是收益。这里把所有观测合起来，只算一个相关系数。以概率 $\pi_t$ 抽日期 $t$，再抽该日股票。两个变量逐日去均值。记日内截面标准差 $s_t,u_t>0$，相关系数 $c_t$。条件二阶矩为 $s_t^2,u_t^2,c_ts_tu_t$。先平均各矩再相除，}
 \begin{equation}
 IC_{\rm pool}=\frac{\sum_t\pi_t c_t s_tu_t}{\sqrt{\sum_t\pi_t s_t^2}\sqrt{\sum_t\pi_t u_t^2}},\quad \overline{IC}=\sum_t\pi_t c_t.
 \end{equation}
@@ -17,4 +17,4 @@ $t$&$s_t$&$u_t$ (bp)&$c_t$&$s_tu_tc_t$ (bp)\\\midrule
 \begin{equation}
 IC_{\rm pool}<0\quad\Longleftrightarrow\quad \operatorname{Cov}_{\rm dates}(c_t,u_t)<-\bar c\bar u.
 \end{equation}
-\bi{In the table the covariance is $-1.5-0.015(200)=-4.5$ bp, below the threshold of $-3$ bp.}{表中日期协方差为 $-1.5-0.015(200)=-4.5$ 基点，低于 $-3$ 基点的门槛。}
+\bi{In the table the covariance is $-1.5-0.015(200)=-4.5$ bp, below the threshold of $-3$ bp. At equal research scale the two trades earn $6-9=-3$ bp in total. A positive mean IC therefore coexists with a loss.}{表中日期协方差为 $-1.5-0.015(200)=-4.5$ 基点，低于 $-3$ 基点的门槛。按同一研究规模交易，两笔合计收益为 $6-9=-3$ 基点。平均 IC 为正，合计却亏了钱。}

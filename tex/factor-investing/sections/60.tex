@@ -1,5 +1,5 @@
 \section{\bi{Which innovations survive constraints?}{约束留下多少新增信息？}}\label{sec:60}
-\bi{Keep Section 57's information sets and let $h_i$ solve the same constrained problem with mean $\mu_i$. Write $d=h_1-h_0$. Assume all products integrable. Since $h_0$ is known before the update, $E[\delta^\top h_0]=0$. Subtract the old decision valued under the new mean.}{沿用第 57 节信息集，令 $h_i$ 分别以 $\mu_i$ 求解同一约束问题，记 $d=h_1-h_0$，假设各乘积可积。旧持仓 $h_0$ 事先已知，故 $E[\delta^\top h_0]=0$。按新均值重估旧决策再相减，}
+\bi{Keep Section 57's information sets and let $h_i$ optimize over one common nonempty closed convex set with mean $\mu_i$. Write $d=h_1-h_0$. Assume all products integrable. Since $h_0$ is known before the update, $E[\delta^\top h_0]=0$. Put $J_i(h)=\mu_i^\top h-h^\top Hh/2$. Since $J_1(h_0)-J_0(h_0)=\delta^\top h_0$, its expectation vanishes. Hence $E[\Delta v]=E[J_1(h_1)-J_1(h_0)]$. Substitute $h_0=h_1-d$ in the quadratic.}{沿用第 57 节信息集，令 $h_i$ 分别以 $\mu_i$ 在同一非空闭凸集上优化，记 $d=h_1-h_0$，假设各乘积可积。旧持仓 $h_0$ 事先已知，故 $E[\delta^\top h_0]=0$。记 $J_i(h)=\mu_i^\top h-h^\top Hh/2$。由于 $J_1(h_0)-J_0(h_0)=\delta^\top h_0$，其期望为零。因此 $E[\Delta v]=E[J_1(h_1)-J_1(h_0)]$。在二次项中代入 $h_0=h_1-d$，}
 \begin{equation}
 \begin{aligned}E[\Delta v]&=E[\mu_1^\top d-(h_1^\top Hh_1-h_0^\top Hh_0)/2]\\&=E[(\mu_1-Hh_1)^\top d+\tfrac12d^\top Hd].\end{aligned}
 \end{equation}

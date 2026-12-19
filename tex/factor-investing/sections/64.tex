@@ -3,14 +3,17 @@
 \begin{equation}
 E[\hat v_{\rm chosen}]=\tfrac34(v-d)+\tfrac14(v+d)=v-d/2.
 \end{equation}
-\bi{In squared percentage points take $v=36,d=20$. A 4 percent forecast occurs three quarters of the time although true tracking error is 6 percent. Expected estimated variance is 26. Taking its square root differs from averaging forecast volatilities.}{以百分点平方计，取 $v=36,d=20$。真实跟踪误差为百分之六，却有四分之三的概率预测为百分之四。预测方差均值为 26。对它开方与逐次波动率取平均不同。}
-\subsection*{\bi{An audit on new dates}{用后续日期检验}}
-\bi{Let $a_{t+1}$ be an active return innovation centered at the true conditional mean, and $f_t>0$ its forecast variance. Since $f_t$ is known before the return,}{令 $a_{t+1}$ 为扣除真实条件均值的主动收益新息，$f_t>0$ 为预测方差。因 $f_t$ 事先已知，}
+\bi{Use a common annual horizon. In squared percentage points take $v=36,d=20$. A 4 percent forecast occurs three quarters of the time although true tracking error is 6 percent. Expected estimated variance is 26. Taking its square root differs from averaging forecast volatilities.}{统一按年度计，以百分点平方计，取 $v=36,d=20$。真实跟踪误差为百分之六，却有四分之三的概率预测为百分之四。预测方差均值为 26。对它开方与逐次波动率取平均不同。}
+\subsection*{\bi{Two biases in one monitoring statistic}{同一个监测指标里的两种偏差}}
+\bi{Section 35 divides squared return surprises by forecast variance $f_t$. Assume a correct return mean and true next-period variance 36 even after conditioning on the estimates. Then the ratio has conditional expectation $36/f_t$. The low estimate is $36-20=16$, the high estimate $36+20=56$.}{第 35 节用收益新息平方除以预测方差 $f_t$。假设收益均值预测正确，且给定两项估计后，下期真实方差仍为 36。该比率的条件期望为 $36/f_t$。低估值为 $36-20=16$，高估值为 $36+20=56$。}
 \begin{equation}
-E_t[a_{t+1}^2/f_t]=\operatorname{Var}_t(a_{t+1})/f_t.
+\begin{aligned}
+\bi{\text{Fixed book}}{\text{固定组合}}\quad &\tfrac12(36/16)+\tfrac12(36/56)\approx1.446,\\
+\bi{\text{Selected book}}{\text{筛选组合}}\quad &\tfrac34(36/16)+\tfrac14(36/56)\approx1.848.
+\end{aligned}
 \end{equation}
-\bi{Compare the mean of this ratio on frozen reference books and on optimized holdings. With an estimated mean, a squared mean error divided by $f_t$ enters as well, by Section 54. A large ratio alone cannot identify selection bias. Use the same horizon and account for dependence as in Section 29.}{分别在冻结的参照组合与优化持仓上比较比率均值。若使用估计均值，按第 54 节还会多出均值误差平方除以 $f_t$。单凭比率高不能识别选择偏差。期限要一致，依第 29 节处理相关性。}
-\subsection*{\bi{Separating two sources of bias}{分开两种偏差}}
+\bi{The first ratio already exceeds one because dividing by 16 magnifies more than dividing by 56 attenuates. Selection raises the probability of that small denominator by $1/4$, adding $(36/16-36/56)/4\approx0.402$. A ratio above one alone cannot separate the two effects.}{第一行已大于一，因为分母 16 带来的放大超过分母 56 带来的缩小。筛选又使小分母的概率增加 $1/4$，额外增加 $(36/16-36/56)/4\approx0.402$。只看比率超过一，分不清这两种作用。}
+\subsection*{\bi{Where does selection enter a portfolio?}{选仓如何影响方差估计？}}
 \bi{Let $D$ denote optimization data and $h=h(D)$, $\Delta=\hat V-V$. With unbiased entries $\mathbb E_D[\Delta_{ij}]=0$, expand the quadratic form entry by entry and subtract the zero product of means.}{记 $D$ 为优化数据，$h=h(D)$，$\Delta=\hat V-V$。若各元素无偏 $\mathbb E_D[\Delta_{ij}]=0$，逐项展开二次型，再减去为零的均值乘积，}
 \begin{equation}
 \mathbb E_D[h^\top\Delta h]=\sum_{i,j}\operatorname{Cov}_{D}(h_i h_j,\Delta_{ij}).

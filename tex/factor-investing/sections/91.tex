@@ -1,5 +1,5 @@
 \section{\bi{How accurate must timing be?}{择时准确率要多高？}}\label{sec:91}
-\bi{Let a unit factor payoff be $bS_t+\epsilon_t$ with $b>0$, balanced sign $S_t=\pm1$ and noise of zero conditional mean given signs and decisions. A timer takes position $Z_t=\pm1$. It is correct with probability $p$. With one-way fee $c$ per unit and observed flip probability $f=P(Z_t\ne Z_{t-1})$,}{设单位因子收益 $bS_t+\epsilon_t$，$b>0$，方向 $S_t=\pm1$ 概率均衡，给定方向与决策后噪声均值为零。择时仓位 $Z_t=\pm1$，正确率 $p$，单边单位费用 $c$，翻转概率 $f=P(Z_t\ne Z_{t-1})$，}
+\bi{Let a unit factor payoff be $bS_t+\epsilon_t$ with $b>0$, balanced sign $S_t=\pm1$ and noise of zero conditional mean given signs and decisions. A timer takes position $Z_t=\pm1$. It matches the latent state with probability $p$. The realized return can still have the other sign because of noise. Treat the three quantities below as stationary probabilities. With one-way fee $c$ per unit and flip probability $f=P(Z_t\ne Z_{t-1})$,}{设单位因子收益 $bS_t+\epsilon_t$，$b>0$，方向 $S_t=\pm1$ 概率均衡，给定方向与决策后噪声均值为零。择时仓位 $Z_t=\pm1$，判断潜在状态的正确率为 $p$。噪声仍可使实现收益反向。以下采用平稳概率，单边单位费用 $c$，翻转概率 $f=P(Z_t\ne Z_{t-1})$，}
 \begin{equation}
 E[Z_tS_t]=p-(1-p)=2p-1,\quad E|Z_t-Z_{t-1}|=2f.
 \end{equation}

@@ -1,0 +1,78 @@
+\clearpage
+\markboth{\bi{Mathematical reading guide}{推导阅读指南}}{}
+\phantomsection\pdfbookmark[0]{\bi{Mathematical reading guide}{推导阅读指南}}{primer}
+\label{guide:math}
+\section*{\bi{A. Reading a portfolio formula}{A. 如何读懂组合公式}}
+\bi{A long expression is easier to read once each letter has a job. Take two assets. A column $h$ lists the positions, a column $r$ lists returns in bp and $V$ lists the risks of holding them together.}{先给每个字母分配任务。以两只股票为例，列向量 $h$ 逐行写持仓，列向量 $r$ 写基点收益，矩阵 $V$ 记录一起持有它们的风险。}
+\[
+ h=\begin{pmatrix}0.10\\-0.10\end{pmatrix},\qquad
+ r=\begin{pmatrix}30\\10\end{pmatrix},\qquad
+ V=\begin{pmatrix}10000&6000\\6000&22500\end{pmatrix}.
+\]
+\subsection*{\bi{Why transpose a column?}{为什么要转置？}}
+\bi{The superscript $\top$ lays a column on its side. Multiply the first weight by the first return, then the second by the second return, and add. The short loses money when the second stock rises.}{上标 $\top$ 把一列横过来。第一只的权重乘第一只的收益，第二只也一样，再把两项相加。第二只股票上涨使空头亏损。}
+\[
+h^\top r=(0.10,-0.10)\binom{30}{10}
+=0.10(30)-0.10(10)=3-1=2\ \mathrm{bp}.
+\]
+\bi{For $n$ stocks we abbreviate the same operation as $\sum_{i=1}^n h_i r_i$. The letter $i$ is a row number. The limits say to start with row one and stop at row $n$.}{换成 $n$ 只股票，同样的操作简写为 $\sum_{i=1}^n h_i r_i$。字母 $i$ 是行号，求和号的上下限指从第一行算到第 $n$ 行。}
+\subsection*{\bi{Why multiply twice for risk?}{风险为什么要乘两次？}}
+\bi{The diagonal entries are squared standard deviations, $100^2$ and $150^2$. The other entries are covariance, here $0.4(100)(150)=6000$. Each row of $Vh$ measures one stock's covariance with the portfolio. Multiply each row by its position once more to obtain portfolio variance.}{对角线为标准差的平方 $100^2$ 与 $150^2$。其余项是协方差，这里为 $0.4(100)(150)=6000$。$Vh$ 的每一行表示一只股票与组合的协方差。再乘各自的持仓并相加，就得到组合方差。}
+\[
+\begin{aligned}
+ Vh &=\binom{10000(0.10)-6000(0.10)}{6000(0.10)-22500(0.10)}
+ =\binom{400}{-1650},\\
+ h^\top Vh&=0.10(400)-0.10(-1650)=40+165=205\ \mathrm{bp}^2,\\
+ \operatorname{SD}(h^\top r)&=\sqrt{205}\approx14.32\ \mathrm{bp}.
+\end{aligned}
+\]
+\bi{The return of 2 bp is one outcome. The volatility of 14.32 bp describes the distribution assumed at entry. Had we omitted covariance, the variance would be $100+225=325$. The opposite positions remove $2(0.10)^2(6000)=120$ squared bp. This is the hedge that Section 35 measures in a larger universe.}{2 基点是某一次实现，14.32 基点的波动率描述建仓时假设的分布。忽略协方差时方差为 $100+225=325$。由于两笔持仓方向相反，抵消了 $2(0.10)^2(6000)=120$ 平方基点。第 35 节把这种对冲计算扩展到更多股票。}
+
+\clearpage\phantomsection\pdfbookmark[1]{\bi{Marginal decisions}{边际决策}}{deriv}\label{guide:deriv}
+\section*{\bi{B. Why equate a derivative to zero?}{B. 为什么要把导数设为零？}}
+\bi{Suppose a trade of size $x$ earns $3x$ bp in expectation and carries a risk charge of $2x^2$ bp. The objective $U(x)=3x-2x^2$ measures the benefit left after that charge. Is it worth adding a small amount $t$?}{设规模 $x$ 的交易预期赚 $3x$ 基点，风险惩罚为 $2x^2$ 基点。目标 $U(x)=3x-2x^2$ 衡量扣除惩罚后还剩多少价值。现在多加一小笔 $t$ 是否划算？}
+\[
+\begin{aligned}
+U(x+t)-U(x)&=3t-2[(x+t)^2-x^2]\\
+ &=3t-2(2xt+t^2)=(3-4x)t-2t^2,\\
+\frac{U(x+t)-U(x)}t&=3-4x-2t\quad(t\ne0).
+\end{aligned}
+\]
+\bi{Let $t$ approach zero. The change per extra unit approaches $3-4x$, the derivative. At $x=0.5$ it is positive, so a small purchase helps. At $x=1$ it is negative, so a small sale helps. At $x=3/4$ it vanishes and every nonzero change costs $2t^2$. This proves a maximum. A zero derivative alone would not prove it.}{让 $t$ 逐渐趋近零。每增加一单位的价值变化趋于 $3-4x$，这就是导数。$x=0.5$ 时导数为正，少量增仓有利。$x=1$ 时导数为负，少量减仓有利。到 $x=3/4$ 导数为零，任何非零改动都损失 $2t^2$，所以此处确实是最大值。仅凭导数为零还不能下结论。}
+\subsection*{\bi{What if the trade is capped?}{不能再加仓时怎么办？}}
+\bi{If $0\le x\le0.5$, the best feasible point is 0.5. There $t$ can only be nonpositive, so $t-2t^2\le0$. The derivative remains one. Relaxing the cap to 0.51 gains $0.01-2(0.01)^2=0.0098$ bp. Its linear estimate is 0.01 bp. This is the shadow price in Section 48.}{若限制为 $0\le x\le0.5$，可行最优点是 0.5。在这里 $t$ 只能非正，所以 $t-2t^2\le0$。导数仍为一。把上限放宽到 0.51，实际增益 $0.01-2(0.01)^2=0.0098$ 基点，一阶估计为 0.01 基点。这就引出了第 48 节的影子价格。}
+\subsection*{\bi{From a single derivative to a gradient}{从一个导数到梯度}}
+\bi{For several holdings $h$, try a direction $d$. In $U(h)=s^\top h-h^\top Hh/2$ take $H$ symmetric. The two mixed terms agree since transposing a number preserves it.}{对多笔持仓 $h$，沿方向 $d$ 试探。令 $U(h)=s^\top h-h^\top Hh/2$，其中 $H$ 对称。两个混合项相等，因为标量转置不变。}
+\[
+\begin{aligned}
+(h+td)^\top H(h+td)&=h^\top Hh+2t d^\top Hh+t^2d^\top Hd,\\
+U(h+td)-U(h)&=t d^\top(s-Hh)-t^2 d^\top Hd/2.
+\end{aligned}
+\]
+\bi{The column $s-Hh$ lists the marginal benefits, one per position. With unrestricted moves they must all vanish, giving $Hh=s$. If $H$ is positive definite, $d^\top Hd>0$ for every nonzero $d$, proving uniqueness. The notation $h=H^{-1}s$ means solve that system. With limits, check only feasible moves as in Section 59.}{列向量 $s-Hh$ 逐项列出边际价值，称为梯度。若各方向都能自由交易，各项须同时为零，得到 $Hh=s$。若 $H$ 正定，即每个非零方向 $d$ 都有 $d^\top Hd>0$，解就唯一。$h=H^{-1}s$ 表示解这个方程组。有约束时只检查可行方向，见第 59 节。}
+
+\clearpage\phantomsection\pdfbookmark[1]{\bi{Conditional averages}{条件平均}}{cond}\label{guide:cond}
+\section*{\bi{C. What is known when we take an average?}{C. 取平均时已经知道了什么？}}
+\bi{Let $Y$ be tomorrow's return. The information available at entry, $\mathcal F$, tells us whether a stock is in group A or B. Imagine five equally likely observations. The table includes future outcomes so we can check the calculation after the fact.}{记明日收益为 $Y$。建仓时的信息 $\mathcal F$ 可以告诉我们股票属于 A 组还是 B 组。假设有五个等概率观测。表内列出未来结果，方便事后核算。}
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+\bi{Group}{组别}&\bi{Returns (bp)}{收益（基点）}&$m=E[Y\mid\mathcal F]$&$Y-m$\\\midrule
+A&$-8,12$&$(-8+12)/2=2$&$-10,10$\\
+B&$-9,1,5$&$(-9+1+5)/3=-1$&$-8,2,6$\\\bottomrule
+\end{tabular}\end{center}
+\bi{The vertical bar means we average within the group already observed. To recover the overall average, give each group its share of observations. A simple half-and-half average would overweight A.}{竖线表示先把已知条件固定，只在对应组内平均。恢复总体均值时，每组按观测占比加权。若两组简单各取一半，A 组的权重就会偏大。}
+\[
+ E[m]=\tfrac25(2)+\tfrac35(-1)=\tfrac15
+ =\frac{-8+12-9+1+5}{5}=E[Y].
+\]
+\bi{This is the tower property used in Section 57. Each group's residuals also sum to zero. A position $w$ determined by the group is constant within it. Suppose we take $w_A=0.3$ and $w_B=-0.2$.}{这就是第 57 节用到的迭代期望。各组残差之和也为零。只由组别决定的仓位 $w$ 在组内固定。设 $w_A=0.3$，$w_B=-0.2$。}
+\[
+ E[w(Y-m)]=\frac{0.3(-10+10)-0.2(-8+2+6)}5=0.
+\]
+\bi{This is why a known position can move outside its conditional average. A position chosen after seeing $Y$ could pick only positive residuals. It would break the calculation and use information unavailable when trading.}{这说明为什么已知仓位可以提到条件期望外。若看到 $Y$ 才选仓位，就能只挑正残差，这既破坏了上面的计算，又用到了下单时不可见的信息。}
+\subsection*{\bi{Why a cross term disappears}{为什么交叉项消失}}
+\bi{Let $g$ be another forecast based on the same group. Substitute $Y-g=(Y-m)+(m-g)$, then multiply the two copies. Since $m-g$ is constant within each group, replace $w$ above by $m-g$.}{令 $g$ 为基于同一组别的另一个预测。写出 $Y-g=(Y-m)+(m-g)$，把两个相同括号展开。由于 $m-g$ 在组内固定，把上面的 $w$ 换成 $m-g$ 即可。}
+\[
+ E[(Y-g)^2]=E[(Y-m)^2]+2\underbrace{E[(Y-m)(m-g)]}_{0}+E[(m-g)^2].
+\]
+\bi{The first term remains even with perfect knowledge of group means. The last is the part a better group forecast can remove. A forecast of a new group must be estimated on earlier data. Section 4 generalizes the calculation to arbitrary information.}{即使完全知道组均值，第一项也仍然存在。最后一项才是改进组别预测可以减少的误差。实盘应用时须用此前数据估计组均值。第 4 节把计算推广到一般信息集。}

@@ -1,14 +1,22 @@
 \section{\bi{A useful score with zero unconditional IC}{无条件 IC 为零的有效信号}}\label{sec:87}
-\bi{Let $S=\pm1$ with equal probabilities be independent of centered unit-variance $X$. Observe a proxy $Z=\pm1$ correct with probability $p$ in either state, independently of $X$ given $S$. Let $Y=bSX+\epsilon$ where noise has mean zero conditional on $S,X,Z$ and variance $\sigma^2>0$. Then}{令等概率状态 $S=\pm1$ 独立于零均值、单位方差的 $X$。观察代理 $Z=\pm1$，在两种状态下正确率同为 $p$，给定 $S$ 后与 $X$ 独立。设 $Y=bSX+\epsilon$，噪声给定 $S,X,Z$ 时均值为零，方差为 $\sigma^2>0$。则}
+\bi{Practice I made the report equally accurate in both states. What if the model calls continuation too often? The decision is how large a trade to place after each report. Keep the fair state $S=\pm1$ and return $Y=4SX+\epsilon$ in bp. The centered unit-variance signal $X$ is independent of the state and report together. Noise has mean zero conditional on all three and variance 9984.}{练习一中，模型判断两种状态的正确率相同。若模型经常把反转误报为延续，看到不同报告后应当下多大的单？沿用等概率状态 $S=\pm1$，令收益 $Y=4SX+\epsilon$ 基点。零均值、单位方差的信号 $X$ 与状态和报告组成的二元组独立。给定三者，噪声均值为零，方差为 9984。}
+\bi{Since $E[S]=0$, we still have $E[XY]=4E[S]E[X^2]=0$ and $E[Y^2]=16+9984=10000$. Consider these joint probabilities written as expected counts per 200 decisions.}{因 $E[S]=0$，仍有 $E[XY]=4E[S]E[X^2]=0$ 且 $E[Y^2]=16+9984=10000$。下表把联合概率换算为每 200 次决策的期望次数。}
+\begin{center}\small\begin{tabular}{lrrr}\toprule
+\bi{True state}{真实状态}&\bi{Report}{报告} $Z=+1$&\bi{Report}{报告} $Z=-1$&\bi{Total}{总计}\\\midrule
+$S=+1$&90&10&100\\$S=-1$&50&50&100\\\midrule
+\bi{Total}{总计}&140&60&200\\\bottomrule\end{tabular}\end{center}
+\bi{Read down a column. A positive report is right in 90 out of 140 cases. Count a continuation state as $+1$ and a reversal state as $-1$ when averaging the true sign.}{沿列读表。正报告中有 90 次确实延续。计算真实方向的均值时，延续记为 $+1$，反转记为 $-1$。}
 \begin{equation}
-E[XY]=bE[S]E[X^2]=0,\qquad E[Y^2]=b^2+\sigma^2.
+m(+1)=\frac{90-50}{140}=\frac27,\quad m(-1)=\frac{10-50}{60}=-\frac23,\quad m(Z)=E[S\mid Z].
 \end{equation}
-\bi{By symmetry $P(Z=z)=p/2+(1-p)/2=1/2$. Bayes gives $P(S=z\mid Z=z)=(p/2)/(1/2)=p$. Independence of $X$ from the pair then gives}{由对称性 $P(Z=z)=p/2+(1-p)/2=1/2$。贝叶斯公式给出 $P(S=z\mid Z=z)=(p/2)/(1/2)=p$。又因 $X$ 与该二元组独立，}
+\bi{Thus $E[Y\mid X,Z]=4Xm(Z)$. For $X=1$ the two forecasts are $8/7$ and $-8/3$ bp. With equal risk curvature the negative report deserves $7/3$ times the absolute position.}{所以 $E[Y\mid X,Z]=4Xm(Z)$。取 $X=1$，两种预测为 $8/7$ 和 $-8/3$ 基点。若风险惩罚曲率相同，负报告对应的绝对仓位应为正报告的 $7/3$ 倍。}
+\subsection*{\bi{What does using the sign alone lose?}{只用报告的正负号会损失多少？}}
+\bi{The sign rule $XZ$ has unit variance. Correct and incorrect reports give opposite contributions to $E[SZ]$. For the calibrated rule, $E[X^2m(Z)^2]=E[m(Z)^2]$ by independence.}{只用符号时 $XZ$ 方差为一。判断正确与错误对 $E[SZ]$ 的贡献符号相反。校准后，由独立性得 $E[X^2m(Z)^2]=E[m(Z)^2]$。}
 \begin{equation}
-E[Y\mid X,Z]=bX[pZ-(1-p)Z]=b(2p-1)ZX.
+\begin{aligned}
+IC(XZ,Y)&=4E[SZ]/100=0.04(140-60)/200=0.016,\\
+E[m(Z)^2]&=0.7(2/7)^2+0.3(2/3)^2=4/21,\\
+IC_{\max}&=\operatorname{SD}(4Xm(Z))/100=0.04\sqrt{4/21}\approx0.01746 .
+\end{aligned}
 \end{equation}
-\bi{Since $ZX$ is centered with variance one, multiplying by it and averaging gives}{因 $ZX$ 均值为零且方差为一，两边同乘该变量再取期望得}
-\begin{equation}
-IC(ZX,Y)=\frac{b(2p-1)}{\sqrt{b^2+\sigma^2}}.
-\end{equation}
-\bi{At $p=0.7$ a perfect-state IC of 0.05 becomes 0.02. With the same scalar risk penalty the attainable quadratic utility scales with the squared forecast, retaining only $0.4^2=16\%$ by Section 57. Using a regime identified from future returns would silently replace the proxy by the oracle.}{当 $p=0.7$，完美状态下 0.05 的 IC 降为 0.02。固定标量风险惩罚，第 57 节给出最优二次效用随预测平方缩放，只剩 $0.4^2=16\%$。用未来收益识别状态等于偷偷换成理想模型。}
+\bi{The last line uses Section 4. Under the fixed quadratic penalty of Section 57 the calibrated policy retains $4/21$ of the full-state value. Accuracy alone omits the asymmetry that determines trade size.}{末行使用第 4 节。按第 57 节固定二次惩罚，校准策略保留知道真实状态时价值的 $4/21$。只报告总正确率会漏掉决定仓位大小的非对称性。}

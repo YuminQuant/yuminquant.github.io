@@ -15,7 +15,7 @@
 \begin{equation}
  t=\hat\rho\sqrt{\frac{T-2}{1-\hat\rho^2}}\ \sim\ t_{T-2}.
 \end{equation}
-\bi{Here $t_{T-2}$ denotes Student's distribution with $T-2$ degrees of freedom. At $T=2{,}000$ and $\hat\rho=0.05$, $t=2.24$, giving a two-sided $p$-value of about 0.025. For large $T$, the approximate 95\% Fisher interval applies the inverse hyperbolic tangent, adds and subtracts a standard-normal critical value times the transformed standard error, then maps back.}{右边是自由度为 $T-2$ 的学生分布。取 $T=2{,}000$、$\hat\rho=0.05$，得 $t=2.24$，双侧 $p$ 值约为 0.025。大样本下，Fisher 近似 95\% 区间先做反双曲正切变换，再加减标准正态临界值乘变换后的标准误，最后映射回来。}
+\bi{Here $t_{T-2}$ denotes Student's distribution with $T-2$ degrees of freedom. At $T=2{,}000$ and $\hat\rho=0.05$, $t=2.24$, giving a two-sided $p$-value of about 0.025. For large $T$, the approximate 95\% Fisher interval applies the inverse hyperbolic tangent, adds and subtracts a standard-normal critical value times the transformed standard error, then maps back.}{右边的 $t_{T-2}$ 是自由度为 $T-2$ 的学生分布。取 $T=2{,}000$、$\hat\rho=0.05$，得 $t=2.24$，双侧 $p$ 值约为 0.025。当 $T$ 足够大时，Fisher 近似 95\% 区间先做反双曲正切变换，再加减标准正态临界值乘变换后的标准误，最后映射回来。}
 \begin{equation}
  \tanh\left(\operatorname{arctanh}(\hat\rho)\ \pm\ \frac{1.96}{\sqrt{T-3}}\right)
  \simeq [0.006,0.094].
@@ -32,7 +32,7 @@
  \hat\rho&=\frac{U}{\sqrt{U^2+V}},\qquad 1-\hat\rho^2=\frac{V}{U^2+V}.
 \end{aligned}
 \end{equation}
-\bi{Completing $(e,a)$ to an orthonormal basis rotates standard Gaussian noise into independent standard normal coordinates. One coordinate estimates the intercept and one supplies $U$. The remaining $T-2$ squared coordinates sum to an independent $V\sim\chi^2_{T-2}$. Substitution cancels the length,}{将 $(e,a)$ 补成标准正交基，只是旋转标准高斯噪声，所得各坐标仍为独立标准正态变量。一个坐标用于估计截距，一个给出 $U$。剩下 $T-2$ 个坐标的平方和 $V\sim\chi^2_{T-2}$，与 $U$ 独立。代入后长度约去，}
+\bi{Completing $(e,a)$ to an orthonormal basis rotates standard Gaussian noise into independent standard normal coordinates. One coordinate estimates the intercept and one supplies $U$. The remaining $T-2$ squared coordinates sum to $V\sim\chi^2_{T-2}$, independent of $U$. Substitution cancels the length,}{将 $(e,a)$ 补成标准正交基，只是旋转标准高斯噪声，所得各坐标仍为独立标准正态变量。一个坐标用于估计截距，一个给出 $U$。剩下 $T-2$ 个坐标的平方和 $V\sim\chi^2_{T-2}$，与 $U$ 独立。代入后长度约去，}
 \begin{equation}
  \hat\rho\sqrt{(T-2)/(1-\hat\rho^2)}
  =\frac{U}{\sqrt{V/(T-2)}} .
@@ -61,7 +61,7 @@
  &=(1+2\rho^2)-6\rho^2+\rho^2(2+\rho^2)=(1-\rho^2)^2.
 \end{aligned}
 \end{equation}
-\bi{The derivative of $\operatorname{arctanh}\rho$ is $1/(1-\rho^2)$. The squared derivative cancels the factor in the variance, giving $1/T$ to first order. The usual $1/(T-3)$ for $T>3$ is a finite-sample refinement, still approximate.}{反双曲正切的导数为 $1/(1-\rho^2)$。导数平方恰好抵消方差中的系数，得到一阶方差 $1/T$。常用的 $1/(T-3)$ 是 $T>3$ 时的有限样本修正，仍为近似。}
+\bi{The derivative of $\operatorname{arctanh}\rho$ is $1/(1-\rho^2)$. The squared derivative cancels the factor in the variance, giving $1/T$ to first order. The usual $1/(T-3)$ for $T>3$ is a finite-sample refinement, still approximate.}{反双曲正切 $\operatorname{arctanh}\rho$ 的导数为 $1/(1-\rho^2)$。导数平方恰好抵消方差中的系数，得到一阶方差 $1/T$。常用的 $1/(T-3)$ 是 $T>3$ 时的有限样本修正，仍为近似。}
 \subsection*{\bi{Serial dependence in a mean}{均值中的序列依赖}}
 \bi{Now use $v_t$ for a daily IC, fitted slope or return spread. For a stationary series define $\gamma_k=\operatorname{Cov}(v_t,v_{t-k})$. As in \S24, $T-k$ pairs occur in each order at lag $k$. Dividing the variance of the sum by $T^2$ gives}{本段用 $v_t$ 表示每天的 IC、拟合斜率或收益差。对平稳序列定义 $\gamma_k=\operatorname{Cov}(v_t,v_{t-k})$。同第 24 节，滞后 $k$ 期的样本对按两个方向各有 $T-k$ 组。将和的方差除以 $T^2$，得到}
 \begin{equation}
@@ -80,7 +80,7 @@
 \subsection*{\bi{A time-series IC is a ratio}{时序 IC 是一个比值}}
 \bi{For one time-series IC, return to the standardized pair and replace unknown moments in $\psi_t$ by sample moments. Apply HAC to $\hat\psi_t$. The expansion above has a remainder $o_p(T^{-1/2})$, negligible after multiplication by $\sqrt T$. Using the product alone drops the denominator's sampling error when $\rho\ne0$.}{若估计的是单个时序 IC，回到前面的标准化变量对，用样本矩替换 $\psi_t$ 的未知总体矩，再对 $\hat\psi_t$ 做 HAC。前述展开的余项为 $o_p(T^{-1/2})$，乘 $\sqrt T$ 后依概率趋于零。若 $\rho\ne0$，只使用乘积会漏掉分母的抽样误差。}
 
-\bi{One sufficient case is a strictly stationary $m$-dependent sequence of pairs with fixed $m$ (sets separated by more than $m$ dates are independent), finite eighth moments, positive marginal variances and positive long-run variance of $\psi_t$. For lag $k$, the product $\psi_t\psi_{t-k}$ can depend only on products starting within $m$ dates of $t$ or $t\pm k$. The count of potentially dependent terms per start stays bounded uniformly in $k$. Eighth moments bound the product variances. Each lag average consequently has variance $O(1/T)$.}{一组充分条件是样本对严格平稳且为固定的 $m$ 依赖过程（相隔超过 $m$ 期的两组观测独立），八阶矩有限，边际方差及 $\psi_t$ 的长期方差为正。对滞后 $k$，乘积 $\psi_t\psi_{t-k}$ 只可能与起点位于 $t$ 或 $t\pm k$ 的 $m$ 期邻域内的同类乘积相关。每个起点可能相关的项数有与 $k$ 无关的上界。八阶矩保证乘积方差有界，所以每个滞后均值的方差为 $O(1/T)$。}
+\bi{One sufficient case is a strictly stationary $m$-dependent sequence of pairs with fixed $m$ (sets separated by more than $m$ dates are independent), finite eighth moments, positive marginal variances and positive long-run variance of $\psi_t$. For lag $k$, the product $\psi_t\psi_{t-k}$ can depend only on products starting within $m$ dates of $t$ or $t\pm k$. The count of potentially dependent terms per start stays bounded uniformly in $k$. Eighth moments bound the product variances. Each lag average consequently has variance $O(1/T)$.}{一组充分条件是样本对严格平稳且为$m$ 依赖过程，其中 $m$ 固定（相隔超过 $m$ 期的两组观测独立），八阶矩有限，边际方差及 $\psi_t$ 的长期方差为正。对滞后 $k$，乘积 $\psi_t\psi_{t-k}$ 只可能与起点位于 $t$ 或 $t\pm k$ 的 $m$ 期邻域内的同类乘积相关。每个起点可能相关的项数有与 $k$ 无关的上界。八阶矩保证乘积方差有界，所以每个滞后均值的方差为 $O(1/T)$。}
 
 \bi{Summing absolute estimation errors up to $B$ costs $O_p(B/\sqrt T)$. Smoothness in the plug-in moments and Cauchy--Schwarz give the same bound after standardization. Taking $B\to\infty$ and $B=o(\sqrt T)$ removes that error. Only finitely many nonzero population lags remain and their taper weights tend to one.}{把前 $B$ 阶估计误差的绝对值相加，得到 $O_p(B/\sqrt T)$。由代入矩的光滑性和柯西不等式，标准化后仍有相同的界。令 $B\to\infty$ 且 $B=o(\sqrt T)$，估计误差消失。总体自协方差只有有限个非零滞后，对应权重均趋向一。}
 

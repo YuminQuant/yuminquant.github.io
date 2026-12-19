@@ -1,14 +1,14 @@
 \section{\bi{Five-day forecasts and daily orders}{五日预测与每日调仓}}\label{sec:69}
-\bi{Use additive returns or log returns. Write $E_t$ for conditioning on entry information and $M_t=E_t\sum_{j=1}^5 r_{t+j}$. Subtract yesterday's forecast by separating the four common dates.}{采用可加收益或对数收益。以 $E_t$ 表示建仓时条件期望，令 $M_t=E_t\sum_{j=1}^5 r_{t+j}$。分离四个共同日期，减去昨日预测，}
+\bi{Use additive payoffs on a fixed capital base. The forecast algebra also holds for log returns, but those do not sum across positions to give portfolio PnL. Write $E_t$ for conditioning on entry information and $M_t=E_t\sum_{j=1}^5 r_{t+j}$. Subtract yesterday's forecast by separating the four common dates.}{采用按固定本金计量的可加收益。预测恒等式也适用于对数收益，但不能把各持仓对数收益加权相加当作组合损益。以 $E_t$ 表示建仓时条件期望，令 $M_t=E_t\sum_{j=1}^5 r_{t+j}$。分离四个共同日期，减去昨日预测，}
 \begin{equation}
 M_t-M_{t-1}=\underbrace{E_t r_{t+5}}_{\rm new}-\underbrace{E_{t-1}r_t}_{\rm old}+\sum_{j=1}^4(E_t-E_{t-1})r_{t+j}.
 \end{equation}
 \bi{Each revision has zero mean conditional on yesterday by iterated expectations, yet can move today's order. If all four forecasts rise 1 bp and both edge terms equal 2 bp, the total rises 4 bp.}{迭代期望表明修订项在昨日信息下均值为零，却可以改变今日订单。若四项预测各升 1 基点且两端均为 2 基点，总预测增加 4 基点。}
-\subsection*{\bi{An exact rolling policy}{一个精确的滚动规则}}
-\bi{Allocate a fifth of capital daily to a new five-day sleeve of signed size $s_t$. Ignore drift and assume full fills. Four old sleeves remain. Subtract yesterday's average and cancel the common terms.}{每天用五分之一资金建立有向规模为 $s_t$ 的五日子组合，忽略漂移并假设全部成交。另有四个旧子组合。减去昨日均值并消去共同项，}
+\subsection*{\bi{When a large forecast generates no order}{为什么预测很强却没有订单}}
+\bi{Use the overlapping positions of Section 12 with five equal sleeves, no drift and full fills. A fresh signal of signed size $s_t$ replaces the one issued five days ago. The other four positions cancel in the change.}{沿用第 12 节的重叠持仓，五份等额，忽略漂移并假设全部成交。今天的新信号 $s_t$ 替换五天前的信号，另外四份在计算变化时相消，}
 \begin{equation}
 h_t=\tfrac15\sum_{j=0}^4s_{t-j},\qquad h_t-h_{t-1}=(s_t-s_{t-5})/5.
 \end{equation}
-\bi{Each vintage lasts five days while net orders can occur daily. Neither this policy nor its execution time follows uniquely from the label. The decay of information, holding period, decision interval and order duration are separate design choices or measurements.}{每批持有五天，净订单却可每天出现。标签不能唯一确定这套策略或其执行时长。信息衰减、持有期、决策间隔与订单时长需要分别测量或设计。}
+\bi{If $s_t=s_{t-5}=2$, no order goes out. Replacing a negative signal of $-2$ with the same new signal instead buys $(2+2)/5=0.8$ units. The trade depends on what expires. Neither this policy nor its execution time follows uniquely from the label. The decay of information, holding period, decision interval and order duration are separate design choices or measurements.}{若 $s_t=s_{t-5}=2$，今天无需下单。若同样的新信号替换的是 $-2$，就要买入 $(2+2)/5=0.8$ 单位。关键在于到期的旧仓。标签不能唯一确定这套策略或其执行时长。信息衰减、持有期、决策间隔与订单时长需要分别测量或设计。}
 \subsection*{\bi{A five-day label cannot determine tomorrow}{五日标签不能确定明日方向}}
 \bi{The conditional paths $(5,0,0,0,0)$ and $(-3,2,2,2,2)$ bp both sum to five. One calls for a positive one-day exposure and the other a negative one under a symmetric one-day quadratic rule. Rebalancing daily from a five-day sum alone therefore adds an assumption about the term structure. Section 72 makes that assumption visible.}{条件路径 $(5,0,0,0,0)$ 与 $(-3,2,2,2,2)$ 基点合计均为五。在对称的单日二次目标下，前者要求明日正仓，后者要求负仓。仅根据五日总量每日调仓，隐含了对期限结构的假设。第 72 节把假设明确写出。}

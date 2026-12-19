@@ -1,5 +1,12 @@
 \section{\bi{Planning ahead and executing one step}{滚动规划与第一步决策}}\label{sec:74}
-\bi{Consider two decisions with certain forecasts $s_0,s_1$, positive risk and cost curvatures $q,\eta$ and no terminal penalty. Starting at $u$, sum the two rewards from Section 70 without discounting. Differentiation against each position gives}{考虑两次决策，预测 $s_0,s_1$ 确定，正的风险与成本曲率为 $q,\eta$，无终端惩罚。从 $u$ 出发，不贴现地加总第 70 节两期收益。对各仓位求导得}
+\bi{Consider two decisions with certain forecasts $s_0,s_1$, positive risk and cost curvatures $q,\eta$ and no terminal penalty. Starting at $u$, sum the two rewards from Section 70 without discounting. The second trade costs money when either position changes. Differentiate its square with respect to both positions.}{考虑两次决策，预测 $s_0,s_1$ 确定，正的风险与成本曲率为 $q,\eta$，无终端惩罚。从 $u$ 出发，不贴现地加总第 70 节两期收益。第二笔费用同时取决于两个仓位，分别求导得}
+\[
+\begin{aligned}
+0&=s_0-qw_0-\eta(w_0-u)+\eta(w_1-w_0),\\
+0&=s_1-qw_1-\eta(w_1-w_0).
+\end{aligned}
+\]
+\bi{Move every unknown to the left. The opposite signs on the last terms are the value of avoiding a trade tomorrow.}{把所有未知量移到左边。末项符号相反，是因为今天多买一单位可以少付明天调仓的代价。}
 \begin{equation}
 (q+2\eta)w_0-\eta w_1=s_0+\eta u,\qquad (q+\eta)w_1=s_1+\eta w_0.
 \end{equation}

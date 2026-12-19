@@ -1,5 +1,5 @@
 \section{\bi{Filtering a changing factor payoff}{用滤波估计时变因子收益}}\label{sec:90}
-\bi{Track a latent slope $b_t=\rho b_{t-1}+\eta_t$ through a matured observation $y_t=x_tb_t+\epsilon_t$. Assume Gaussian initial belief, independent centered Gaussian noises with variances $Q,R>0$, and fixed regressors. Starting from the previous posterior mean and variance $m,P$, linearity and independence give}{用已到期观测 $y_t=x_tb_t+\epsilon_t$ 追踪潜在斜率 $b_t=\rho b_{t-1}+\eta_t$。初始信念为高斯，独立零均值高斯噪声方差 $Q,R>0$，回归量固定。以上期后验均值和方差 $m,P$ 为起点，由线性与独立性得}
+\bi{Track a latent slope $b_t=\rho b_{t-1}+\eta_t$ through a matured observation $y_t=x_tb_t+\epsilon_t$. Assume Gaussian initial belief, centered Gaussian noises independent across dates, of each other and of the initial state, with variances $Q,R>0$, and fixed regressors. Starting from the previous posterior mean and variance $m,P$, linearity and independence give}{用已到期观测 $y_t=x_tb_t+\epsilon_t$ 追踪潜在斜率 $b_t=\rho b_{t-1}+\eta_t$。初始信念为高斯，两类零均值高斯噪声跨期独立、相互独立且独立于初始状态，方差 $Q,R>0$，回归量固定。以上期后验均值和方差 $m,P$ 为起点，由线性与独立性得}
 \begin{equation}
 m^-=\rho m,\quad P^-=\rho^2P+Q.
 \end{equation}
@@ -8,8 +8,12 @@ m^-=\rho m,\quad P^-=\rho^2P+Q.
 \begin{aligned}\frac{(b-m^-)^2}{P^-}+\frac{(y_t-x_tb)^2}{R}&=\frac{(b-m^+)^2}{P^+}+\text{const},\\\frac1{P^+}=\frac1{P^-}+\frac{x_t^2}R,\qquad &\frac{m^+}{P^+}=\frac{m^-}{P^-}+\frac{x_ty_t}R.\end{aligned}
 \end{equation}
 \bi{Invert the first identity, multiply the second by the result, and subtract $m^-$ from the resulting mean.}{第一式取倒数，再乘第二式，所得均值减 $m^-$，}
+\[
+m^+-m^-=\frac{Rm^-+P^-x_ty_t-m^-(R+x_t^2 P^-)}{R+x_t^2P^-}.
+\]
+\bi{The two copies of $Rm^-$ cancel. Factor $P^-x_t$ out of the remaining numerator.}{两个 $Rm^-$ 相消，分子剩余两项提出公因子 $P^-x_t$。}
 \begin{equation}
 P^+=\frac{P^-R}{R+x_t^2P^-},\quad m^+-m^-=\frac{P^-x_t}{R+x_t^2P^-}(y_t-x_tm^-).
 \end{equation}
-\bi{When $x_t=0$ the observation carries no slope information. If only an older label matures now, update its historical state and propagate forward through subsequent available observations. Keep the original live forecasts immutable. Overlapping label errors violate independence and require a joint observation model.}{当 $x_t=0$，观测不含斜率信息。如果现在到期的是旧标签，应更新历史状态，再按其后可用观测向前递推。保留原实时预测，不回写。重叠标签误差会破坏独立性，需要联合观测模型。}
+\bi{When $x_t=0$ the observation carries no slope information. If only an older label matures now, update its historical state and propagate forward through subsequent available observations. Keep the original live forecasts immutable. Shared innovations in overlapping labels violate independence and require a joint observation model.}{当 $x_t=0$，观测不含斜率信息。如果现在到期的是旧标签，应更新历史状态，再按其后可用观测向前递推。保留原实时预测，不回写。重叠标签若共享新息会破坏独立性，需要联合观测模型。}
 \plotfig{34}{\bi{With prior variance one and unit regressor the weight on new data is $1/(1+R)$.}{先验方差与回归量均为一时，新数据的权重为 $1/(1+R)$。}}

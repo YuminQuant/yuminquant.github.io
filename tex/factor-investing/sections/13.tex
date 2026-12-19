@@ -4,7 +4,7 @@
 
 \subsection*{\bi{Assign dates with earlier thresholds}{用历史阈值分组}}
 
-\bi{For a score $x_t$, estimate the nine quantiles at probabilities $0.1,\ldots,0.9$ in a calibration window. Freeze them for the next evaluation block. Assign a score equal to a boundary to the higher group. For group interval $D_d$ with $d=1,\ldots,10$, let $I_{d,t}$ indicate membership, $N_d$ count observations, $m_d$ average the forward labels $y_t$ and $\pi_d$ measure frequency over $T$ dates.}{对分数 $x_t$，在校准期估计概率为 $0.1,\ldots,0.9$ 的九个分位点，在下一个评估区间固定这些分界值。等于边界的分数归入较高组。对第 $d$ 个区间 $D_d$，$d=1,\ldots,10$，用指示变量 $I_{d,t}$ 标记是否入组，$N_d$ 表示观测数，$m_d$ 表示未来收益标签 $y_t$ 的组内均值，$\pi_d$ 表示在 $T$ 个时点中的出现频率。}
+\bi{For a score $x_t$, estimate the nine quantiles at probabilities $0.1,\ldots,0.9$ in a calibration window. Freeze them for the next evaluation block. Assign a score equal to a boundary to the higher group. For group $d$ with interval $D_d$ with $d=1,\ldots,10$, let $I_{d,t}$ indicate membership, $N_d$ count observations, $m_d$ average the forward labels $y_t$ and $\pi_d$ measure frequency over $T$ dates.}{对分数 $x_t$，在校准期估计概率为 $0.1,\ldots,0.9$ 的九个分位点，在下一个评估区间固定这些分界值。等于边界的分数归入较高组。对第 $d$ 个区间 $D_d$，$d=1,\ldots,10$，用指示变量 $I_{d,t}$ 标记是否入组，$N_d$ 表示观测数，$m_d$ 表示未来收益标签 $y_t$ 的组内均值，$\pi_d$ 表示在 $T$ 个时点中的出现频率。}
 \begin{equation}
  I_{d,t}=\mathbf 1\{x_t\in D_d\},\quad N_d=\sum_t I_{d,t},\quad
  m_d=\frac{\sum_t I_{d,t}y_t}{N_d},\quad \pi_d=\frac{N_d}{T}.
@@ -42,11 +42,11 @@ $m_d$ (bp)&$-3.79$&$-1.73$&$-0.84$&0.15&1.30&1.39&2.90&3.83&4.72&6.26\\
 \begin{equation}
  \mathbb E[U]=p_+G-p_-B+\Pr(U=0)\cdot0.
 \end{equation}
-\bi{Without ties $p_-=1-p_+$, so break-even before costs requires $p_+=B/(G+B)$. Winning $60\%$ at $2$ bp and losing $40\%$ at $4$ bp gives $-0.4$ bp. Winning just $40\%$ at $5$ bp and losing $60\%$ at $2$ bp gives $0.8$ bp.}{没有持平时，$p_-=1-p_+$，费前保本胜率为 $B/(G+B)$。以 $60\%$ 的概率赚 $2$ bp、$40\%$ 的概率亏 $4$ bp，期望为 $-0.4$ bp。若仅以 $40\%$ 的概率赚 $5$ bp、$60\%$ 的概率亏 $2$ bp，期望却为 $0.8$ bp。}
+\bi{Without ties $p_-=1-p_+$, so break-even before costs requires $p_+=B/(G+B)$. Winning $60\%$ at $2$ bp and losing $40\%$ at $4$ bp gives $-0.4$ bp. Winning just $40\%$ at $5$ bp and losing $60\%$ at $2$ bp gives $0.8$ bp.}{没有持平时，$p_-=1-p_+$，费前保本胜率为 $p_+=B/(G+B)$。以 $60\%$ 的概率赚 $2$ bp、$40\%$ 的概率亏 $4$ bp，期望为 $-0.4$ bp。若仅以 $40\%$ 的概率赚 $5$ bp、$60\%$ 的概率亏 $2$ bp，期望却为 $0.8$ bp。}
 
 \subsection*{\bi{Conditional accuracy in a Gaussian model}{高斯模型下的条件胜率}}
 
-\bi{Let $X,Z$ be independent standard normals. Construct a return $Y$ with mean $\mu$, standard deviation $\sigma>0$ and score correlation $|\rho|<1$ by setting $Y=\mu+\sigma(\rho X+\sqrt{1-\rho^2}\,Z)$. Denote the standard normal density and distribution by $\phi$ and $\Phi$. For fixed $X=x$, only $Z$ remains random, hence}{令 $X,Z$ 为独立标准正态变量，构造均值为 $\mu$、标准差为 $\sigma>0$、与分数的相关系数为 $\rho$（$|\rho|<1$）的收益 $Y=\mu+\sigma(\rho X+\sqrt{1-\rho^2}\,Z)$。标准正态密度和分布函数分别记为 $\phi$ 和 $\Phi$。固定 $X=x$ 后，仅 $Z$ 仍具有随机性，因此}
+\bi{Let $X,Z$ be independent standard normals. Construct a return $Y$ with mean $\mu$, standard deviation $\sigma>0$ and score correlation $\rho$ satisfying $|\rho|<1$ by setting $Y=\mu+\sigma(\rho X+\sqrt{1-\rho^2}\,Z)$. Denote the standard normal density and distribution by $\phi$ and $\Phi$. For fixed $X=x$, only $Z$ remains random, hence}{令 $X,Z$ 为独立标准正态变量，构造均值为 $\mu$、标准差为 $\sigma>0$、与分数的相关系数为 $\rho$（$|\rho|<1$）的收益 $Y$，令 $Y=\mu+\sigma(\rho X+\sqrt{1-\rho^2}\,Z)$。标准正态密度和分布函数分别记为 $\phi$ 和 $\Phi$。固定 $X=x$ 后，仅 $Z$ 仍具有随机性，因此}
 \begin{equation}
  \Pr(Y>0\mid X=x)
  =\Pr\left(Z>-\frac{\mu/\sigma+\rho x}{\sqrt{1-\rho^2}}\right)

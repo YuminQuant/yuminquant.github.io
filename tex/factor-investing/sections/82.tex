@@ -3,7 +3,7 @@
 \begin{equation}
 \begin{aligned}IS&=Q(P_T-P_0)-qP_T+\sum_j q_jP_j+f\\&=\sum_j q_j(P_j-P_0)+(Q-q)(P_T-P_0)+f\\&=q(P_a-P_0)+\sum_j q_j(P_j-P_a)+(Q-q)(P_T-P_0)+f.\end{aligned}
 \end{equation}
-\bi{The three terms assign delay to filled shares, execution slippage to fills and the full missed move to unfilled shares. Charging delay to all shares instead requires replacing the missed move by $P_T-P_a$ because the extra delay is $(Q-q)(P_a-P_0)$.}{三项依次将延迟分给成交股、到达后滑点分给各次成交、全部错失行情分给未成交股。若所有股份均计延迟，错失行情要改成 $P_T-P_a$，因为多计的延迟为 $(Q-q)(P_a-P_0)$。}
+\bi{The first three terms assign delay to filled shares, execution slippage to fills and the full missed move to unfilled shares. Charging delay to all shares instead requires replacing the missed move by $P_T-P_a$ because the extra delay is $(Q-q)(P_a-P_0)$.}{前三项依次将延迟分给成交股、到达后滑点分给各次成交、全部错失行情分给未成交股。若所有股份均计延迟，错失行情要改成 $P_T-P_a$，因为多计的延迟为 $(Q-q)(P_a-P_0)$。}
 \subsection*{\bi{What can a tape identify?}{行情记录能识别什么？}}
 \bi{With pre-fill midpoint $M_j$, split $P_j-P_a=(P_j-M_j)+(M_j-P_a)$. The first difference measures execution against the local quote. The second contains both market drift and earlier impact. A causal impact estimate needs a counterfactual unaffected price. For sales negate all price differences and keep fees positive.}{以成交前中间价 $M_j$ 分解 $P_j-P_a=(P_j-M_j)+(M_j-P_a)$。前者衡量相对即时报价的成交偏差，后者兼含市场漂移和先前冲击。识别因果冲击需要无自身交易时的反事实价格。卖出时反转全部价差的符号，费用仍为正。}
 \subsection*{\bi{Keep the denominator fixed}{统一分母}}

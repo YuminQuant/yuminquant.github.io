@@ -3,7 +3,13 @@
 \begin{equation}
 x_{j+1}=DBW x_j=Mx_j,\quad X_K=\sum_{j=0}^K M^j x_0,\quad(I-M)X_K=(I-M^{K+1})x_0.
 \end{equation}
-\bi{The last equation follows by cancellation. If the spectral radius is below one, $M^j\to0$. Indeed powers of each Jordan block with nonzero eigenvalue are bounded by a polynomial in $j$ times an exponentially decaying factor, while zero blocks eventually vanish. Hence $X_\infty=(I-M)^{-1}x_0$.}{末式由相消得到。若谱半径小于一，则 $M^j\to0$。非零特征值的约旦块乘方至多为关于 $j$ 的多项式乘指数衰减项，零特征值块最终消失。因此 $X_\infty=(I-M)^{-1}x_0$。}
+\bi{Write out $X_K=x_0+Mx_0+\cdots+M^Kx_0$. Multiplying by $M$ shifts every power up by one, so subtraction leaves just the first and last terms. Will the last shock disappear?}{写出 $X_K=x_0+Mx_0+\cdots+M^Kx_0$。乘 $M$ 后每项次数增加一，相减就只剩首尾两项。最后一轮冲击会消失吗？}
+\bi{An easy sufficient test uses the largest row sum $c=\max_i\sum_j M_{ij}$. Write $\|x\|_\infty=\max_i|x_i|$. For each row, nonnegative coefficients give}{一个便于计算的充分条件用最大行和 $c=\max_i\sum_j M_{ij}$。记 $\|x\|_\infty=\max_i|x_i|$。系数非负，因此逐行有}
+\[
+|(Mx)_i|\le\sum_j M_{ij}|x_j|\le c\|x\|_\infty
+\quad\Longrightarrow\quad \|M^k x_0\|_\infty\le c^k\|x_0\|_\infty.
+\]
+\bi{If $c<1$ the bound vanishes. Also $Mx=x$ would imply $\|x\|_\infty\le c\|x\|_\infty$, forcing $x=0$. Thus $I-M$ is invertible and $X_\infty=(I-M)^{-1}x_0$. The general matrix geometric series theorem gives the same conclusion whenever the largest absolute eigenvalue is below one. A failed row-sum test alone does not establish instability.}{若 $c<1$，上界趋零。又若 $Mx=x$，则 $\|x\|_\infty\le c\|x\|_\infty$，只能有 $x=0$。故 $I-M$ 可逆，$X_\infty=(I-M)^{-1}x_0$。更一般地，由矩阵几何级数定理，只要特征值的最大绝对值小于一，结论仍成立。仅凭行和检查没通过不能断言失稳。}
 \subsection*{\bi{Who contributes to amplification?}{谁在放大冲击？}}
-\bi{With one asset and two desks selling $b_i$ per unit loss on exposure $w_i$, price impact per sale $d$ gives $m=d(b_1w_1+b_2w_2)$. If contributions are 0.3 and 0.5, a one percent initial loss grows to $1/(1-0.8)=5$ percent.}{单一资产、两个策略，暴露 $w_i$，每单位损失卖出 $b_i$，单位卖量冲击 $d$，得 $m=d(b_1w_1+b_2w_2)$。若两者贡献 0.3 和 0.5，初始百分之一损失放大到百分之 $1/(1-0.8)=5$。}
+\bi{With one asset and two desks selling $b_i$ per unit loss on exposure $w_i$, price impact per sale $d$ gives $m=d(b_1w_1+b_2w_2)$. If contributions are 0.3 and 0.5, an initial loss of $1\%$ grows to $1\%/(1-0.8)=5\%$. Halving the second contribution cuts the total to $1\%/(1-0.55)\approx2.22\%$ if all other parameters stay fixed.}{单一资产、两个策略，暴露 $w_i$，每单位损失卖出 $b_i$，单位卖量冲击 $d$，得 $m=d(b_1w_1+b_2w_2)$。若两者贡献 0.3 和 0.5，初始损失 $1\%$ 放大为 $1\%/(1-0.8)=5\%$。其余条件不变，若第二项贡献减半，总损失就降到 $1\%/(1-0.55)\approx2.22\%$。}
 \plotfig{36}{\bi{Cumulative loss divided by initial shock. At unit feedback the sum grows linearly. Finite inventory ultimately invalidates the fixed-coefficient model.}{累计损失除以初始冲击。反馈系数为一时线性增加，库存有限最终会使固定系数模型失效。}}

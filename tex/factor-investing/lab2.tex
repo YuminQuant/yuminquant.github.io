@@ -2,8 +2,8 @@
 
 \subsection*{\bi{1. The same IC with opposite tail returns}{1. IC 相同，尾部收益方向相反}}
 
-\bi{\textbf{Problem.} Six stocks have a centered score vector $x$. A return shock $q$ is orthogonal to this score. Consider two possible return vectors $y_+=2x+12q$ and $y_-=2x-12q$ in basis points. Compare the Pearson ICs, the standardized linear portfolios from Section~8 and the spreads from trading the outermost one or two names on each side.}
-{\textbf{问题。}六只股票的中心化得分向量为 $x$，收益冲击方向 $q$ 与得分正交。考虑两种可能的收益向量 $y_+=2x+12q$ 和 $y_-=2x-12q$，单位为基点。分别比较皮尔逊 IC、第 8 节的标准化线性组合收益，以及每侧交易最外面一只或两只股票时的收益差。}
+\bi{\textbf{Problem.} Six stocks have a centered score vector $x$. A return shock $q$ is orthogonal to this score. Consider two possible return vectors $y_+=2x+100q$ and $y_-=2x-100q$ in basis points. Compare the Pearson ICs, the standardized linear portfolios from Section~8 and the spreads from trading the outermost one or two names on each side.}
+{\textbf{问题。}六只股票的中心化得分向量为 $x$，收益冲击方向 $q$ 与得分正交。考虑两种可能的收益向量 $y_+=2x+100q$ 和 $y_-=2x-100q$，单位为基点。分别比较皮尔逊 IC、第 8 节的标准化线性组合收益，以及每侧交易最外面一只或两只股票时的收益差。}
 
 \begin{center}\small
 \begin{tabular}{@{}lrrrrrr@{}}
@@ -11,8 +11,8 @@
 \bi{Stock}{股票}&A&B&C&D&E&F\\\midrule
 $x$&$-5$&$-3$&$-1$&1&3&5\\
 $q$&1&$-2$&1&$-1$&2&$-1$\\
-$y_+$ (bp)&2&$-30$&10&$-10$&30&$-2$\\
-$y_-$ (bp)&$-22$&18&$-14$&14&$-18$&22\\
+$y_+$ (bp)&90&$-206$&98&$-98$&206&$-90$\\
+$y_-$ (bp)&$-110$&194&$-102$&102&$-194$&110\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -21,9 +21,9 @@ $y_-$ (bp)&$-22$&18&$-14$&14&$-18$&22\\
 {\textbf{解答。}$x$ 与 $q$ 的元素和都为零。逐项相乘可得 $x^\top q=-5+6-1-1+6-5=0$、$x^\top x=70$、$q^\top q=12$。冲击方向反转时，相关系数的分子和分母都保持不变。}
 \[
  \begin{aligned}
- x^\top y_\pm &=2(70)\pm12(0)=140,\\
- \|y_\pm\|^2&=4(70)+144(12)=2008,\\
- \operatorname{IC}(x,y_\pm)&=\frac{140}{\sqrt{70\cdot2008}}\simeq0.3734.
+ x^\top y_\pm &=2(70)\pm100(0)=140,\\
+ \|y_\pm\|^2&=4(70)+10000(12)=120280,\\
+ \operatorname{IC}(x,y_\pm)&=\frac{140}{\sqrt{70\cdot120280}}\simeq0.0482.
  \end{aligned}
 \]
 \bi{With $\sigma_x=\sqrt{70/6}$, the linear position $w=x/(6\sigma_x)$ earns $140/(6\sigma_x)\simeq6.83$ bp in either case. To compare strategies at the same gross exposure, scale the linear book to $x/18$, since $\sum_i|x_i|=18$. Each tail spread has one unit on each side, so halve it to obtain unit gross exposure.}
@@ -34,8 +34,8 @@ $y_-$ (bp)&$-22$&18&$-14$&14&$-18$&22\\
 \toprule
 \bi{Payoff at unit gross exposure (bp)}{单位总敞口下的收益（基点）}&$y_+$&$y_-$\\\midrule
 \bi{Linear}{线性组合} $x/18$&7.78&7.78\\
-$\bigl(R_F-R_A\bigr)/2$&$-2$&22\\
-$\bigl(R_E+R_F-R_A-R_B\bigr)/4$&14&$-2$\\
+$\bigl(R_F-R_A\bigr)/2$&$-90$&110\\
+$\bigl(R_E+R_F-R_A-R_B\bigr)/4$&58&$-42$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -63,7 +63,7 @@ $v$&.40&$-.15$&$-.25$&$-.30$&.10&.20\\
 {\textbf{解答。}逐只限仓后，两个行业的仓位分别为 $-0.15$ 和 $0.10$，组合净空头为 $0.05$。行业共同变动贡献 $(-0.15)(80)+(0.10)(-50)=-17$ bp。给所有权重统一乘以一个非零常数，无法消除这些敞口。}
 
 \bi{Solve the problem separately within each industry. For its three weights $w_i$, minimize $\sum_i(w_i-v_i)^2/2$ subject to $\sum_i w_i=0$ and $|w_i|\le0.20$. Add $\nu\sum_iw_i$ to the objective with multiplier $\nu$. Completing the square leaves each term proportional to $(w_i-(v_i-\nu))^2$ plus a constant independent of $w_i$. Therefore}
-{两个行业可以分别求解。对行业内的三个权重 $w_i$，在 $\sum_i w_i=0$ 且 $|w_i|\le0.20$ 下最小化 $\sum_i(w_i-v_i)^2/2$。在目标中加入乘子项 $\nu\sum_iw_i$。逐项配方后，除去与 $w_i$ 无关的常数，每项都正比于 $(w_i-(v_i-\nu))^2$。因此}
+{两个行业可以分别求解。对行业内的三个权重 $w_i$，在 $\sum_i w_i=0$ 且 $|w_i|\le0.20$ 下最小化 $\sum_i(w_i-v_i)^2/2$。用乘子 $\nu$ 在目标中加入 $\nu\sum_iw_i$。逐项配方后，除去与 $w_i$ 无关的常数，每项都正比于 $(w_i-(v_i-\nu))^2$。因此}
 \[
  w_i(\nu)=\max\{-0.20,\min\{v_i-\nu,0.20\}\}.
 \]

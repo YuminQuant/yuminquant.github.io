@@ -1,17 +1,22 @@
 \section{\bi{Calibrating scores to basis points}{把得分校准为基点}}\label{sec:54}
-\bi{Use matured labels $Y$ in bp and an observable group $G$. For score $Z$ let $m=E[Y\mid Z,G]$. Expanding about $m$ kills the mixed term since the conditional residual mean vanishes. For square-integrable variables and $g=g(Z,G)$,}{使用已到期的基点收益 $Y$ 与事前可见组别 $G$。对得分 $Z$ 令 $m=E[Y\mid Z,G]$。在 $m$ 处展开，残差的条件均值为零使混合项消失。假设变量平方可积，取 $g=g(Z,G)$，则}
+\bi{Is a score of one worth the same number of basis points in two liquidity groups? Section 4 targets the conditional mean. Here we must estimate it. Use only matured returns $Y$ in bp, with score $Z$ and group $G$ known at entry. Fit $a+bZ$ separately per group.}{在两个流动性组里，一分信号值同样多的基点吗？第 4 节给出的目标是条件均值，现在要用数据估计它。只用已到期的基点收益 $Y$，得分 $Z$ 与组别 $G$ 在开仓时已知。在每组分别拟合 $a+bZ$。}
+\bi{Write $e_i=Y_i-a-bZ_i$. Differentiating $\sum_i e_i^2$ in $a,b$ and dividing both equations by $-2$ gives}{令 $e_i=Y_i-a-bZ_i$。对 $\sum_i e_i^2$ 分别按 $a,b$ 求导，把两条一阶条件都除以 $-2$ 得}
 \begin{equation}
-E[(Y-g)^2\mid Z,G]=\operatorname{Var}(Y\mid Z,G)+(m-g)^2.
+\begin{aligned}
+0&=\sum_i e_i=n(\bar Y-a-b\bar Z)\quad\Rightarrow\quad a=\bar Y-b\bar Z,\\
+0&=\sum_i Z_i e_i=\sum_i (Z_i-\bar Z)e_i+\bar Z\sum_i e_i\\
+ &=\sum_i (Z_i-\bar Z)(Y_i-\bar Y)-b\sum_i (Z_i-\bar Z)^2 .
+\end{aligned}
 \end{equation}
-\bi{Fit $a+bZ$ within a group. Differentiating summed squares against both coefficients sets residual moments against $1,Z$ to zero. The first gives $a=\bar Y-b\bar Z$. Substitute into the second and divide by the positive centered sum of squares.}{组内拟合 $a+bZ$。残差平方和对两个系数求导，令残差分别与 $1,Z$ 的乘积均值为零。第一式得 $a=\bar Y-b\bar Z$，代入第二式并除以正的离差平方和。}
+\bi{Divide by the positive sum of squared score deviations. Dividing both sums by $n$ leaves their ratio unchanged. Substitute the slope into $a+bz$ to predict at score $z$.}{用正的得分离差平方和除过去。分子分母同除以 $n$，比值不变。将斜率代回 $a+bz$，就得到得分 $z$ 对应的预测。}
 \begin{equation}
-\begin{aligned}\sum (Z-\bar Z)(Y-\bar Y)&=b\sum(Z-\bar Z)^2,\\\hat g(z,G)&=\bar Y_G+\frac{\widehat{\operatorname{Cov}}_G(Z,Y)}{\widehat{\operatorname{Var}}_G(Z)}(z-\bar Z_G).\end{aligned}
+\hat g(z,G)=\bar Y_G+\frac{\widehat{\operatorname{Cov}}_G(Z,Y)}{\widehat{\operatorname{Var}}_G(Z)}(z-\bar Z_G).
 \end{equation}
 \subsection*{\bi{Stabilizing a thin tail}{稳定稀疏尾部}}
 \bi{For curvature fit one constant per score bin. Penalize departures from a training reference $c_0$ with $\tau>0$. Differentiating $\sum_{i\in B}(Y_i-c)^2+\tau(c-c_0)^2$ and dividing by two gives}{允许曲线关系时可逐箱拟合常数。以训练期参照值 $c_0$ 为中心，取 $\tau>0$。对 $\sum_{i\in B}(Y_i-c)^2+\tau(c-c_0)^2$ 求导再除以二得}
 \begin{equation}
 n_B(c-\bar Y_B)+\tau(c-c_0)=0\ \Longrightarrow\ \hat c=c_0+\frac{n_B(\bar Y_B-c_0)}{n_B+\tau}.
 \end{equation}
-\bi{Four observations averaging 12 bp with $\tau=8,c_0=3$ yield 6 bp. Use the reference alone for empty bins. Freeze cut points and shrinkage before comparing predicted and realized bin means on later dates.}{四条观测均值 12 基点，取 $\tau=8,c_0=3$ 得 6 基点。空箱直接取参照值。先冻结边界和收缩强度，再用后续日期比较各箱预测与实现均值。}
+\bi{Four observations averaging 12 bp with $\tau=8,c_0=3$ give $3+4(12-3)/(4+8)=6$ bp. Use the reference alone for empty bins. Freeze cut points and shrinkage before comparing predicted and realized bin means on later dates.}{四条观测均值 12 基点，取 $\tau=8,c_0=3$ 得 $3+4(12-3)/(4+8)=6$ 基点。空箱直接取参照值。先冻结边界和收缩强度，再用后续日期比较各箱预测与实现均值。}
 \subsection*{\bi{Why a pooled slope drifts}{整体斜率为何漂移}}
-\bi{Suppose group means are zero and each group has unit score variance. Pooling two groups with fractions $p,1-p$ gives slope $3p+1(1-p)=1+2p$. Moving the liquid group's share from $1/4$ to $3/4$ raises the fitted slope from 1.5 to 2.5 without any change within groups. Report coverage with the calibration curve.}{设各组均值为零，得分方差均为一。按 $p,1-p$ 合并两组，斜率为 $3p+1(1-p)=1+2p$。若高流动性组对应斜率三，其占比由 $1/4$ 升至 $3/4$，整体斜率从 1.5 升至 2.5，组内关系完全没变。画校准曲线时应同时报告样本覆盖。}
+\bi{Suppose group means are zero and each group has unit score variance. Assume within-group slopes of 3 and 1 bp. Pooling two groups with fractions $p,1-p$ gives slope $3p+1(1-p)=1+2p$. Moving the slope-three group's share from $1/4$ to $3/4$ raises the fitted slope from 1.5 to 2.5 without any change within groups. Report coverage with the calibration curve.}{设各组均值为零，得分方差均为一。若两组斜率分别为 3 和 1 基点，按 $p,1-p$ 合并两组，斜率为 $3p+1(1-p)=1+2p$。若斜率为三的组占比由 $1/4$ 升至 $3/4$，整体斜率从 1.5 升至 2.5，组内关系完全没变。画校准曲线时应同时报告样本覆盖。}

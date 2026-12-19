@@ -9,7 +9,7 @@ h^\top\hat\mu-r\|L^\top h\|-\tfrac\lambda2 h^\top(V+bI)h.
 \end{equation}
 \subsection*{\bi{When is cash optimal?}{何时最优持仓为零？}}
 \bi{Let $L=I$ without other constraints. If $\|\hat\mu\|\le r$, the first two terms sum to at most zero. Otherwise take $h=t\hat\mu/\|\hat\mu\|$. Its linear gain $t(\|\hat\mu\|-r)$ dominates the quadratic cost for small $t>0$. Thus the threshold is exact.}{无其他约束且 $L=I$。若 $\|\hat\mu\|\le r$，前两项之和至多为零。否则取 $h=t\hat\mu/\|\hat\mu\|$，线性收益 $t(\|\hat\mu\|-r)$ 在 $t>0$ 足够小时压过二次费用。故门槛精确成立。}
-\bi{The radius prices uncertainty about means. Calibrate it on past forecast errors at the estimation horizon. Return volatility includes irreducible noise and generally measures something different.}{半径刻画均值估计的不确定性，应在相符期限上利用历史估计误差校准。收益波动还含不可消除的噪声，两者含义不同。}
+\bi{The radius prices uncertainty about means. Use uncertainty in the fitted mean, for example by refitting on resampled time blocks under the conditions of Section 29. One realized return minus its forecast includes irreducible noise. Its dispersion does not identify this radius.}{半径刻画均值估计的不确定性，例如可在第 29 节条件下按时间块重抽样并重估均值，考察估计量的不确定性。单次实现收益减预测还包含不可消除的噪声，其离散度不能直接确定这个半径。}
 \subsection*{\bi{An exact shrinkage rule}{精确的收缩规则}}
 \bi{Take $V=vI$ and $L=I$. At fixed norm $t$ the best direction aligns with $\hat\mu$ by Cauchy--Schwarz. Substitute that direction and differentiate the resulting quadratic in $t\ge0$.}{取 $V=vI$ 和 $L=I$。固定范数 $t$ 时，由柯西不等式知最佳方向与 $\hat\mu$ 一致。代入方向后对 $t\ge0$ 上的二次式求导，}
 \begin{equation}

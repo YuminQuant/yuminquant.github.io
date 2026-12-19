@@ -3,7 +3,7 @@
 \begin{equation}
 \ell_t=\frac{(x_t-m_0)^2-(x_t-m_1)^2}{2s^2}=\frac{m_1-m_0}{s^2}\left(x_t-\frac{m_1+m_0}2\right).
 \end{equation}
-\bi{An unknown onset requires summing likelihoods across alternatives. Give no break prior mass $\pi_0$ and candidate dates positive masses $\pi_k$ summing to $1-\pi_0$. Divide Bayes' numerator and denominator by the stable likelihood.}{起点未知时要按备选日期加权似然。无突变先验质量为 $\pi_0$，各候选日正质量 $\pi_k$ 合计 $1-\pi_0$。贝叶斯公式分子分母同除稳定模型的似然，}
+\bi{For this Bayesian model the observations remain independent with unchanged variance after the break. For any candidate $k$, densities before $k$ cancel in the likelihood ratio. Multiplying the remaining ratios gives $\prod_{t=k}^T e^{\ell_t}=\exp(\sum_{t=k}^T\ell_t)$. Average these ratios with prior weights. Give no break prior mass $\pi_0$ and candidate dates positive masses $\pi_k$ summing to $1-\pi_0$. Divide Bayes' numerator and denominator by the stable likelihood.}{此贝叶斯模型假设突变后观测仍独立，方差不变。对候选日 $k$，似然比中 $k$ 之前的密度抵消。余下各比值相乘得 $\prod_{t=k}^T e^{\ell_t}=\exp(\sum_{t=k}^T\ell_t)$，再按先验加权。无突变先验质量为 $\pi_0$，各候选日正质量 $\pi_k$ 合计 $1-\pi_0$。贝叶斯公式分子分母同除稳定模型的似然，}
 \begin{equation}
 P(\text{break}\mid x_{1:T})=\frac{B}{\pi_0+B},\qquad B=\sum_{k=1}^T\pi_k\exp\left(\sum_{t=k}^T\ell_t\right).
 \end{equation}

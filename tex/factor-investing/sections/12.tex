@@ -20,7 +20,7 @@
  =\mathrm{IC}(x,y)\sigma_y.
 \end{aligned}
 \end{equation}
-\bi{A regression of $y$ on $p$ with an intercept gives the same slope since $\operatorname{Cov}_T(p,y)=P$ and $\sigma_p^2=1$. The zero position occurs at $x_t=\bar x$. If $\bar x$ is positive, even a positive score below this level calls for a short.}{带截距回归 $y$ 对 $p$ 的斜率同样为 $P$，因为 $\operatorname{Cov}_T(p,y)=P$ 且 $\sigma_p^2=1$。空仓对应 $x_t=\bar x$。当 $\bar x$ 为正时，低于这一均值的正分数也对应空头。}
+\bi{A regression of $y$ on $p$ with an intercept gives the same slope $P$ since $\operatorname{Cov}_T(p,y)=P$ and $\sigma_p^2=1$. The zero position occurs at $x_t=\bar x$. If $\bar x$ is positive, even a positive score below this level calls for a short.}{带截距回归 $y$ 对 $p$ 的斜率同样为 $P$，因为 $\operatorname{Cov}_T(p,y)=P$ 且 $\sigma_p^2=1$。空仓对应 $x_t=\bar x$。当 $\bar x$ 为正时，低于这一均值的正分数也对应空头。}
 
 \subsection*{\bi{A zero-based position preserves the sign}{以零为基准的仓位保留方向}}
 
@@ -63,7 +63,7 @@
 
 \subsection*{\bi{Overlapping trades and the unit of account}{重叠持仓与收益计量单位}}
 
-\bi{Take $T$ consecutive decisions and extend $w_t$ by zero outside $1,\ldots,T$. Allocate $1/h$ of capital to each new $h$-bar trade. For additive labels, decision $t$ contributes $w_t r_{t+j+1}/h$ at offset $j=0,\ldots,h-1$. Set $s=t+j$. Each pair appears once, even during the final run-off.}{连续决策 $T$ 次，在 $1,\ldots,T$ 以外令 $w_t=0$。每次新开一笔持有 $h$ 期的交易，分配本金的 $1/h$。在可加标签下，决策 $t$ 在偏移量 $j=0,\ldots,h-1$ 处贡献 $w_t r_{t+j+1}/h$。令 $s=t+j$，每一对索引恰好出现一次，最后一笔交易逐步到期的时段也包含在内。}
+\bi{Take $T$ consecutive decisions and set $w_t=0$ outside $1,\ldots,T$. Allocate $1/h$ of capital to each new $h$-bar trade. For additive labels, decision $t$ contributes $w_t r_{t+j+1}/h$ at offset $j=0,\ldots,h-1$. Set $s=t+j$. Each pair appears once, even during the final run-off.}{连续决策 $T$ 次，在 $1,\ldots,T$ 以外令 $w_t=0$。每次新开一笔持有 $h$ 期的交易，分配本金的 $1/h$。在可加标签下，决策 $t$ 在偏移量 $j=0,\ldots,h-1$ 处贡献 $w_t r_{t+j+1}/h$。令 $s=t+j$，每一对索引恰好出现一次，最后一笔交易逐步到期的时段也包含在内。}
 \begin{equation}
  \frac1h\sum_{t=1}^{T}w_t y_t^{(h)}
  =\frac1h\sum_{t=1}^{T}\sum_{j=0}^{h-1}w_t r_{t+j+1}
