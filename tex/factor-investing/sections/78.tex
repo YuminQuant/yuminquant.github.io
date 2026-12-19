@@ -8,14 +8,15 @@
 \begin{equation}
 g_i\in(c_i+\theta)\partial|d_i|+\tfrac32 b_i\operatorname{sgn}(d_i)\sqrt{|d_i|}.
 \end{equation}
-\bi{If $|g_i|\le c_i+\theta$, hold. Otherwise the order has the sign of $g_i$. Subtracting the linear cost leaves $|g_i|-c_i-\theta=3b_i\sqrt{|d_i|}/2$ on an interior trade. Divide, square and restore the sign. For $b_i>0$ the implied order before clipping is $\operatorname{sgn}(g_i)[2(|g_i|-c_i-\theta)_+/(3b_i)]^2$. The upper cap allows a nonnegative excess marginal gain and the lower cap a nonpositive one. Complementarity requires}{若 $|g_i|\le c_i+\theta$ 则不交易。否则订单与 $g_i$ 同号。内部解扣掉线性费用后有 $|g_i|-c_i-\theta=3b_i\sqrt{|d_i|}/2$。两边相除、平方并恢复符号。若 $b_i>0$，截断前的隐含订单为 $\operatorname{sgn}(g_i)[2(|g_i|-c_i-\theta)_+/(3b_i)]^2$。触及上界允许剩余边际收益非负，触及下界允许其非正。互补松弛要求}
+\bi{For $b_i>0$, if $|g_i|\le c_i+\theta$, hold. Otherwise the order has the sign of $g_i$. Subtracting the linear cost leaves $|g_i|-c_i-\theta=3b_i\sqrt{|d_i|}/2$ on an interior trade. Divide, square and restore the sign. The implied order before clipping is $\operatorname{sgn}(g_i)[2(|g_i|-c_i-\theta)_+/(3b_i)]^2$. The upper cap allows a nonnegative excess marginal gain and the lower cap a nonpositive one. Complementarity requires}{当 $b_i>0$ 时，若 $|g_i|\le c_i+\theta$ 则不交易。否则订单与 $g_i$ 同号。内部解扣掉线性费用后有 $|g_i|-c_i-\theta=3b_i\sqrt{|d_i|}/2$。两边相除、平方并恢复符号。截断前的隐含订单为 $\operatorname{sgn}(g_i)[2(|g_i|-c_i-\theta)_+/(3b_i)]^2$。触及上界允许剩余边际收益非负，触及下界允许其非正。互补松弛要求}
 \begin{equation}
 \theta\big(L-\sum_i|d_i|\big)=0.
 \end{equation}
 \bi{This is an implicit system. The risk gradient depends on every final holding. Independent clipping of a pre-trade forecast need not preserve cash or turnover.}{这是隐式方程组，风险梯度取决于全部最终持仓。独立截断交易前预测未必能满足资金或换手约束。}
+\bi{For $b_i=0$ there is no square-root term. An interior nonzero order must have $|g_i|=c_i+\theta$, with size determined jointly by risk and the other constraints. For example, take $u=0$, $H=I$, $\alpha=(2,-2)$, $c_i=1$, $b_i=0$ and slack limits. With $d=(x,-x)$ the objective is $4x-x^2-2|x|\le2x-x^2=1-(x-1)^2$, with equality and maximum at $x=1$. Then $\nu=\theta=0$ gives $|g_i|=1$ despite both trades being nonzero.}{若 $b_i=0$，平方根项消失，内部非零订单须满足 $|g_i|=c_i+\theta$，交易量由风险项与其他约束联合决定。例如取 $u=0$、$H=I$、$\alpha=(2,-2)$、$c_i=1$、$b_i=0$，限额宽松。令 $d=(x,-x)$，目标 $4x-x^2-2|x|\le2x-x^2=1-(x-1)^2$，在 $x=1$ 取等并达到最大值。此时取 $\nu=\theta=0$ 得 $|g_i|=1$，两笔交易却都非零。}
 \subsection*{\bi{A feasibility check before solving}{求解前的可行性核验}}
 \bi{Let $U_i=p_iV_i/A$. For any subset $B$ of names the net buy cannot exceed either available buy capacity or the possible sales outside the subset. A balanced book also spends at least twice its net buy in gross turnover. Therefore}{令 $U_i=p_iV_i/A$。任一股票子集 $B$ 的净买入量既不能超过内部可买量，也不能超过外部可卖量。平衡交易的总换手至少是净买入量的两倍。因此}
 \begin{equation}
 \sum_{i\in B}d_i\le\min\left(\sum_{i\in B}U_i,\sum_{i\notin B}U_i,L/2\right).
 \end{equation}
-\bi{For $b_i=0$ there is no square-root term. An interior nonzero order must have $|g_i|=c_i+\theta$, with size determined jointly by risk and the other constraints. The second bound follows by replacing the sum with minus the complementary sum. A mandated sector increase above this minimum is infeasible even with unlimited alpha.}{若 $b_i=0$，平方根项消失，内部非零订单须满足 $|g_i|=c_i+\theta$，交易量由风险项与其他约束联合决定。第二个界来自把内部合计改写成外部合计的负值。强制行业增配若高于该最小值，再强的预测也无法使其可行。}
+\bi{The second bound follows by replacing the sum with minus the complementary sum. A mandated sector increase above this minimum is infeasible even with unlimited alpha.}{第二个界来自把内部合计改写成外部合计的负值。强制行业增配若高于该最小值，再强的预测也无法使其可行。}

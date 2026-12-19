@@ -1,5 +1,5 @@
 \section{\bi{How inverse risk amplifies errors}{逆风险矩阵如何放大误差}}\label{sec:63}
-\bi{For true $V\succ0$ and symmetric error $E$, set $B=V^{-1/2}EV^{-1/2}$, $a=V^{-1/2}\alpha/\lambda$ with $\lambda>0$. In risk coordinates $z=V^{1/2}h$, the estimated first-order equation $\lambda(V+E)h=\alpha$ becomes}{给定真实矩阵 $V\succ0$ 和对称误差 $E$，令 $B=V^{-1/2}EV^{-1/2}$，$a=V^{-1/2}\alpha/\lambda$，$\lambda>0$。在风险坐标 $z=V^{1/2}h$ 下，估计的一阶方程 $\lambda(V+E)h=\alpha$ 化为}
+\bi{For true $V\succ0$ and symmetric error $E$ with $V+E\succ0$, set $B=V^{-1/2}EV^{-1/2}$, $a=V^{-1/2}\alpha/\lambda$ with $\lambda>0$. Since $I+B=V^{-1/2}(V+E)V^{-1/2}\succ0$, its inverse exists. In risk coordinates $z=V^{1/2}h$, the estimated first-order equation $\lambda(V+E)h=\alpha$ becomes}{给定真实矩阵 $V\succ0$ 和对称误差 $E$，要求 $V+E\succ0$，令 $B=V^{-1/2}EV^{-1/2}$，$a=V^{-1/2}\alpha/\lambda$，$\lambda>0$。因 $I+B=V^{-1/2}(V+E)V^{-1/2}\succ0$，逆矩阵存在。在风险坐标 $z=V^{1/2}h$ 下，估计的一阶方程 $\lambda(V+E)h=\alpha$ 化为}
 \begin{equation}
 (I+B)z=a,\qquad z-a=-(I+B)^{-1}Ba.
 \end{equation}

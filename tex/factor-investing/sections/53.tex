@@ -6,7 +6,7 @@
 \bi{At twice the correct scale the mean doubles and variance quadruples. Utility falls to zero. With the fixed risk target of \hyperref[sec:51]{Section 51} the scale cancels instead.}{放大两倍后，均值翻倍，方差变为四倍，效用降至零。若按\hyperref[sec:51]{第 51 节}固定风险目标，尺度会相消。}
 \bi{Subtract the scaled value from the optimum. The remaining fraction of optimal value lost is $1-2k+k^2=(k-1)^2$ when the optimum is positive. Thus a 20\% scale error in either direction costs 4\% of that objective in this frictionless model.}{用最优值减缩放后的目标值。最优值为正时，损失占比是 $1-2k+k^2=(k-1)^2$。在这个无摩擦模型中，尺度偏高或偏低 20\% 都损失最优目标值的 4\%。}
 \subsection*{\bi{Crossing a ticket threshold}{跨过交易门槛}}
-\bi{From zero, choose independent long positions in trading lots, with utility in bp, unit curvature per squared lot and fee $c=2$ bp per lot. Completing the square locates each vertex. A negative vertex projects to zero.}{从零建立独立多头仓位，仓位按手计，效用按基点计，二次项曲率为一，每手费用 $c=2$ 基点。配方确定各自顶点，负顶点投影到零。}
+\bi{From zero, choose independent long positions measured in lots, initially allowing fractions, with utility in bp, unit curvature per squared lot and fee $c=2$ bp per lot. Completing the square locates each vertex. A negative vertex projects to zero. For whole lots, the squared distance below is minimized at the nearest nonnegative integer, with both neighbors optimal at a half-integer above zero.}{从零建立独立多头仓位，仓位按手计，先允许分数手，效用按基点计，二次项曲率为一，每手费用 $c=2$ 基点。配方确定各自顶点，负顶点投影到零。若只允许整手，下式中的距离平方在最近的非负整数处最小。正半整数处相邻两解并列。}
 \begin{equation}
 \begin{aligned}(ks_i-c)w_i-w_i^2/2&=(ks_i-c)^2/2-(w_i-ks_i+c)^2/2,\\w_i(k)&=\max(ks_i-c,0).\end{aligned}
 \end{equation}

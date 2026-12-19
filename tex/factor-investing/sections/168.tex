@@ -9,7 +9,7 @@
 \bi{Given $Z$, original and copy are independent draws from the same law. Under the null their joint density with $Y$ factors as $p(y\mid z)p(x\mid z)p(\tilde x\mid z)$. A swap leaves it unchanged. Any statistic that changes sign under the swap therefore has a symmetric null distribution.}{给定 $Z$，原变量与副本为同分布独立抽样。原假设下它们与 $Y$ 的联合条件密度分解为 $p(y\mid z)p(x\mid z)p(\tilde x\mid z)$，交换后不变。故交换后变号的统计量在原假设下分布对称。}
 \subsection*{\bi{From a swap to a test}{从交换到检验}}
 
-\bi{For a conditional randomization test draw 99 copies of the whole candidate vector given the controls. Apply the identical scoring pipeline to each copy and the original. Under the null all 100 scores are exchangeable. The upper-tail rank gives}{做条件随机化检验时，给定控制变量抽取整列候选的 99 份副本。对原列和各副本执行完全相同的评分流程。原假设下 100 个分数可交换。按上尾名次得到}
+\bi{For a conditional randomization test condition on the controls and draw 99 independent copies from the conditional law of the entire candidate vector, independently of the observed candidate and labels. Apply the identical scoring pipeline to each copy and the original. Under the null all 100 scores are exchangeable. The upper-tail rank gives}{做条件随机化检验时，给定控制变量，从整列候选的条件分布独立抽取 99 份副本，抽样与原列及标签条件独立。对原列和各副本执行完全相同的评分流程。原假设下 100 个分数可交换。按上尾名次得到}
 \begin{equation}
 p=\frac{1+\#\{j:T_j\ge T_{\rm obs}\}}{100}.
 \end{equation}
