@@ -1,0 +1,19 @@
+\section{\bi{Combine forecasts or combine portfolios?}{先合成预测，还是先合成持仓}}\label{sec:191}
+
+\bi{Assume two forecasts $a_1,a_2$ use the same return units, clock and horizon. Let $P(a)$ maximize $J_a(h)=a^\top h-h^\top Hh/2$ over the same closed convex nonempty set with $H\succ0$. For $0<\theta<1$ define}{假设两个预测 $a_1,a_2$ 的收益单位、时点和期限相同。令 $P(a)$ 在同一非空闭凸集上最大化 $J_a(h)=a^\top h-h^\top Hh/2$，其中 $H\succ0$。对 $0<\theta<1$ 定义}
+\begin{equation}
+a=\theta a_1+(1-\theta)a_2,\quad h_A=P(a),\quad h_B=\theta P(a_1)+(1-\theta)P(a_2).
+\end{equation}
+\bi{Under fixed full-row-rank equalities $Bh=b$, stationarity gives $h=H^{-1}(a-B^\top\nu)$. Multiply by $B$, solve for $\nu$ and substitute.}{在固定满行秩等式 $Bh=b$ 下，驻点条件给出 $h=H^{-1}(a-B^\top\nu)$。同乘 $B$，解出 $\nu$ 再代入，}
+\begin{equation}
+P(a)=H^{-1}a-H^{-1}B^\top(BH^{-1}B^\top)^{-1}(BH^{-1}a-b).
+\end{equation}
+\bi{The constant term receives total weight one, so $h_A=h_B$. The same argument works inside a region with the same independent binding constraints. Switching active constraints removes this guarantee.}{常数项的合计权重为一，故 $h_A=h_B$。若同一组线性独立的约束始终生效，该区域内推导相同。生效约束改变后等价性不再有保证。}
+\subsection*{\bi{An exact price for the difference}{两种流程的差距值多少}}
+
+\bi{Convexity makes $h_B$ feasible. Let $d=h_B-h_A$. The derivative toward $h_B$ at the optimum is nonpositive. Expand the objective.}{凸性保证 $h_B$ 可行。记 $d=h_B-h_A$，在最优点向 $h_B$ 移动的方向导数非正。展开目标，}
+\begin{equation}
+J_a(h_A)-J_a(h_B)=-(a-Hh_A)^\top d+\tfrac12 d^\top Hd\ge\tfrac12 d^\top Hd .
+\end{equation}
+\bi{In bp take $J_a(h)=ah-5h^2$ on $[0,1]$. Equal weights on forecasts 14 and 2 give $h_A=8/10=0.8$ but $h_B=(1+0.2)/2=0.6$. The gain is $5(0.2)^2=0.20$ bp. It is measured under the combined forecast. Separate mandates, different costs or forecast errors can reverse realized rankings.}{以基点计，在 $[0,1]$ 上取 $J_a(h)=ah-5h^2$。预测 14 和 2 等权，得 $h_A=8/10=0.8$，而 $h_B=(1+0.2)/2=0.6$。增益为 $5(0.2)^2=0.20$ 基点。这是在合成预测下的目标增益。不同授权、成本和预测误差均可能改变实现排序。}
+\plotfig{64}{\bi{Portfolio weights as the forecast mix varies. The discrepancy appears when the stronger forecast hits the cap. The dot marks the equal mix in the text.}{横轴为第一个预测的权重，纵轴为组合仓位。较强预测触及上限时两种流程出现差异。圆点对应正文等权方案。}}

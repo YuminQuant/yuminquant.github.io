@@ -1,0 +1,17 @@
+\section{\bi{Covariance on different trading clocks}{不同交易时钟下的协方差}}\label{sec:187}
+
+\bi{Even without a lead or lag, sampling two assets at different times can reduce measured correlation. Let centered log prices have independent joint increments on disjoint intervals and positive constant variance rates $v_X,v_Y$ and covariance rate $c$. Use fixed observation times independent of prices and no quote noise.}{即使没有领先滞后关系，异步采样也会压低测得的相关性。设中心化对数价格在不相交区间具有独立联合增量，方差率为正常数 $v_X,v_Y$，协方差率为 $c$。采用独立于价格的固定观测时点，暂不考虑报价噪声。}
+
+\bi{For intervals $I,J$ split each increment into its common piece $I\cap J$ and the rest. Products involving disjoint pieces have zero expectation. Only the shared time contributes.}{对区间 $I,J$，将各增量拆成公共部分 $I\cap J$ 和其余部分。不同时间片的乘积期望为零，只有共同时间起作用。}
+\begin{equation}
+\mathbb E[\Delta X(I)\Delta Y(J)]=c\,|I\cap J| .
+\end{equation}
+\bi{Two equal intervals of length $h$ offset by $0<d<h$ have variances $hv_X,hv_Y$ but covariance $c(h-d)$. Their correlation is $(1-d/h)c/\sqrt{v_Xv_Y}$. A two-second offset on five-second intervals scales a true correlation of 0.50 down to 0.30.}{两个等长 $h$ 的区间错开 $0<d<h$，方差为 $hv_X,hv_Y$，协方差却为 $c(h-d)$。相关系数是 $(1-d/h)c/\sqrt{v_Xv_Y}$。五秒区间错开两秒会把真实的 0.50 降至 0.30。}
+\subsection*{\bi{Count every overlapping pair}{计入每一对重叠区间}}
+
+\bi{Let $\{I_i\},\{J_j\}$ be two partitions of $(0,T]$. The Hayashi--Yoshida sum retains products for positive overlap. Its expectation is}{令 $\{I_i\},\{J_j\}$ 为 $(0,T]$ 的两套划分。Hayashi--Yoshida 求和保留重叠长度为正的乘积。其期望为}
+\begin{equation}
+\widehat C=\sum_{|I_i\cap J_j|>0}\Delta X_i\Delta Y_j,\qquad \mathbb E[\widehat C]=c\sum_{i,j}|I_i\cap J_j|=cT .
+\end{equation}
+\bi{Every instant belongs to one pair, proving the last equality. With grids $(0,2,5)$ and $(0,3,5)$ the overlaps have lengths 2, 1 and 2. Matching only by observation number misses the middle unit. This derivation establishes unbiasedness in the stated model. Informative trading times, price discreteness and bid-ask bounce require separate treatment. A short-horizon correlation decline alone cannot establish delayed information flow.}{每个时刻只属于一对区间，最后一个等号因此成立。网格 $(0,2,5)$ 与 $(0,3,5)$ 的重叠长度为 2、1、2。只按序号配对会漏掉中间一单位。上述无偏性依赖给定模型。交易时点含信息、价格离散和买卖价反弹均需另行处理。短期限相关下降本身无法证明信息传递滞后。}
+\plotfig{62}{\bi{The middle overlap pairs the second interval of $X$ with the first of $Y$. Matching equal indices drops that contribution.}{横轴为时间。中间的重叠把 $X$ 的第二段和 $Y$ 的第一段配在一起。只按相同序号匹配会丢失这一项。}}

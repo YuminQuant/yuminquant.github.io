@@ -1,0 +1,18 @@
+\section{\bi{A control feature that preserves dependence}{保留相关结构的对照因子}}\label{sec:168}
+
+\bi{Section 112 measures how much a fitted model uses a feature. To test whether $X$ adds information beyond $Z$, consider the null $Y\perp X\mid Z$. An unconditional shuffle destroys the relation with $Z$. A valid negative control should preserve it.}{第 112 节衡量拟合模型有多依赖某特征。要检验给定 $Z$ 后 $X$ 是否仍有信息，考虑原假设 $Y\perp X\mid Z$。全局打乱会破坏它与 $Z$ 的关系，有效的负对照需要保留这种关系。}
+
+\bi{For a single Gaussian candidate suppose $X=0.8Z+0.6U$ with independent standard normals $Z,U$. Draw an independent standard normal $U'$ also independent of the outcome and form $\tilde X=0.8Z+0.6U'$. Then}{对单个高斯候选，设 $X=0.8Z+0.6U$，其中 $Z,U$ 为独立标准正态。另抽与原数据及结果均独立的标准正态 $U'$，构造 $\tilde X=0.8Z+0.6U'$。于是}
+\begin{equation}
+\operatorname{Var}(\tilde X)=0.64+0.36=1,\quad \mathbb E[Z\tilde X]=0.8,\quad \mathbb E[X\tilde X]=0.64.
+\end{equation}
+\bi{Given $Z$, original and copy are independent draws from the same law. Under the null their joint density with $Y$ factors as $p(y\mid z)p(x\mid z)p(\tilde x\mid z)$. A swap leaves it unchanged. Any statistic that changes sign under the swap therefore has a symmetric null distribution.}{给定 $Z$，原变量与副本为同分布独立抽样。原假设下它们与 $Y$ 的联合条件密度分解为 $p(y\mid z)p(x\mid z)p(\tilde x\mid z)$，交换后不变。故交换后变号的统计量在原假设下分布对称。}
+\subsection*{\bi{From a swap to a test}{从交换到检验}}
+
+\bi{For a conditional randomization test draw 99 copies of the whole candidate vector given the controls. Apply the identical scoring pipeline to each copy and the original. Under the null all 100 scores are exchangeable. The upper-tail rank gives}{做条件随机化检验时，给定控制变量抽取整列候选的 99 份副本。对原列和各副本执行完全相同的评分流程。原假设下 100 个分数可交换。按上尾名次得到}
+\begin{equation}
+p=\frac{1+\#\{j:T_j\ge T_{\rm obs}\}}{100}.
+\end{equation}
+\bi{With three copies at least as good, $p=0.04$. Ties make this conservative. This is a single-feature test. Simultaneous model-X knockoffs require swap invariance for every subset of pairs and a multiple-selection rule. Independent columnwise replacements need not satisfy it. A misspecified conditional law or draws ignoring panel dependence can invalidate even the single test.}{若有三份副本至少同样好，$p=0.04$。并列会使检验偏保守。这是单特征检验。多特征同时使用 Model-X knockoffs 要求任意子集成对交换后分布不变，还要配合多重选择规则。逐列独立替换未必满足条件。条件分布设错或忽略面板依赖，连单项检验也可能失效。}
+
+\bi{For several candidates a useful construction check is to compare the covariance blocks. In a centered Gaussian feature model with covariance $\Sigma$, a joint covariance $\left(\begin{smallmatrix}\Sigma&\Sigma-D\\\Sigma-D&\Sigma\end{smallmatrix}\right)$ with diagonal $D$ is unchanged by any paired swaps. Rotating to normalized sums and differences gives blocks $2\Sigma-D$ and $D$. Both must be positive semidefinite. Generate copies conditional on the original features without consulting the labels.}{有多个候选时，可以检查协方差分块。在中心化高斯特征模型中，原特征协方差为 $\Sigma$。若 $D$ 为对角矩阵，联合协方差 $\left(\begin{smallmatrix}\Sigma&\Sigma-D\\\Sigma-D&\Sigma\end{smallmatrix}\right)$ 在任意成对交换下不变。旋转至标准化的和与差，得到分块 $2\Sigma-D$ 和 $D$，两者都须半正定。应在给定原特征后生成副本，不使用标签。}

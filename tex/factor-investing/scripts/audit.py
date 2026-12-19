@@ -69,9 +69,9 @@ if original:
     assert len(original)==78 and len(urls(original))==19
     assert len(sections(original))==40
 for lang,d in (("en",en),("zh",zh)):
-    assert [int(t.split()[0]) for t,p in sections(d)] == list(range(1,166))
-    assert [n for n,p in captions(d)]==list(range(1,56))
-    assert len([t for _,t,_ in d.get_toc() if t.startswith(("Practice","练习"))])==28
+    assert [int(t.split()[0]) for t,p in sections(d)] == list(range(1,196))
+    assert [n for n,p in captions(d)]==list(range(1,66))
+    assert len([t for _,t,_ in d.get_toc() if t.startswith(("Practice","练习"))])==33
     assert len(urls(d))>=32
     if original:
         assert not (urls(original)-urls(d))
@@ -88,14 +88,14 @@ for lang,d in (("en",en),("zh",zh)):
     print(lang, len(d),"pages,",len(links),"internal links,",len(urls(d)),"sources")
 assert urls(en)==urls(zh)
 expected=[]
-for i in range(1,166):
+for i in range(1,196):
     source=(root / "sections" / f"{i:02}.tex").read_text(encoding="utf-8")
     for j in range(1,source.count(r"\begin{equation}")+1):
         expected.append(f"({i}.{j})")
 for d in (en,zh):
     numbers=equations(d)
     assert numbers==expected, (len(numbers),set(expected)-set(numbers),set(numbers)-set(expected))
-print(len(expected),"numbered displays in both editions")
+print(len(expected),"numbered displays in both languages")
 
 # A chapter may share a page with two sections. Verify chapter links by
 # chapter bookmark rather than the last section formerly on the same page.
@@ -103,6 +103,10 @@ if "--site" in sys.argv:
     site = assets.parents[1] / "writing"
     article = (site / "factor-investing.html").read_text(encoding="utf-8")
     index = (site / "index.html").read_text(encoding="utf-8")
+    # Keep public-facing titles free of release labels.
+    label = re.compile(r"\bedition\b|第\s*[一二三四五六七八九十\d]+\s*版", re.I)
+    for content in (index, article, *(doc[i].get_text() for doc in (en, zh) for i in range(3))):
+        assert not label.search(content), "Remove the release label from the book introduction."
     contents = article.split('<ol class="reading-list">')[1].split('</ol>')[0]
     for lang, doc in (("en", en), ("zh", zh)):
         name = stem + ("-zh" if lang == "zh" else "") + ".pdf"
@@ -114,10 +118,10 @@ if "--site" in sys.argv:
         assert links and all(1 <= number <= len(doc) for number in links)
         starts = [p for level, t, p in doc.get_toc()
                   if level == 1 and re.match(r"^[XVI]+ ", t)]
-        assert len(starts) == 28 and list(map(int, re.findall(pattern, contents))) == starts
+        assert len(starts) == 33 and list(map(int, re.findall(pattern, contents))) == starts
         print(lang, len(links), "page links checked, including all chapter destinations")
 
-lines=["# Edition concordance / 版本对照","",
+lines=["# Bilingual concordance / 中英文对照","",
        "Physical PDF pages, including the cover. The links open each section’s shared English and Chinese source.",
        "页码从封面起算。点击标题查看中英文共同源文件。","",
        "| Section | 节 | English | 中文 |","|---|---|---:|---:|"]
@@ -135,7 +139,8 @@ for index,((_,a,p),(_,b,q)) in enumerate(zip(en.get_toc()[-4:],zh.get_toc()[-4:]
     if index==1:
         lines.append(f"- Decision formulas / 投资决策公式 (EN {p-1}, 中文 {q-1})")
     lines.append(f"- {a} (EN {p}) / {b} (中文 {q})")
-lines.append(f"- Decisions, trading and tail risk / 决策、交易与尾部风险 (EN {len(en)-2}, 中文 {len(zh)-2})")
-lines.append(f"- Reading the evidence for a factor / 如何查证因子研究的结论 (EN {len(en)-1}, 中文 {len(zh)-1})")
-lines.append(f"- Selection and monitoring / 筛选与监测 (EN {len(en)}, 中文 {len(zh)})")
+lines.append(f"- Decisions, trading and tail risk / 决策、交易与尾部风险 (EN {len(en)-3}, 中文 {len(zh)-3})")
+lines.append(f"- Reading the evidence for a factor / 如何查证因子研究的结论 (EN {len(en)-2}, 中文 {len(zh)-2})")
+lines.append(f"- Selection and monitoring / 筛选与监测 (EN {len(en)-1}, 中文 {len(zh)-1})")
+lines.append(f"- From signal measurement to capital allocation / 从信号测量到资金配置 (EN {len(en)}, 中文 {len(zh)})")
 (root/"COVERAGE.md").write_text("\n".join(lines)+"\n",encoding="utf-8")

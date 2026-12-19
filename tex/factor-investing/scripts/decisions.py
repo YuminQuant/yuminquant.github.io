@@ -1,10 +1,10 @@
-"""Vector figures 21–55. Math labels are shared by both editions."""
+"""Vector figures 21–65. Math labels are shared by both languages."""
 from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 from matplotlib import pyplot as plt
 import numpy as np
-from scipy.stats import norm, nct
+from scipy.stats import norm, nct, chi2
 
 out = Path(__file__).resolve().parents[1] / 'figures'
 sea, rust, ink, pale = '#006D69', '#B44D2A', '#172F45', '#D2E8E4'
@@ -307,3 +307,86 @@ a.plot(eps, 2-30*eps, label='A')
 a.plot(eps, 1.5-15*eps, label='B')
 a.scatter(1/30, 1, color=ink, zorder=4)
 save(a, 55, 2)
+# Measurement and live mandates (Parts XXIX–XXXIII).
+g = np.array([1,2,4,5,8,10,20,25,40,50,100,125,200,250,500,1000])
+a = axes('$g$', r'$N_{\mathrm{eff}}$')
+a.plot(g, 1000/(1+.06*(g-1)), marker='.', markersize=6)
+a.set_xscale('log')
+a.set_xticks([1,5,10,25,50,100,250,500,1000], [1,5,10,25,50,100,250,500,1000])
+a.scatter(50,1000/3.94,color=rust,zorder=4)
+save(a, 57)
+
+mu = np.linspace(0,.18,200)
+def coverage(x):
+    return norm.cdf((.30-x)/.12)-norm.cdf((-.30-x)/.12)
+a = axes(r'$|\mu|$', r'$P(|B|\leq 0.30)$')
+a.plot(mu,coverage(mu))
+a.axhline(.95,color=ink,lw=1)
+a.axvline(.30-.12*norm.ppf(.975),color=rust,ls='--',lw=1.2)
+a.scatter(.10,coverage(.10),color=rust,zorder=4)
+a.set_yticks([.85,.90,.95,1.0])
+save(a, 59)
+
+s = np.linspace(.018,.04,350)
+a = axes('$s$ (%)', r'$P(\mathrm{RMS}\leq 6\%)$',1.85)
+a.plot(100*s, chi2.cdf(252*.0004/s**2,126))
+a.axhline(.95,color=ink,lw=.8)
+a.scatter(100*np.sqrt(252*.0004/chi2.ppf(.95,126)),.95,color=rust,zorder=4)
+a.set_yticks([0,.25,.5,.75,.95])
+save(a, 61)
+
+a = axes('$t$', r'$\sum_i R_i(t)$')
+t = np.arange(11)
+for rate in [1,.5]:
+    residual = np.maximum(np.array([6,3,1])-rate*t[:,None]*np.array([3,1,.2]),0)
+    a.plot(t,residual.sum(axis=1), marker='.',label=rf'$c_t={rate:g}c$')
+a.set_xticks(t)
+save(a, 63,2)
+
+p = np.linspace(0,1,501)
+future = np.maximum(0,3.2*p-.6*(1-p))+np.maximum(0,.8*p-2.4*(1-p))
+a = axes('$p$', r'$V_2$',1.91)
+for scale in (1,.1):
+    a.plot(p,scale*(7*p-3)-.2+future,label=rf'$A={scale:g}$')
+a.plot(p,np.zeros_like(p),label='$A=0$')
+a.scatter(.4,.70,color=rust,zorder=4)
+save(a, 65,3)
+# Companion figures for the five decisions in Parts XXIX–XXXIII.
+w = np.linspace(0, 1, 501)
+a = axes(r'$w$', r'$L(w)-10\,000$  (bp$^2$)', 1.85)
+a.plot(w, 9*w**2 + 16*(1-w)**2)
+a.scatter(.64, 5.76, color=rust, zorder=3)
+a.annotate('(0.64, 5.76)', (.64, 5.76), (0.52, 9), arrowprops={'color': ink, 'arrowstyle': '->'})
+save(a, 56)
+
+a = axes(r'$x$', r'$v$  (%$^2$)', 1.85)
+a.plot(w, 16*w**2 + 64*(1-w)**2, label=r'$v_A$')
+a.plot(w, 64*w**2 + 16*(1-w)**2, label=r'$v_B$')
+a.axhline(25, ls=':', color=ink, lw=1.4)
+a.scatter(.5, 20, color=ink, zorder=3)
+a.set_yticks([15, 25, 40, 55])
+save(a, 58, 2)
+
+a = axes(r'$k$', r'$\sigma / \sqrt{E[v_k]}$', 1.85)
+k = np.arange(61)
+for lam in (.94, .80):
+    a.plot(k, 2/np.sqrt(4-3*lam**k), label=fr'$\lambda={lam:.2f}$')
+save(a, 60, 2)
+
+a = axes(r'$t$', '', 1.78)
+a.grid(False)
+a.axvspan(2, 3, color=pale)
+for y, grid, symbol in [(1, [0, 2, 5], 'X'), (0, [0, 3, 5], 'Y')]:
+    for j, (l, r) in enumerate(zip(grid, grid[1:]), 1):
+        color = sea if j == 1 else rust
+        a.hlines(y, l+.025, r-.025, color=color, lw=5)
+        a.text((l+r)/2, y+.16, fr'$\Delta {symbol}_{j}$', ha='center', color=ink)
+    a.vlines(grid, y-.1, y+.1, color=ink)
+a.set(ylim=(-.3, 1.65), yticks=[0, 1], yticklabels=['Y', 'X'], xticks=range(6))
+save(a, 62)
+
+a = axes(r'$\theta$', r'$h$', 1.85)
+a.plot(w, np.minimum(1, .2+1.2*w), label=r'$h_A$')
+a.plot(w, .2+.8*w, label=r'$h_B$')
+a.scatter([.5, .5], [.8, .6], color=[sea, rust], zorder=3)
+save(a, 64, 2)

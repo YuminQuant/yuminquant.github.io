@@ -1,0 +1,19 @@
+\section{\bi{Combining forecasts in return units}{在收益率尺度合并预测}}\label{sec:171}
+
+\bi{Section 19 optimizes the direction of a score. Now preserve the scale of two forecasts $f_1,f_2$ for the same payoff $Y$ by using weights $w,1-w$. Write $e_i=f_i-Y$ and $M_{ij}=\mathbb E[e_i e_j]$, allowing bias. On common held-out observations, compare the loss of $f_2+w(f_1-f_2)$ with using the second forecast alone.}{第 19 节优化得分方向。这里用权重 $w,1-w$ 保留同一收益 $Y$ 的两个预测 $f_1,f_2$ 的尺度。记 $e_i=f_i-Y$ 和 $M_{ij}=\mathbb E[e_i e_j]$，允许有偏。在相同留出样本比较 $f_2+w(f_1-f_2)$ 与单用第二个预测的损失。}
+\begin{equation}
+L(w)=\mathbb E[(e_2+w(e_1-e_2))^2]=M_{22}-2w(M_{22}-M_{12})+w^2D ,
+\end{equation}
+\bi{where $D=M_{11}+M_{22}-2M_{12}=\mathbb E[(f_1-f_2)^2]$. If $D=0$ the forecasts coincide almost surely. Otherwise complete the square.}{其中 $D=M_{11}+M_{22}-2M_{12}=\mathbb E[(f_1-f_2)^2]$。若 $D=0$，两预测几乎必然相同。否则配方，}
+\begin{equation}
+w_*=\frac{M_{22}-M_{12}}{D},\qquad L(w)=M_{22}-D w_*^2+D(w-w_*)^2 .
+\end{equation}
+\bi{For a convex blend clip $w_*$ to $[0,1]$. Covariances alone suffice for zero-mean errors. More generally $M_{ij}=\operatorname{Cov}(e_i,e_j)+\mathbb E[e_i]\mathbb E[e_j]$.}{限定凸组合时将 $w_*$ 截至 $[0,1]$。零均值误差只需协方差。一般情形有 $M_{ij}=\operatorname{Cov}(e_i,e_j)+\mathbb E[e_i]\mathbb E[e_j]$。}
+\subsection*{\bi{Why can errors be almost identical?}{为何误差几乎完全相关？}}
+
+\bi{Let $Y=m+\epsilon$ and $f_i=m+u_i$, with $m$ the true conditional mean. Assume centered, mutually uncorrelated $u_1,u_2,\epsilon$ of variances 9, 16 and 10000 in squared bp. Since $e_i=u_i-\epsilon$,}{令 $Y=m+\epsilon$，$f_i=m+u_i$，其中 $m$ 是真实条件均值。设 $u_1,u_2,\epsilon$ 均值为零、两两不相关，方差为 9、16、10000 平方基点。由 $e_i=u_i-\epsilon$，}
+\begin{equation}
+\begin{aligned}M=\begin{pmatrix}10009&10000\\10000&10016\end{pmatrix},\quad D=25,\quad w_*=16/25 .\end{aligned}
+\end{equation}
+\bi{Error correlation exceeds 0.998. Yet avoidable loss falls from 9 to $9(16/25)^2+16(9/25)^2=5.76$. The shared shock cancels in the forecast difference. Estimate differences on paired dates and check turnover before translating lower loss into capital.}{误差相关性超过 0.998，但可避免的损失从 9 降至 $9(16/25)^2+16(9/25)^2=5.76$。相同的未来冲击在预测差中消掉。应配对日期估计差异，检查换手后再把误差改善转化为资金配置。}
+\plotfig{56}{\bi{Forecast error above the irreducible variance, in squared bp. At weight 0.64 the two models together beat either endpoint.}{横轴为第一个模型的权重，纵轴为扣除不可消除方差后的预测平方误差，单位平方基点。权重 0.64 时优于任一单独模型。}}

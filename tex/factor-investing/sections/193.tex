@@ -1,0 +1,21 @@
+\section{\bi{What is free collateral worth tomorrow?}{明天可用的担保资金值多少}}\label{sec:193}
+
+\bi{Section 140 allocates today's scarce fills. Now one strategy locks collateral overnight and may displace a more profitable opportunity tomorrow. With initial cash $B$ and margin $m>0$ per unit, choose $0\le x\le B/m$. Today's expected payoff is $ax-kx^2/2$, $k>0$.}{第 140 节分配今天稀缺的成交额度。这里一个策略会隔夜锁定担保资金，可能挤掉明天更好的机会。初始现金 $B$，每单位保证金 $m>0$，选择 $0\le x\le B/m$。今日期望收益为 $ax-kx^2/2$，$k>0$。}
+
+\bi{Tomorrow, with probability $p$, a trade pays $v>0$ per unit of free cash up to capacity $K$. Otherwise cash earns zero. Assume margin remains locked through that decision, no interim calls and no discounting. The future trade uses $\min(B-mx,K)$ when it appears. Hence}{明天有概率 $p$ 出现一笔交易，每单位可用现金赚 $v>0$，容量为 $K$。否则现金收益为零。设届时保证金仍锁定，无中途追缴且不折现。有机会时使用 $\min(B-mx,K)$，因此}
+\begin{equation}
+J(x)=ax-kx^2/2+pv\min(B-mx,K).
+\end{equation}
+\bi{For $B>K>0$ the kink is $x_0=(B-K)/m$. Below it an extra unit has no opportunity cost. Above it each unit consumes $m$ scarce units of cash.}{当 $B>K>0$，折点为 $x_0=(B-K)/m$。低于折点时新增仓位没有机会成本，高于折点每单位消耗 $m$ 单位稀缺现金。}
+\begin{equation}
+J'(x)=\begin{cases}a-kx & x<x_0,\\ a-kx-pvm & x>x_0.\end{cases}
+\end{equation}
+\subsection*{\bi{The optimum can be exactly at the kink}{最优仓位可能正好落在折点}}
+
+\bi{Take $B=10,K=6,m=1,a=5,k=1,p=0.5,v=4$ in consistent cash and payoff units. Left and right derivatives at four are $5-4=1$ and $5-4-2=-1$. Concavity puts the optimum at four. A myopic desk chooses five.}{按一致的资金和收益单位取 $B=10,K=6,m=1,a=5,k=1,p=0.5,v=4$。仓位取四时，左右导数分别为 $5-4=1$ 和 $5-4-2=-1$。由凹性最优取四。只考虑当天的交易台会选五。}
+\begin{equation}
+J(4)=20-8+12=24,\qquad J(5)=25-12.5+10=22.5 .
+\end{equation}
+\bi{Keeping one more unit liquid sacrifices 0.5 today to gain 2 in expectation tomorrow. If margin is released before the opportunity, the last term is constant and this motive disappears. Time-stamp margin release as carefully as a signal.}{多留一单位流动资金，今天少赚 0.5，换取明天期望多赚 2。若机会出现前保证金已释放，末项就成为常数，保留资金的动机随之消失。保证金释放时点与信号可用时点同样重要。}
+
+\bi{If $K\ge B$, every unit is scarce from the start. The unconstrained optimum solves $a-kx-pvm=0$. Clip $(a-pvm)/k$ to $[0,B/m]$. This is also a way to compare two otherwise similar strategies with different margin requirements on a common cash basis.}{若 $K\ge B$，每单位资金从一开始就稀缺。无约束最优解满足 $a-kx-pvm=0$。将 $(a-pvm)/k$ 截至 $[0,B/m]$，就能在相同现金口径下比较收益相近但保证金要求不同的两个策略。}

@@ -1,0 +1,16 @@
+\section{\bi{How long does neutrality last?}{中性持仓可以保持多久}}\label{sec:177}
+
+\bi{Let $w,b$ be fully invested weights and $x$ fixed style scores. With no trades or cash flows and simple returns $r$, define $r_w=w^\top r>-1$. Revalue each stock and divide by ending wealth.}{设 $w,b$ 为满仓权重，$x$ 为固定风格得分。无交易和外部现金流，简单收益为 $r$，定义 $r_w=w^\top r>-1$。各股票重新计价再除以期末财富，}
+\begin{equation}
+w_i'=\frac{w_i(1+r_i)}{1+r_w},\qquad x^\top(w'-w)=\frac{\sum_i w_i x_i r_i-(w^\top x)r_w}{1+r_w}.
+\end{equation}
+\bi{Subtract the same expression for $b$ to obtain active exposure drift. If scores also update by $\Delta x$, add $(\Delta x)^\top(w'-b')$. The score change acts on ending holdings. A zero initial tilt cancels neither term in general.}{减去基准 $b$ 对应的表达式即得主动暴露漂移。若得分还变化 $\Delta x$，再加 $(\Delta x)^\top(w'-b')$。得分变化作用于期末持仓。起初偏离为零一般不能消掉这两项。}
+\subsection*{\bi{First exit under a simple drift model}{简单漂移模型的首次触界}}
+
+\bi{Approximate the net deviation by independent equally likely steps of size $s$ in either direction. Rebalance upon reaching $\pm ms$ for integer $m>0$. Let $T_j$ be expected days to reach a boundary from $js$. Conditioning on the first day gives}{用每天独立、等概率上下移动 $s$ 的过程近似净偏离。到达 $\pm ms$ 即再平衡，其中 $m>0$ 且为整数。设从 $js$ 起触界的期望天数为 $T_j$。按第一天分解，}
+\begin{equation}
+T_{\pm m}=0,\quad T_j=1+(T_{j-1}+T_{j+1})/2,\quad T_{j+1}-2T_j+T_{j-1}=-2 .
+\end{equation}
+\bi{Since $(j+1)^2-2j^2+(j-1)^2=2$, the second difference of $T_j+j^2$ is zero. Its first differences are constant, so $T_j=-j^2+aj+b$. Both boundaries give $a=0,b=m^2$. Expectations are finite because $2m$ successive up moves guarantee exit with positive probability in each independent block.}{因为 $(j+1)^2-2j^2+(j-1)^2=2$，所以 $T_j+j^2$ 二阶差分为零。一阶差分恒定，故 $T_j=-j^2+aj+b$。两端条件给出 $a=0,b=m^2$。每个独立的 $2m$ 日块均有正概率连续上涨而必触界，故期望有限。}
+
+\bi{At $s=0.03$ and band 0.30, starting at zero gives 100 days. Starting at 0.24 gives $100-8^2=36$. These are averages under a lattice model. Jumps and serial correlation can change the exit distribution.}{当 $s=0.03$、边界 0.30，从零出发为 100 天。从 0.24 出发为 $100-8^2=36$ 天。这只是格点模型下的平均值，跳跃和序列相关都能改变触界分布。}

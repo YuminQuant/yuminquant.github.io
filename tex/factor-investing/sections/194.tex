@@ -1,0 +1,16 @@
+\section{\bi{When several desks must sell together}{多策略同时被迫减仓时}}\label{sec:194}
+
+\bi{Assume all amounts are nonnegative. Separate the funding event from the subsequent price feedback in Section 98. Let $L_i$ be a cash call, $B_i$ a local reserve and $H$ a central buffer. Suppose deficits can draw from the buffer but local surpluses cannot be transferred. Forced cash sales are}{假设各金额均非负。先把融资事件与第 98 节后续的价格反馈分开。记 $L_i$ 为现金追缴，$B_i$ 为本地储备，$H$ 为中央缓冲资金。假设缺口可由中央填补，但本地盈余不能互相划转。被迫出售筹集的金额为}
+\begin{equation}
+S=\left(\sum_i(L_i-B_i)_+-H\right)_+ .
+\end{equation}
+\bi{If local cash can also be pooled, replace the inner sum by $(\sum_i L_i-\sum_i B_i)_+$. This cannot increase sales because $\sum_i (L_i-B_i)_+$ is nonnegative and at least $\sum_i(L_i-B_i)$. The legal ability to transfer cash is part of the model.}{若本地现金也能合并，内层求和变成 $(\sum_i L_i-\sum_i B_i)_+$。原来的 $\sum_i (L_i-B_i)_+$ 非负且至少为 $\sum_i(L_i-B_i)$，故合并不会增加出售额。资金能否合规划转属于模型条件。}
+\subsection*{\bi{Low return correlation does not fund a margin call}{收益低相关不能支付保证金}}
+
+\bi{Two desks have no local reserves. Each faces a call of 6 million with probability 0.05, otherwise zero. A shared 8 million covers one call. Let $q$ be the probability of both. Only a double call needs sales, giving}{两部门无本地储备，各有 0.05 的概率被追缴 600 万，否则为零。共享 800 万足以覆盖单次。记双重追缴概率为 $q$。只有同时发生才需出售，于是}
+\begin{equation}
+P(S>0)=q,\qquad \mathbb E[S]=(12-8)q=4q\quad\text{\bi{million}{百万元}} .
+\end{equation}
+\bi{Independent calls give $q=0.0025$ and mean sales of 10,000. A common call shock gives $q=0.05$ and mean sales of 200,000. The individual probabilities are identical. Changes to margin rates can synchronize calls even when daily returns are independent.}{独立时 $q=0.0025$，平均出售 1 万。共同追缴冲击下 $q=0.05$，平均出售 20 万。两者的边际概率完全相同。即使日收益独立，统一调整保证金比例也可能使追缴同步。}
+
+\bi{To keep sale probability at most 1\%, independent calls require a buffer of at least 6 million. Common calls require 12 million. Test calls against cash available by the deadline. A security that settles later cannot cover it.}{若要求出售概率至多 1\%，独立追缴时至少储备 600 万，共同追缴时需要 1200 万。检验应以截止时已可用的现金为准，之后才结算的证券不能填补当下缺口。}

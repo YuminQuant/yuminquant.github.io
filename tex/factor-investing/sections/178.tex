@@ -1,0 +1,14 @@
+\section{\bi{How much tracking risk remains?}{还剩多少跟踪风险空间}}\label{sec:178}
+
+\bi{Section 131 starts from locked holdings. Here the past returns are locked. Let $a_i$ be daily active returns. First assume a fixed-year cap $c$ on annualized root mean square with 252 days. The squared statistic is $252\sum_i a_i^2/252$. With equally long halves and annualized half-year RMS values $s_1,s_2$,}{第 131 节固定部分持仓，这里固定的是过去收益。设 $a_i$ 为每日主动收益。先以 252 天固定年度的年化均方根为考核指标，上限为 $c$。指标平方为 $252\sum_i a_i^2/252$。等长的两个半年各自年化均方根为 $s_1,s_2$，}
+\begin{equation}
+(s_1^2+s_2^2)/2\le c^2\quad\Rightarrow\quad s_2^2\le2c^2-s_1^2 .
+\end{equation}
+\bi{With $c=0.06,s_1=0.08$ this leaves $\sqrt{0.0072-0.0064}\approx2.83\%$. At $s_1=0.09$ the right side is negative. No future path can repair that year's statistic.}{取 $c=0.06,s_1=0.08$，剩余空间为 $\sqrt{0.0072-0.0064}\approx2.83\%$。当 $s_1=0.09$ 时右边为负，任何未来路径都无法修复这年的指标。}
+\subsection*{\bi{If the mandate subtracts the mean}{若产品考核需去均值}}
+
+\bi{Let the past and future blocks have sizes $n,m$, means $u,v$ and centered sums of squares $Q_1,Q_2$. The full mean is $g=(nu+mv)/(n+m)$. In the first block expand $a_i-g=(a_i-u)+(u-g)$. The cross term sums to zero. Repeat for the second block.}{设过去和未来两段长度为 $n,m$，均值为 $u,v$，离差平方和为 $Q_1,Q_2$。总均值为 $g=(nu+mv)/(n+m)$。第一段展开 $a_i-g=(a_i-u)+(u-g)$，交叉项之和为零。第二段同理。}
+\begin{equation}
+\begin{aligned}Q&=Q_1+Q_2+n(u-g)^2+m(v-g)^2\\&=Q_1+Q_2+\frac{nm^2+mn^2}{(n+m)^2}(u-v)^2=Q_1+Q_2+\frac{nm}{n+m}(u-v)^2 .\end{aligned}
+\end{equation}
+\bi{For annualized sample tracking error require $Q\le(n+m-1)c^2/252$. The smallest possible $Q$ is $Q_1$ if every future return can equal $u$. A rolling window must first remove expiring observations. None of these accounting bounds guarantees a future return path. Practice XXXI adds a probability model.}{年化样本跟踪误差要求 $Q\le(n+m-1)c^2/252$。若未来各期都能取 $u$，$Q$ 可达到的最小值为 $Q_1$。滚动窗口要先移出到期观测。这些核算界都不能保证未来收益路径，练习三十一再加入概率模型。}

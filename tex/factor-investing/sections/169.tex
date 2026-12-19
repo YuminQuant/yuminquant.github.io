@@ -1,0 +1,20 @@
+\section{\bi{Bounding IC when records disappear}{记录缺失时给 IC 定界}}\label{sec:169}
+
+\bi{Section 106 recovers a mean under an observation model. Suppose no such model is credible. A vendor has lost the mapping from some stock identifiers to returns, yet an independent tape preserves the unordered list of those returns. All scores and the remaining pairs are known. Which conclusions hold for every possible match?}{第 106 节在给定观测模型下恢复均值。若没有可信的观测模型怎么办？假设供应商丢失部分股票代码与收益的对应关系，但独立行情源保留了这批收益的无序清单。所有得分和其余配对均已知。哪些结论对每种配对都成立？}
+
+\bi{Standardize all scores to mean zero and variance one with divisor $N$. Permuting the missing returns changes neither their sum nor the sum of squares, so the full return standard deviation $s_y>0$ is fixed. Write $B$ for the sum of known score-return products. For a matching $\pi$ of the missing rows $M$,}{用分母 $N$ 将全部得分标准化为均值零、方差一。排列缺失收益不改变其和与平方和，因此全样本收益标准差 $s_y>0$ 固定。已知得分收益乘积之和记为 $B$。若缺失行集合 $M$ 的配对为 $\pi$，}
+\begin{equation}
+I(\pi)=\frac{B+\sum_{i\in M}x_i y_{\pi(i)}}{Ns_y},
+\end{equation}
+\bi{because subtracting the return mean contributes $-\bar y\sum_i x_i=0$. For $x_i\le x_j$ and $a\le b$, the gain from aligning larger with larger is}{因为扣掉收益均值贡献 $-\bar y\sum_i x_i=0$。对 $x_i\le x_j$ 和 $a\le b$，将大值与大值配对的增益为}
+\begin{equation}
+(x_i a+x_j b)-(x_i b+x_j a)=(x_j-x_i)(b-a)\ge0 .
+\end{equation}
+\bi{Swap inverted pairs until none remain for the maximum. Reverse the ordering for the minimum. Both endpoints are attainable if every permutation is allowed. The same proof works for full-sample midranks with fixed ties and positive rank variances.}{不断交换逆序对即可取到最大值，反向排序给出最小值。若所有排列都允许，两端均可达到。全样本并列平均名次固定、秩方差为正时，同一证明也适用于秩相关。}
+\subsection*{\bi{Can the missing rows change the sign?}{缺失行能改变符号吗？}}
+
+\bi{Let $N=1000,s_y=100$ bp, two unmatched scores $-1,1$ and returns $-200,200$ bp. Their product sum is either $-400$ or $400$ bp. With $B=2000$ bp the bounds are $[0.016,0.024]$. At $B=200$ bp they become $[-0.002,0.006]$. A positive sign is then unidentified.}{取 $N=1000,s_y=100$ 基点，两条未匹配得分为 $-1,1$，收益为 $-200,200$ 基点。乘积和可为 $-400$ 或 $400$ 基点。若 $B=2000$ 基点，界为 $[0.016,0.024]$。若 $B=200$ 基点，界变为 $[-0.002,0.006]$，此时正号无法识别。}
+
+\bi{If even the return list is missing, the denominator can move too. A return support assumption or another source of information is needed to justify these tight bounds. They describe missing information, not sampling confidence.}{若收益清单也丢失，分母同样会变。要得到这样的紧界，需另有取值范围假设或信息来源。此界反映信息缺失，不代表抽样置信度。}
+
+\bi{If only group membership is known, repeat the two sorts inside each group. Since the numerator adds across groups and the denominator is fixed, adding the groupwise extrema gives sharp bounds under those matching restrictions. A known industry code can therefore narrow the interval without imputing a single stock return.}{若只知道组别，就在各组内分别做两次排序。分子跨组相加且分母固定，因此各组极值相加就是这些匹配限制下可达到的界。知道行业代码就可能缩小区间，无须填补任何单只股票的收益。}

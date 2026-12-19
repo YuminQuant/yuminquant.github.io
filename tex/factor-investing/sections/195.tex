@@ -1,0 +1,24 @@
+\section{\bi{Continue, run a pilot or close?}{继续、缩小试运行还是关闭}}\label{sec:195}
+
+\bi{Section 165 tested a performance hurdle. Now compare actions when running the strategy also teaches us about execution quality. Suppose the hidden state stays fixed for two periods. A full allocation earns expected net value 4 if healthy and $-3$ if impaired. With current healthy probability $p$, the last-period decision is}{第 165 节检验业绩门槛。现在比较不同操作，策略运行本身也能提供执行质量的信息。设隐含状态两期不变。满额配置健康时期望净价值为 4，受损时为 $-3$。当前健康概率为 $p$，最后一期的决策为}
+\begin{equation}
+g(p)=4p-3(1-p)=7p-3,\qquad V_1(p)=\max\{0,g(p)\}.
+\end{equation}
+\bi{Thus run at the end only if $p>3/7$, with indifference at equality. Today choose full scale or a 10\% pilot, each with a fixed monitoring cost 0.2. Alternatively close permanently for zero. Both active choices produce the same diagnostic signal, the only information available before tomorrow's decision. Its positive probability is 0.8 if healthy and 0.2 otherwise.}{因此最后一期仅在 $p>3/7$ 时运行，等号处无差异。今天可满额或用 10\% 规模试运行，均需一次性监测成本 0.2。也可永久关闭，价值为零。两种运行规模都产生同一质量的诊断信号，且这是明天决策前唯一可得的新信息。健康时阳性概率为 0.8，受损时为 0.2。}
+\subsection*{\bi{What does the observation buy?}{观察一次值多少}}
+
+\bi{For $p=0.4$ the positive probability is $q=0.8(0.4)+0.2(0.6)=0.44$. Divide each joint probability by the probability of its signal. The two posterior healthy probabilities are}{取 $p=0.4$，阳性概率为 $q=0.8(0.4)+0.2(0.6)=0.44$。各联合概率除以相应信号概率，得到两个后验健康概率，}
+\begin{equation}
+p_+=0.32/0.44=8/11,\qquad p_-=0.08/0.56=1/7 .
+\end{equation}
+\bi{Only a positive signal leads to deployment. With no discounting, multiply the conditional value by its probability. The denominator cancels.}{仅阳性后才配置。假设无折现，条件价值乘以相应概率后分母消去，}
+\begin{equation}
+\mathbb E[V_1(p')]=q(7p_+-3)=7(0.32)-3(0.44)=0.92 .
+\end{equation}
+\bi{Today's full-scale payoff is $g(0.4)=-0.2$. With linear scaling of operating payoffs and the fixed charge applied just once,}{今天满额运营的期望收益为 $g(0.4)=-0.2$。若经营收益线性缩放且固定费用只收一次，}
+\begin{equation}
+V_2(0.4)=\max\{0,-0.2-0.2+0.92,-0.02-0.2+0.92\}=0.70 .
+\end{equation}
+\bi{The pilot wins. If the same diagnostic is free without trading, waiting is worth 0.92 and dominates. If a pilot cannot reveal full-size impact, change its signal law. The value of learning depends on what the smaller trade can actually reveal.}{试运行胜出。若不交易也能免费获得同一诊断，等待价值为 0.92，反而最优。若小规模无法揭示满额冲击，就要修改试运行的信号分布。学习价值取决于小额交易究竟能揭示什么。}
+
+\bi{For repeated decisions replace tomorrow's payoff by the value of the remaining choices. With $V_1$ as above, for $k\ge2$ stages left, active scales $a$, state update $p'$ and discount factor $0<\delta\le1$, the recursion is $V_k(p)=\max\{0,\max_a[a g(p)-c_a+\delta\,\mathbb E(V_{k-1}(p')\mid p,a)]\}$. Here $c_a$ is the immediate fee. If closing is reversible, replace zero by the value of waiting, including restart costs.}{多次决策时，把明日收益换成剩余选择的价值。沿用上面的 $V_1$，还剩 $k\ge2$ 期，运行规模为 $a$，更新后的状态为 $p'$，折现因子为 $0<\delta\le1$，则递推为 $V_k(p)=\max\{0,\max_a[a g(p)-c_a+\delta\,\mathbb E(V_{k-1}(p')\mid p,a)]\}$。其中 $c_a$ 为当期固定费用。若关闭后可以重启，零应换成计及重启成本的等待价值。}

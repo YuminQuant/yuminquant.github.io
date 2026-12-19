@@ -1,0 +1,20 @@
+\section{\bi{Neutral targets with partial fills}{部分成交后还中性吗}}\label{sec:185}
+
+\bi{Fix initial active holdings $h$, signed intended orders $d$ and an exposure matrix $X$ at common decision prices. Let fill fractions $F_i\in[0,1]$ have conditional mean vector $p$ and covariance $C$. Write $D=\operatorname{diag}(d)$ and ignore price drift here. Actual holdings are $h+DF$.}{按同一决策价格固定初始主动持仓 $h$、有符号计划订单 $d$ 和暴露矩阵 $X$。成交比例 $F_i\in[0,1]$ 的条件均值向量为 $p$、协方差为 $C$。记 $D=\operatorname{diag}(d)$，暂忽略价格漂移。实际持仓为 $h+DF$。}
+\begin{equation}
+B=X^\top(h+DF),\quad \bar B=X^\top(h+Dp),\quad B-\bar B=X^\top D(F-p).
+\end{equation}
+\bi{Multiply the last expression by its transpose and average. The second moment also includes squared bias.}{最后一式右乘自身转置并取平均。二阶矩还包含均值偏离的平方项。}
+\begin{equation}
+\operatorname{Cov}(B)=X^\top D C D X,\qquad \mathbb E[BB^\top]=\bar B\bar B^\top+X^\top D C D X .
+\end{equation}
+\bi{Even if $X^\top(h+d)=0$, equal mean fills $p_i=p_0$ leave $\bar B=(1-p_0)X^\top h$. A trade meant to remove yesterday's tilt remains partly unfinished. If both endpoints are neutral this term vanishes, but the covariance can survive.}{即使 $X^\top(h+d)=0$，相同平均成交率 $p_i=p_0$ 仍留下 $\bar B=(1-p_0)X^\top h$。用来纠正昨日偏离的订单尚未完成。若起点和终点都中性，均值项消失，但协方差项仍可能存在。}
+\subsection*{\bi{Two legs in the same industry}{同一行业的两条腿}}
+
+\bi{From zero exposure buy and sell 50 bp of capital each. Both industry loadings equal one. Fill standard deviations are 0.20 with correlation 0.5. The residual in bp is $50(F_1-F_2)$, so}{从零暴露出发，买卖各 50 基点资金，两只股票行业载荷均为一。成交比例标准差均为 0.20，相关性为 0.5。剩余暴露以基点计为 $50(F_1-F_2)$，故}
+\begin{equation}
+\operatorname{SD}(B)=50\sqrt{2(0.20)^2(1-0.5)}=10\ \mathrm{bp}.
+\end{equation}
+\bi{Mean fills of 0.8 and 0.6 add 10 bp of expected tilt. The RMS is $\sqrt{10^2+10^2}=14.14$ bp. For buys and sells positive fill correlation stabilizes the difference. On two buys it amplifies the sum. Include cash as an exposure column to check financing.}{平均成交率 0.8 和 0.6 另产生 10 基点期望偏离，均方根为 $\sqrt{10^2+10^2}=14.14$ 基点。一买一卖时，成交正相关稳定差值。两笔买入时则放大总量。把现金需求作为一列暴露即可核查融资。}
+
+\bi{To charge for this uncertainty, let $G$ be a positive semidefinite matrix of exposure penalties. Write $B=\bar B+\epsilon$ and expand. The mixed terms have zero mean and $\epsilon^\top G\epsilon=\operatorname{tr}(G\epsilon\epsilon^\top)$. Thus $\mathbb E[B^\top GB]=\bar B^\top G\bar B+\operatorname{tr}(GX^\top DCDX)$. With a fixed fill law this is a convex quadratic in the order. Size-dependent fill probabilities require a new optimization.}{要给这种不确定性定价，可取半正定的暴露惩罚矩阵 $G$。写作 $B=\bar B+\epsilon$ 并展开。交叉项均值为零且 $\epsilon^\top G\epsilon=\operatorname{tr}(G\epsilon\epsilon^\top)$，故 $\mathbb E[B^\top GB]=\bar B^\top G\bar B+\operatorname{tr}(GX^\top DCDX)$。成交分布固定时，这是关于订单的凸二次式。若成交概率随订单规模变化，就需重新优化。}

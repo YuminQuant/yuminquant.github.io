@@ -1,0 +1,21 @@
+\section{\bi{Coordinating managers through a risk price}{用风险价格协调多个投资经理}}\label{sec:192}
+
+\bi{Separate managers may keep private signal models but share one factor risk. For scalar positions $x_i$ let private expected value be $a_i x_i-k_i x_i^2/2$ with $k_i>0$. Aggregate load is $z=\sum_i b_i x_i$. Deduct $cz^2/2$ once at fund level with $c>0$.}{各经理可以保留独立信号模型，但共同承担一种因子风险。标量仓位 $x_i$ 的局部预期价值为 $a_i x_i-k_i x_i^2/2$，其中 $k_i>0$。总载荷 $z=\sum_i b_i x_i$。基金层面统一扣除 $cz^2/2$，$c>0$。}
+
+\bi{Differentiate with respect to $x_i$. Since $\partial z/\partial x_i=b_i$, the joint first-order condition is $a_i-k_ix_i-czb_i=0$. Announce a common price $\pi=cz$ for one unit of load. Each desk then needs only its own inputs and that price.}{对 $x_i$ 求导。因 $\partial z/\partial x_i=b_i$，联合一阶条件为 $a_i-k_ix_i-czb_i=0$。对每单位载荷公布统一价格 $\pi=cz$，各交易台只需自身输入和这个价格。}
+\begin{equation}
+x_i(\pi)=\frac{a_i-\pi b_i}{k_i},\qquad \pi=c\sum_i\frac{b_i a_i}{k_i}-c\pi\sum_i\frac{b_i^2}{k_i}.
+\end{equation}
+\bi{Move the last term left. Strict concavity makes the resulting solution unique.}{将末项移至左侧。严格凹性保证解唯一。}
+\begin{equation}
+\pi_*=\frac{c\sum_i b_i a_i/k_i}{1+c\sum_i b_i^2/k_i}.
+\end{equation}
+\subsection*{\bi{What if each desk prices only its own risk?}{若各自只计本部门风险}}
+
+\bi{With $a=(4,4),k=(2,2),b=(1,1),c=1$, charging each only $c b_i^2 x_i^2/2$ gives $x_i=4/3$. Joint pricing gives $\pi_*=2,x_i=1$. Evaluate both in the fund objective. For common position $x$, total value is}{取 $a=(4,4),k=(2,2),b=(1,1),c=1$。各自只扣 $c b_i^2 x_i^2/2$ 时 $x_i=4/3$，联合定价给出 $\pi_*=2,x_i=1$。代回基金目标。两人仓位同为 $x$ 时总价值为}
+\begin{equation}
+2(4x-x^2)-(2x)^2/2=8x-4x^2=4-4(x-1)^2 .
+\end{equation}
+\bi{Ignoring the cross term costs $4/9$ value units. If $b=(1,-1)$ instead, common load cancels at equal positions. The correct price is zero and both can take 2. Local penalties can cause either excess or insufficient exposure.}{忽略交叉项损失 $4/9$ 个价值单位。若改为 $b=(1,-1)$，相同仓位的共同载荷抵消，正确价格为零，两人均可取 2。局部惩罚既可能造成过量风险，也可能导致配置不足。}
+
+\bi{If desks simply feed yesterday's price into today's best responses, the next price error is the old error multiplied by $-c\sum_i b_i^2/k_i$. In the first example this equals $-1$, so errors alternate without shrinking. Averaging the old price and the proposed price halves their sum and takes the multiplier to zero in this example.}{若各部门直接按上一轮价格响应，新一轮价格误差是旧误差乘 $-c\sum_i b_i^2/k_i$。首例中该乘数为 $-1$，误差正负交替却不收敛。若取旧价格与提议价格的平均值，本例的误差乘数就变为零。}

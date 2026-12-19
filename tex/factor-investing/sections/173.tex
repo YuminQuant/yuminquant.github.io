@@ -1,0 +1,18 @@
+\section{\bi{A probability limit on style deviations}{以概率约束风格偏离}}\label{sec:173}
+
+\bi{Suppose $B$ from Section 172 is conditionally Gaussian with mean $\mu$ and standard deviation $s>0$. For a two-sided band $[-d,d]$, subtract $\mu$ and divide by $s$ at both ends.}{假设第 172 节的 $B$ 条件服从高斯分布，均值 $\mu$，标准差 $s>0$。对双侧区间 $[-d,d]$，两端都减去 $\mu$ 再除以 $s$，}
+\begin{equation}
+P(|B|\le d)=\Phi((d-\mu)/s)-\Phi((-d-\mu)/s).
+\end{equation}
+\bi{To guarantee coverage $1-\alpha$, allocate $\alpha/2$ to each tail. Write $z=\Phi^{-1}(1-\alpha/2)$. The upper tail requires $d-\mu\ge zs$, the lower $d+\mu\ge zs$. Taking the smaller left side gives a sufficient restriction.}{为保证覆盖率 $1-\alpha$，给两尾各分配 $\alpha/2$。令 $z=\Phi^{-1}(1-\alpha/2)$。上尾要求 $d-\mu\ge zs$，下尾要求 $d+\mu\ge zs$。取左边较小者，得充分条件}
+\begin{equation}
+|\mu|+zs\le d\quad\Rightarrow\quad P(|B|\le d)\ge1-\alpha .
+\end{equation}
+\bi{With $\Omega=LL^\top$, $s^2=h^\top LL^\top h=\|L^\top h\|^2$. Substitution yields the convex constraint $|h^\top(\hat x+m)|+z\|L^\top h\|\le d$. When $s=0$ only the mean matters.}{取 $\Omega=LL^\top$，则 $s^2=h^\top LL^\top h=\|L^\top h\|^2$。代入得到凸约束 $|h^\top(\hat x+m)|+z\|L^\top h\|\le d$。当 $s=0$ 时只检查均值。}
+\subsection*{\bi{When does the shortcut reject too much?}{简化约束何时过于保守}}
+
+\bi{For $\mu=0.10,s=0.12,d=0.30$ in standardized style units, the 95\% rule gives $0.10+1.96(0.12)=0.3352$. Yet exact coverage is $\Phi(1.667)-\Phi(-3.333)\approx0.9518$. The exact requirement passes. Equal tail allocation fails because one tail uses almost none of its allowance.}{以标准化风格为单位，取 $\mu=0.10,s=0.12,d=0.30$，95\% 规则给出 $0.10+1.96(0.12)=0.3352$。精确覆盖率却为 $\Phi(1.667)-\Phi(-3.333)\approx0.9518$。精确要求达标，等分尾部预算的规则未通过，因为其中一尾几乎未使用额度。}
+
+\bi{For ten styles and 5\% total breach probability, assign each tail $0.05/20=0.0025$. This raises $z$ to 2.807 by the union bound, regardless of cross-style dependence. All guarantees depend on calibrated conditional distributions, including after optimization.}{十个风格合计越界概率不超过 5\% 时，每尾分到 $0.05/20=0.0025$。由并集界，$z$ 升至 2.807，无须假设风格独立。保证依赖校准正确的条件分布，优化选仓后也要满足。}
+
+\bi{For a diagnostic compare the standardized realized errors with the assumed law using genuinely later data. A one-day conditional probability for a single decision does not certify a full year of daily compliance. To budget breaches across dates, return to Section 104.}{诊断时应在真正的后续样本上，将实现误差标准化后与假设分布比较。单次决策的单日条件概率不能保证全年逐日合规。若要跨日分配越界概率，回到第 104 节。}

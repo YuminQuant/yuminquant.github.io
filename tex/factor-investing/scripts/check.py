@@ -1,4 +1,4 @@
-"""Additional cross-checks for the second edition. Python 3.8+, NumPy.
+"""Additional cross-checks for the factor investing book. Python 3.8+, NumPy.
 
 Run this script alongside assets/factors/factor_examples.py. All return
 examples here use basis points unless the values are explicitly scaled.

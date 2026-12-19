@@ -1,0 +1,17 @@
+\section{\bi{When two risk models disagree}{两个风险模型意见相左时}}\label{sec:174}
+
+\bi{Do not assign model probabilities without evidence. If each covariance forecast $V_k$ must pass a tracking risk cap $\tau$, require $h^\top V_k h\le\tau^2$ for every $k$. This also covers every convex mixture. For nonnegative weights summing to one,}{缺少依据时不随意指定模型概率。若每个协方差预测 $V_k$ 都须满足跟踪风险上限 $\tau$，就对所有 $k$ 要求 $h^\top V_k h\le\tau^2$。这样也覆盖每一个凸组合。对和为一的非负权重，}
+\begin{equation}
+h^\top\!\left(\sum_k p_kV_k\right)h=\sum_k p_k h^\top V_k h\le\sum_k p_k\tau^2=\tau^2 .
+\end{equation}
+\bi{Conversely each model is itself a possible mixture. This gives an exact worst-case test over the convex hull. It cannot protect against a risk direction omitted by all models.}{反过来，单个模型本身也是可选混合。因此这恰好检验了凸包内最坏情况。若所有模型都遗漏同一风险方向，则无法提供保护。}
+\subsection*{\bi{Which sleeve receives the next unit of risk?}{下一单位风险分给谁}}
+
+\bi{Two sleeves have weights $x,1-x$ in $[0,1]$. Model A assigns annual volatilities of 4 and 8 percentage points, B reverses them. Both assume zero correlation. In squared percentage points,}{两个子组合权重为 $x,1-x$，均在 $[0,1]$ 内。模型 A 给出的年波动率为 4 和 8 个百分点，模型 B 顺序相反。两者都假设零相关。以百分点平方计，}
+\begin{equation}
+v_A=16x^2+64(1-x)^2,\quad v_B=64x^2+16(1-x)^2,\quad v_A-v_B=48(1-2x).
+\end{equation}
+\bi{For $x\le1/2$, A binds and $v_A'=160x-128<0$. To the right B binds and $v_B'=160x-32>0$. The smallest worst variance is 20 at $x=1/2$. A alone chooses $x=0.8$, where B reports $64(0.8)^2+16(0.2)^2=41.6$.}{当 $x\le1/2$，A 决定上界且 $v_A'=160x-128<0$。右侧由 B 决定且 $v_B'=160x-32>0$。最小的最坏方差为 20，在 $x=1/2$ 处取得。单用 A 会选 $x=0.8$，此时 B 报告 $64(0.8)^2+16(0.2)^2=41.6$。}
+
+\bi{With a 5\% cap the half split passes both. At 80\% in the first sleeve even the average covariance reports variance $(12.8+41.6)/2=27.2$. State whether a mandate limits expected model risk or requires each model to pass.}{在 5\% 上限下，对半分配两者都通过。第一项占 80\% 时，即便平均协方差也给出方差 $(12.8+41.6)/2=27.2$。产品约定应明确限制的是模型平均风险，还是要求每个模型都通过。}
+\plotfig{58}{\bi{The upper of the two variance curves determines feasibility. Under a five-point volatility cap both curves must lie below 25 squared percentage points or touch it.}{横轴为第一个子组合占比，较高的方差曲线决定可行性。波动率上限为五个百分点时，两条曲线都须不高于 25 平方百分点。}}

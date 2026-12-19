@@ -1,0 +1,20 @@
+\section{\bi{Which excess return compounds?}{哪种超额收益可以复利累积}}\label{sec:181}
+
+\bi{Let portfolio and benchmark start with equal wealth and no external flows. Simple returns $p_t,b_t$ both exceed $-1$. Write $a_t=p_t-b_t$. Dividing wealth recursions date by date gives}{组合与基准初始财富相同且无外部现金流。简单收益 $p_t,b_t$ 均大于 $-1$。记 $a_t=p_t-b_t$。将两条财富递推逐日相除，}
+\begin{equation}
+\frac{W_{p,T}}{W_{b,T}}=\prod_{t=1}^T\frac{1+p_t}{1+b_t}=\prod_{t=1}^T\left(1+\frac{a_t}{1+b_t}\right).
+\end{equation}
+\bi{The relative return is measured against ending benchmark wealth. For a second-order explanation, subtract the two log expansions. For small $a,b$ suppress the date subscript.}{相对收益以期末基准财富为分母。为看清二阶影响，将两个对数展开式相减。对较小的 $a,b$ 省略日期下标，}
+\begin{equation}
+\begin{aligned}\log(1+b+a)-\log(1+b)&=a-\tfrac12[(b+a)^2-b^2]+O((|a|+|b|)^3)\\&=a-ab-a^2/2+O((|a|+|b|)^3).\end{aligned}
+\end{equation}
+\bi{At a common arithmetic mean, the cross term depends on $\mathbb E[ab]=\operatorname{Cov}(a,b)+\mathbb E[a]\mathbb E[b]$. The last quadratic term charges active dispersion. Neither is determined by mean alpha alone.}{算术均值相同时，交叉项取决于 $\mathbb E[ab]=\operatorname{Cov}(a,b)+\mathbb E[a]\mathbb E[b]$。最后的二次项反映主动收益的波动损耗。仅有平均超额无法确定这两项。}
+\subsection*{\bi{Same active returns in a different order}{同一组主动收益换个顺序}}
+
+\bi{Suppose the benchmark falls 2\% then rises 2\%. A earns 20 bp extra on the down day and matches on the up day. B reverses the assignment. Their arithmetic means and tracking errors coincide. Exact relative gains differ by}{假设基准先跌 2\% 再涨 2\%。A 在下跌日多赚 20 基点、上涨日持平，B 反过来。算术均值与跟踪误差相同。精确相对增益之差为}
+\begin{equation}
+\frac{0.002}{0.98}-\frac{0.002}{1.02}=0.002\frac{0.04}{0.9996}\approx0.00008003 .
+\end{equation}
+\bi{That is about 0.80 bp. Reordering both paired series together leaves the product unchanged. What matters here is which benchmark return accompanies the alpha. Use the exact product for reporting, especially during large market moves.}{差约 0.80 基点。若把两条序列作为配对一起重排，乘积不变。这里起作用的是哪一天的基准收益与超额相伴。报告业绩尤其在行情剧烈时应使用精确乘积。}
+
+\bi{There is a useful qualification. With an exogenous benchmark and the same information at entry, $\mathbb E\log(W_p/W_b)=\mathbb E\log W_p-\mathbb E\log W_b$ when expectations are finite. The last term is fixed across portfolios. Maximizing expected relative log wealth then selects the same feasible optimum as maximizing expected portfolio log wealth. A tracking constraint still changes that feasible set.}{有一项重要限定。若基准外生、决策信息相同且期望有限，$\mathbb E\log(W_p/W_b)=\mathbb E\log W_p-\mathbb E\log W_b$。末项不随组合变化。因此最大化预期相对对数财富和最大化预期组合对数财富选择同一可行最优解。跟踪约束仍会改变可行集。}

@@ -1,0 +1,28 @@
+\clearpage
+\section*{\bi{From signal measurement to capital allocation}{从信号测量到资金配置}}
+\bi{Parts XXIX--XXXIII use synthetic examples. These references explain the assumptions. With NumPy and SciPy installed, run \texttt{python scripts/check\_mandates.py} from the book directory.}{第二十九至三十三部分使用构造算例。以下文献可供查阅方法及其假设。在书稿目录中用装有 NumPy 和 SciPy 的环境运行 \texttt{python scripts/check\_mandates.py} 可复核示例。}
+
+\subsection*{\bi{Which feature adds information?}{哪个特征带来了新信息？}}
+\href{https://arxiv.org/abs/1610.02351}{Candès et al., \emph{Panning for Gold}}.
+\bi{Section 168 uses a single conditional randomization test. Compare its exchangeability condition with the simultaneous swaps required for model-X knockoffs.}{第 168 节给出单项条件随机化检验。可将其可交换性条件与 Model-X knockoffs 对成组交换的要求对照。}
+
+\subsection*{\bi{How much risk does a position use?}{仓位占用了多少风险？}}
+\href{https://web.stanford.edu/~boyd/cvxbook/bv_cvxslides.pdf}{Boyd \bi{and}{与} Vandenberghe, \emph{Convex Optimization} \bi{slides}{讲义}}.
+\bi{Section 173 turns separate Gaussian tail bounds into a convex constraint. The two-sided probability is evaluated independently.}{第 173 节把分尾高斯界化为凸约束，并另算精确的双侧概率。}
+
+\href{https://arxiv.org/abs/0708.2542}{Tasche, \emph{Capital Allocation to Business Units and Sub-Portfolios}}.
+\bi{Sections 175--176 distinguish measuring contributions from solving for positions that deliver a chosen budget.}{第 175、176 节区分度量贡献和按预算反求仓位。}
+
+\subsection*{\bi{Which wealth paths are acceptable?}{哪些财富路径可以接受？}}
+\href{https://ryansbrill.com/pdf/fave_papers/Kelly1956.pdf}{Kelly, \emph{A New Interpretation of Information Rate}}.
+\bi{Section 180 uses a binary return to examine expected logarithmic growth.}{第 180 节用二元收益研究预期对数增长。}
+
+\href{https://arxiv.org/abs/1710.01503}{Hsieh \bi{and}{与} Barmish, \emph{On Drawdown-Modulated Feedback Control in Stock Trading}}.
+\bi{Section 182 makes the one-period loss bound explicit.}{第 182 节明确列出单期损失上界的作用。}
+
+\subsection*{\bi{Which observations and strategies belong together?}{哪些观测和策略可以合并？}}
+\href{https://doi.org/10.3150/bj/1116340299}{Hayashi \bi{and}{与} Yoshida, \emph{On Covariance Estimation of Non-Synchronously Observed Diffusion Processes}}.
+\bi{Section 187 gives the fixed-clock argument.}{第 187 节给出固定采样时点下的论证。}
+
+\href{https://doi.org/10.1111/j.1540-6261.1987.tb03917.x}{Huberman \bi{and}{与} Kandel, \emph{Mean-Variance Spanning}}.
+\bi{Section 190 derives both restrictions by minimizing variance at a fixed mean. Revisit the budget assumption before testing a portfolio of self-financing spreads.}{第 190 节在固定均值下最小化方差，推出两条限制。若要检验自融资价差组合，需先重新审视资金约束。}

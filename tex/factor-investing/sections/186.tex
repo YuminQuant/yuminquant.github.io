@@ -1,0 +1,16 @@
+\section{\bi{Impact that survives the next order}{前一笔交易留下的冲击}}\label{sec:186}
+
+\bi{The temporary cost of Section 83 resets between intervals. Instead let $z_t$ be the inherited price displacement just before trading $q_t$ signed lots. Each lot moves price by $g>0$. Trade at the average of the pre- and post-trade prices. A fraction $0\le\rho<1$ of the displacement survives one interval.}{第 83 节的临时冲击在区间之间清零。这里令 $z_t$ 表示交易前继承的价格偏移，$q_t$ 为有符号手数。每手推动价格 $g>0$。按交易前后价格的平均值成交，经过一个区间还保留 $0\le\rho<1$ 的偏移。}
+\begin{equation}
+z_1=0,\qquad z_{t+1}=\rho(z_t+gq_t),\quad C_t=q_t z_t+gq_t^2/2 .
+\end{equation}
+\bi{Substitute the recursion repeatedly. A trade at $s<t$ contributes $g\rho^{t-s}q_s$ to $z_t$. Each cross product enters once. Splitting it equally between the two symmetric entries gives}{反复代入递推。时点 $s<t$ 的订单给 $z_t$ 贡献 $g\rho^{t-s}q_s$。各交叉项出现一次，平均分给对称矩阵的两个位置得}
+\begin{equation}
+\sum_t C_t=\frac g2\sum_t q_t^2+g\sum_{s<t}\rho^{t-s}q_s q_t=\frac g2 q^\top Kq,\quad K_{st}=\rho^{|t-s|}.
+\end{equation}
+\bi{The diagonal is one. By Section 14 this is the correlation matrix of a stationary AR(1) process, hence positive semidefinite. Any schedule starting from zero displacement has nonnegative total modeled impact, even if some individual trades earn a concession.}{对角元为一。按第 14 节，这就是平稳 AR(1) 过程的相关矩阵，故半正定。从零偏移开始，任何下单路径的模型总冲击均非负，即使个别订单可能获得有利价格。}
+\subsection*{\bi{How much can waiting save?}{等待能节省多少}}
+
+\bi{Buying $Q$ at once costs $gQ^2/2$. Two equal orders $k$ intervals apart cost $gQ^2(1+\rho^k)/4$, from two diagonal terms and one cross term. With $\rho=0.8,k=3$ the ratio is $(1+0.512)/2=0.756$. Waiting saves 24.4\% of modeled impact. Count lost alpha and inventory risk over the same three intervals before delaying the second trade.}{一次买入 $Q$ 成本为 $gQ^2/2$。等分两笔，相隔 $k$ 期，两个对角项和一个交叉项合计 $gQ^2(1+\rho^k)/4$。取 $\rho=0.8,k=3$，成本比为 $(1+0.512)/2=0.756$，节省模型冲击的 24.4\%。推迟第二笔前还要计算相同三期内损失的预测收益与持仓风险。}
+
+\bi{If the account starts with a remaining displacement $z_1\ne0$, add $z_1\sum_t\rho^{t-1}q_t$ to the cost. This linear term can be negative for trades opposing yesterday's direction. Charge the initial trades to the same ledger before interpreting that apparent saving.}{若账户开局已有剩余偏移 $z_1\ne0$，成本要加 $z_1\sum_t\rho^{t-1}q_t$。今天的交易若与昨日方向相反，这个线性项可以为负。解释节约额之前，要把引起初始偏移的交易记入同一账本。}

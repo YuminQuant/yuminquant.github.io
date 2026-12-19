@@ -1,0 +1,19 @@
+\section{\bi{Sharpe and compounded growth}{夏普比率与复合增长}}\label{sec:180}
+
+\bi{Section 24 compares return per unit risk. That ratio alone leaves leverage undetermined. Let cash earn zero and a sleeve have arithmetic return $R$ with positive mean $\mu$ and volatility $\sigma$. Allocate fraction $f>0$ with $1+fR>0$ almost surely. Ignore funding frictions.}{第 24 节比较单位风险的收益。仅凭这个比率无法确定杠杆。设现金收益为零，子组合算术收益 $R$ 的均值 $\mu$ 为正，波动率为 $\sigma$。配置比例 $f>0$，要求 $1+fR>0$ 几乎必然成立。忽略融资摩擦。}
+\begin{equation}
+\operatorname{SR}(fR)=\frac{f\mu}{f\sigma}=\frac\mu\sigma,\qquad \log(W_T/W_0)=\sum_{t=1}^T\log(1+fR_t).
+\end{equation}
+\bi{For identically distributed periods with finite expected log return, expected log growth per period is $g(f)=\mathbb E\log(1+fR)$. With finite support, differentiating each term gives}{若各期同分布且对数收益期望有限，每期预期对数增长为 $g(f)=\mathbb E\log(1+fR)$。在有限取值下逐项求导，}
+\begin{equation}
+g'(f)=\mathbb E\frac R{1+fR},\qquad g''(f)=-\mathbb E\frac{R^2}{(1+fR)^2}<0 .
+\end{equation}
+\subsection*{\bi{What does the growth optimum buy?}{增长最优仓位是多少}}
+
+\bi{For $R=\pm a$ with up probability $p>1/2$ and $a>0$, multiply by the positive product of denominators on $0<f<1/a$.}{令 $R=\pm a$，上涨概率为 $p>1/2$，$a>0$。在 $0<f<1/a$ 内同乘两个分母的正乘积，}
+\begin{equation}
+(1-f^2a^2)g'(f)=pa(1-fa)-(1-p)a(1+fa)=a(2p-1-fa).
+\end{equation}
+\bi{Thus the unique growth optimum is $f_*=(2p-1)/a$. With $p=0.505,a=0.01$ it is one. At leverage two the Sharpe is unchanged. Yet $g(1)\approx0.000050$ and $g(2)\approx-0.0000000133$. A twofold position removes almost all expected log growth.}{故唯一增长最优仓位为 $f_*=(2p-1)/a$。取 $p=0.505,a=0.01$，最优为一。杠杆加倍不改变夏普，但 $g(1)\approx0.000050$，$g(2)\approx-0.0000000133$。两倍仓位几乎消耗全部预期对数增长。}
+
+\bi{At this $a$, changing $p$ by 0.002 changes $f_*$ by $2(0.002)/0.01=0.4$. The model assumes known probabilities. Estimate uncertainty and enforce loss and financing limits before sizing.}{在这个 $a$ 下，$p$ 改变 0.002 会使 $f_*$ 改变 $2(0.002)/0.01=0.4$。模型假设概率已知。决定规模前应评估估计误差，并施加亏损及融资限制。}

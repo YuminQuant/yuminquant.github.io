@@ -1,0 +1,16 @@
+\section{\bi{A leverage rule that remembers losses}{记住回撤的杠杆规则}}\label{sec:182}
+
+\bi{Section 179 evaluated a given policy. Now construct a policy preserving a drawdown floor under an explicit loss bound. Let the floor be $(1-d)H_t$ with peak $H_t$ and $0<d<1$. Suppose uninvested cash is flat and each unit invested can lose at most $L>0$ over one decision interval, including all charges.}{第 179 节评价给定策略。这里在明确的损失上界下，构造守住回撤底线的策略。底线为 $(1-d)H_t$，其中 $H_t$ 为历史高点，$0<d<1$。假设闲置现金收益为零，每单位投入在一个决策区间内含全部费用最多损失 $L>0$。}
+
+\bi{For nonnegative dollar exposure $A_t$, worst-case wealth is bounded below by $W_t-LA_t$. Require this to cover the old floor. Divide first by $L$, then by $W_t>0$, and let current drawdown be $D_t=1-W_t/H_t$.}{对非负金额敞口 $A_t$，最坏财富下界为 $W_t-LA_t$。要求它覆盖原底线。先除以 $L$，再除以 $W_t>0$，记当前回撤为 $D_t=1-W_t/H_t$，}
+\begin{equation}
+A_t\le\frac{W_t-(1-d)H_t}{L},\qquad \frac{A_t}{W_t}\le\frac{1-(1-d)/(1-D_t)}L=\frac{d-D_t}{L(1-D_t)}.
+\end{equation}
+\bi{If no new peak is reached the old floor still applies. If wealth sets a new peak, drawdown resets to zero. Starting from admissible wealth this proves the bound by induction. It permits touching the floor, which counts as a hit in Section 179.}{若未创新高，旧底线继续有效。若财富创新高，回撤归零。从合规财富出发，归纳即证。此规则允许刚好触及底线，而第 179 节将触及计为命中。}
+\subsection*{\bi{What restores the position?}{何时恢复仓位}}
+
+\bi{Set $d=0.10,L=0.05$ and cap leverage at one. At drawdown 8\% the permitted fraction is $0.02/(0.05\times0.92)\approx0.435$. At 6\% it rises to about 0.851. Recovery is automatic only while the account still has some source of growth.}{取 $d=0.10,L=0.05$，杠杆上限为一。回撤 8\% 时，允许比例为 $0.02/(0.05\times0.92)\approx0.435$。回撤 6\% 时升至约 0.851。只有账户仍有增长来源时，仓位才可能自动恢复。}
+
+\bi{Exactly at the floor the allowable position is zero. With flat cash the rule then stays there. Trading gaps, delayed exits or losses exceeding $L$ break the guarantee. A historical quantile cannot serve as a hard loss bound.}{恰在底线时允许仓位为零。若现金没有收益，规则将停在此处。跳空、延迟退出或实际损失超过 $L$ 都会破坏保证。历史分位数不能当作确定损失上界。}
+
+\bi{A counterexample makes the assumption visible. At peak 100 and current wealth 92, the cushion is 2 and the rule permits a dollar exposure of 40. An overnight 7\% loss on that exposure removes 2.8 and leaves wealth 89.2. Next morning's rebalance cannot undo the breach.}{以反例看清前提。高点 100、当前财富 92，安全垫为 2，规则允许金额敞口 40。若隔夜损失 7\%，则损失 2.8，财富只剩 89.2。次晨再调仓也无法撤销越界事实。}

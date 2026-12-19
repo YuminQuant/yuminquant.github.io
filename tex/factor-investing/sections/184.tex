@@ -1,0 +1,16 @@
+\section{\bi{A participation cap before volume is known}{成交量未知时怎样限制参与率}}\label{sec:184}
+
+\bi{Section 78 treats the trade limit as given. Let $V>0$ be future eligible market volume in shares, excluding our own order. Choose quantity $q\ge0$ now with maximum participation $\pi\in(0,1)$. Conditional on current information,}{第 78 节把交易上限视为已知。设 $V>0$ 为未来可参与的市场成交股数，不含自己的订单。现在选择股数 $q\ge0$，最高参与率为 $\pi\in(0,1)$。给定当前信息，}
+\begin{equation}
+P(q\le\pi V)\ge1-\alpha\quad\Longleftrightarrow\quad P(V<q/\pi)\le\alpha .
+\end{equation}
+\bi{For a continuous strictly increasing volume distribution with quantile $Q_\alpha$, this is $q\le\pi Q_\alpha$. With atoms check the strict inequality directly. Equality meets the participation rule. Queue priority can still prevent execution.}{若成交量分布连续且严格递增，分位数为 $Q_\alpha$，则要求 $q\le\pi Q_\alpha$。有概率质量点时直接检查严格小于的事件。恰好等于阈值即满足参与率限制，排队顺序仍可能影响成交。}
+\subsection*{\bi{Why median volume can be too high}{为何成交量中位数也可能太高}}
+
+\bi{Assume $\log V=\log M+sZ$ with standard normal $Z$ and $s>0$. Subtract $\log M$, divide by $s$ and invert the normal distribution. Exponentiation yields}{设 $\log V=\log M+sZ$，其中 $Z$ 标准正态且 $s>0$。减去 $\log M$，除以 $s$，用标准正态分位数反解，再取指数得}
+\begin{equation}
+Q_\alpha=M\exp(s\Phi^{-1}(\alpha)).
+\end{equation}
+\bi{For median volume one million, $s=0.40$, $\pi=0.10$ and $\alpha=0.05$, the cap is about 51,800 shares before rounding down. A 100,000 share order needs volume at least the median, so it satisfies the cap only half the time.}{若成交量中位数为一百万股，$s=0.40$，$\pi=0.10$，$\alpha=0.05$，向下取整前的上限约为 51,800 股。十万股订单要求成交量至少达到中位数，故只有一半概率满足限制。}
+
+\bi{If the denominator includes our own completed order the inequality is $q\le\pi(V+q)$, so the multiplier becomes $\pi/(1-\pi)$. Fix the convention first. A hard participation algorithm can stop early when volume disappoints. The random outcome then becomes how much alpha is left unfilled.}{若分母包含自己的全部成交，条件变为 $q\le\pi(V+q)$，倍数变成 $\pi/(1-\pi)$。先固定口径。严格限制参与率的算法可以在缩量时提前停止，此时随机的是有多少预测机会未能兑现。}

@@ -1,0 +1,18 @@
+\section{\bi{How many stocks inform one IC?}{一个截面的 IC 相当于多少只独立股票}}\label{sec:167}
+
+\bi{Section 30 counted dates. Here freeze a date and ask which stocks contribute the same sampling error. Let $u_i,v_i$ be standardized score and return under common marginal moments with correlation $\rho$. Under the linearization of Section 29, the leading error in equally weighted Pearson IC is the average of}{第 30 节计算日期数。这里固定一天，考察哪些股票贡献了相同的抽样误差。设 $u_i,v_i$ 为按共同边际矩标准化的得分与收益，相关系数为 $\rho$。沿用第 29 节的线性化，等权皮尔逊 IC 的一阶误差是下列各项的平均，}
+\begin{equation}
+\psi_i=u_i v_i-\tfrac{\rho}{2}(u_i^2+v_i^2),\quad \mathbb E[\psi_i]=\rho-\tfrac{\rho}{2}(1+1)=0 .
+\end{equation}
+\bi{Assume common variance $s^2>0$ and correlation matrix $C$ for these contributions. With fixed weights $p$ summing to one, expand the variance and match it to the variance from independent equal observations.}{假设这些贡献具有共同方差 $s^2>0$ 和相关矩阵 $C$。对和为一的固定权重 $p$，展开方差，再与等权独立观测的方差匹配。}
+\begin{equation}
+\operatorname{Var}(p^\top\psi)=s^2\sum_{i,j}p_i p_j C_{ij}=s^2 p^\top C p=\frac{s^2}{N_{\rm eff}}\quad\Rightarrow\quad N_{\rm eff}=\frac1{p^\top C p}.
+\end{equation}
+\bi{Use the weighted version only when the same expansion holds with those weights and the denominator is positive. This is a variance equivalent for one statistic. Replacing $C$ by the return correlation matrix can be wrong even at zero IC.}{只有同一展开对这些权重成立且分母为正时才使用加权版本。这是针对一个统计量的等方差样本数。即便 IC 为零，直接用收益相关矩阵代替 $C$ 也可能出错。}
+\subsection*{\bi{An industry calculation}{按行业计算}}
+
+\bi{Take $N=1000$ equally weighted stocks in 20 independent groups of 50. Under independence of the entire score and return vectors from one another, $\rho=0$ and $\mathbb E[\psi_i\psi_j]=\mathbb E[u_i u_j]\mathbb E[v_i v_j]$. Within-group correlations 0.20 and 0.30 therefore give 0.06 for the contributions. Each row contains its diagonal and 49 peers.}{取 $N=1000$ 只等权股票，分成 20 个独立组，每组 50 只。若得分向量整体与收益向量整体相互独立，则 $\rho=0$ 且 $\mathbb E[\psi_i\psi_j]=\mathbb E[u_i u_j]\mathbb E[v_i v_j]$。组内两种相关性为 0.20 和 0.30，故贡献相关性为 0.06。每行含一个对角元及 49 个同组元素。}
+\begin{equation}
+p^\top C p=\frac{1000[1+49(0.06)]}{1000^2}=0.00394,\qquad N_{\rm eff}\approx254 .
+\end{equation}
+\bi{For $s=1$ the leading standard error is 0.0628. Estimate dependence using repeated comparable dates or defensible clusters. One observed cross-section cannot identify an unrestricted matrix. Strong common shocks may invalidate the linearization itself.}{当 $s=1$，一阶标准误为 0.0628。应借助可比日期或有依据的分组估计依赖。单个截面无法识别任意相关矩阵。强共同冲击甚至可能破坏线性化本身。}

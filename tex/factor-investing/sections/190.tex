@@ -1,0 +1,18 @@
+\section{\bi{Does a strategy expand the frontier?}{新策略能否扩展有效前沿}}\label{sec:190}
+
+\bi{Section 20 measured added predictive fit. Now compare minimum variance at every target mean with full investment, unrestricted signs and no separate cash asset. Existing net returns $R$ have mean $\mu$ and positive definite covariance $V$. Regress a candidate return $Y$ on them with an intercept.}{第 20 节衡量新增预测能力。现在比较各目标均值下的最小方差，假设满仓、允许负权重且无独立现金资产。已有净收益 $R$ 的均值为 $\mu$，协方差 $V$ 正定。将候选收益 $Y$ 对它们做含截距回归。}
+\begin{equation}
+Y=\alpha+\beta^\top R+e,\quad \mathbb E[e]=0,\quad \operatorname{Cov}(R,e)=0,\quad \operatorname{Var}(e)=s^2>0 .
+\end{equation}
+\bi{With candidate weight $t$ and old positions $w$, put $u=w+t\beta$. Return becomes $u^\top R+t\alpha+te$. Its variance is $u^\top Vu+t^2s^2$. The budget and mean constraints become}{令候选权重为 $t$，原策略仓位为 $w$，记 $u=w+t\beta$。收益为 $u^\top R+t\alpha+te$，方差为 $u^\top Vu+t^2s^2$。预算和均值约束变为}
+\begin{equation}
+A u=b-td,\qquad A=\begin{pmatrix}\mathbf1^\top\\ \mu^\top\end{pmatrix},\qquad b=\begin{pmatrix}1\\ m\end{pmatrix},\qquad d=\begin{pmatrix}1-\mathbf1^\top\beta\\ \alpha\end{pmatrix}.
+\end{equation}
+\bi{Assume $A$ has rank two. For fixed $t$ Section 131 gives minimum variance $(b-td)^\top H(b-td)+t^2s^2$ with $H=(AV^{-1}A^\top)^{-1}$. Expand the square, collect $t$ and complete the square.}{设 $A$ 秩为二。固定 $t$，由第 131 节最小方差为 $(b-td)^\top H(b-td)+t^2s^2$，其中 $H=(AV^{-1}A^\top)^{-1}$。展开、合并 $t$ 项并配方，}
+\begin{equation}
+t_*=\frac{d^\top Hb}{s^2+d^\top Hd},\qquad V_{\rm old}(m)-V_{\rm new}(m)=\frac{(d^\top Hb)^2}{s^2+d^\top Hd}.
+\end{equation}
+\bi{Explicitly, the variable part is $(s^2+d^\top Hd)t^2-2(d^\top Hb)t$. For $k=s^2+d^\top Hd>0$ and $l=d^\top Hb$ this is $k(t-l/k)^2-l^2/k$.}{具体地，含变量的部分为 $(s^2+d^\top Hd)t^2-2(d^\top Hb)t$。令 $k=s^2+d^\top Hd>0$、$l=d^\top Hb$，即为 $k(t-l/k)^2-l^2/k$。}
+\bi{The gain vanishes for every $m$ exactly when $d=0$. Indeed $d^\top H(1,m)^\top$ is affine in $m$, so both coefficients must vanish, and $H$ is invertible. Thus the joint null is $\alpha=0$ and $\mathbf1^\top\beta=1$. Zero intercept alone can leave a funding benefit.}{对所有 $m$ 增益都为零当且仅当 $d=0$。因为 $d^\top H(1,m)^\top$ 关于 $m$ 是仿射的，两个系数都须为零且 $H$ 可逆。故联合原假设为 $\alpha=0$ 且 $\mathbf1^\top\beta=1$。只有截距为零仍可能留下融资价值。}
+
+\bi{For a fixed candidate test both restrictions together. If $\sqrt T(\hat d-d)$ is asymptotically normal with nonsingular covariance consistently estimated by $C$, whitening gives $T\hat d^\top C^{-1}\hat d$ asymptotically chi-square with two degrees of freedom under the null. Estimate both restrictions' covariance jointly, allowing for serial dependence. Binding mandates require a direct constrained comparison.}{对预先确定的候选联合检验两个限制。若 $\sqrt T(\hat d-d)$ 渐近正态，非奇异协方差由 $C$ 一致估计，则白化后原假设下 $T\hat d^\top C^{-1}\hat d$ 渐近服从二自由度卡方分布。应联合估计两个限制的协方差并考虑序列依赖。有约束生效时需直接比较受限组合。}

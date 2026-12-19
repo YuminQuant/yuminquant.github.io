@@ -1,0 +1,19 @@
+\section{\bi{How uncertain is a neutral book?}{中性组合的真实暴露有多不确定}}\label{sec:172}
+
+\bi{Freeze active weights $h=w-b$ and an estimated style vector $\hat x$ given the decision information. In this section every moment conditions on that information. Model the true exposure as $x=\hat x+e$, with $\mathbb E[e]=m$ and $\operatorname{Cov}(e)=\Omega$. The residual exposure is a scalar projection.}{给定决策信息，固定主动权重 $h=w-b$ 和估计风格向量 $\hat x$。本节所有矩都以该信息为条件。设真实暴露为 $x=\hat x+e$，其中 $\mathbb E[e]=m$，$\operatorname{Cov}(e)=\Omega$。剩余暴露是标量投影。}
+\begin{equation}
+B=h^\top x,\quad \mathbb E[B]=h^\top(\hat x+m),\quad B-\mathbb E[B]=h^\top(e-m).
+\end{equation}
+\bi{Squaring and averaging shows why a zero reported exposure need not protect the account.}{平方再取期望，便能看出报告暴露为零为何仍有风险。}
+\begin{equation}
+\mathbb E[B^2]=[h^\top(\hat x+m)]^2+h^\top\mathbb E[(e-m)(e-m)^\top]h=[h^\top(\hat x+m)]^2+h^\top\Omega h .
+\end{equation}
+\subsection*{\bi{Which errors diversify?}{哪些误差可以分散}}
+
+\bi{Suppose $e_i=g_i U+\xi_i$ with a shared error $U$ of variance $\tau^2$, independent name errors of variance $s^2$ and all errors centered and mutually independent at source. Expanding the projected sum gives}{设 $e_i=g_i U+\xi_i$。共同误差 $U$ 的方差为 $\tau^2$，独立个股误差的方差为 $s^2$，各原始误差均值为零且互相独立。展开投影和得到}
+\begin{equation}
+\operatorname{Var}(B)=\tau^2(h^\top g)^2+s^2\sum_i h_i^2 .
+\end{equation}
+\bi{For 100 equal absolute active weights of 0.002, $s=0.20$ contributes standard deviation $0.20\sqrt{100(0.002)^2}=0.004$. With $\tau=0.10,h^\top g=0.08$, the common component alone has standard deviation 0.008. Combined uncertainty is $\sqrt{0.004^2+0.008^2}\approx0.00894$. A uniform error cancels for a fully invested pair since $h^\top\mathbf1=0$.}{若 100 个主动权重绝对值均为 0.002，$s=0.20$ 带来标准差 $0.20\sqrt{100(0.002)^2}=0.004$。取 $\tau=0.10,h^\top g=0.08$，共同误差对应标准差 0.008。合计不确定性为 $\sqrt{0.004^2+0.008^2}\approx0.00894$。组合与基准均满仓时，因 $h^\top\mathbf1=0$，统一平移误差会抵消。}
+
+\bi{Measure revisions on frozen historical holdings. Revisions mix measurement error with real change unless both files estimate the same date. Agreement of two vendors alone cannot identify shared error (Section 105).}{用冻结的历史持仓度量修订。若两文件估计的并非同一天，修订还混入真实变化。仅靠两家供应商的一致性不能识别共同误差（第 105 节）。}

@@ -1,0 +1,18 @@
+\section{\bi{Coordinating two dependent orders}{如何协调两笔相关订单}}\label{sec:189}
+
+\bi{Section 185 measured exposure from given orders. Now choose the routing policy. For equal-size buy and sell legs let $F_1,F_2$ indicate full fills by a deadline. Write $p_i=P(F_i=1)$ and $q=P(F_1=F_2=1)$. The four probabilities are}{第 185 节度量给定订单的暴露。现在选择执行路径。等规模买卖两腿以 $F_1,F_2$ 表示截止时是否全部成交。记 $p_i=P(F_i=1)$、$q=P(F_1=F_2=1)$。四种概率为}
+\begin{equation}
+P_{11}=q,\quad P_{10}=p_1-q,\quad P_{01}=p_2-q,\quad P_{00}=1-p_1-p_2+q .
+\end{equation}
+\bi{All must be nonnegative, so $\max(0,p_1+p_2-1)\le q\le\min(p_1,p_2)$. Thus the probability of exactly one fill is $p_1+p_2-2q$. Marginal fill rates alone leave an interval of possible hedge costs.}{各项非负，故 $\max(0,p_1+p_2-1)\le q\le\min(p_1,p_2)$。恰好一腿成交的概率为 $p_1+p_2-2q$。只有各腿成交率时，补对冲的成本仍有一个可能范围。}
+\subsection*{\bi{Paying for synchronization}{同步执行值多少}}
+
+\bi{Suppose both fills earn $g$ bp, one fill loses $c$ bp after emergency hedging, no fills earn zero, and a route charges a fixed fee $f$ bp on intended capital. Summing over events gives}{假设两腿都成交赚 $g$ 基点，只有一腿成交经紧急对冲后亏 $c$ 基点，均未成交收益为零。路径另按计划资本收取固定 $f$ 基点。按事件求和得}
+\begin{equation}
+U=qg-(p_1+p_2-2q)c-f=(g+2c)q-c(p_1+p_2)-f .
+\end{equation}
+\bi{Take $p_1=p_2=0.8,g=3,c=4$. Independent fills give $q=0.64$, so before fees $U=1.92-1.28=0.64$ bp. A synchronized route at $q=0.75$ gives $2.25-0.40=1.85$ bp. Its extra fee must be below $11(0.75-0.64)=1.21$ bp to improve value.}{取 $p_1=p_2=0.8,g=3,c=4$。独立成交时 $q=0.64$，费前 $U=1.92-1.28=0.64$ 基点。若同步路径使 $q=0.75$，则为 $2.25-0.40=1.85$ 基点。额外费用要低于 $11(0.75-0.64)=1.21$ 基点才有增益。}
+
+\bi{If routing changes adverse selection, estimate conditional payoff separately for each event and route. With more than two legs, pairwise probabilities alone need not determine the probability that every leg fills.}{若路径改变逆向选择，需分别估计各事件在不同路径下的条件收益。超过两腿时，仅靠两两联合概率未必能确定全部成交的概率。}
+
+\bi{For a larger basket let $P_j(a)$ be the joint probability of fill pattern $j$ under route plan $a$, and $U_j(a)$ the resulting conditional net value including rehedging. Rank feasible plans by $\sum_jP_j(a)U_j(a)$. A plan with an attractive average can still be disallowed by a bound on the total probability of patterns exceeding a cash limit.}{更大的篮子中，令 $P_j(a)$ 为执行计划 $a$ 下成交组合 $j$ 的联合概率，$U_j(a)$ 为含再对冲的条件净价值。按 $\sum_jP_j(a)U_j(a)$ 排序可行方案。还可限制现金超限情景的总概率，从而排除平均值虽高但资金风险过大的计划。}

@@ -1,0 +1,18 @@
+\section{\bi{Does a signal travel through suppliers?}{信号会沿供应链传递吗}}\label{sec:170}
+
+\bi{Let $W_{ij}$ be the share of firm $i$'s purchases from supplier $j$, fixed using records available before trading, with zero diagonal. For score vector $x$ set $z=Wx$. A buyer can inherit news before its own score changes. Center and scale $x,z$ after forming the neighbor average.}{令 $W_{ij}$ 表示企业 $i$ 从供应商 $j$ 采购的占比，按交易前可得记录固定，对角元为零。对得分向量 $x$，令 $z=Wx$。买方自己的得分变化之前就可能受到消息影响。先形成邻居均值，再对 $x,z$ 分别中心化和标准化。}
+
+\bi{In a linear projection $y=\beta x+\gamma z+e$, let the residual be orthogonal to both regressors. Write $r=\mathbb E[xz]$ for a randomly selected row. Multiplying by each regressor and averaging gives}{线性投影 $y=\beta x+\gamma z+e$ 的残差与两列都正交。随机抽一行，记 $r=\mathbb E[xz]$。分别同乘两列再求平均，得}
+\begin{equation}
+b_x=\mathbb E[xy]=\beta+r\gamma,\qquad b_z=\mathbb E[zy]=r\beta+\gamma .
+\end{equation}
+\bi{Subtract $r b_x$ from $b_z$. For $|r|<1$ the neighbor slope is $(b_z-r b_x)/(1-r^2)$. With $r=0.5,b_x=3,b_z=3$ bp both slopes are 2 bp. A regression on the firm's score alone would credit it with a third bp.}{从 $b_z$ 减去 $r b_x$。当 $|r|<1$，邻居斜率为 $(b_z-r b_x)/(1-r^2)$。取 $r=0.5,b_x=3,b_z=3$ 基点，两条斜率都为 2 基点。只用自身得分回归会额外归给它 1 基点。}
+\subsection*{\bi{What if news propagates more than one step?}{消息若传递多步呢？}}
+
+\bi{As a separate propagation model, let initial forecast shocks $s$ in bp generate a response $m=s+\lambda Wm$ on the original network. For nonnegative rows summing to at most one, $\|Wv\|_\infty\le\|v\|_\infty$. Repeated substitution gives}{另建传播模型。设初始预测冲击 $s$ 以基点计，在原始网络上产生响应 $m=s+\lambda Wm$。若权重非负且行和不超过一，则 $\|Wv\|_\infty\le\|v\|_\infty$。反复代入得}
+\begin{equation}
+m=\sum_{k=0}^K\lambda^k W^ks+\lambda^{K+1}W^{K+1}m .
+\end{equation}
+\bi{For $|\lambda|<1$ the last term vanishes by Section 98. A 5 bp shock with two consecutive 0.4 links and $\lambda=0.5$ contributes $5(0.5\times0.4)^2=0.20$ bp through that path. The projection slope alone cannot identify $\lambda$. Compare with networks rewired within industry and size groups, keeping release dates fixed. Common news can mimic transmission.}{当 $|\lambda|<1$，按第 98 节末项趋零。若两条连续边权均为 0.4 且 $\lambda=0.5$，5 基点冲击经该路径贡献 $5(0.5\times0.4)^2=0.20$ 基点。仅凭投影斜率不能识别 $\lambda$。可固定发布日期，在行业及规模组内重排关系作对照。共同消息也会造成类似传递的现象。}
+
+\bi{A practical falsification test shifts every supplier announcement to its actual availability at the buyer's decision time. If a result survives only when using an announcement that arrives later, the apparent network effect is an information timing error. With a lagged response, hold out whole announcement dates when evaluating the added term.}{实务上可按买方决策时真正可见的信息重新对齐每条供应商公告。若只有使用稍后才公开的公告才能得到结果，看似网络传递的效应就是时点错误。若要检验滞后响应，评估新增项时应按整批公告日期留出样本。}

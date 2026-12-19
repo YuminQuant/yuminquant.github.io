@@ -23,7 +23,7 @@ def canvas(height=2.12, n=1):
 
 def save(f, i):
     f.savefig(out / f'{i}.pdf', metadata={'CreationDate': None})
-    # Keep mathematical ticks shared, translate the verbal labels in the Chinese edition.
+    # Keep mathematical ticks shared, translate the verbal labels in the Chinese text.
     labels = {
         'Linear fit':'线性拟合', 'Short':'做空','Long':'做多','Half level':'半衰水平',
         'Sell':'卖出','Hold':'持有','Buy':'买入','Train':'训练','Test':'测试','Fold':'折次',

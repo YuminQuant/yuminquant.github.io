@@ -1,0 +1,16 @@
+\section{\bi{How much IC variation is real?}{每日 IC 波动中有多少来自预测能力}}\label{sec:166}
+
+\bi{Section 165 tested a change in performance. First ask how much variation to expect even without change. Let $I_t$ be daily sample IC and $\rho_t$ a latent population IC conditional on the market state $S_t$. Write $I_t=\rho_t+e_t$. Assume $\mathbb E[e_t\mid S_t]=0$ and $\rho_t$ is determined by $S_t$. This can require bias correction for a sample correlation.}{第 165 节检验表现是否变化。先问即便没有变化，观测值本来会波动多少。令 $I_t$ 为每日样本 IC，$\rho_t$ 为给定市场状态 $S_t$ 的潜在总体 IC。写作 $I_t=\rho_t+e_t$，假设 $\mathbb E[e_t\mid S_t]=0$ 且 $\rho_t$ 由 $S_t$ 决定。样本相关系数可能需要偏差修正才能近似满足该假设。}
+
+\bi{Condition first on the state. Both $\mathbb E[e_t]$ and $\mathbb E[\rho_t e_t]=\mathbb E[\rho_t\mathbb E(e_t\mid S_t)]$ vanish. Squaring the centered sum leaves}{先对状态取条件期望。$\mathbb E[e_t]$ 和 $\mathbb E[\rho_t e_t]=\mathbb E[\rho_t\mathbb E(e_t\mid S_t)]$ 均为零。将中心化后的和平方，剩下}
+\begin{equation}
+\operatorname{Var}(I_t)=\operatorname{Var}(\rho_t)+\mathbb E[\operatorname{Var}(e_t\mid S_t)] .
+\end{equation}
+\bi{If the observation and noise standard deviations are 0.070 and 0.060, the latent standard deviation is $\sqrt{0.070^2-0.060^2}=0.0361$ approximately. At mean IC 0.035 the observed ICIR is 0.50. Changing the denominator to 0.0361 would describe an unobserved process. It would overstate the stability a researcher actually sees.}{若观测和噪声标准差分别为 0.070 和 0.060，则潜在标准差约为 $\sqrt{0.070^2-0.060^2}=0.0361$。平均 IC 为 0.035 时，观测 ICIR 为 0.50。把分母改成 0.0361 描述的是不可见过程，会高估研究员实际看到的稳定性。}
+\subsection*{\bi{Can a split identify the signal?}{拆分截面能否识别信号}}
+
+\bi{Take two conditionally unbiased measurements $I_A,I_B$ of the same state quantity. Expanding their covariance cancels both mixed terms as above.}{对同一状态量取两个条件无偏测量 $I_A,I_B$。展开协方差，两个混合项和上面一样消失。}
+\begin{equation}
+\operatorname{Cov}(I_A,I_B)=\operatorname{Var}(\rho_t)+\mathbb E[\operatorname{Cov}(e_A,e_B\mid S_t)] .
+\end{equation}
+\bi{Only conditionally uncorrelated errors isolate the first term. Splitting names can leave common industry shocks in both halves. A negative variance estimate signals noisy subtraction or failed assumptions. Report its uncertainty before truncating.}{只有误差条件不相关时才能分离第一项。按股票拆分后，两半仍可能共享行业冲击。估出负方差意味着相减精度不足或假设有误，截断前应报告不确定性。}

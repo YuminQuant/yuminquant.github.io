@@ -1,0 +1,16 @@
+\section{\bi{How many days to exit a factor book?}{退出因子组合需要几天}}\label{sec:188}
+
+\bi{Use a common starting price to measure remaining notional $Q_i\ge0$ and executable daily amount $c_{it}\ge0$. Assume independent capacity constraints across names in the sense that trading one does not consume another's allowance. Trading as much as possible gives}{按共同起始价格度量待退出金额 $Q_i\ge0$ 与每日可执行金额 $c_{it}\ge0$。假设各股票容量约束互不占用，即交易一只不会消耗另一只的额度。每天尽可能执行，则}
+\begin{equation}
+R_i(t)=\left(Q_i-\sum_{s=1}^t c_{is}\right)_+,\qquad T_*=\max_i\inf\{t:R_i(t)=0\}.
+\end{equation}
+\bi{Indeed, subtracting the next nonnegative capacity and flooring at zero gives the same recursion, since $((x)_+-c)_+=(x-c)_+$ for $c\ge0$. Every schedule must respect cumulative capacity. The greedy schedule attains that lower bound here.}{逐日扣除非负容量再截至零会给出同一递推，因为 $c\ge0$ 时 $((x)_+-c)_+=(x-c)_+$。任何计划都要服从累计容量限制。在这里，尽量成交的计划达到了这个时间下界。}
+\subsection*{\bi{The last name can determine the deadline}{最后一只股票决定期限}}
+
+\bi{In millions let $Q=(6,3,1)$ and constant daily capacities be $(3,1,0.2)$. Taking ceilings of the three ratios gives 2, 3 and 5 days. Dividing total notional by total capacity would predict just $\lceil10/4.2\rceil=3$ days. Capacity left in the first stock cannot sell the third.}{以百万元计，设 $Q=(6,3,1)$，每日固定容量为 $(3,1,0.2)$。三项相除向上取整得到 2、3、5 天。用总额除以总容量只会预测 $\lceil10/4.2\rceil=3$ 天。第一只股票闲置的额度不能拿来卖第三只。}
+
+\bi{Under a common shock halving every capacity the deadline becomes ten days. After three days residual notional is}{若共同冲击使各容量减半，期限延长至十天。三天后剩余金额为}
+\begin{equation}
+(6-4.5)_++(3-1.5)_++(1-0.3)_+=3.7 .
+\end{equation}
+\bi{With random capacity paths compute this maximum within each scenario before taking its quantile. A common participation budget, paired hedges or a halt may extend the horizon further. Section 80 asks how much capital earns a return. Here the constraint is how quickly that capital can leave.}{容量路径随机时，应先在每个情景内求最大值，再跨情景取分位数。共同参与额度、对冲配对或停牌还可能延长期限。第 80 节问多大规模仍有收益，这里关心资金多久才能退出。}

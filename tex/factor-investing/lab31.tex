@@ -1,0 +1,10 @@
+\labstart{XXXI}{\bi{A risk budget under stress}{压力下的风险预算}}
+\subsection*{\bi{1. What future risk gives a 95\% chance of compliance?}{1. 未来风险多大时有 95\% 概率达标？}}
+
+\bi{Return to the RMS rule in Section 178 with 126 days left. The remaining sum of squares is $B=0.06^2-0.08^2/2=0.0004$. Assume independent, zero-mean Gaussian future active returns with annual volatility $s>0$. Divide by daily variance $s^2/252$. The sum of 126 squared standard normals gives}{回到第 178 节均方根规则，还剩 126 天。可用平方和为 $B=0.06^2-0.08^2/2=0.0004$。假设未来主动收益为独立零均值高斯变量，年化波动率为 $s>0$。除以日方差 $s^2/252$，得到 126 个标准正态的平方和，}
+\[P\!\left(\sum_{\rm future}a_i^2\le B\right)=P\!\left(\chi^2_{126}\le252B/s^2\right).\]
+\bi{Require $252B/s^2\ge q_{0.95}$, the 95th percentile. Thus $s\le\sqrt{252B/q_{0.95}}\approx2.57\%$. The 2.83\% accounting limit is higher because realized variation can exceed its expectation.}{要求 $252B/s^2\ge q_{0.95}$，其中右侧为 95 分位数。因此 $s\le\sqrt{252B/q_{0.95}}\approx2.57\%$。核算上限 2.83\% 更高，因为实现波动可能超过预期。}
+\plotfig{61}{\bi{Probability of meeting the RMS cap against annualized future volatility, conditional on the first half. The marker gives 95\% compliance.}{给定上半年结果，横轴为未来年化波动率，纵轴为满足均方根上限的概率。标记对应 95\% 达标概率。}}
+\subsection*{\bi{2. Which constraint sets leverage?}{2. 哪个约束决定杠杆？}}
+
+\bi{At the 8\% drawdown in Section 182 a volatility target requests 0.75. The smaller allowed value is 0.435 after rounding. If the true loss bound doubles, the cap halves. Calculate it before rounding positions.}{在第 182 节回撤 8\% 时，假设波动目标要求 0.75。两者取小，约为 0.435。若真实损失上界翻倍，仓位上限减半。取整仓位之前应先计算限额。}

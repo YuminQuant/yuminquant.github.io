@@ -1,0 +1,18 @@
+\section{\bi{Constructing a risk budget}{如何构造风险预算}}\label{sec:176}
+
+\bi{Start with a nonoverlapping list of return components. For $r_p=r_{\rm industry}+r_{\rm style}+r_{\rm specific}$, the variance shares are $\operatorname{Cov}(r_j,r_p)/\operatorname{Var}(r_p)$ because the covariances sum to total variance. An alpha forecast is a mean. Treating the whole alpha portfolio as another component would count the same risk twice.}{先列出互不重复的收益分项。若 $r_p=r_{\rm industry}+r_{\rm style}+r_{\rm specific}$，各项方差份额为 $\operatorname{Cov}(r_j,r_p)/\operatorname{Var}(r_p)$，因为协方差之和等于总方差。Alpha 预测是均值。若再把整个 Alpha 组合算作一个分项，就重复计算了风险。}
+\subsection*{\bi{From desired shares to positions}{从目标份额反求仓位}}
+
+\bi{For separately scalable sleeves with $V\succ0$, target positive shares $b_i$ summing to one. Introduce positive auxiliary scales $x_i$ and minimize}{若各子组合可独立缩放且 $V\succ0$，目标份额 $b_i$ 为正且和为一。引入正的辅助规模 $x_i$，最小化}
+\begin{equation}
+J(x)=\tfrac12 x^\top Vx-\sum_i b_i\log x_i,\quad \partial_i J=(Vx)_i-b_i/x_i .
+\end{equation}
+\bi{The objective diverges at a zero coordinate and at infinity, where quadratic growth dominates logs. Its Hessian $V+\operatorname{diag}(b_i/x_i^2)$ is positive definite. At the unique minimum multiply each first-order condition by $x_i$ and sum.}{任一坐标趋零时目标发散，在无穷远处二次增长也压过对数。海森矩阵 $V+\operatorname{diag}(b_i/x_i^2)$ 正定。在唯一最低点，把各一阶条件乘以 $x_i$ 再相加，}
+\begin{equation}
+x_i(Vx)_i=b_i,\qquad x^\top Vx=\sum_i b_i=1 .
+\end{equation}
+\bi{Normalizing $h=x/\sum_i x_i$ leaves $h_i(Vh)_i/(h^\top Vh)=b_i$ since numerator and denominator scale quadratically. For uncorrelated sleeves $x_i=\sqrt{b_i}/\sigma_i$. Equal budgets at 4\% and 8\% volatility give weights $2/3,1/3$.}{归一化 $h=x/\sum_i x_i$ 后仍有 $h_i(Vh)_i/(h^\top Vh)=b_i$，因为分子分母均按平方缩放。若子组合不相关，$x_i=\sqrt{b_i}/\sigma_i$。波动率为 4\% 与 8\% 时，等风险预算给出权重 $2/3,1/3$。}
+
+\bi{This construction cannot prescribe negative contributions. Industry and style exposures tied to the same stocks may not be freely scalable. In that case test the requested shares against feasible stock holdings and report the gap.}{此构造无法指定负贡献。由同一批股票决定的行业和风格暴露未必能独立缩放。此时应在可行股票持仓上检验目标份额，并报告差距。}
+
+\bi{To see an infeasible request, cap the second sleeve at 20\% in this two-sleeve example. At that cap the second variance share is $(0.2\times8)^2/[(0.8\times4)^2+(0.2\times8)^2]=0.20$. Below the cap its numerator shrinks and the other term grows. A 50\% risk share is unreachable even though the two positions can be fully funded.}{例如把第二项的仓位上限设为 20\%。在上限处它的方差份额为 $(0.2\times8)^2/[(0.8\times4)^2+(0.2\times8)^2]=0.20$。若再减仓，分子减小、另一项增大。组合即使可以满仓，也无法实现 50\% 的风险份额。}

@@ -1,0 +1,19 @@
+\section{\bi{Why can a risk contribution be negative?}{风险贡献为什么可以为负}}\label{sec:175}
+
+\bi{Let $h$ hold sleeves with symmetric covariance $V$ and positive volatility $\sigma=\sqrt{h^\top Vh}$. Vary only sleeve $i$ by $t$. Using its coordinate vector $e_i$,}{设子组合仓位 $h$ 的对称协方差为 $V$，波动率 $\sigma=\sqrt{h^\top Vh}$ 为正。用坐标向量 $e_i$ 将第 $i$ 项改变 $t$，}
+\begin{equation}
+\sigma^2(h+t e_i)=\sigma^2(h)+2t(Vh)_i+t^2V_{ii}.
+\end{equation}
+\bi{Differentiate at zero. By the chain rule $2\sigma\partial_i\sigma=2(Vh)_i$. Multiply the derivative by the position and sum.}{在零点求导。链式法则给出 $2\sigma\partial_i\sigma=2(Vh)_i$。将导数乘仓位再求和，}
+\begin{equation}
+C_i=h_i\partial_i\sigma=\frac{h_i(Vh)_i}{\sigma},\qquad\sum_i C_i=\frac{h^\top Vh}{\sigma}=\sigma .
+\end{equation}
+\subsection*{\bi{An imperfect hedge}{不完全对冲}}
+
+\bi{Suppose the two already weighted returns have volatilities 4 and 2 percentage points and correlation $-0.75$. Treat each as one unit. Covariance is $-6$, so variance is $16+4-12=8$.}{假设两条已经乘过仓位的收益波动率为 4 和 2 个百分点，相关系数 $-0.75$。将每条视作一单位。协方差为 $-6$，总方差为 $16+4-12=8$。}
+\begin{equation}
+C_1=\frac{16-6}{\sqrt8}\approx3.536,\qquad C_2=\frac{4-6}{\sqrt8}\approx-0.707 .
+\end{equation}
+\bi{The hedge has positive standalone variance. A marginal increase reduces total volatility. Removing it entirely raises volatility from $\sqrt8$ to 4. The finite change differs from the local derivative because the covariance with the book changes as the hedge is resized.}{对冲腿自身方差为正，边际增加它却会降低组合波动。完全移除它使波动率从 $\sqrt8$ 升至 4。有限变化与局部导数不同，因为调整对冲规模时，它和组合的协方差也随之变化。}
+
+\bi{If increasing sleeve $i$ requires selling $j$, feasible marginal risk is $\partial_i\sigma-\partial_j\sigma$. A budget-constrained trade can therefore rank differently from a standalone contribution. Section 96 gives the corresponding allocation question for tail losses.}{若增持第 $i$ 项须卖出第 $j$ 项，可行的边际风险为 $\partial_i\sigma-\partial_j\sigma$。因此资金约束下的交易排序可能不同于单项贡献排序。第 96 节讨论尾部损失的对应分配问题。}
