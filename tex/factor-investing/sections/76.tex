@@ -1,0 +1,13 @@
+\section{\bi{Equal turnover, different costs}{相同换手，不同费用}}\label{sec:76}
+\bi{Fix one side of a rebalance with total traded weight $D>0$ and shares $p_i=|d_i|/D$. Hold the other side constant. For common coefficient $b=k\sqrt{A/V}>0$, Section 75 gives}{固定调仓的一侧，总交易权重 $D>0$，各单占比 $p_i=|d_i|/D$。另一侧保持不变。设共同系数 $b=k\sqrt{A/V}>0$，第 75 节给出}
+\begin{equation}
+C=bD^{3/2}\sum_i p_i^{3/2},\quad \sum_i p_i=1.
+\end{equation}
+\bi{For $n$ names, convexity gives $\sum_i p_i^{3/2}/n\ge(1/n)^{3/2}$. Also $p_i^{3/2}\le p_i$. Multiply through to obtain sharp bounds.}{对 $n$ 只股票，凸性给出 $\sum_i p_i^{3/2}/n\ge(1/n)^{3/2}$，且 $p_i^{3/2}\le p_i$。两端同乘常数得到可达界，}
+\begin{equation}
+bD^{3/2}/\sqrt n\le C\le bD^{3/2}.
+\end{equation}
+\bi{Equal splitting attains the lower bound. A single name attains the upper bound. Nine interchangeable names can cut this side's impact by two thirds at unchanged turnover. Splitting one parent ticket into nine records on the same liquidity does not create nine independent markets.}{均分达到下界，集中一只达到上界。九只可替代的股票可使这一侧冲击降低三分之二，换手不变。把同一母单在相同流动性上记录成九笔不会创造九个独立市场。}
+\plotfig{29}{\bi{Equal allocation across distinct names gives the teal curve. The dashed line concentrates the same total in one name. Costs are relative to concentration.}{青线表示在不同股票中均分，虚线将相同总量集中于一只，均以集中交易的费用为单位。}}
+\subsection*{\bi{Changing liquidity alone}{只改变流动性}}
+\bi{Hold order size, volatility and impact coefficient fixed. Moving a trade to a name with one sixteenth of the available cash volume multiplies the square-root cost by $\sqrt{16}=4$. Equal trade counts, total turnover and even identical weight vectors across matched names cannot control this difference.}{固定订单大小、波动率与冲击系数。若改买成交金额仅为原来十六分之一的股票，平方根费用变为 $\sqrt{16}=4$ 倍。即使笔数、换手和逐只配对的权重都相同，差异仍然存在。}

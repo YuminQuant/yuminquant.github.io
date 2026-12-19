@@ -1,0 +1,17 @@
+\section{\bi{Queue position and order imbalance}{队列位置与订单簿不平衡}}\label{sec:86}
+\bi{At the best bid let $b$ and $a$ denote displayed bid and ask depth with $b+a>0$. Imbalance $I=(b-a)/(b+a)$ may index both order flow and price drift. Assume a unit order behind $q$ units in FIFO priority. Conditional on frozen state, each removal advances the queue by one unit and unit marketable trades consume the queue as a Poisson process with rate $\lambda(I)$. Ignore cancellations and price changes during the window.}{设最优买卖档显示深度为 $b$ 与 $a$，$b+a>0$。不平衡度 $I=(b-a)/(b+a)$ 可同时影响订单流与价格漂移。假设一单位买单按时间优先排在 $q$ 单位之后。状态固定时，每次移除推进一单位，主动卖单到达服从强度 $\lambda(I)$ 的泊松过程。窗口内忽略撤单和报价变化。}
+\bi{A fill by $T$ requires at least $q+1$ effective removals, the last an execution. With $z=\lambda(I)T$, subtract the complementary probabilities.}{在 $T$ 内成交至少需要 $q+1$ 次有效移除，最后一次必须是成交。设 $z=\lambda(I)T$，扣除补事件概率，}
+\begin{equation}
+p_q=1-e^{-z}\sum_{j=0}^q z^j/j!,\qquad p_q-p_{q+1}=e^{-z}z^{q+1}/(q+1)!.
+\end{equation}
+\bi{At $z=2$, moving from first to second loses $2e^{-2}\approx0.271$ in fill probability. If conditional fill value is $B(I)$ and miss value is $M(I)$ independent of queue rank,}{取 $z=2$，从首位后退一位使成交概率损失 $2e^{-2}\approx0.271$。若给定状态的成交价值 $B(I)$ 和未成交价值 $M(I)$ 均不随队列位置改变，}
+\begin{equation}
+V_q=M+p_q(B-M),\qquad V_q-V_{q+1}=(p_q-p_{q+1})(B-M).
+\end{equation}
+\bi{Priority hurts when adverse selection makes $B<M$. In data, estimate fill and conditional markout jointly by queue rank. A cancellation ahead can advance rank but cannot itself execute our share. The count model assumes qualifying service events, not all depth changes.}{若逆向选择使 $B<M$，优先权反而有害。实证应按排名联合估计成交率与成交后的价格变化。前方撤单能推进排名，却不能直接成交自己的订单。计数模型只包含符合服务条件的事件。}
+\subsection*{\bi{What does one more second buy?}{多等一秒值多少？}}
+\bi{Hold state and conditional values fixed. Differentiate the finite sum with respect to $z$. The shifted sum cancels every term except the last. Since $dz/dT=\lambda(I)$,}{固定状态及条件价值，对 $z$ 求导。有限和错位相消后只留末项。由 $dz/dT=\lambda(I)$ 得}
+\begin{equation}
+\frac{dp_q}{dT}=\lambda(I)e^{-z}\frac{z^q}{q!},\quad \frac{dV_q}{dT}=(B-M)\lambda(I)e^{-z}\frac{z^q}{q!}.
+\end{equation}
+\bi{With a delay charge per second, compare it to this marginal value. If the markout changes with the waiting time, also include $p_q B'+(1-p_q)M'$.}{将每秒延迟费用与此边际价值比较。若成交后的收益随等待时间改变，还要加 $p_q B'+(1-p_q)M'$。}

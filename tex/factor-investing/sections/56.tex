@@ -1,0 +1,21 @@
+\section{\bi{Differentiating a portfolio choice}{对组合决策求导}}\label{sec:56}
+\bi{Maximize $s^\top h-h^\top Hh/2$ with $H\succ0$ under linear limits. Assume a locally fixed binding set with independent rows $A$ and right side $b$. Strict slack elsewhere and positive binding inequality multipliers suffice. Differentiate stationarity and feasibility holding the constraints and curvature fixed.}{设 $H\succ0$，在线性限制下最大化 $s^\top h-h^\top Hh/2$。设局部起作用的约束固定，行 $A$ 线性无关，右端为 $b$。其余约束严格松弛且起作用的不等式乘子为正即可。固定约束及曲率，对驻点与可行性方程求微分。}
+\begin{equation}
+Hh+A^\top\nu=s,\quad Ah=b\ \Longrightarrow\ H\,dh+A^\top d\nu=ds,\quad A\,dh=0.
+\end{equation}
+\bi{Solve for $dh=H^{-1}(ds-A^\top d\nu)$ and multiply by $A$. Since $A^\top v\ne0$ for $v\ne0$, $B=AH^{-1}A^\top$ is positive definite. Thus $d\nu=B^{-1}AH^{-1}ds$. Substitute back.}{解得 $dh=H^{-1}(ds-A^\top d\nu)$，再左乘 $A$。由于 $v\ne0$ 时 $A^\top v\ne0$，故 $B=AH^{-1}A^\top$ 正定。于是 $d\nu=B^{-1}AH^{-1}ds$。代回得}
+\begin{equation}
+dh=J\,ds,\qquad J=H^{-1}-H^{-1}A^\top B^{-1}AH^{-1}.
+\end{equation}
+\subsection*{\bi{Back to the model}{把梯度传回模型}}
+\bi{For loss $\ell=h^\top Hh/2-y^\top h$ symmetry gives $d\ell=(Hh-y)^\top dh$. If $s=s(\theta)$ has Jacobian $D$, substitution of $ds=D\,d\theta$ yields}{实现损失为 $\ell=h^\top Hh/2-y^\top h$。由对称性得 $d\ell=(Hh-y)^\top dh$。若 $s=s(\theta)$ 的雅可比矩阵为 $D$，代入 $ds=D\,d\theta$ 得}
+\begin{equation}
+\nabla_\theta\ell=D^\top J^\top(Hh-y).
+\end{equation}
+\bi{Since $JA^\top=H^{-1}A^\top(I-B^{-1}B)=0$, normal updates disappear. At a switch the two derivatives can differ. Check differences within one face and flag perturbations that change it.}{由 $JA^\top=H^{-1}A^\top(I-B^{-1}B)=0$，法向更新被消去。换面时两侧导数可能不同。用同一约束面内的有限差分核验，并标记引起换面的扰动。}
+\subsection*{\bi{A two-asset gradient check}{双资产梯度核验}}
+\bi{Take $H=I$ and one budget row $A=(1,1)$. Then $B=2$ and subtracting the projection onto the ones vector yields}{取 $H=I$，唯一预算行为 $A=(1,1)$。此时 $B=2$，从单位阵减去全一方向投影得}
+\begin{equation}
+\begin{aligned}J=\tfrac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix},\qquad J(1,0)^\top=(1/2,-1/2)^\top.\end{aligned}
+\end{equation}
+\bi{A one-unit change to the first forecast moves both holdings. Ignoring the off-diagonal derivative overstates sensitivity of the first holding and misses the funding trade.}{只改第一只的预测也会移动两笔持仓。忽略非对角项会高估第一只的敏感度，还会漏掉提供资金的交易。}

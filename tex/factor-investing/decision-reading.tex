@@ -1,0 +1,30 @@
+\clearpage
+\section*{\bi{Decisions, trading and tail risk}{决策、交易与尾部风险}}
+\bi{The links separate general results from the specific models used in Parts X--XVIII. The numerical examples are constructed and the parameter values are illustrative.}{以下文献有助于区分一般结论与第十至十八部分所选的具体模型。数值例子均为构造，参数只用于说明推导。}
+
+\subsection*{\bi{Which decisions should a predictor learn?}{预测模型应当学习什么决策？}}
+\href{https://arxiv.org/abs/1710.08005}{Elmachtoub \bi{and}{与} Grigas, \emph{Smart Predict, then Optimize}}
+\bi{study decision losses. Section 56 differentiates a strictly concave quadratic problem on a fixed face. For the allocation by permutations in Section 61 see}{研究决策损失。第 56 节在固定约束面上对严格凹二次问题求导。第 61 节的排列分摊法参见}
+\href{https://www.lamsade.dauphine.fr/~airiau/Teaching/CoopGames/2011/coopgames-7\%5B8up\%5D.pdf}{Airiau, \emph{The Shapley Value}}.
+
+\subsection*{\bi{How much of the spectrum is noise?}{特征谱中有多少噪声？}}
+\href{https://arxiv.org/abs/1912.12724}{Bryson \bi{and coauthors}{等}, \emph{Marchenko--Pastur Law with Relaxed Independence Conditions}}
+\bi{give context for the limiting theorem invoked in Section 65. For risk after optimization see}{讨论第 65 节引用的极限定理及推广。优化后的风险参见}
+\href{https://cdar.berkeley.edu/sites/default/files/shepard_paper-2.pdf}{Shepard, \emph{Second Order Risk}}.
+
+\subsection*{\bi{When should a position move?}{仓位何时应调整？}}
+\href{https://www.nber.org/papers/w15205}{G\^arleanu \bi{and}{与} Pedersen, \emph{Dynamic Trading with Predictable Returns and Transaction Costs}}
+\bi{study predictors with different persistence. For rolling plans see}{研究持续性不同的预测。滚动规划参见}
+\href{https://stanford.edu/~boyd/papers/cvx_portfolio.html}{Boyd et al., \emph{Multi-Period Trading via Convex Optimization}}.
+
+\subsection*{\bi{Which cost law and execution schedule?}{冲击模型与执行路径如何选择？}}
+\href{https://arxiv.org/abs/1412.2152}{Zarinelli et al., \emph{Beyond the Square Root}}
+\bi{compare impact specifications. For the execution frontier see}{比较不同冲击函数。执行前沿参见}
+\href{https://static1.squarespace.com/static/5df018ec4c9d61288094246c/t/5e39db229a16b072d97fce9b/1580849954431/Optimal\%2BExecution\%2Bof\%2BPortfolio\%2BTransaction\%2B_\%2BAlmgren\%26Chriss\%2B1999.pdf}{Almgren \bi{and}{与} Chriss, \emph{Optimal Execution of Portfolio Transactions}}.
+\bi{Section 83 keeps only temporary quadratic costs and inventory risk.}{第 83 节只保留暂时二次成本与库存风险。}
+
+\subsection*{\bi{How do we update a belief or optimize tail loss?}{如何更新信念或优化尾部损失？}}
+\href{https://lall.stanford.edu/engr207b/lectures/kalman_filter_2011_02_22_01.pdf}{Lall, \emph{The Kalman Filter}}
+\bi{develops state prediction and measurement updates. For the auxiliary threshold formulation see}{介绍状态预测与观测更新。引入辅助阈值的优化形式参见}
+\href{https://sites.math.washington.edu/~rtr/papers/rtr179-CVaR1.pdf}{Rockafellar \bi{and}{与} Uryasev, \emph{Optimization of Conditional Value-at-Risk}}.
+\bi{Section 96 proves the finite-scenario version including ties.}{第 96 节证明了含有并列情景的有限样本版本。}

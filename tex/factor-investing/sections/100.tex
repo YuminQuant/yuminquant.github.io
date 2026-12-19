@@ -1,0 +1,14 @@
+\section{\bi{Stable IC and falling returns}{IC 稳定而收益下降}}\label{sec:100}
+\bi{On each date standardize a score $z_t$ to equal-weight mean zero and variance one, with $n_t$ names. Scale the reference holding to $h_t^0=k_tz_t/n_t$. Let $a_t=h_t-h_t^0$ be deviations of actual holdings on a common interval and $c_t$ actual cost. Write $s_t$ for cross-sectional return dispersion and $I_t$ for IC. Section 8 gives}{逐日将 $z_t$ 标准化至等权零均值、单位方差，共 $n_t$ 只。参照仓位为 $h_t^0=k_tz_t/n_t$。同一区间实际仓位偏差 $a_t=h_t-h_t^0$，实际费用 $c_t$。记收益截面离散度 $s_t$，IC 为 $I_t$。由第 8 节得}
+\begin{equation}
+R_t=k_tI_ts_t+a_t^\top r_t-c_t.
+\end{equation}
+\bi{For constant scale $k$ average over any block using divisor $T$ in covariance. Expand the centered product and cancel means.}{若规模 $k$ 固定，按区间求均值，协方差除以 $T$。展开中心化乘积并抵消均值，}
+\begin{equation}
+\bar R=k[\bar I\bar s+\operatorname{Cov}_T(I,s)]+\overline{a^\top r}-\bar c.
+\end{equation}
+\bi{Hold IC at 0.04 and scale at one. Compare two single-period accounts in bp.}{固定 IC 为 0.04，规模为一。按基点比较两期账户。}
+\begin{center}\begin{tabular}{lrrrrr}\toprule
+&$s$&$Is$&$a^\top r$&$c$&$R$\\\midrule
+A&150&6&$-1$&1&4\\ B&100&4&$-2$&1.5&0.5\\\bottomrule\end{tabular}\end{center}
+\plotfig{37}{\bi{The 3.5 bp decline consists of 2 bp from dispersion, 1 from holdings and 0.5 from fees. IC is unchanged.}{收益下降 3.5 基点，离散度贡献 2，持仓贡献 1，费用贡献 0.5。IC 没变。}}

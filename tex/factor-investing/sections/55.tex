@@ -1,0 +1,15 @@
+\section{\bi{Four losses and their blind spots}{四种损失各自忽略什么}}\label{sec:55}
+\bi{Write $C=I-\mathbf1\mathbf1^\top/n$ and $u(s)=Cs/\|Cs\|$ for nonconstant inputs. Expand the squared distance of two unit vectors.}{记 $C=I-\mathbf1\mathbf1^\top/n$，对非常数输入令 $u(s)=Cs/\|Cs\|$。展开两个单位向量的距离平方。}
+\begin{equation}
+\tfrac12\|u(s)-u(y)\|^2=(1+1-2u(s)^\top u(y))/2=1-IC(s,y).
+\end{equation}
+\bi{Midranks give the analogous RankIC loss. Inside a strict ordering it is constant. Scores $(1,2,3)$ and $(1,2,30)$ have equal rank loss against any nonconstant target. For target $(1,2,3)$ their MSEs differ by $27^2/3=243$.}{换成平均秩即得秩 IC 损失，严格排序不变时损失恒定。得分 $(1,2,3)$ 和 $(1,2,30)$ 对任一非常数目标的秩损失相等。若目标为 $(1,2,3)$，均方误差相差 $27^2/3=243$。}
+\subsection*{\bi{Can realized data measure regret?}{能否从实现数据衡量效用损失？}}
+\bi{At entry let $y=\mu+\xi$, $E_t\xi=0$, $E_t\xi\xi^\top=V$, with $M\succeq0$ fixed. Put $e=s-\mu$ and use cyclic invariance of trace.}{给定建仓信息，令 $y=\mu+\xi$，$E_t\xi=0$，$E_t\xi\xi^\top=V$，固定 $M\succeq0$。记 $e=s-\mu$，利用迹的循环不变性，}
+\begin{equation}
+\begin{aligned}E_t[(s-y)^\top M(s-y)]&=e^\top Me-2e^\top ME_t\xi+E_t\operatorname{tr}(M\xi\xi^\top)\\&=e^\top Me+\operatorname{tr}(MV).\end{aligned}
+\end{equation}
+\bi{With $M=I/n$ this targets MSE. With $M=V^{-1}/(2\lambda)$ the last term is $n/(2\lambda)$, common across models. Paired differences therefore estimate expected regret differences. Using future returns to fit the metric breaks the conditioning.}{取 $M=I/n$ 对应均方误差。取 $M=V^{-1}/(2\lambda)$ 时末项为各模型共有的 $n/(2\lambda)$，故配对差可估计期望效用损失之差。用未来收益估计度量矩阵会破坏条件推导。}
+\bi{Under constraints score the actual decision. Given entry holdings $h(s)$ and penalty $R$, linearity gives $E_t[R(h)-y^\top h]=R(h)-\mu^\top h$. This covers deterministic fees from a common starting position.}{存在约束时直接评价决策。建仓时已知 $h(s)$ 和惩罚 $R$，线性性给出 $E_t[R(h)-y^\top h]=R(h)-\mu^\top h$。这也涵盖从同一初始持仓出发的确定性费用。}
+\subsection*{\bi{Weighting the dates}{日期权重也影响损失}}
+\bi{For $T$ dates with $n_t$ names, let $L_t$ denote a daily average loss. A row average gives $\sum_t n_t L_t/\sum_t n_t$, whereas a date average gives $\sum_t L_t/T$. Their difference is $\operatorname{Cov}_T(n_t,L_t)/\bar n$ by expanding the centered product. A changing universe can therefore alter model selection even with the same pointwise penalty.}{若 $T$ 个日期各有 $n_t$ 只股票，$L_t$ 为每日平均损失。逐行平均得 $\sum_t n_t L_t/\sum_t n_t$，逐日平均得 $\sum_t L_t/T$。展开中心化乘积得二者之差为 $\operatorname{Cov}_T(n_t,L_t)/\bar n$。即使逐点惩罚相同，股票池变化也可能改变模型选择。}

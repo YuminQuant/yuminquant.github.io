@@ -1,0 +1,10 @@
+\section{\bi{Reconciling implementation shortfall}{执行损耗如何对账}}\label{sec:82}
+\bi{A decision to buy $Q$ units at benchmark $P_0$ reaches the market at midpoint $P_a$. Fills $q_j$ occur at prices $P_j$, with $q=\sum_j q_j\le Q$. Mark at $P_T$. Compare paper profit $Q(P_T-P_0)$ with actual profit $\sum_j q_j(P_T-P_j)-f$ including fees $f$.}{决定按基准 $P_0$ 买入 $Q$ 单位，订单到达市场时中间价为 $P_a$。各笔数量 $q_j$，成交价 $P_j$，$q=\sum_j q_j\le Q$。期末按 $P_T$ 估值。比较纸面利润 $Q(P_T-P_0)$ 与扣费 $f$ 后的实际利润 $\sum_j q_j(P_T-P_j)-f$。}
+\begin{equation}
+\begin{aligned}IS&=Q(P_T-P_0)-qP_T+\sum_j q_jP_j+f\\&=\sum_j q_j(P_j-P_0)+(Q-q)(P_T-P_0)+f\\&=q(P_a-P_0)+\sum_j q_j(P_j-P_a)+(Q-q)(P_T-P_0)+f.\end{aligned}
+\end{equation}
+\bi{The three terms assign delay to filled shares, execution slippage to fills and the full missed move to unfilled shares. Charging delay to all shares instead requires replacing the missed move by $P_T-P_a$ because the extra delay is $(Q-q)(P_a-P_0)$.}{三项依次将延迟分给成交股、到达后滑点分给各次成交、全部错失行情分给未成交股。若所有股份均计延迟，错失行情要改成 $P_T-P_a$，因为多计的延迟为 $(Q-q)(P_a-P_0)$。}
+\subsection*{\bi{What can a tape identify?}{行情记录能识别什么？}}
+\bi{With pre-fill midpoint $M_j$, split $P_j-P_a=(P_j-M_j)+(M_j-P_a)$. The first difference measures execution against the local quote. The second contains both market drift and earlier impact. A causal impact estimate needs a counterfactual unaffected price. For sales negate all price differences and keep fees positive.}{以成交前中间价 $M_j$ 分解 $P_j-P_a=(P_j-M_j)+(M_j-P_a)$。前者衡量相对即时报价的成交偏差，后者兼含市场漂移和先前冲击。识别因果冲击需要无自身交易时的反事实价格。卖出时反转全部价差的符号，费用仍为正。}
+\subsection*{\bi{Keep the denominator fixed}{统一分母}}
+\bi{For a buy, report $10^4 IS/(QP_0)$ bp on intended capital. If only half fills, dividing the same shortfall by $qP_0$ doubles the reported number. When no shares fill that second measure is undefined, even though the missed return is measurable. Drop neither zero-fill orders nor their intended capital from a pooled shortfall rate.}{对买单按计划资金报告 $10^4 IS/(QP_0)$ 基点。若仅成交一半，同一损耗除以 $qP_0$ 会使报告值翻倍。完全未成交时第二种口径无定义，错失收益却可测。合并损耗率时应保留零成交订单与计划资金。}

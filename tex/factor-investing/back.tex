@@ -43,6 +43,7 @@
 \end{center}
 \endgroup
 
+\input{decision-index}
 \clearpage
 \markboth{\bi{Notation}{符号索引}}{}
 \section*{\bi{Notation by context}{按研究场景查阅符号}}
@@ -87,7 +88,8 @@
 \section*{\bi{Reproducing the examples}{如何复现数值示例}}
 \phantomsection\addcontentsline{toc}{part}{\bi{Reproducing the examples}{复现说明}}
 \bi{Use Python 3.8 or later with NumPy. The script generates its own observations. From the repository root run}{使用 Python 3.8 或更新版本，并安装 NumPy。脚本自行产生模拟观测值。在仓库根目录执行以下命令。}
-\begin{quote}\small\ttfamily python3 assets/factors/factor\_examples.py\end{quote}
+\begin{quote}\small\ttfamily python3 assets/factors/factor\_examples.py\\
+python3 tex/factor-investing/scripts/check\_decisions.py\end{quote}
 \bi{The script prints numerical inputs and checks analytic benchmarks. Tables and figures are included in the typesetting project. The PDFs can be compiled without rerunning the simulations.}{脚本输出示例数值并核对解析基准。排版工程已包含表格和图形，编译 PDF 无需重新运行模拟。}
 
 \subsection*{\bi{Experiments and checks}{实验与核对方法}}
@@ -162,3 +164,4 @@
 \bi{derive sensitivity bounds. For active weights and tracking error see the}{推导了灵敏度界。主动权重与跟踪误差的定义见}
 \href{https://docs.mosek.com/MOSEKPortfolioCookbook-a4paper.pdf}{MOSEK Portfolio Optimization Cookbook, \bi{Chapter 7}{第七章}}.
 \endgroup
+\input{decision-reading}

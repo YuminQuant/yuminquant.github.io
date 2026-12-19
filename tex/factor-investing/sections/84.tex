@@ -1,0 +1,13 @@
+\section{\bi{Execution with decaying alpha}{预测衰减下的执行速度}}\label{sec:84}
+\bi{Buy $Q>0$ units over $N$ slots, no inventory risk here. After slot $k$, expected price appreciation to the next slot is $a_k=a\rho^{k-1}$ with $a>0,0<\rho<1$. Buying in slot $j$ captures each remaining increment through slot $N-1$, worth}{分 $N$ 段买入 $Q>0$ 单位，暂不计库存风险。第 $k$ 段到下一段的预期涨幅为 $a_k=a\rho^{k-1}$，$a>0,0<\rho<1$。第 $j$ 段买入可获得直到第 $N-1$ 段的所有剩余涨幅，价值为}
+\begin{equation}
+B_j=\sum_{k=j}^{N-1}a\rho^{k-1}=a\rho^{j-1}\frac{1-\rho^{N-j}}{1-\rho},\qquad B_N=0.
+\end{equation}
+\bi{Maximize $\sum_j(B_j v_j-\eta v_j^2)$ with nonnegative purchases totaling $Q$, $\eta>0$. For budget price $\nu$, each vertex solves $B_j-2\eta v_j-\nu=0$ and negative vertices clip to zero. Summing over positive slots $S$ gives}{在买量非负且合计为 $Q$ 时最大化 $\sum_j(B_j v_j-\eta v_j^2)$，$\eta>0$。给定预算价格 $\nu$，各顶点满足 $B_j-2\eta v_j-\nu=0$，负值截到零。对正买量时段集合 $S$ 求和，}
+\begin{equation}
+v_j=\frac{(B_j-\nu)_+}{2\eta},\quad 2\eta Q=\sum_{j\in S}B_j-|S|\nu,\quad \nu=\frac{\sum_{j\in S}B_j-2\eta Q}{|S|}.
+\end{equation}
+\bi{Since $B_j$ decreases, test prefixes until the last included value exceeds $\nu$ and the next does not. The summed demand falls continuously and strictly while positive, giving a unique price.}{因 $B_j$ 递减，逐一检查前缀，直到最后纳入者高于 $\nu$、下一项不高于它。总需求为正时连续严格递减，故价格唯一。}
+\bi{With $N=3,a=2,\rho=1/2,\eta=1,Q=1$, benefits are $(3,1,0)$. Taking the first alone gives $\nu=1$ and trades $(1,0,0)$. The second is exactly at threshold. Without appreciation the same fixed order splits evenly.}{取 $N=3,a=2,\rho=1/2,\eta=1,Q=1$，收益为 $(3,1,0)$。仅取首段得 $\nu=1$，交易为 $(1,0,0)$。第二段恰好在门槛。若无涨幅，固定订单均分。}
+\subsection*{\bi{How sensitive is the first slice?}{第一笔对预测有多敏感？}}
+\bi{Hold the active prefix fixed and raise only $B_1$ by a small $\Delta$. The budget price rises by $\Delta/|S|$. Thus $v_1$ rises by $\Delta(1-1/|S|)/(2\eta)$ while each other active purchase falls by $\Delta/(2\eta|S|)$. Their changes sum to zero. With one active slot the entire revision goes into the budget price.}{固定活跃前缀，只把 $B_1$ 上调微量 $\Delta$。预算价格增加 $\Delta/|S|$。因此 $v_1$ 上升 $\Delta(1-1/|S|)/(2\eta)$，其余每笔活跃买单减少 $\Delta/(2\eta|S|)$，合计变化为零。若只有一个活跃时段，全部修订都进入预算价格。}

@@ -1,0 +1,15 @@
+\section{\bi{Netting and cross-impact}{内部抵消与交叉冲击}}\label{sec:79}
+\bi{Two desks submit signed cash orders $x,y$ for one security. For linear fees the savings from crossing internally are $c(|x|+|y|-|x+y|)$. Equal signs give zero. Opposite signs give $2c\min(|x|,|y|)$ because the residual is the difference in magnitudes.}{两个策略对同一证券提交有向金额 $x,y$。线性费用下，内部抵消节约 $c(|x|+|y|-|x+y|)$。同向为零，反向时净额为绝对值之差，故节约 $2c\min(|x|,|y|)$。}
+\bi{For convex impact and same-sign orders, aggregation can instead increase cost. At unit coefficient two unit buys together cost $2^{3/2}$ against the separated estimate 2. They consume common liquidity.}{凸冲击下，同向合并反而可能增加费用。单位系数时，两笔单位买单合计费用 $2^{3/2}$，分开估计仅为 2。它们消耗共同流动性。}
+\subsection*{\bi{Several instruments}{多个品种}}
+\bi{Use a simultaneous quadratic cost $C(q)=q^\top Gq/2$ for vectors of signed orders. The skew part vanishes since its scalar quadratic form equals its own negative after transposition. Take $G$ symmetric. Expand both mixed terms.}{对有向订单向量采用同时交易二次成本 $C(q)=q^\top Gq/2$。反对称部分的标量二次型转置后等于自身的相反数，因而为零。取对称 $G$，展开两个混合项，}
+\begin{equation}
+C(x+y)-C(x)-C(y)=\tfrac12(x^\top Gy+y^\top Gx)=x^\top Gy.
+\end{equation}
+\bi{Nonnegative static costs for all orders require and suffice for $G\succeq0$. For diagonal entries $a,b>0$ and off-diagonal $g$, completing the square gives}{所有静态订单费用非负的充要条件为 $G\succeq0$。取对角元 $a,b>0$、非对角元 $g$，配方得}
+\begin{equation}
+2C=a(q_1+gq_2/a)^2+(b-g^2/a)q_2^2.
+\end{equation}
+\bi{Thus $g^2\le ab$. This tests simultaneous costs only. A transient price response requires checking entire trade paths.}{故 $g^2\le ab$。这只检验同时交易。若价格响应会衰减，必须检查整条交易路径。}
+\subsection*{\bi{Who should pay the mixed term?}{混合项由谁承担？}}
+\bi{If one desk goes first it pays $C(x)$ and the second pays $C(y)+x^\top Gy$. Reversing priority assigns the mixed term to the other desk. Averaging the two orders as in Section 61 gives each half. A desk whose order offsets the other's impact can receive a negative marginal cost credit even though total cost stays nonnegative.}{若第一组先交易，它承担 $C(x)$，第二组承担 $C(y)+x^\top Gy$。调换顺序后混合项归另一组。按第 61 节对两种顺序平均，各分一半。抵消其他订单冲击的一方可能得到负的边际费用，即使总费用非负。}

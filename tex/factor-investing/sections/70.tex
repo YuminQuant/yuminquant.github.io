@@ -1,0 +1,23 @@
+\section{\bi{Persistence and the speed of adjustment}{持续性与最优调整速度}}\label{sec:70}
+\bi{Given inherited position $u$ and forecast $s$, maximize the discounted sum of $sw-qw^2/2-\eta(w-u)^2/2$, where $q,\eta>0$, $0<\beta<1$ is the discount factor and tomorrow inherits $w$. Let $s'=\rho s+\epsilon$, $|\rho|<1$, with independent centered innovations of fixed finite variance. Restrict to adapted positions with $E\sum_{t\ge0}\beta^t w_t^2<\infty$.}{已知旧仓 $u$ 与预测 $s$，最大化 $sw-qw^2/2-\eta(w-u)^2/2$ 的贴现和，$q,\eta>0$，贴现因子 $0<\beta<1$，明日继承 $w$。设 $s'=\rho s+\epsilon$，$|\rho|<1$，独立新息均值为零、方差固定且有限。限于适应信息且满足 $E\sum_{t\ge0}\beta^t w_t^2<\infty$ 的持仓。}
+\subsection*{\bi{Complete the Bellman square}{对贝尔曼方程配方}}
+\bi{Try $V(u,s)=-Pu^2/2+Bus+G(s)$. Add $\beta E[V(w,s')\mid s]$ to immediate reward. Collect terms in $w$.}{试取 $V(u,s)=-Pu^2/2+Bus+G(s)$。即时收益加 $\beta E[V(w,s')\mid s]$，合并 $w$ 的同次项。}
+\begin{equation}
+D=q+\eta+\beta P,\quad L=1+\beta\rho B,\quad F(w)=-Dw^2/2+(\eta u+Ls)w.
+\end{equation}
+\bi{For $D>0$ the vertex is $(\eta u+Ls)/D$ and the maximum is $(\eta u+Ls)^2/(2D)$. Include the constant $-\eta u^2/2$ and match coefficients of $u^2$ and $us$.}{若 $D>0$，顶点为 $(\eta u+Ls)/D$，最大值为 $(\eta u+Ls)^2/(2D)$。把常数 $-\eta u^2/2$ 加回，比较 $u^2$ 和 $us$ 的系数，}
+\begin{equation}
+P=\eta-\eta^2/D,\quad B=\eta L/D,\quad a=\eta/D,\quad L=1+\beta\rho a L.
+\end{equation}
+\bi{Thus $P=\eta(1-a)$ and $L=(1-\beta\rho a)^{-1}$. Replace $D$ by $\eta/a$ and multiply its defining equation by $a$.}{于是 $P=\eta(1-a)$，$L=(1-\beta\rho a)^{-1}$。把 $D$ 换为 $\eta/a$，定义式两边同乘 $a$ 得}
+\begin{equation}
+\beta\eta a^2-[q+(1+\beta)\eta]a+\eta=0,\qquad w^*=au+\frac{a s}{\eta(1-\beta\rho a)}.
+\end{equation}
+\bi{The quadratic is positive at zero and equals $-q$ at one. Its positive leading coefficient puts the second root above one. Take the unique root in $(0,1)$. The remaining equation $G(s)=L^2s^2/(2D)+\beta E[G(s')\mid s]$ is solved by summing the discounted first term over future states. This converges because $E_s[s_j^2]\le s^2+\operatorname{Var}(\epsilon)/(1-\rho^2)$.}{二次式在零为正，在一为 $-q$。首项系数为正，另一根大于一。取 $(0,1)$ 内唯一根。余式 $G(s)=L^2s^2/(2D)+\beta E[G(s')\mid s]$ 的解为首项沿未来状态贴现求期望再求和。由于 $E_s[s_j^2]\le s^2+\operatorname{Var}(\epsilon)/(1-\rho^2)$，该和收敛。}
+\subsection*{\bi{Verify the infinite horizon}{核验无限期解}}
+\bi{Write $R_t$ for the immediate reward and $V_t=V(w_{t-1},s_t)$. Subtracting the completed square from its maximum gives}{记即时收益为 $R_t$，$V_t=V(w_{t-1},s_t)$。配方后的最大值减去当前值给出}
+\begin{equation}
+V_t-R_t-\beta E_t[V_{t+1}]=\tfrac{D}{2}(w_t-w_t^*)^2.
+\end{equation}
+\bi{Here $w_t^*$ uses the actual inherited position. Multiply by $\beta^t$, take expectations and sum. Adjacent continuation values cancel. The terminal expectation vanishes since $G$ grows at most quadratically, $\beta^t E[w_t^2]\to0$ by admissibility and $2|us|\le u^2+s^2$. The proposed recursion itself has bounded second moments by summing geometric weights $a^j$ in the $L^2$ triangle inequality. It attains zero gap, proving optimality.}{其中 $w_t^*$ 使用实际继承的持仓。乘 $\beta^t$，取期望再求和，相邻延续价值相消。因 $G$ 至多二次增长，可容许性保证 $\beta^t E[w_t^2]\to0$，且 $2|us|\le u^2+s^2$，终值期望的贴现项趋零。候选递推本身用 $L^2$ 三角不等式对几何权重 $a^j$ 求和可知二阶矩有界。它逐步差额均为零，故为最优。}
+\bi{Rearrange the root equation to $q/\eta=(1-a)(1-\beta a)/a$. The right side has derivative $\beta-1/a^2<0$, so higher costs raise $a$. Persistence $\rho$ changes the coefficient on news, leaving the inventory coefficient fixed in this model.}{整理根方程得 $q/\eta=(1-a)(1-\beta a)/a$，右边导数 $\beta-1/a^2<0$，故费用上升使 $a$ 增大。在此模型中，持续性 $\rho$ 改变新信息的系数，旧仓系数不变。}

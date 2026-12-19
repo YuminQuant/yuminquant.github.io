@@ -1,0 +1,18 @@
+\section{\bi{Why tracking error can surprise}{跟踪误差为何超出预测}}\label{sec:64}
+\bi{Two candidate active books each have true variance $v$. Their independent estimates equal $v-d$ or $v+d$ with equal probability, $0<d<v$. Both estimates are unbiased before selection. Choose the lower estimate. It equals the high value only when both are high.}{两个候选主动组合的真实方差均为 $v$。两个独立估计各以相同概率取 $v-d$ 或 $v+d$，$0<d<v$。选择前均无偏。选估计较低者，只有两者都高时才取高值。}
+\begin{equation}
+E[\hat v_{\rm chosen}]=\tfrac34(v-d)+\tfrac14(v+d)=v-d/2.
+\end{equation}
+\bi{In squared percentage points take $v=36,d=20$. A 4 percent forecast occurs three quarters of the time although true tracking error is 6 percent. Expected estimated variance is 26. Taking its square root differs from averaging forecast volatilities.}{以百分点平方计，取 $v=36,d=20$。真实跟踪误差为百分之六，却有四分之三的概率预测为百分之四。预测方差均值为 26。对它开方与逐次波动率取平均不同。}
+\subsection*{\bi{An audit on new dates}{用后续日期检验}}
+\bi{Let $a_{t+1}$ be an active return innovation centered at the true conditional mean, and $f_t>0$ its forecast variance. Since $f_t$ is known before the return,}{令 $a_{t+1}$ 为扣除真实条件均值的主动收益新息，$f_t>0$ 为预测方差。因 $f_t$ 事先已知，}
+\begin{equation}
+E_t[a_{t+1}^2/f_t]=\operatorname{Var}_t(a_{t+1})/f_t.
+\end{equation}
+\bi{Compare the mean of this ratio on frozen reference books and on optimized holdings. With an estimated mean, a squared mean error divided by $f_t$ enters as well, by Section 54. A large ratio alone cannot identify selection bias. Use the same horizon and account for dependence as in Section 29.}{分别在冻结的参照组合与优化持仓上比较比率均值。若使用估计均值，按第 54 节还会多出均值误差平方除以 $f_t$。单凭比率高不能识别选择偏差。期限要一致，依第 29 节处理相关性。}
+\subsection*{\bi{Separating two sources of bias}{分开两种偏差}}
+\bi{Let $D$ denote optimization data and $h=h(D)$, $\Delta=\hat V-V$. With unbiased entries $\mathbb E_D[\Delta_{ij}]=0$, expand the quadratic form entry by entry and subtract the zero product of means.}{记 $D$ 为优化数据，$h=h(D)$，$\Delta=\hat V-V$。若各元素无偏 $\mathbb E_D[\Delta_{ij}]=0$，逐项展开二次型，再减去为零的均值乘积，}
+\begin{equation}
+\mathbb E_D[h^\top\Delta h]=\sum_{i,j}\operatorname{Cov}_{D}(h_i h_j,\Delta_{ij}).
+\end{equation}
+\bi{With finite moments and a holding fixed independently of the error every covariance vanishes. A negative term means larger weight products tend to coincide with lower estimation errors for that entry. Their sign needs a model or an independent check.}{矩存在且持仓独立于误差时，各协方差为零。负项表明持仓乘积与误差反向变化。总和的符号仍须由模型或独立核验确定。}

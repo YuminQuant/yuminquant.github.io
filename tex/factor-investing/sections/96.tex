@@ -1,0 +1,20 @@
+\section{\bi{Optimizing and allocating expected shortfall}{期望短缺的优化与分摊}}\label{sec:96}
+\bi{For finite scenarios with probabilities $p_j>0$ summing to one, let $L_j=-h^\top r_j$ and $0<a<1$. The Rockafellar--Uryasev objective is}{有限情景概率 $p_j>0$ 合计为一，令 $L_j=-h^\top r_j$，$0<a<1$。Rockafellar 与 Uryasev 的目标为}
+\begin{equation}
+F(t,h)=t+\frac{\sum_jp_j(L_j-t)_+}{1-a}.
+\end{equation}
+\bi{At fixed holdings the left slope is $1-P(L\ge t)/(1-a)$ and the right slope is $1-P(L>t)/(1-a)$ because a tie contributes only from the left. A minimum therefore satisfies}{固定持仓，左导数为 $1-P(L\ge t)/(1-a)$，右导数为 $1-P(L>t)/(1-a)$，因为恰好相等的损失只在左侧贡献斜率。故最小点满足}
+\begin{equation}
+P(L>t)\le1-a\le P(L\ge t).
+\end{equation}
+\bi{Write $b=1-a$. Expand $bF$ at that threshold. The remainder is exactly the required probability mass at the boundary.}{令 $b=1-a$，在该临界值展开 $bF$。余项恰好对应边界上所需的概率质量，}
+\begin{equation}
+bF=\sum_{L_j>t}p_jL_j+[b-P(L>t)]t=\int_a^1Q(u)\,du.
+\end{equation}
+\bi{Thus minimizing $F$ also over a linear feasible set is a linear program after replacing each hinge by $z_j\ge0,\ z_j\ge L_j-t$. Positive coefficients force the smallest feasible slack.}{故在线性约束下同时最小化 $F$ 时，可用 $z_j\ge0,\ z_j\ge L_j-t$ 替换折线项，得到线性规划。正系数使辅助变量取最小可行值。}
+\subsection*{\bi{Which names contributed?}{哪些股票贡献了风险？}}
+\bi{Assign probability mass $m_j=p_j$ above the threshold, zero below, and distribute the remainder among ties with $0\le m_j\le p_j$. For any portfolio, weighting losses by these masses cannot exceed its worst $b$ mass average after division by $b$, since moving mass uphill only increases the sum. Equality holds here. Hence $g=-\sum_j m_j r_j/b$ supports ES from below, and}{临界值以上取 $m_j=p_j$，以下取零，剩余质量在并列情景中分摊，满足 $0\le m_j\le p_j$。对任意组合，把概率质量移向更高损失只会增加加权和，故除以 $b$ 后不超过最坏 $b$ 概率的平均损失。当前持仓取等号。因此 $g=-\sum_j m_j r_j/b$ 是期望短缺的支撑次梯度，且}
+\begin{equation}
+\sum_i h_i g_i=-\sum_j m_j h^\top r_j/b=ES_a.
+\end{equation}
+\bi{Ties can give multiple allocations even when the total is unique.}{并列时总额唯一，各项分摊却可能不唯一。}

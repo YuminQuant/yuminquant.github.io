@@ -1,0 +1,11 @@
+\section{\bi{How impact scales with capital}{冲击如何随资金增长}}\label{sec:75}
+\bi{Let capital be $A>0$, signed trade weights $d_i$ and market turnover in cash over the execution window $V_i>0$. Absolute traded cash is $Q_i=A|d_i|$. Assume average impact per dollar $I_i=k_i(Q_i/V_i)^\gamma$, $k_i\ge0,\gamma>0$. Multiply by traded cash, sum and divide by capital.}{设资金为 $A>0$，有向交易权重为 $d_i$，执行窗口市场成交金额为 $V_i>0$。成交金额绝对值为 $Q_i=A|d_i|$。假设每元平均冲击 $I_i=k_i(Q_i/V_i)^\gamma$，其中 $k_i\ge0,\gamma>0$。乘成交额后求和，再除以资金，}
+\begin{equation}
+C(A,d)=\frac{\sum_i Q_iI_i}{A}=A^\gamma\sum_i k_i V_i^{-\gamma}|d_i|^{1+\gamma}.
+\end{equation}
+\bi{For $\gamma=1/2$ quadrupling capital doubles the return drag at fixed trades. A linear fee per dollar instead gives $\sum_i c_i|d_i|$ independent of capital. If a quote describes marginal impact, integrate it first.}{当 $\gamma=1/2$，订单权重不变时资金翻两番，收益率损耗翻倍。每元线性费用则给出与规模无关的 $\sum_i c_i|d_i|$。若报价描述边际冲击，应先积分。}
+\begin{equation}
+\frac1Q\int_0^Q k(x/V)^\gamma\,dx=\frac{kQ^{\gamma+1}}{QV^\gamma(\gamma+1)}=\frac{k}{1+\gamma}(Q/V)^\gamma.
+\end{equation}
+\subsection*{\bi{When rankings switch}{排名何时反转}}
+\bi{With capital in fixed units, net returns $5-2\sqrt A$ and $3-0.5\sqrt A$ bp tie when $2=1.5\sqrt A$, hence $A=16/9$. The second wins beyond that point until abstention dominates. These coefficients illustrate an assumption. Estimate average shortfall separately by size, participation and duration before extrapolating.}{资金按固定单位计，净收益 $5-2\sqrt A$ 与 $3-0.5\sqrt A$ 基点在 $2=1.5\sqrt A$ 时相等，即 $A=16/9$。此后第二种占优，直到放弃交易更好。系数只用于说明假设。外推前应按订单规模、参与率和时长分别估计平均执行损耗。}

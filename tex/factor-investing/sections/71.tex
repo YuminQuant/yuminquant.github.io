@@ -1,0 +1,13 @@
+\section{\bi{Blending fast and slow forecasts}{快慢预测如何合成}}\label{sec:71}
+\bi{Suppose today's conditional mean is $s_f+s_s$. Each state follows Section 70 with its own persistence $\rho_j$. Innovations can be contemporaneously correlated. The continuation term involving inherited inventory is $w\sum_j B_j\rho_j s_j$ in conditional expectation, before discounting. Thus the same square gives}{当期条件均值为 $s_f+s_s$。两个状态各按第 70 节演化，持续性分别为 $\rho_j$。同期新息可相关。延续价值中库存交互项的条件期望在贴现前为 $w\sum_j B_j\rho_j s_j$。按同样方式配方，}
+\begin{equation}
+L_j=1+\beta\rho_j a L_j,\quad b_j=\frac{a}{\eta(1-\beta a\rho_j)},\quad w_t=aw_{t-1}+b_fs_f+b_ss_s.
+\end{equation}
+\bi{State cross products enter the remaining $G$ only. With noncollinear states, equal-weight aggregation followed by a single coefficient requires $b_f=b_s$. For $a=0.8,\beta=0.95,\rho_f=0.2,\rho_s=0.9$,}{状态间乘积只进入余项 $G$。若状态不共线，先等权合成再乘单个系数要求 $b_f=b_s$。取 $a=0.8,\beta=0.95,\rho_f=0.2,\rho_s=0.9$，}
+\begin{equation}
+\frac{b_s}{b_f}=\frac{1-0.76(0.2)}{1-0.76(0.9)}=\frac{0.848}{0.316}\approx2.68.
+\end{equation}
+\bi{A slow forecast of 1 bp outweighs an opposing fast forecast of 2 bp in the new order component. The raw sum points the other way.}{慢预测 1 基点在订单的新信息部分压过反向的快预测 2 基点，直接相加却指向相反方向。}
+\subsection*{\bi{When separate sleeves work}{何时可以拆开管理}}
+\bi{With initial inventories summing to the total, adding two recursions with the same $a$ reproduces this position by induction. Accounting must still use the net order. For sleeve trades $x,y$, joint squared size is $x^2+y^2+2xy$. Charging separately omits the mixed term. Independent clipping also fails since clipping $2,-1$ separately to $[-1,1]$ gives a sum of zero while clipping their sum gives one.}{若初始分仓合计正确，两个具有相同 $a$ 的递推相加，归纳可得总仓一致。费用仍须按净单核算。分单 $x,y$ 的合计平方为 $x^2+y^2+2xy$，分开收费遗漏混合项。分别截断也会失败，将 $2,-1$ 分别截到 $[-1,1]$ 再相加得零，先相加再截却得一。}
+\plotfig{27}{\bi{Larger cost relative to risk raises retained inventory. The two curves use different discount factors.}{相对风险而言费用越大，保留的旧仓越多。两条曲线采用不同贴现因子。}}

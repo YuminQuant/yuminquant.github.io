@@ -1,0 +1,9 @@
+\section{\bi{A feedback loop in forced selling}{被迫卖出如何形成反馈}}\label{sec:98}
+\bi{Use positive numbers for price losses. Let $W$ map asset shocks into manager losses, $B$ map those losses to sales, and $D$ map sales to the next price shock. Assume fixed nonnegative matrices for a local stress calculation. Starting with shock $x_0$, each incremental round obeys}{用正数表示价格损失。$W$ 将资产冲击映射为管理人损失，$B$ 将损失映射为卖量，$D$ 将卖量映射为下一轮价格冲击。局部压力计算中各矩阵固定且非负。从 $x_0$ 开始，每轮增量满足}
+\begin{equation}
+x_{j+1}=DBW x_j=Mx_j,\quad X_K=\sum_{j=0}^K M^j x_0,\quad(I-M)X_K=(I-M^{K+1})x_0.
+\end{equation}
+\bi{The last equation follows by cancellation. If the spectral radius is below one, $M^j\to0$. Indeed powers of each Jordan block with nonzero eigenvalue are bounded by a polynomial in $j$ times an exponentially decaying factor, while zero blocks eventually vanish. Hence $X_\infty=(I-M)^{-1}x_0$.}{末式由相消得到。若谱半径小于一，则 $M^j\to0$。非零特征值的约旦块乘方至多为关于 $j$ 的多项式乘指数衰减项，零特征值块最终消失。因此 $X_\infty=(I-M)^{-1}x_0$。}
+\subsection*{\bi{Who contributes to amplification?}{谁在放大冲击？}}
+\bi{With one asset and two desks selling $b_i$ per unit loss on exposure $w_i$, price impact per sale $d$ gives $m=d(b_1w_1+b_2w_2)$. If contributions are 0.3 and 0.5, a one percent initial loss grows to $1/(1-0.8)=5$ percent.}{单一资产、两个策略，暴露 $w_i$，每单位损失卖出 $b_i$，单位卖量冲击 $d$，得 $m=d(b_1w_1+b_2w_2)$。若两者贡献 0.3 和 0.5，初始百分之一损失放大到百分之 $1/(1-0.8)=5$。}
+\plotfig{36}{\bi{Cumulative loss divided by initial shock. At unit feedback the sum grows linearly. Finite inventory ultimately invalidates the fixed-coefficient model.}{累计损失除以初始冲击。反馈系数为一时线性增加，库存有限最终会使固定系数模型失效。}}

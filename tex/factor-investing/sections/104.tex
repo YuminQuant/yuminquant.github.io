@@ -1,0 +1,13 @@
+\section{\bi{Monitoring from forecast to cash}{从预测到现金的监测}}\label{sec:104}
+\bi{Define a matured vector of forecast, risk and cost diagnostics $d_t$ from Section 102. Before scoring them, reconcile Section 99. For actual net return $R_t$ and ledger lines $L_{jt}$ in the same capital units define}{按第 102 节构建已经到期的预测、风险与费用诊断向量 $d_t$。评分之前先按第 99 节对账。实际净收益 $R_t$ 与分项 $L_{jt}$ 使用同一资金口径，定义}
+\begin{equation}
+b_t=R_t-\sum_j L_{jt},\qquad \frac{W_T-W_0}{W_0}=\sum_{t=1}^T\frac{W_{t-1}}{W_0}\left(b_t+\sum_jL_{jt}\right).
+\end{equation}
+\bi{The identity follows by summing $W_t-W_{t-1}=W_{t-1}R_t$ without external flows. Investigate a residual beyond rounding before testing a model. For active PnL use a separate benchmark ledger and subtract the two wealth changes.}{假设无外部资金流，逐期加总 $W_t-W_{t-1}=W_{t-1}R_t$ 即得。若残差超过舍入范围，先查账再检验模型。主动损益应另设基准账本，再将两条财富变化相减。}
+\subsection*{\bi{An alarm budget across time}{跨期分配误报预算}}
+\bi{Suppose each of $m$ prespecified diagnostics yields a valid null p-value $p_{jt}$ at look $t$, meaning $P(p_{jt}\le u)\le u$ under its null. Spend total budget $\alpha$ using}{设 $m$ 项预先指定的诊断在第 $t$ 次查看时各给出有效的检验概率值 $p_{jt}$，即在相应原假设下 $P(p_{jt}\le u)\le u$。按下式分配总预算 $\alpha$，}
+\begin{equation}
+a_{jt}=\frac{\alpha}{m\,t(t+1)},\qquad \sum_{t=1}^T\sum_{j=1}^m a_{jt}=\alpha\sum_{t=1}^T(1/t-1/(t+1))=\alpha(1-1/(T+1)).
+\end{equation}
+\bi{By the union bound the probability of any false alert is at most $\alpha$ even as $T$ grows without bound. Dependence between looks is allowed. Invalid per-look tests or unlogged metric selection invalidate the guarantee. The price is declining power at late looks.}{由并集界，即使 $T$ 趋于无穷，至少一次误报的概率至多为 $\alpha$。允许各次查看相关。若单次检验无效或事后选择未记录指标，保证失效。代价是后期检验功效降低。}
+\plotfig{38}{\bi{Cumulative fraction of the alert budget used by look $T$. The remaining fraction is $1/(T+1)$.}{第 $T$ 次查看时累计使用的误报预算比例，剩余 $1/(T+1)$。}}

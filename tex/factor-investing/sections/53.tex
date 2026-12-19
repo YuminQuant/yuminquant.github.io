@@ -1,0 +1,14 @@
+\section{\bi{Scale, leverage and the first trade}{尺度、杠杆与第一笔订单}}\label{sec:53}
+\bi{Multiplying a nonconstant score by $k>0$ scales covariance and standard deviation equally, preserving IC against a nonconstant return. Suppose the score already equals $\mu$. Section 52 then selects $kh_*$. Substitute $\mu=\lambda Vh_*$ to get}{非常数得分乘 $k>0$，协方差与标准差同比缩放，对非常数收益的 IC 不变。若得分原本等于 $\mu$，第 52 节的规则会选择 $kh_*$。代入 $\mu=\lambda Vh_*$ 得}
+\begin{equation}
+\begin{aligned}U(kh_*)&=k\mu^\top h_*-\tfrac{\lambda k^2}2 h_*^\top Vh_*\\&=(2k-k^2)U(h_*),\quad U(h_*)=\tfrac{\mu^\top V^{-1}\mu}{2\lambda}.\end{aligned}
+\end{equation}
+\bi{At twice the correct scale the mean doubles and variance quadruples. Utility falls to zero. With the fixed risk target of Section 51 the scale cancels instead.}{放大两倍后，均值翻倍，方差变为四倍，效用降至零。若按第 51 节固定风险目标，尺度会相消。}
+\subsection*{\bi{Crossing a ticket threshold}{跨过交易门槛}}
+\bi{From zero, choose independent long positions with unit curvature and fee $c=2$ bp. Completing the square locates each vertex. A negative vertex projects to zero.}{从零建立独立多头仓位，二次项曲率为一，费用 $c=2$ 基点。配方确定各自顶点，负顶点投影到零。}
+\begin{equation}
+\begin{aligned}(ks_i-c)w_i-w_i^2/2&=(ks_i-c)^2/2-(w_i-ks_i+c)^2/2,\\w_i(k)&=\max(ks_i-c,0).\end{aligned}
+\end{equation}
+\bi{For $s=(3,1.5)$ positions move from $(1,0)$ to $(4,1)$ as $k$ goes from one to two. Even normalizing both books afterward leaves different names. Proportional rescaling of the entire objective would also change the assumed fee.}{取 $s=(3,1.5)$，仓位由 $(1,0)$ 变为 $(4,1)$，对应 $k$ 从一变为二。即使事后归一化，持股名单仍不同。若同比放大整个目标函数，则也改变了单位费率假设。}
+\subsection*{\bi{Recover a scale from positions?}{能从持仓反推尺度吗？}}
+\bi{Without fees or limits the position is $V^{-1}(ks)/\lambda$. Two parameter pairs with identical $k/\lambda$ are observationally equivalent. With fees fixed in bp, rescaling only $k$ and $\lambda$ by $a>0$ divides the relative fee by $a$ after dividing the objective by $a$. That breaks the equivalence whenever a marginal order changes.}{无费用且无限制时，仓位为 $V^{-1}(ks)/\lambda$。若两组参数的 $k/\lambda$ 相等，单靠观察持仓无法区分它们。费用以基点固定时，只把 $k$ 与 $\lambda$ 同乘 $a>0$，目标函数再除以 $a$，相对费率等于原来除以 $a$。只要边际订单改变，等价性就被打破。}

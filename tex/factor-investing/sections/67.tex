@@ -1,0 +1,14 @@
+\section{\bi{A risk direction missing from the model}{风险模型遗漏的方向}}\label{sec:67}
+\bi{Suppose modeled covariance is $V_0=XFX^\top+dI$ with $F\succeq0,d>0$. A missing common shock with variance $\tau^2$ loads on vector $z$, independent of modeled shocks. Assume $X^\top z=0$, $\mathbf1^\top z=0$, $z^\top z=n$. A nonzero forecast proportional to $z$ gives an unconstrained optimum $h=kz$, $k\ne0$, since $V_0z=dz$.}{设建模协方差 $V_0=XFX^\top+dI$，$F\succeq0,d>0$。遗漏的共同冲击与已建模冲击独立，方差 $\tau^2$，载荷为 $z$。设 $X^\top z=0$，$\mathbf1^\top z=0$，$z^\top z=n$。因 $V_0z=dz$，与 $z$ 成比例的非零预测使无约束最优仓位取 $h=kz$，$k\ne0$。}
+\begin{equation}
+V=V_0+\tau^2zz^\top,\quad h^\top V_0h=k^2dn,\quad \tau^2(h^\top z)^2=\tau^2 k^2n^2.
+\end{equation}
+\bi{Divide the sum of the last two quantities by the modeled variance. Every monitored exposure is zero and yet}{将后两项之和除以预测方差。所有监控暴露均为零，仍有}
+\begin{equation}
+\frac{h^\top Vh}{h^\top V_0h}=1+n\tau^2/d.
+\end{equation}
+\bi{If $n=400$, $\sqrt d=200$ bp and $\tau=10$ bp, the omitted component doubles variance. Its standard deviation per unit loading is only five percent of specific volatility.}{若 $n=400$，$\sqrt d=200$ 基点，$\tau=10$ 基点，遗漏项使方差翻倍。每单位载荷的冲击标准差仅为特异波动率的百分之五。}
+\subsection*{\bi{Diagnostic without hindsight}{避免后见之明的诊断}}
+\bi{Freeze a candidate exposure before entry. Project later model residuals $u$ onto it. Under this construction $u=z f+\epsilon$, so $z^\top u/n=f+z^\top\epsilon/n$ has variance $\tau^2+d/n$ if the specific covariance is $dI$. Compare that series with $d/n$ on fresh dates. Choosing the direction after seeing losses requires another holdout.}{建仓前冻结候选暴露，将后续模型残差 $u$ 投影到它上面。在此构造中 $u=z f+\epsilon$，所以 $z^\top u/n=f+z^\top\epsilon/n$ 的方差为 $\tau^2+d/n$，其中假设特异协方差为 $dI$。用新日期与 $d/n$ 比较。若方向是亏损之后才选的，还要另留验证样本。}
+\subsection*{\bi{Which positions hedge the shock?}{哪些持仓对冲了冲击？}}
+\bi{For any trade $a$ with $a^\top z=0$, the omitted variance $\tau^2(a^\top z)^2$ vanishes. Penalizing a candidate exposure adds $\lambda\tau^2(a^\top z)^2/2$ to the risk charge. Only the component along the proposed loading is taxed. Adding a uniform diagonal charge would penalize even its orthogonal complement.}{对任意满足 $a^\top z=0$ 的交易 $a$，遗漏方差 $\tau^2(a^\top z)^2$ 为零。惩罚候选暴露相当于增加 $\lambda\tau^2(a^\top z)^2/2$ 的风险费用。只有沿该载荷的分量付费。若统一提高对角项，正交补上的仓位也会付费。}

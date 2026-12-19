@@ -1,0 +1,14 @@
+\section{\bi{A useful score with zero unconditional IC}{无条件 IC 为零的有效信号}}\label{sec:87}
+\bi{Let $S=\pm1$ with equal probabilities be independent of centered unit-variance $X$. Observe a proxy $Z=\pm1$ correct with probability $p$ in either state, independently of $X$ given $S$. Let $Y=bSX+\epsilon$ where noise has mean zero conditional on $S,X,Z$ and variance $\sigma^2>0$. Then}{令等概率状态 $S=\pm1$ 独立于零均值、单位方差的 $X$。观察代理 $Z=\pm1$，在两种状态下正确率同为 $p$，给定 $S$ 后与 $X$ 独立。设 $Y=bSX+\epsilon$，噪声给定 $S,X,Z$ 时均值为零，方差为 $\sigma^2>0$。则}
+\begin{equation}
+E[XY]=bE[S]E[X^2]=0,\qquad E[Y^2]=b^2+\sigma^2.
+\end{equation}
+\bi{By symmetry $P(Z=z)=p/2+(1-p)/2=1/2$. Bayes gives $P(S=z\mid Z=z)=(p/2)/(1/2)=p$. Independence of $X$ from the pair then gives}{由对称性 $P(Z=z)=p/2+(1-p)/2=1/2$。贝叶斯公式给出 $P(S=z\mid Z=z)=(p/2)/(1/2)=p$。又因 $X$ 与该二元组独立，}
+\begin{equation}
+E[Y\mid X,Z]=bX[pZ-(1-p)Z]=b(2p-1)ZX.
+\end{equation}
+\bi{Since $ZX$ is centered with variance one, multiplying by it and averaging gives}{因 $ZX$ 均值为零且方差为一，两边同乘该变量再取期望得}
+\begin{equation}
+IC(ZX,Y)=\frac{b(2p-1)}{\sqrt{b^2+\sigma^2}}.
+\end{equation}
+\bi{At $p=0.7$ a perfect-state IC of 0.05 becomes 0.02. With the same scalar risk penalty the attainable quadratic utility scales with the squared forecast, retaining only $0.4^2=16\%$ by Section 57. Using a regime identified from future returns would silently replace the proxy by the oracle.}{当 $p=0.7$，完美状态下 0.05 的 IC 降为 0.02。固定标量风险惩罚，第 57 节给出最优二次效用随预测平方缩放，只剩 $0.4^2=16\%$。用未来收益识别状态等于偷偷换成理想模型。}

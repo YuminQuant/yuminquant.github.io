@@ -1,0 +1,18 @@
+\section{\bi{Noise, drawdown or structural break?}{噪声、回撤还是结构变化？}}\label{sec:92}
+\bi{Compare two prespecified models for nonoverlapping daily diagnostics $x_t$. Under stability they are independent Gaussian with mean $m_0$ and variance $s^2>0$. Under a break at date $k$ the mean from $k$ onward becomes $m_1$. For one affected date, subtract log densities and factor the difference of squares.}{对不重叠日度指标 $x_t$ 比较两个预设模型。稳定时独立高斯，均值 $m_0$，方差 $s^2>0$。若在日期 $k$ 突变，从 $k$ 开始均值变为 $m_1$。对受影响的一天，两个对数密度相减并作平方差分解，}
+\begin{equation}
+\ell_t=\frac{(x_t-m_0)^2-(x_t-m_1)^2}{2s^2}=\frac{m_1-m_0}{s^2}\left(x_t-\frac{m_1+m_0}2\right).
+\end{equation}
+\bi{An unknown onset requires summing likelihoods across alternatives. Give no break prior mass $\pi_0$ and candidate dates positive masses $\pi_k$ summing to $1-\pi_0$. Divide Bayes' numerator and denominator by the stable likelihood.}{起点未知时要按备选日期加权似然。无突变先验质量为 $\pi_0$，各候选日正质量 $\pi_k$ 合计 $1-\pi_0$。贝叶斯公式分子分母同除稳定模型的似然，}
+\begin{equation}
+P(\text{break}\mid x_{1:T})=\frac{B}{\pi_0+B},\qquad B=\sum_{k=1}^T\pi_k\exp\left(\sum_{t=k}^T\ell_t\right).
+\end{equation}
+\subsection*{\bi{Can we identify permanence?}{能否识别永久失效？}}
+\bi{For a temporary shift through $j$, stop the inner sum at $j$. If recovery comes after $T$, both alternatives assign exactly the same likelihood so their posterior odds equal prior odds. A drawdown alone cannot establish permanence.}{若只暂时改变到 $j$，内层求和在 $j$ 截止。若恢复发生于 $T$ 之后，暂时与永久两种情形似然相同，后验赔率仍为先验赔率。仅凭回撤无法确认永久失效。}
+\bi{Use a slope or transformed IC for Gaussian modeling. A bounded raw IC can only approximately follow that law. Serial dependence changes the joint likelihood. Freeze priors and monitoring rules before repeated inspection.}{高斯建模宜选斜率或变换后的 IC。有界原始 IC 只能近似服从该分布。序列相关会改变联合似然。反复观察前应固定先验和监测规则。}
+\subsection*{\bi{When is switching justified in the model?}{模型内何时值得切换？}}
+\bi{Stopping a healthy signal costs $A>0$ and continuing a broken one costs $B_0>0$. Let $p$ be posterior break probability. With correct choices costing zero, stopping costs $(1-p)A$ in expectation and continuing costs $pB_0$. Rearrange to obtain}{停用健康信号损失 $A>0$，继续用失效信号损失 $B_0>0$，记后验突变概率为 $p$。正确决策损失为零时，停用的期望代价为 $(1-p)A$，继续用为 $pB_0$。整理得}
+\begin{equation}
+(1-p)A<pB_0\quad\Longleftrightarrow\quad p>A/(A+B_0).
+\end{equation}
+\bi{This is a single decision. Future learning and re-entry costs require continuation values.}{这是一次性决策。若考虑未来学习与恢复使用的成本，还要加入延续价值。}

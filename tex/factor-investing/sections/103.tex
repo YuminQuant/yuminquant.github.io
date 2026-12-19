@@ -1,0 +1,18 @@
+\section{\bi{Comparing two optimizers fairly}{两个优化器如何公平比较}}\label{sec:103}
+\bi{At a common date let $R_t(P,u)$ be realized net return from rule $P$ initialized at inventory $u$, including a specified fill model. Live policies A and B reach different inventories $u_A,u_B$. Add and subtract a replay of B at A's starting state.}{同一日期上，$R_t(P,u)$ 表示策略 $P$ 从库存 $u$ 开始并按指定成交模型得到的实现净收益。运行中的 A 和 B 分别到达 $u_A,u_B$。在差额中加减 B 从 A 起点回放的结果，}
+\begin{equation}
+\begin{aligned}R_t(B,u_B)-R_t(A,u_A)&=[R_t(B,u_A)-R_t(A,u_A)]\\&\quad+[R_t(B,u_B)-R_t(B,u_A)].\end{aligned}
+\end{equation}
+\bi{The first contrast changes today's rule only. The second prices inherited inventory under B. Reversing the reference produces another exact split. Average the two splits for a symmetric allocation as in Section 61. Only use states in which both actions can be evaluated.}{首项只换当天规则，次项按 B 衡量继承库存。交换参照也得到精确分解。按第 61 节平均两种分解即可对称分配。只使用两个动作都能评价的状态。}
+\subsection*{\bi{Can the tape answer the question?}{历史行情能否回答反事实问题？}}
+\bi{For a finite action set let $Y(a)$ be potential net reward and $A$ the logged action. Assume observed $Y=Y(A)$, conditional independence $Y(a)\perp A\mid X$ and known positive logging probability $p_a(X)$ on the desired action. Then}{在有限动作集上，$Y(a)$ 为潜在净收益，$A$ 为记录的动作。假设观测 $Y=Y(A)$，条件独立 $Y(a)\perp A\mid X$，目标动作的记录概率 $p_a(X)$ 已知且为正，则}
+\begin{equation}
+\begin{aligned}E\left[\frac{\mathbf1_{\{A=a\}}Y}{p_a(X)}\mid X\right]&=\frac{P(A=a\mid X)}{p_a(X)}E[Y(a)\mid A=a,X]\\&=E[Y(a)\mid X].\end{aligned}
+\end{equation}
+\bi{If the old rule never placed that order, division by zero signals missing support. Market impact can change the future state. This one-step identity cannot establish a whole alternative trading path. Label simulated fills and compare full paths separately.}{旧规则从未提交该订单时，分母为零提示缺少支持。市场冲击还会改变未来状态。此单步恒等式无法识别完整替代路径。模拟成交应标明，并另行比较全路径。}
+\subsection*{\bi{Why a rare action is noisy}{罕见动作的估计为何不稳定}}
+\bi{For the displayed weighted observation $Z$, squaring the indicator leaves it unchanged. Applying the same conditional argument with squared outcomes gives}{记上式加权观测为 $Z$。指示变量平方仍等于自身，对收益平方重复条件推导得}
+\begin{equation}
+E[Z^2\mid X]=\frac{p_a(X)E[Y(a)^2\mid X]}{p_a(X)^2}=\frac{E[Y(a)^2\mid X]}{p_a(X)}.
+\end{equation}
+\bi{With a fixed positive second moment this grows without bound as logging probability approaches zero. Trimming large weights trades variance for a change of estimand or bias.}{在二阶矩固定且非零时，记录概率趋零使该值无界增大。截断大权重可减少方差，但会改变估计目标或引入偏差。}

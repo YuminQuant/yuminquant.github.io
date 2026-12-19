@@ -1,0 +1,18 @@
+\section{\bi{Robust forecasts and risk penalties}{稳健预测与风险惩罚}}\label{sec:68}
+\bi{Let plausible means be $\hat\mu+Lu$ for $\|u\|\le r$. For a fixed holding, Cauchy--Schwarz gives $u^\top L^\top h\ge-r\|L^\top h\|$. If $L^\top h\ne0$, choose $u=-rL^\top h/\|L^\top h\|$. Otherwise every perturbation ties. Thus}{设可能均值为 $\hat\mu+Lu$，$\|u\|\le r$。持仓固定时，由柯西不等式得 $u^\top L^\top h\ge-r\|L^\top h\|$。若 $L^\top h\ne0$ 则取 $u=-rL^\top h/\|L^\top h\|$，否则所有扰动等价。故}
+\begin{equation}
+\min_{\|u\|\le r}h^\top(\hat\mu+Lu)=h^\top\hat\mu-r\|L^\top h\|.
+\end{equation}
+\bi{Separately allow symmetric covariance errors $\|E\|_2\le b$. Since $h^\top Eh\le\|h\|\|Eh\|\le b\|h\|^2$ and $E=bI$ attains it while preserving positive definiteness, independent uncertainty sets yield worst-case utility}{另允许对称协方差扰动 $\|E\|_2\le b$。由于 $h^\top Eh\le\|h\|\|Eh\|\le b\|h\|^2$，且取 $E=bI$ 达到上界并保持正定，两个不确定集可独立取值时最坏效用为}
+\begin{equation}
+h^\top\hat\mu-r\|L^\top h\|-\tfrac\lambda2 h^\top(V+bI)h.
+\end{equation}
+\subsection*{\bi{When is cash optimal?}{何时最优持仓为零？}}
+\bi{Let $L=I$ without other constraints. If $\|\hat\mu\|\le r$, the first two terms sum to at most zero. Otherwise take $h=t\hat\mu/\|\hat\mu\|$. Its linear gain $t(\|\hat\mu\|-r)$ dominates the quadratic cost for small $t>0$. Thus the threshold is exact.}{无其他约束且 $L=I$。若 $\|\hat\mu\|\le r$，前两项之和至多为零。否则取 $h=t\hat\mu/\|\hat\mu\|$，线性收益 $t(\|\hat\mu\|-r)$ 在 $t>0$ 足够小时压过二次费用。故门槛精确成立。}
+\bi{The radius prices uncertainty about means. Calibrate it on past forecast errors at the estimation horizon. Return volatility includes irreducible noise and generally measures something different.}{半径刻画均值估计的不确定性，应在相符期限上利用历史估计误差校准。收益波动还含不可消除的噪声，两者含义不同。}
+\subsection*{\bi{An exact shrinkage rule}{精确的收缩规则}}
+\bi{Take $V=vI$ and $L=I$. At fixed norm $t$ the best direction aligns with $\hat\mu$ by Cauchy--Schwarz. Substitute that direction and differentiate the resulting quadratic in $t\ge0$.}{取 $V=vI$ 和 $L=I$。固定范数 $t$ 时，由柯西不等式知最佳方向与 $\hat\mu$ 一致。代入方向后对 $t\ge0$ 上的二次式求导，}
+\begin{equation}
+J(t)=t(\|\hat\mu\|-r)-\tfrac\lambda2(v+b)t^2,\qquad t_*=\frac{(\|\hat\mu\|-r)_+}{\lambda(v+b)}.
+\end{equation}
+\bi{Mean uncertainty subtracts a hurdle before sizing. Variance uncertainty changes the slope after entry.}{均值不确定性先扣门槛，方差不确定性改变入场后的仓位斜率。}

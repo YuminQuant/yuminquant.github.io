@@ -1,0 +1,15 @@
+\section{\bi{Which loss does a risk statistic measure?}{风险指标衡量哪种损失}}\label{sec:95}
+\bi{Take positive numbers to mean losses. Let $L$ equal 0, 2 or 10 percent with probabilities 0.94, 0.05 and 0.01. In percentage points $E[L]=0.2$ and $E[L^2]=1.2$. The standard deviation is $\sqrt{1.2-0.2^2}\approx1.077$. Define the lower quantile $Q(u)=\inf\{x:P(L\le x)\ge u\}$.}{以正数表示损失。$L$ 以 0.94、0.05、0.01 的概率取百分之零、二、十。按百分点计，$E[L]=0.2$，$E[L^2]=1.2$，标准差 $\sqrt{1.2-0.2^2}\approx1.077$。定义下分位数 $Q(u)=\inf\{x:P(L\le x)\ge u\}$。}
+\bi{At confidence $a=0.95$, the distribution crosses 0.95 at 2. The upper five percent consists of four percentage points of mass at 2 and one at 10. Consequently}{置信度 $a=0.95$ 时，分布函数在 2 处越过 0.95。最坏百分之五包括取值 2 的四个百分点概率和取值 10 的一个百分点概率。因此}
+\begin{equation}
+\operatorname{VaR}_a=Q(a)=2,\quad ES_a=\frac{\int_a^1Q(u)\,du}{1-a}=\frac{0.04(2)+0.01(10)}{0.05}=3.6.
+\end{equation}
+\bi{Conditioning on $L\ge2$ instead gives $0.2/0.06\approx3.33$. It includes too much probability at the threshold.}{改成对 $L\ge2$ 取条件均值得 $0.2/0.06\approx3.33$，包含了过多的临界点概率。}
+\subsection*{\bi{Order matters for drawdown}{回撤取决于顺序}}
+\bi{For positive wealth $W_t$ define $D=\max_t(1-W_t/\max_{s\le t}W_s)$ including initial wealth. Compare two paths starting at 100.}{对正财富 $W_t$ 定义 $D=\max_t(1-W_t/\max_{s\le t}W_s)$，峰值包含初始财富。比较两条从 100 开始的路径。}
+\begin{center}\begin{tabular}{lrrr r}\toprule
+\bi{Returns in percent}{百分比收益}&$W_1$&$W_2$&$W_3$&$D$\\\midrule
+$-10,-10,+20$&90&81&97.2&19\%\\$-10,+20,-10$&90&108&97.2&10\%\\\bottomrule\end{tabular}\end{center}
+\bi{The second path resets its peak at 108. Both terminal wealth and all one-period empirical distributions agree. Permutation destroys the drawdown information.}{第二条路径在 108 刷新峰值。两条路径的终值与单期经验分布完全相同，打乱时序却会破坏回撤信息。}
+\subsection*{\bi{Preserving the path}{保留路径信息}}
+\bi{Let $P_t=\max(P_{t-1},W_t)$ with $P_0=W_0$. Given yesterday's maximum drawdown $D_{t-1}$ the only new candidate trough is today's wealth. Hence $D_t=\max(D_{t-1},1-W_t/P_t)$ starting at $D_0=0$. This recursion needs only two running numbers once wealth is known.}{设 $P_t=\max(P_{t-1},W_t)$，$P_0=W_0$。若昨日为止最大回撤为 $D_{t-1}$，唯一新增候选低点是今日财富。故从 $D_0=0$ 开始递推 $D_t=\max(D_{t-1},1-W_t/P_t)$。给定财富路径，只需维护两个数。}

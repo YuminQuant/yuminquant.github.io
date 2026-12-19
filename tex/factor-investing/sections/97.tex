@@ -1,0 +1,14 @@
+\section{\bi{Crowding in holdings and orders}{持仓拥挤与订单拥挤}}\label{sec:97}
+\bi{Let columns $w_j$ store positions in cash and $d_j$ projected signed cash trades. A common position does not imply simultaneous selling. For positive expected traded cash $V_i$ and impact weights $k_i>0$, set $D=\operatorname{diag}(k_i/V_i)$ and stack orders in $Q$. Define}{令列 $w_j$ 表示持仓金额，$d_j$ 为预期有向交易金额。共同持仓不必导致同步卖出。对正的预计成交金额 $V_i$ 与冲击权重 $k_i>0$，设 $D=\operatorname{diag}(k_i/V_i)$，把订单叠成 $Q$。定义}
+\begin{equation}
+G=Q^\top DQ,\qquad G_{jk}=\sum_i k_i d_{ij}d_{ik}/V_i.
+\end{equation}
+\bi{For any vector $a$, $a^\top Ga=\|D^{1/2}Qa\|^2\ge0$. Under a local quadratic impact law, total cost for all desks is}{任意向量 $a$ 满足 $a^\top Ga=\|D^{1/2}Qa\|^2\ge0$。采用局部二次冲击模型，所有策略总成本为}
+\begin{equation}
+\tfrac12\mathbf1^\top G\mathbf1=\tfrac12\sum_jG_{jj}+\sum_{j<k}G_{jk}.
+\end{equation}
+\bi{For nonzero columns normalize by $\sqrt{G_{jj}G_{kk}}$ to get a cosine in liquidity-weighted coordinates. Apply the same calculation separately to the holding columns. A high holdings cosine paired with negative order cosine means the desks own similar names but may supply liquidity to one another.}{非零列可用 $\sqrt{G_{jj}G_{kk}}$ 归一化得到流动性加权坐标中的余弦。对持仓列另算一次。若持仓余弦高而订单余弦为负，策略持股相似却可能相互提供流动性。}
+\subsection*{\bi{One illiquid name}{一只低流动性股票}}
+\bi{Let $D=\operatorname{diag}(1,9)$ and $d_1=(1,1),d_2=(-1,1)$. The ordinary dot product vanishes. Weighted cross impact is $-1+9=8$, each squared norm is 10, and the cosine is 0.8. Joint cost is $5+5+8=18$. Check the units and the assumed liquidation horizon before interpreting this as crowding.}{取 $D=\operatorname{diag}(1,9)$，$d_1=(1,1),d_2=(-1,1)$。普通内积为零。加权交叉冲击为 $-1+9=8$，两个范数平方都是 10，余弦为 0.8。联合成本 $5+5+8=18$。解释为拥挤之前要核对单位及假设清算期限。}
+\subsection*{\bi{Cancel the common flow}{抵消共同订单}}
+\bi{Allow a hedge of size $a$ in the second trade direction. Total cost is $(G_{11}+2aG_{12}+a^2G_{22})/2$. Its derivative $G_{12}+aG_{22}$ vanishes at $a=-8/10$. Substitution gives $(10-64/10)/2=1.8$. If only nonnegative sizes are allowed, the minimum is at zero. This calculation excludes the hedge's return.}{允许沿第二个交易方向加入规模 $a$ 的对冲。总成本 $(G_{11}+2aG_{12}+a^2G_{22})/2$，导数 $G_{12}+aG_{22}$ 在 $a=-8/10$ 为零。代入得 $(10-64/10)/2=1.8$。若规模只能非负，则零处最小。这里只比较费用，尚未计对冲本身的收益。}

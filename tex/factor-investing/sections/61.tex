@@ -1,0 +1,11 @@
+\section{\bi{Sharing credit among correlated inputs}{相关因子的贡献如何分摊}}\label{sec:61}
+\bi{Let $v(S)$ be a fixed evaluation of a procedure using subset $S$ of $p$ inputs in the library $N$. Retrain with the same data clock and budget, including for the empty baseline. In a uniform random permutation, input $i$ follows exactly the set $S$ in $|S|!(p-|S|-1)!$ orders, from permuting each side independently.}{设 $v(S)$ 按固定口径评价从含 $p$ 个输入的因子库 $N$ 中选出子集 $S$ 的流程。包括空集基线在内，都用相同数据时点和预算重训。在均匀随机排列中，输入 $i$ 之前恰为集合 $S$ 的排列有 $|S|!(p-|S|-1)!$ 个，因为前后可独立排列。}
+\begin{equation}
+ \phi_i=\sum_{S\subseteq N\setminus\{i\}}\frac{|S|!(p-|S|-1)!}{p!}\big[v(S\cup\{i\})-v(S)\big].
+\end{equation}
+\bi{For each ordering, adding contributions cancels every intermediate value. Averaging preserves that telescoping sum, so $\sum_i\phi_i=v(N)-v(\varnothing)$. This Shapley allocation depends on the game, including its benchmark and cost model.}{逐个排列相加时所有中间值相消。取平均仍有 $\sum_i\phi_i=v(N)-v(\varnothing)$。这个 Shapley 分配取决于所定义的博弈，包括基准和费用模型。}
+\subsection*{\bi{Two overlapping signals}{两个信息重叠的信号}}
+\bi{Suppose the empty, A, B and joint values are $0,4,3,5$ bp. The first entrant gets its standalone value. The second gets only the extra payoff.}{假设空集、A、B 与联合价值为 $0,4,3,5$ 基点。先加入者得到独立价值，后加入者只得到增量。}
+\begin{center}\begin{tabular}{lrr}\toprule\bi{Order}{加入顺序}&A&B\\\midrule
+$A,B$ &4&$5-4=1$\\ $B,A$ &$5-3=2$&3\\\midrule\bi{Mean}{均值}&3&2\\\bottomrule\end{tabular}\end{center}
+\bi{Dropping each input from the full model instead gives 2 and 1. Those two removal effects sum to 3, leaving the shared 2 unassigned. With many inputs sample whole permutations, so every draw still reconciles.}{分别从完整模型删除一个输入，得到 2 和 1，合计仅为 3，共享的 2 尚未分摊。输入多时可抽取完整排列，每次抽样都能核对总额。}

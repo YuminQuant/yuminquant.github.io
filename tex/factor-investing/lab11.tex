@@ -1,0 +1,7 @@
+\labstart{XI}{\bi{Two ways to lose an apparent gain}{为何表面增益会消失}}
+\subsection*{\bi{1. A forecast in the budget direction}{1. 沿预算方向的预测}}
+\bi{With $H=I$ and $h_1+h_2=0$, write $h=(u,-u)$. The objective is $(s_1-s_2)u-u^2$. Its derivative vanishes at $u=(s_1-s_2)/2$. What are two equally likely signed updates worth when the old mean is zero?}{给定 $H=I$ 和 $h_1+h_2=0$，写成 $h=(u,-u)$。目标为 $(s_1-s_2)u-u^2$，导数在 $u=(s_1-s_2)/2$ 处为零。若旧均值为零，以下正负等概率的两种更新各值多少？}
+\bi{A common update $\pm(2,2)$ leaves the spread zero. A relative update $\pm(2,-2)$ gives $u=\pm2$ and value $4\cdot2-2^2=4$ in either state. Both innovations have squared norm eight. The constraint distinguishes them.}{共同更新 $\pm(2,2)$ 使价差仍为零。相对更新 $\pm(2,-2)$ 给出 $u=\pm2$，两种状态下价值均为 $4\cdot2-2^2=4$。两个新息的范数平方均为八，约束使其价值分化。}
+\subsection*{\bi{2. What if we add a duplicate?}{2. 若加入完全重复的信号呢？}}
+\bi{Suppose A alone earns 6 and B adds 2 independently. Clone A as C. The game pays 6 whenever A or C is present plus 2 whenever B is present. In every ordering B adds 2. A earns 6 exactly when it precedes C, which occurs in half the permutations by swapping the two names.}{假设 A 单独赚 6，B 独立增加 2。把 A 复制成 C。只要有 A 或 C 就给 6，有 B 再给 2。每个排列中 B 均增添 2。仅当 A 在 C 之前时 A 得到 6，交换二者可知此事恰占一半排列。}
+\bi{Hence $(\phi_A,\phi_B,\phi_C)=(3,2,3)$. The total stays eight. If research ownership matters, group the copies before computing contributions. Their group then receives six.}{于是 $(\phi_A,\phi_B,\phi_C)=(3,2,3)$，总计仍为八。若要按研究归属分配，应先把副本归组再计算，合并组获得六。}

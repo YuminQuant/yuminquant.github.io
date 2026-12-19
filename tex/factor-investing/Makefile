@@ -7,5 +7,7 @@ clean:
 verify:
 	python3 ../../assets/factors/factor_examples.py
 	python3 scripts/check.py
+	python3 scripts/check_decisions.py
 figures:
 	python3 scripts/plots.py
+	python3 scripts/decisions.py

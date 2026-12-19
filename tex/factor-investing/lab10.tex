@@ -1,0 +1,7 @@
+\labstart{X}{\bi{Pricing a wrong order}{错误订单值多少钱}}
+\subsection*{\bi{1. Does smaller MSE win?}{1. 均方误差小就一定更好吗？}}
+\bi{Keep Section 51's variances. A misses the first mean by 2 bp. B misses the second by 3 bp. Each other coordinate is exact. A has MSE $4/2=2$ against $9/2=4.5$ for B. Yet twice risk aversion times regret is $4/10000$ for A and $9/40000$ for B. The ratio is $16/9$. The smaller miss costs more on the quieter spread.}{沿用第 51 节的方差。A 在第一维错了 2 基点，B 在第二维错了 3 基点，其余坐标准确。A 的均方误差为 $4/2=2$，B 为 $9/2=4.5$。但效用损失乘以两倍风险厌恶系数后，A 为 $4/10000$，B 为 $9/40000$，比值为 $16/9$。较小误差落在低波动方向，代价更高。}
+\subsection*{\bi{2. Where does the gradient stop?}{2. 梯度在哪里消失？}}
+\bi{Maximize $sh-h^2/2$ over $0\le h\le1$. Project the vertex onto the interval to obtain $h=\min(1,\max(0,s))$. For outcome $y=0.6$ the loss $h^2/2-yh$ has derivative $(h-0.6)h'$ wherever differentiable.}{在 $0\le h\le1$ 上最大化 $sh-h^2/2$。将顶点投影至区间得 $h=\min(1,\max(0,s))$。若实现值 $y=0.6$，损失 $h^2/2-yh$ 在可导处的导数为 $(h-0.6)h'$。}
+\plotfig{22}{\bi{Teal shows holdings. The dashed derivative is zero outside the interval. Open circles show one-sided limits.}{青色为持仓，虚线所示导数在区间外为零，空心点为单侧极限。}}
+\bi{At $s=1.2$ a small reduction changes nothing. Moving to $0.6$ reduces loss by $(1-0.6)^2/2=0.08$.}{在 $s=1.2$ 处略微下调没有效果。降至 $0.6$ 却使损失减少 $(1-0.6)^2/2=0.08$。}

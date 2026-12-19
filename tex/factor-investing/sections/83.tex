@@ -1,0 +1,12 @@
+\section{\bi{An optimal liquidation path}{最优清仓轨迹}}\label{sec:83}
+\bi{In a discrete Almgren--Chriss model sell $X$ shares across $N$ intervals. Remaining inventory $x_0=X,x_N=0$ determines sales $v_j=x_{j-1}-x_j$. Charge temporary cost $\eta v_j^2$, $\eta>0$. With independent centered unit-time price changes of variance $\sigma^2$, holding $x_j$ after each sale gives total variance $\sigma^2\sum_j x_j^2$ for a deterministic schedule since all cross covariances vanish.}{在离散 Almgren--Chriss 模型中，分 $N$ 期卖出 $X$ 股。剩余库存 $x_0=X,x_N=0$ 决定卖量 $v_j=x_{j-1}-x_j$。暂时成本为 $\eta v_j^2$，$\eta>0$。各期价格变化独立、均值为零、方差 $\sigma^2$。每次卖后持有 $x_j$，确定性路径的总方差为 $\sigma^2\sum_j x_j^2$，因为交叉协方差均消失。}
+\bi{Minimize $\sum_{j=1}^N[\eta v_j^2+r x_j^2]$ with $r=\lambda\sigma^2\ge0$. Each interior variable enters two neighboring costs. Divide its derivative by two.}{取 $r=\lambda\sigma^2\ge0$，最小化 $\sum_{j=1}^N[\eta v_j^2+r x_j^2]$。每个内部变量进入相邻两笔费用。对其求导并除以二，}
+\begin{equation}
+\begin{aligned}0&=\eta(x_j-x_{j-1})+\eta(x_j-x_{j+1})+r x_j,\\x_{j+1}-(2+r/\eta)x_j+x_{j-1}&=0.\end{aligned}
+\end{equation}
+\bi{Try $x_j=z^j$. Dividing by $z^{j-1}$ gives $z^2-(2+r/\eta)z+1=0$. For $r>0$ the roots are reciprocal $e^{\pm k}$ where $\cosh k=1+r/(2\eta)$. The combination vanishing at $N$ is proportional to $\sinh(k(N-j))$. Normalizing at zero gives}{试取 $x_j=z^j$，除以 $z^{j-1}$ 得 $z^2-(2+r/\eta)z+1=0$。若 $r>0$，两根互为倒数 $e^{\pm k}$，且 $\cosh k=1+r/(2\eta)$。在 $N$ 处为零的组合正比于 $\sinh(k(N-j))$。用初值归一化得}
+\begin{equation}
+x_j=X\,\frac{\sinh(k(N-j))}{\sinh(kN)}.
+\end{equation}
+\bi{Any nonzero fixed-endpoint perturbation has positive sum of squared differences, proving strict convexity. As $k\to0$, $\sinh(ku)/k\to u$, so the risk-free schedule sells $X/N$ each period.}{任何非零且端点固定的扰动都有正的差分平方和，故严格凸。当 $k\to0$，$\sinh(ku)/k\to u$，无风险惩罚时每期卖出 $X/N$。}
+\plotfig{31}{\bi{Remaining inventory over ten intervals. Larger risk relative to impact moves sales earlier.}{十期的剩余库存。风险相对冲击越大，卖出越早。}}

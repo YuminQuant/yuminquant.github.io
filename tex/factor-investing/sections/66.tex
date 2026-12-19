@@ -1,0 +1,13 @@
+\section{\bi{Shrinkage in the eigenbasis}{特征方向上的收缩}}\label{sec:66}
+\bi{Hold the observed orthonormal eigenvectors $u_i$ fixed. Approximate true covariance $V$ by $D=\sum_i d_i u_i u_i^\top$. Expand squared Frobenius loss using $\operatorname{tr}(D^2)=\sum_i d_i^2$.}{固定观测到的正交归一特征向量 $u_i$。以 $D=\sum_i d_i u_i u_i^\top$ 近似真实协方差 $V$。利用 $\operatorname{tr}(D^2)=\sum_i d_i^2$ 展开弗罗贝尼乌斯损失，}
+\begin{equation}
+\begin{aligned}\|D-V\|_F^2&=\operatorname{tr}(V^2)+\sum_i[d_i^2-2d_i u_i^\top V u_i]\\&=\operatorname{tr}(V^2)-\sum_i m_i^2+\sum_i(d_i-m_i)^2,\quad m_i=u_i^\top V u_i.\end{aligned}
+\end{equation}
+\bi{The oracle eigenvalue is the true variance along the estimated direction. It need not equal any population eigenvalue. Estimate that variance on independent later returns for diagnosis, keeping a final test separate.}{理想替换值是估计方向上的真实方差，它未必等于任何总体特征值。可用独立的后续收益诊断该方差，另留最终测试期。}
+\subsection*{\bi{A floor for the inverse}{给逆矩阵加保护}}
+\bi{For $S\succeq0$, target $\tau I$ with $\tau>0$ and mix $0<r\le1$, each sample eigenvalue $s_i$ becomes $(1-r)s_i+r\tau$. The smallest is at least $r\tau$. Dividing the extreme eigenvalues gives}{设 $S\succeq0$，目标为 $\tau I$，$\tau>0$，混合系数 $0<r\le1$。样本特征值 $s_i$ 变为 $(1-r)s_i+r\tau$，最小值至少为 $r\tau$。最大值除以最小值得}
+\begin{equation}
+\kappa_2=\frac{(1-r)s_{\max}+r\tau}{(1-r)s_{\min}+r\tau}.
+\end{equation}
+\bi{For endpoints $0.25,2.25$, $\tau=1,r=0.2$ gives $0.4,2$ and reduces the ratio from nine to five. This controls inversion. It does not prove out-of-sample improvement.}{取端点 $0.25,2.25$，$\tau=1,r=0.2$ 后变为 $0.4,2$，条件数从九降到五。这能稳定求逆，但未证明样本外效果改善。}
+\plotfig{26}{\bi{Condition number along the shrinkage path. At full shrinkage dispersion disappears along with any real variance differences.}{收缩路径上的条件数。完全收缩同时抹去真实方差差异。}}

@@ -1,0 +1,15 @@
+\section{\bi{The price of a forecast error}{预测错误的代价}}\label{sec:52}
+\bi{Let $U(h)=\mu^\top h-\lambda h^\top Vh/2$ with $\lambda>0,V\succ0$. The Hessian is negative definite. In unconstrained coordinates the gradient vanishes at $\lambda Vh_*=\mu$. Using forecast $\mu+e$ gives $\lambda V\hat h=\mu+e$. Subtract and invert.}{设 $U(h)=\mu^\top h-\lambda h^\top Vh/2$，其中 $\lambda>0,V\succ0$。海森矩阵负定。在无约束坐标下，梯度为零给出 $\lambda Vh_*=\mu$。用预测 $\mu+e$ 则有 $\lambda V\hat h=\mu+e$。相减并求逆得}
+\begin{equation}
+d=\hat h-h_*=\lambda^{-1}V^{-1}e.
+\end{equation}
+\bi{Expand both copies of $h_*+d$. The mixed terms agree by symmetry. The first-order condition cancels the linear term.}{展开二次项中的两个 $h_*+d$。对称性使混合项相等，一阶条件使线性项抵消。}
+\begin{equation}
+\begin{aligned}U(h_*+d)-U(h_*)&=d^\top(\mu-\lambda Vh_*)-\tfrac\lambda2d^\top Vd\\&=-\tfrac1{2\lambda}e^\top V^{-1}VV^{-1}e=-\tfrac1{2\lambda}e^\top V^{-1}e.\end{aligned}
+\end{equation}
+\subsection*{\bi{Which direction deserves more research?}{最值得改进哪个方向？}}
+\bi{In an orthonormal eigenbasis $Vq_j=v_jq_j$ write $e=\sum_j e_jq_j$. Since $q_i^\top V^{-1}q_j=\mathbf1_{i=j}/v_j$, the double sum keeps only diagonal terms.}{取正交归一基 $Vq_j=v_jq_j$，写成 $e=\sum_j e_jq_j$。由于 $q_i^\top V^{-1}q_j=\mathbf1_{i=j}/v_j$，双重求和只保留对角项。}
+\begin{equation}
+U(h_*)-U(\hat h)=\frac1{2\lambda}\sum_j e_j^2/v_j.
+\end{equation}
+\plotfig{21}{\bi{With the variances in Section 51 rotate a 2 bp error from the quieter spread to the noisier one. Regret falls fourfold at constant MSE.}{沿用第 51 节方差，把 2 基点误差从低波动方向转向高波动方向。均方误差不变，效用损失降至四分之一。}}

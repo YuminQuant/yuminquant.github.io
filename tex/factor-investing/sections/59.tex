@@ -1,0 +1,17 @@
+\section{\bi{Better IC, identical orders}{预测改善，订单不变}}\label{sec:59}
+\bi{For a closed convex feasible set $K$ and $H\succ0$ let $h$ maximize $s^\top x-x^\top Hx/2$. Moving a fraction $t$ toward any $x\in K$ gives the exact change}{在闭凸可行集 $K$ 上，取 $H\succ0$，令 $h$ 最大化 $s^\top x-x^\top Hx/2$。向任一 $t$ 移动比例 $x\in K$，目标变化恰为}
+\begin{equation}
+t(s-Hh)^\top(x-h)-\tfrac{t^2}2(x-h)^\top H(x-h).
+\end{equation}
+\bi{Divide by $t>0$ and let it decrease to zero. Optimality requires the linear coefficient to be nonpositive for every feasible alternative. Conversely that condition makes the display nonpositive at $t=1$. Hence the set of forecasts supporting precisely this holding is}{除以 $t>0$ 再令其趋于零。最优性要求每个可行方向的一次项系数非正。反之，该条件使上式在 $t=1$ 时非正。所以支持同一持仓的全部预测为}
+\begin{equation}
+Hh+N_K(h),\quad N_K(h)=\{z:z^\top(x-h)\le0\ \text{for every }x\in K\}.
+\end{equation}
+\subsection*{\bi{An exact example}{精确反例}}
+\bi{Take $H=I$, $K=[0,1]^2$, $s=(2,1)$ and revised $s'=(2,2)$. Each coordinate clips at one. For the signed-coordinate IC construction in Section 51 use true mean $(2,2)$ and $V=10^4 I$. The common return norm factor is $\sqrt{20008}$.}{取 $H=I$，$K=[0,1]^2$，原预测 $s=(2,1)$，修订后 $s'=(2,2)$。两个坐标均截到一。按第 51 节随机符号坐标的 IC 口径，取真实均值 $(2,2)$，$V=10^4 I$。共同收益范数因子为 $\sqrt{20008}$。}
+\begin{equation}
+IC(s)=\frac6{\sqrt5\sqrt{20008}}<\frac8{\sqrt8\sqrt{20008}}=IC(s').
+\end{equation}
+\bi{Both forecasts support $(1,1)$. Starting from the same inventory they send identical orders. An IC comparison alone cannot detect this equivalence.}{两个预测均支持 $(1,1)$。从相同库存出发，订单完全相同。单看 IC 无法识别这种等价性。}
+\subsection*{\bi{How far can a forecast move?}{预测还能移动多远？}}
+\bi{At the corner $(1,1)$ the normal cone is the nonnegative quadrant. To see necessity, move inward along one coordinate at a time. For sufficiency, every feasible increment has nonpositive coordinates. Hence every forecast with both entries at least one gives that corner. Moving from $(2,2)$ along $(-1,0)$ leaves the book unchanged for a distance of one. Beyond that point the first trade changes one for one until zero.}{在角点 $(1,1)$，法锥为非负象限。必要性可逐坐标向内移动得到。充分性来自任一可行增量的分量均非正。因此两个分量均不低于一的预测都支持此角点。从 $(2,2)$ 沿 $(-1,0)$ 移动一个单位以内，仓位不变。再向前，第一笔仓位等量下降直至零。}

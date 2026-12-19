@@ -1,0 +1,11 @@
+\section{\bi{The return conditional on a fill}{成交条件下的收益}}\label{sec:81}
+\bi{Let $F$ indicate a passive buy fill and $Y$ be the subsequent price move from a common decision midpoint. With $p=P(F=1)>0$ only filled states contribute to the product. Expand covariance and divide by $p$.}{令 $F$ 表示被动买单是否成交，$Y$ 为从共同决策中间价算起的后续价格变化。若 $p=P(F=1)>0$，只有成交状态对乘积有贡献。展开协方差并除以 $p$，}
+\begin{equation}
+\begin{aligned}E[FY]=pE[Y\mid F=1]&=pE[Y]+\operatorname{Cov}(F,Y),\\E[Y\mid F=1]&=E[Y]+\operatorname{Cov}(F,Y)/p.\end{aligned}
+\end{equation}
+\begin{center}\begin{tabular}{lrrr}\toprule
+\bi{State}{状态}& $P$ & $Y$ (bp)& $P(F=1\mid Y)$\\\midrule
+\bi{Up}{上涨}&0.5&12&0.2\\\bi{Down}{下跌}&0.5&$-8$&0.8\\\bottomrule\end{tabular}\end{center}
+\bi{The unconditional mean is $(12-8)/2=2$ bp. The fill rate is $(0.2+0.8)/2=0.5$. Yet $E[FY]=(2.4-6.4)/2=-2$ bp per opportunity, hence $-4$ bp per fill.}{无条件均值为 $(12-8)/2=2$ 基点。成交率为 $(0.2+0.8)/2=0.5$。但每次机会 $E[FY]=(2.4-6.4)/2=-2$ 基点，所以每笔成交为 $-4$ 基点。}
+\bi{If a fill improves price by $s$ bp net of fees, add $ps$ per opportunity. Break-even requires $-2+0.5s=0$, or four bp. This assumes no fallback trade. Compare all submitted orders at the same horizon, including cancellations.}{若成交价扣费后改善 $s$ 基点，每次机会加 $ps$。保本要求 $-2+0.5s=0$，即四基点。这里假定不追单。应在同一期限比较全部提交订单，包括撤单。}
+\bi{At four bp of price improvement the filled trade breaks even on average, but the unfilled half still has a distinct expected move. Since $2=0.5(-4)+0.5E[Y\mid F=0]$, that move is 8 bp. If completion is compulsory, those missed moves reappear in the cost of chasing the order.}{改善四基点时成交部分平均保本，但未成交的一半对应不同的预期行情。由 $2=0.5(-4)+0.5E[Y\mid F=0]$，未成交条件下预期变动为八基点。如果必须完成订单，错过的涨幅会重新体现为追单成本。}

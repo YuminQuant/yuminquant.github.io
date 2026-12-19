@@ -1,0 +1,11 @@
+\section{\bi{Simpson reversals across groups}{组间均值造成的辛普森反转}}\label{sec:89}
+\bi{Now keep group means. Let $m_X=E[X\mid G]$, $m_Y=E[Y\mid G]$. Write $X-EX=(X-m_X)+(m_X-EX)$ and likewise for $Y$. Mixed terms vanish because $E[X-m_X\mid G]=0$ and similarly for $Y$. Averaging the remaining products gives}{现在保留组均值。令 $m_X=E[X\mid G]$，$m_Y=E[Y\mid G]$。写成 $X-EX=(X-m_X)+(m_X-EX)$，对 $Y$ 同样处理。因 $E[X-m_X\mid G]=0$，且 $Y$ 也满足相应等式，两个混合项消失。剩余乘积取期望得}
+\begin{equation}
+\operatorname{Cov}(X,Y)=E[\operatorname{Cov}(X,Y\mid G)]+\operatorname{Cov}(m_X,m_Y).
+\end{equation}
+\bi{Use equal groups $G=\pm1$. Let $U,V$ be independent standard normal shocks independent of $G$. Set $X=U+G/2$ and $Y=4U+100V-12G$ in bp.}{取等概率两组 $G=\pm1$。$U,V$ 为相互独立的标准正态变量，且与 $G$ 独立。设 $X=U+G/2$，收益 $Y=4U+100V-12G$ 基点。}
+\begin{equation}
+\operatorname{Cov}(X,Y\mid G)=4,\quad\operatorname{Cov}(G/2,-12G)=-6,\quad\operatorname{Cov}(X,Y)=-2.
+\end{equation}
+\bi{Within each group IC is $4/\sqrt{10016}\approx0.040$. Pooled IC is $-2/\sqrt{1.25(10016+144)}\approx-0.0177$. The sign changes although both groups have identical positive slopes. Unlike Section 88, within-group reweighting alone cannot reverse two positive covariances.}{组内 IC 为 $4/\sqrt{10016}\approx0.040$，合并 IC 为 $-2/\sqrt{1.25(10016+144)}\approx-0.0177$。两组斜率相同且为正，符号仍会反转。与第 88 节不同，单纯重新加权两个正的组内协方差无法实现这种反转。}
+\plotfig{33}{\bi{Within-group conditional means rise in parallel. The dashed line through the two group centers slopes down. The vertical scale shows expected returns, excluding noise.}{两组条件均值平行上升，穿过组中心的虚线向下。纵轴是剔除噪声后的期望收益。}}

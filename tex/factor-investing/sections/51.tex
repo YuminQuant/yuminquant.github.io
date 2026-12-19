@@ -1,0 +1,19 @@
+\section{\bi{When accuracy and profit disagree}{预测精度与盈利为何背离}}\label{sec:51}
+\bi{Take two orthonormal self-financing spreads with mean $\mu=(3,4)^\top$ bp and covariance $V=\operatorname{diag}(100^2,200^2)$ in squared bp. Draw a coordinate uniformly. Multiply its score and return by the same independent fair sign. Both means vanish. For score vector $s\ne0$ the three second moments are}{取两个正交归一、自融资的价差，均值为 $\mu=(3,4)^\top$ 基点，协方差为 $V=\operatorname{diag}(100^2,200^2)$ 平方基点。等概率抽一个坐标，给得分和收益同乘独立的等概率正负号，二者均值为零。对得分向量 $s\ne0$，三个二阶矩为}
+\begin{equation}
+E[S^2]=s^\top s/2,\quad E[SY]=s^\top\mu/2,\quad E[Y^2]=(\operatorname{tr}V+\mu^\top\mu)/2.
+\end{equation}
+\bi{Divide the cross moment by both deviations. Separately set $h=cV^{-1}s$ with $c>0$ and $h^\top Vh=c^2s^\top V^{-1}s=1$ to compare profits at one bp of risk.}{交叉矩除以两个标准差得相关系数。另令 $h=cV^{-1}s$，取 $c>0$ 且 $h^\top Vh=c^2s^\top V^{-1}s=1$，在一个基点的风险下比较盈利。}
+\begin{equation}
+IC=\frac{s^\top\mu}{\sqrt{50025s^\top s}},\qquad h^\top\mu=\frac{s^\top V^{-1}\mu}{\sqrt{s^\top V^{-1}s}}.
+\end{equation}
+\begin{center}\begin{tabular}{lrrr}\toprule
+$s$ & IC & \bi{Size}{仓位} & \bi{Mean (bp)}{均值（基点）}\\\midrule
+$(1,0)$ & 0.0134 & 0.010 & 0.030\\ $(0,1)$ & 0.0179 & 0.005 & 0.020\\\bottomrule\end{tabular}\end{center}
+\bi{The higher pooled IC buys less expected profit. Both forecasts face the same return sample. Risk scaling alone reverses the order. This construction uses a population correlation, distinct from averaging daily ICs.}{较高的合并 IC 对应较低的期望收益。两个预测面对相同收益样本，仅风险调整就使排序反转。这里计算总体相关，与逐日 IC 取均值口径不同。}
+\subsection*{\bi{When do the rankings agree?}{两种排名何时一致？}}
+\bi{Set $V=vI$ with $v>0$. The fixed-risk mean simplifies to $s^\top\mu/(\sqrt v\|s\|)$. Dividing by the IC expression above cancels the score. Equivalently, including zero covariance,}{设 $V=vI$，$v>0$。等风险收益化简为 $s^\top\mu/(\sqrt v\|s\|)$。除以上述 IC 表达式后得分相消。等价地，包含协方差为零的情形，}
+\begin{equation}
+h^\top\mu=IC\sqrt{(\operatorname{tr}V+\mu^\top\mu)/v}.
+\end{equation}
+\bi{The multiplier is positive and model independent. Isotropy on the entire traded space therefore suffices for agreement. A common risk budget alone did not suffice in the table.}{乘数为正且与模型无关。因此整个交易空间风险各向同性足以使排序一致。表中反例说明仅有共同风险预算还不够。}

@@ -1,0 +1,11 @@
+\section{\bi{Three meanings of capacity}{容量的三种定义}}\label{sec:80}
+\bi{At a fixed trading policy suppose net return per period is $r(A)=g-b\sqrt A$, $g,b>0$. It decreases strictly for $A>0$. Zero return occurs at $A_0=(g/b)^2$. Dollar profit instead multiplies by scale.}{固定交易政策，设每期净收益率为 $r(A)=g-b\sqrt A$，$g,b>0$。它在 $A>0$ 时严格递减，零收益规模为 $A_0=(g/b)^2$。金额利润还要乘规模，}
+\begin{equation}
+P(A)=Ag-bA^{3/2},\qquad P'(A)=g-\tfrac32 b\sqrt A,\qquad P''(A)=-\frac{3b}{4\sqrt A}<0.
+\end{equation}
+\bi{Solving $P'=0$ yields $A_P=4A_0/9$. With constant positive volatility and zero financing, Sharpe follows return. To see a different optimum, add independent fixed cash noise of standard deviation $f>0$ to proportional risk $\sigma A$. For $S=P/\sqrt{\sigma^2A^2+f^2}$, multiply the derivative by its positive cubed denominator.}{解 $P'=0$ 得 $A_P=4A_0/9$。若波动为正常数、融资费用为零，夏普比率随收益率变化。为得到另一种最优点，在比例风险 $\sigma A$ 外加独立的固定金额噪声，标准差 $f>0$。对 $S=P/\sqrt{\sigma^2A^2+f^2}$ 求导并乘以正的分母三次方，}
+\begin{equation}
+P'(\sigma^2A^2+f^2)-P\sigma^2 A=f^2(g-\tfrac32 b\sqrt A)-\tfrac12 b\sigma^2 A^{5/2}.
+\end{equation}
+\bi{For $\sigma>0$ this decreases from positive to negative by $A_P$. Its unique zero lies below the profit optimum. Reoptimizing trades at each scale would change the entire curve.}{若 $\sigma>0$，右端从正值严格递减，在 $A_P$ 已为负，唯一零点小于利润最优规模。若各规模重新优化订单，整条曲线都会改变。}
+\plotfig{30}{\bi{With $g=b=\sigma=1,f=0.2$, return, cash profit and Sharpe peak at different scales. Each line is divided by its own peak or supremum.}{取 $g=b=\sigma=1,f=0.2$，收益率、金额利润和夏普比率在不同规模达到最优。各线除以自己的峰值或上确界。}}

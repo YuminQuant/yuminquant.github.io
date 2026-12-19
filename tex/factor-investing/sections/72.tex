@@ -1,0 +1,14 @@
+\section{\bi{Recovering marginal forecast horizons}{还原各期限的边际预测}}\label{sec:72}
+\bi{At a common timestamp let $M_h=E_t\sum_{j=1}^h r_{t+j}$, $M_0=0$. Conditional linearity cancels the first $h-1$ terms. For an interval from $a+1$ through $b$,}{在同一时点令 $M_h=E_t\sum_{j=1}^h r_{t+j}$，$M_0=0$。条件期望的线性性使前 $h-1$ 项抵消。对从 $a+1$ 到 $b$ 的区间，}
+\begin{equation}
+m_h=M_h-M_{h-1},\qquad \sum_{j=a+1}^b m_j=M_b-M_a.
+\end{equation}
+\bi{Given $M_1=4,M_3=7,M_5=6$ bp, days two and three together carry 3 bp and days four and five carry $-1$ bp. The individual days remain unidentified. Differencing ICs or separately standardized labels would mix scales.}{若 $M_1=4,M_3=7,M_5=6$ 基点，则第二三天合计 3 基点，第四五天合计 $-1$ 基点。逐日数值尚无法识别。直接差分 IC 或各自标准化的标签会混淆尺度。}
+\subsection*{\bi{Reconciling noisy horizons}{协调含噪的期限预测}}
+\bi{Stack reports in $y=Am+e$, where each row marks the days included. Let $W\succ0$ be a precision matrix. For rank-deficient coverage anchor to profile $m_0$ using penalty $\gamma\|m-m_0\|^2$, $\gamma>0$. Differentiate weighted residual squares plus penalty.}{将预测叠成 $y=Am+e$，每行标记所覆盖的日期。令 $W\succ0$ 为精度矩阵。覆盖矩阵不满秩时以先验曲线 $m_0$ 为锚，惩罚为 $\gamma\|m-m_0\|^2$，$\gamma>0$。加权残差平方和加惩罚后求导，}
+\begin{equation}
+\begin{aligned}0&=2A^\top W(Am-y)+2\gamma(m-m_0),\\\hat m&=(A^\top WA+\gamma I)^{-1}(A^\top Wy+\gamma m_0).\end{aligned}
+\end{equation}
+\bi{The quadratic form is $\|W^{1/2}Av\|^2+\gamma\|v\|^2>0$ for nonzero $v$. Unseen directions therefore inherit the anchor. For a direct difference the error variance is $V_{hh}+V_{kk}-2V_{hk}$ by expanding the square. Keep cross-horizon errors when estimating precision.}{对非零 $v$，二次型 $\|W^{1/2}Av\|^2+\gamma\|v\|^2>0$。未观测方向继承先验。直接差分的误差方差由平方展开为 $V_{hh}+V_{kk}-2V_{hk}$。估计精度时应保留跨期限误差相关性。}
+\subsection*{\bi{What does the anchor actually choose?}{先验究竟选择了什么？}}
+\bi{Suppose days two and three sum exactly to 3. With zero anchor and equal penalties, substitute $m_3=3-m_2$ into the penalty. Then $m_2^2+(3-m_2)^2=2(m_2-1.5)^2+4.5$. The minimum is $(1.5,1.5)$. With anchor $(3,0)$ the penalty is already zero at that pair. Both solutions satisfy the same observation.}{设第二天和第三天精确合计为 3。零先验、等惩罚时，将 $m_3=3-m_2$ 代入得 $m_2^2+(3-m_2)^2=2(m_2-1.5)^2+4.5$，最小点为 $(1.5,1.5)$。若先验是 $(3,0)$，则在该点惩罚已经为零。两个解都与同一观测相符。}

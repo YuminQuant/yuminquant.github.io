@@ -1,0 +1,15 @@
+\section{\bi{Separating forecasts from realized sources}{拆分预测与实现收益来源}}\label{sec:101}
+\bi{Freeze industry indicators $B$, style exposures $X$ and holdings $h$ before returns. Fit a specified identified model as in Section 34. Write realized returns as $r=Bf+Xg+u$, with entry forecasts $\hat f,\hat g,\hat u$. Add and subtract each forecast.}{在收益实现前冻结行业指示矩阵 $B$、风格暴露 $X$ 和持仓 $h$。按第 34 节指定可识别模型。实现收益为 $r=Bf+Xg+u$，建仓预测为 $\hat f,\hat g,\hat u$。逐项加减预测，}
+\begin{equation}
+\begin{aligned}h^\top r&=\underbrace{h^\top(B\hat f+X\hat g+\hat u)}_{\text{\bi{forecast}{预测}}}\\&\quad+(B^\top h)^\top(f-\hat f)+(X^\top h)^\top(g-\hat g)+h^\top(u-\hat u).\end{aligned}
+\end{equation}
+\bi{Forecast alpha and realized specific PnL can overlap. Adding forecast alpha to full realized factor and specific returns counts it twice. In the display, each realized component contributes only its surprise after the forecast line.}{预测阿尔法与实现特异收益可能重叠。把预测再加到完整的已实现因子与特异收益上会重复计算。上式先列预测，随后每个来源只加入意外分量。}
+\subsection*{\bi{Changing the reporting basis}{更换归因基底}}
+\bi{For any compatible matrix $C$ replace $X$ by $X'=X-BC$ and $f$ by $f'=f+Cg$. Substitution gives}{对任意相容矩阵 $C$，用 $X'=X-BC$ 替换 $X$，以 $f'=f+Cg$ 替换 $f$。代入得}
+\begin{equation}
+Bf'+X'g=Bf+BCg+Xg-BCg=Bf+Xg.
+\end{equation}
+\bi{Industry contribution moves by $h^\top BCg$ and style by its negative. If the book has exact industry neutrality $B^\top h=0$, both changes vanish. Otherwise a change in reporting convention can mimic a change in investment skill.}{行业项移动 $h^\top BCg$，风格项反向移动。若严格行业中性 $B^\top h=0$，两项变化都消失。否则仅更改报表口径就可能看似投资能力发生变化。}
+\bi{For a 0.02 active industry exposure and 30 bp of reassigned return, $0.02(30)=0.6$ bp changes columns without changing total PnL. Store the risk model version beside each attribution.}{主动行业暴露 0.02，重分配收益 30 基点时，有 $0.02(30)=0.6$ 基点换列，总损益不变。归因时应同时保存风险模型版本。}
+\subsection*{\bi{Do forecasts reconcile across sources?}{分项预测能否对账？}}
+\bi{Let $\hat\mu$ be a separately trained total forecast. The unassigned prediction is $a=\hat\mu-B\hat f-X\hat g-\hat u$. If the first line is changed to $h^\top\hat\mu$, the remaining lines must include $-h^\top a$. Otherwise the reconciliation error is exactly $h^\top a$, measurable before returns arrive.}{设 $\hat\mu$ 为单独训练的总预测。尚未分配的预测为 $a=\hat\mu-B\hat f-X\hat g-\hat u$。若首行改为 $h^\top\hat\mu$，其余各行必须补 $-h^\top a$，否则对账差额恰为 $h^\top a$，在收益到达之前即可测量。}

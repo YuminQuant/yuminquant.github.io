@@ -24,8 +24,9 @@ The outputs are `main-en.pdf` and `main-zh.pdf`. On a smaller installation inclu
 - `main-en.tex` and `main-zh.tex` choose the language. `book.tex` defines typography, numbering and navigation.
 - `cover.tex` typesets both covers over the shared vector illustration. The book body is editable TeX.
 - `front.tex`, `parts.tex` and `back.tex` contain the introduction, chapter sequence, indexes, reproduction guide and references.
-- `sections/01.tex` through `sections/50.tex` contain the mathematical development. `lab1.tex` through `lab9.tex` contain two solved problems per part.
-- `figures/` contains vector charts. Figure 6 is a four-panel heatmap typeset directly in `sections/17.tex`. Figures 19 and 20 use TikZ in Section 45 and Practice IX. A language-specific chart uses the suffix `-zh.pdf`.
+- `sections/01.tex` through `sections/104.tex` contain the mathematical development. `lab1.tex` through `lab18.tex` contain two solved problems per part.
+- `decision-index.tex` and `decision-reading.tex` extend the formula index and further reading for Parts X–XVIII. Run `python scripts/check_decisions.py` for independent numeric checks of the new derivations.
+- `figures/` contains vector charts. Figure 6 is a four-panel heatmap typeset directly in `sections/17.tex`. Figures 19 and 20 use TikZ in Section 45 and Practice IX. Figures 21–38 use shared mathematical labels and localized captions. Rebuild them with `python scripts/decisions.py`. A language-specific chart uses the suffix `-zh.pdf`.
 
 在本目录执行 `make all` 编译两种语言。章节正文放在同一源文件，修改推导时应同时更新前后的两种文字、数值表和相关练习。图表用不同语言标注时，中文文件以 `-zh.pdf` 结尾。封面沿用原插图，两版封面文字均在 `cover.tex` 中排版。
 
@@ -47,4 +48,4 @@ cp main-en.pdf ../../assets/factors/the-mathematics-of-factor-investing.pdf
 cp main-zh.pdf ../../assets/factors/the-mathematics-of-factor-investing-zh.pdf
 ```
 
-发布前核对两种语言的物理页码。更新 `writing/index.html` 和 `writing/factor-investing.html` 中的页数、九部分链接、千只股票案例、决策图及估计误差例子的跳转位置。第 28、38 至 40 节的交互程序位于 `assets/factors/`。数值变化时还要复核网页表格和交互示例。
+发布前核对两种语言的物理页码。更新 `writing/index.html` 和 `writing/factor-investing.html` 中的页数、十八部分链接、千只股票案例、决策图及估计误差例子的跳转位置。第 28、38 至 40 节的交互程序位于 `assets/factors/`。数值变化时还要复核网页表格和交互示例。

@@ -1,0 +1,181 @@
+"""Vector figures 21–38. Math labels are shared by both editions."""
+from pathlib import Path
+import matplotlib
+matplotlib.use('Agg')
+from matplotlib import pyplot as plt
+import numpy as np
+
+out = Path(__file__).resolve().parents[1] / 'figures'
+sea, rust, ink, pale = '#006D69', '#B44D2A', '#172F45', '#D2E8E4'
+plt.rcParams.update({
+    'pdf.fonttype': 42, 'font.family': 'DejaVu Sans', 'font.size': 9,
+    'axes.spines.top': False, 'axes.spines.right': False, 'axes.spines.left': False,
+    'axes.spines.bottom': False, 'axes.labelcolor': ink, 'xtick.color': ink,
+    'ytick.color': ink, 'text.color': ink, 'xtick.major.size': 0, 'ytick.major.size': 0,
+    'axes.grid': True, 'grid.color': pale, 'axes.axisbelow': True,
+    'grid.linewidth': .7, 'lines.linewidth': 2,
+    'axes.prop_cycle': plt.cycler(color=[sea, rust, ink], linestyle=['-', '--', ':'])
+})
+
+
+def axes(xlabel, ylabel, height=2.03):
+    _, a = plt.subplots(figsize=(5.6, height), constrained_layout=True)
+    a.set(xlabel=xlabel, ylabel=ylabel)
+    return a
+
+
+def save(a, n, legend=0):
+    if legend:
+        a.legend(frameon=False, ncol=legend, fontsize=8, handlelength=2.2)
+    a.figure.savefig(out / f'{n}.pdf', metadata={'CreationDate': None})
+    plt.close(a.figure)
+
+
+x = np.linspace(0, 90, 181)
+a = axes(r'$\theta\ (^{\circ})$', r'$10^4\, e^\top V^{-1}e$')
+a.plot(x, 1 + 3*np.cos(np.deg2rad(x))**2)
+a.set_xticks(range(0, 91, 15))
+a.text(43, 3.4, r'$e=2(\cos\theta,\ \sin\theta)$')
+save(a, 21)
+
+a = axes('$s$', r'$h,\ d\ell/ds$')
+a.plot([-.6, 0, 1, 1.6], [0, 0, 1, 1], label='$h$')
+a.plot([-.6, 0, np.nan, 0, 1, np.nan, 1, 1.6], [0, 0, np.nan, -.6, .4, np.nan, 0, 0],
+       label=r'$d\ell/ds$')
+a.scatter([0, 0, 1, 1], [0, -.6, 0, .4], facecolor='white', edgecolor=rust, zorder=5)
+save(a, 22, 2)
+
+x = np.linspace(0, 8, 161)
+a = axes('$m$ (bp)', '$v$ (bp)')
+y = (.5*np.maximum(x-1, 0) + .5*np.maximum(x-6, 0))
+z = np.maximum(x-3.5, 0)
+a.fill_between(x, z, y, color=pale)
+a.plot(x, y, label='$v_1$')
+a.plot(x, z, label='$v_0$')
+save(a, 23, 2)
+
+slopes = np.array([5, 4, 3, 1.9, 1.6, 1.2, .8, .4])
+x = np.arange(9)
+bias = np.r_[np.cumsum(slopes[::-1]**2)[::-1], 0.]
+a = axes('$|S|$', r'$\mathrm{bp}^2$')
+a.axvspan(2.85, 3.15, color=pale)
+a.plot(x, bias, label=r'$\sum_{j\notin S}b_j^2$')
+a.plot(x, 4*x, label=r'$4|S|$')
+a.plot(x, 4*x+bias, marker='o', ms=3, label='$R(S)$')
+save(a, 24, 3)
+
+x = np.linspace(-.8, 1, 160)
+a = axes('$u$', r'$\hat h/h_*$')
+a.plot(x, 1/(1+x), label='$1/(1+u)$')
+a.plot(x, 1-x, label='$1-u$')
+save(a, 25, 2)
+
+x = np.linspace(0, 1, 121)
+a = axes('$r$', r'$\kappa_2$')
+a.plot(x, (2.25-1.25*x)/(.25+.75*x))
+a.scatter([.2], [5], color=rust, zorder=4)
+a.text(.235, 5.2, '$(0.2, 5)$', color=rust)
+save(a, 26)
+
+x = np.linspace(.01, 12, 181)
+a = axes(r'$\eta/q$', '$a$')
+for beta in [.95, .5]:
+    m = 1+(1+beta)*x
+    a.plot(x, 2*x/(m+np.sqrt(m*m-4*beta*x*x)), label=fr'$\beta={beta}$')
+save(a, 27, 2)
+
+x = np.linspace(-5, 5, 81)
+a = axes('$g_1$', '$g_2$')
+a.fill_between(x, x-2, x+2, color=pale)
+a.plot(x, x-2, color=sea)
+a.plot(x, x+2, color=sea, ls='-')
+a.plot([-1, 1, 1, -1, -1], [-1, -1, 1, 1, -1], color=rust, ls='--')
+a.set(xlim=(-5, 5), ylim=(-5, 5))
+a.text(-4.4, 2, '$d_1<0$')
+a.text(2.1, -2.3, '$d_1>0$')
+a.text(1.7, 1.4, '$d=0$', color=sea)
+save(a, 28)
+
+x = np.arange(1, 26)
+a = axes('$n$', r'$C/(bD^{3/2})$')
+a.plot(x, 1/np.sqrt(x), marker='o', ms=3, label=r'$1/\sqrt{n}$')
+a.plot(x, np.ones(25), label='$1$')
+a.set_xticks([1, 4, 9, 16, 25])
+a.set_ylim(0, 1.12)
+save(a, 29)
+
+x = np.linspace(0, 1, 1601)
+r = 1-np.sqrt(x)
+p = x*r
+s = p/np.sqrt(x*x+.04)
+a = axes('$A/A_0$', r'$y/\sup y$')
+for y, label, col in zip([r, p, s], ['$r$', '$P$', '$S$'], [sea, rust, ink]):
+    a.plot(x, y/max(y), label=label)
+    a.scatter([x[np.argmax(y)]], [1], color=col, zorder=4, s=18)
+a.set_ylim(-.03, 1.12)
+save(a, 30, 3)
+
+x = np.arange(11)
+a = axes('$j$', '$x_j/X$')
+for k in [0, .2, .5]:
+    a.plot(x, np.sinh(k*(10-x))/np.sinh(10*k) if k else 1-x/10,
+           label=f'$k={k}$', marker='o', ms=3)
+save(a, 31, 3)
+
+x = np.linspace(0, 1, 121)
+a = axes('$p$', '$C$ (bp)')
+for m in [2, 4, 6]:
+    a.plot(x, (1-x)*m-x, label=f'$m={m}$')
+a.axhline(1, color=ink, lw=1)
+a.scatter([1/3, .6, 5/7], [1]*3, color=ink, zorder=3, s=18)
+save(a, 32, 3)
+
+a = axes('$X$', r'$E[Y\mid X,G]$ (bp)')
+for g in [-1, 1]:
+    x = np.linspace(-2, 2, 51)
+    a.plot(x+g/2, 4*x-12*g, color=sea, ls='-')
+    a.text(1+g/2, 4-12*g+2.5, f'$G={g}$', color=sea)
+a.plot([-.5, .5], [12, -12], color=rust, ls='--', marker='o')
+a.set_ylim(-22, 23)
+save(a, 33)
+
+x = np.linspace(0, 12, 201)
+a = axes('$R$', '$K$')
+a.plot(x, 1/(1+x), label='$1/(1+R)$')
+a.scatter([3], [.25], color=rust, zorder=4)
+a.text(3.4, .29, '$(3, 0.25)$', color=rust)
+save(a, 34, 1)
+
+x = np.linspace(0, .15, 101)
+a = axes('$u$', '$C(u,u)/u$')
+for p in [0, .4, 1]:
+    a.plot(x, (1-p)*x+p/2, label=f'$p={p}$')
+a.set_ylim(-.02, .71)
+save(a, 35, 3)
+
+x = np.arange(16)
+a = axes('$K$', '$X_K/x_0$')
+for m in [.4, .8, 1]:
+    a.plot(x, np.cumsum(m**x), marker='o', ms=3, label=f'$m={m}$')
+save(a, 36, 3)
+
+a = axes('', 'bp')
+a.grid(axis='x', visible=False)
+a.bar(range(5), [4, 2, 1, .5, .5], bottom=[0, 2, 1, .5, 0],
+      color=[sea, rust, rust, rust, ink], width=.63)
+a.set_xticks(range(5), ['$R_A$', r'$I\Delta s$', r'$\Delta(a^\top r)$',
+                       r'$-\Delta c$', '$R_B$'])
+for j, (h, txt) in enumerate(zip([4, 4, 2, 1, .5], ['4', '−2', '−1', '−0.5', '0.5'])):
+    a.text(j, h+.08, txt, ha='center')
+    if j < 4:
+        a.plot([j+.315, j+.685], [[4, 2, 1, .5][j]]*2, color=ink, lw=.9)
+a.set_ylim(0, 4.65)
+save(a, 37)
+
+x = np.arange(1, 21)
+a = axes('$T$', r'$\sum_{t\leq T}\sum_{j} a_{jt}/\alpha$')
+a.plot(x, x/(x+1), marker='o', ms=3)
+a.fill_between(x, x/(x+1), 1, color=pale)
+a.set(ylim=(.45, 1.05), xticks=[1, 5, 10, 15, 20])
+a.text(2.8, .925, '$1/(T+1)$', color=sea)
+save(a, 38)

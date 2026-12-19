@@ -1,0 +1,14 @@
+\section{\bi{Which innovations survive constraints?}{约束留下多少新增信息？}}\label{sec:60}
+\bi{Keep Section 57's information sets and let $h_i$ solve the same constrained problem with mean $\mu_i$. Write $d=h_1-h_0$. Assume all products integrable. Since $h_0$ is known before the update, $E[\delta^\top h_0]=0$. Subtract the old decision valued under the new mean.}{沿用第 57 节信息集，令 $h_i$ 分别以 $\mu_i$ 求解同一约束问题，记 $d=h_1-h_0$，假设各乘积可积。旧持仓 $h_0$ 事先已知，故 $E[\delta^\top h_0]=0$。按新均值重估旧决策再相减，}
+\begin{equation}
+\begin{aligned}E[\Delta v]&=E[\mu_1^\top d-(h_1^\top Hh_1-h_0^\top Hh_0)/2]\\&=E[(\mu_1-Hh_1)^\top d+\tfrac12d^\top Hd].\end{aligned}
+\end{equation}
+\bi{Here $v$ denotes the constrained maximum. In Section 59 take $x=h_0$ at the new optimum. The first term is nonnegative. Thus any change of decision with positive probability gives strictly positive expected value for an oracle.}{这里 $v$ 表示有约束的最大值。在新最优点处将 $x=h_0$ 代入第 59 节，得第一项非负。因而对知道真实条件均值的决策者，只要持仓以正概率改变，期望增益就严格为正。}
+\subsection*{\bi{Exact price on an affine set}{仿射可行集上的精确定价}}
+\bi{For fixed equalities $Ah=b$ both directions are feasible, so the linear term vanishes. Subtract the two systems in Section 56 to get $d=J\delta$. Since $AJ=0$, multiplying $HJ=I-A^\top B^{-1}AH^{-1}$ by $J^\top$ gives $J^\top HJ=J$. Hence}{若只有固定等式 $Ah=b$，两个方向均可行，一次项为零。第 56 节两个方程组相减得 $d=J\delta$。由 $AJ=0$，把 $HJ=I-A^\top B^{-1}AH^{-1}$ 左乘 $J^\top$ 得 $J^\top HJ=J$。故}
+\begin{equation}
+E[\Delta v]=\tfrac12 E[\delta^\top J\delta].
+\end{equation}
+\bi{An update in the span of $A^\top$ vanishes. When a bound switches, keep the first identity. One local Jacobian cannot price the entire move.}{落在 $A^\top$ 列空间的更新价值为零。若跨越边界，应保留第一式，单个局部雅可比矩阵不足以给整个变化定价。}
+\subsection*{\bi{What does the omitted term cost?}{换面时遗漏多少？}}
+\bi{Let $0\le h\le1$, $H=1$, $\mu_0=0$ and $\mu_1=\pm2$ with equal probabilities. The old solution is zero. Only the positive update changes it, to one. Conditional on that move, $(\mu_1-Hh_1)d=1$ and $d^\top Hd/2=1/2$. Thus expected gain is $(1+1/2)/2=0.75$, while the distance term alone gives 0.25.}{设 $0\le h\le1$，$H=1$，$\mu_0=0$，$\mu_1=\pm2$ 等概率。旧解为零，仅正更新使持仓变为一。给定该移动，$(\mu_1-Hh_1)d=1$ 且 $d^\top Hd/2=1/2$。期望增益为 $(1+1/2)/2=0.75$，仅算距离项却只有 0.25。}

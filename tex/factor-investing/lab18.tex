@@ -1,0 +1,10 @@
+\labstart{XVIII}{\bi{Closing the books}{期末对账}}
+\subsection*{\bi{1. Does attribution compound?}{1. 归因分项如何复合？}}
+\bi{Start with 100. Earn ten percent and then lose ten percent. Wealth goes to 110 and then 99. Suppose the first period contains 12 points of reference return and $-2$ of other effects, the second $-8$ and $-2$. The unweighted sum of all lines is zero.}{期初 100，先赚百分之十再亏百分之十。财富先到 110，随后为 99。设首期参照收益 12 个百分点，其余分项 $-2$ 个百分点，次期分别为 $-8$ 和 $-2$。各项直接相加为零。}
+\bi{Weighting the second period by $110/100$ gives reference contribution $12-1.1(8)=3.2$ and remaining effects $-2-1.1(2)=-4.2$ percentage points. The sum $-1$ reconciles to the terminal wealth change.}{第二期乘 $110/100$，参照贡献 $12-1.1(8)=3.2$，其余影响 $-2-1.1(2)=-4.2$ 个百分点。合计 $-1$，与期末财富变化一致。}
+\subsection*{\bi{2. Which optimizer improved today's trade?}{2. 哪个优化器改善了当日交易？}}
+\bi{All entries below are simulated net bp under one common information set. Rows denote the rule and columns denote the inherited book.}{下表均为同一信息集下的模拟净收益，单位为基点。行表示规则，列表示继承的持仓。}
+\begin{center}\begin{tabular}{lrr}\toprule
+&$u_A$&$u_B$\\\midrule A&3&1\\ B&5&2\\\bottomrule\end{tabular}\end{center}
+\bi{At $u_A$, changing the rule earns $5-3=2$ bp. At $u_B$ it earns $2-1=1$ bp. The symmetric rule contribution is $1.5$ bp. Changing inventory costs $(1-3+2-5)/2=-2.5$ bp on average. Together these give $-1$ bp, exactly the diagonal change $2-3$.}{在 $u_A$ 换规则赚 $5-3=2$ 基点，在 $u_B$ 赚 $2-1=1$ 基点。对称规则贡献为 $1.5$ 基点。换库存平均贡献 $(1-3+2-5)/2=-2.5$ 基点。合计 $-1$ 基点，恰等于对角线差 $2-3$。}
+\bi{Better decisions at either fixed starting state can coexist with a worse realized comparison along two paths. The accounting question and the policy question have different answers.}{两个给定起点上决策都改善，沿两条实际路径比较却仍可能较差。当日动作的价值和整条路径的表现回答不同问题。}

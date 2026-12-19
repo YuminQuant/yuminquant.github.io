@@ -1,0 +1,38 @@
+\clearpage
+\section*{\bi{Decision formulas and notation}{投资决策公式与符号}}
+\bi{The symbols in each row are local. The last column links to the assumptions, derivation and units. In particular, a position, an order and a probability are different objects even when the same letter is used.}{每行符号沿用对应正文的局部定义。末列链接到假设、推导与单位说明。不同章节有时使用同一个字母表示仓位、订单或概率，查阅时须区分。}
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.45}
+\begin{center}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+\bi{Question}{问题}&\bi{Expression}{表达式}&\bi{Page}{页码}\\\midrule
+\bi{Forecast regret}{预测的效用损失}&$e^\top V^{-1}e/(2\lambda)$&\pageref{sec:52}\\
+\bi{Training gradient}{训练梯度}&$D^\top J^\top(Hh-y)$&\pageref{sec:56}\\
+\bi{Oracle gain}{理想信息增益}&$E[\delta^\top H^{-1}\delta]/2$&\pageref{sec:57}\\
+\bi{Affine constraints}{仿射约束下的增益}&$E[\delta^\top J\delta]/2$&\pageref{sec:60}\\
+\bi{Library error}{因子库误差}&$R(S)=|S|\sigma^2/T+\sum_{j\notin S}b_j^2$&\pageref{sec:62}\\
+\bi{Inverse perturbation}{逆矩阵扰动}&$z-a=-(I+B)^{-1}Ba$&\pageref{sec:63}\\
+\bi{Noise dispersion}{噪声谱离散度}&$E\|S-I\|_F^2/p=(p+1)/T$&\pageref{sec:65}\\
+\bi{Worst-case mean}{最坏预期收益}&$h^\top\hat\mu-r\|L^\top h\|$&\pageref{sec:68}\\
+\midrule
+\bi{Partial adjustment}{部分调整}&$w^*=au+as/[\eta(1-\beta\rho a)]$&\pageref{sec:70}\\
+\bi{Daily increments}{逐日增量}&$m_h=M_h-M_{h-1}$&\pageref{sec:72}\\
+\bi{No trade}{无交易条件}&$g\in[-c,c]+\operatorname{range}(A^\top)$&\pageref{sec:73}\\
+\bi{Power impact}{幂函数冲击}&$C=A^\gamma\sum_i k_iV_i^{-\gamma}|d_i|^{1+\gamma}$&\pageref{sec:75}\\
+\bi{Profit peak}{利润峰值}&$A_P=4A_0/9$&\pageref{sec:80}\\
+\bi{Fill selection}{成交选择偏差}&$E[Y\mid F=1]-E[Y]=\operatorname{Cov}(F,Y)/p$&\pageref{sec:81}\\
+\bi{Liquidation}{清仓路径}&$x_j/X=\sinh(k(N-j))/\sinh(kN)$&\pageref{sec:83}\\
+\bi{Queue value}{队列价值}&$V_q=M+p_q(B-M)$&\pageref{sec:86}\\
+\midrule
+\bi{Proxy attenuation}{状态代理造成的衰减}&$E[Y\mid X,Z]=b(2p-1)ZX$&\pageref{sec:87}\\
+\bi{Filter gain}{滤波增益}&$P^-x_t/(R+x_t^2P^-)$&\pageref{sec:90}\\
+\bi{Timing break-even}{择时保本点}&$p=1/2+cf/b$&\pageref{sec:91}\\
+\bi{Lower tail}{下尾依赖}&$\lambda_L=\lim_{u\downarrow0}C(u,u)/u$&\pageref{sec:94}\\
+\bi{Tail loss}{尾部损失}&$ES_a=\min_t[t+E(L-t)_+/(1-a)]$&\pageref{sec:96}\\
+\bi{Crowding}{拥挤度}&$G=Q^\top DQ$&\pageref{sec:97}\\
+\bi{Feedback}{反馈放大}&$X_\infty=(I-M)^{-1}x_0$&\pageref{sec:98}\\
+\bi{Cash reconciliation}{现金对账}&$\Delta W_j=n_{j-1}\Delta M_j+q_j(M_j-p_j)-f_j$&\pageref{sec:99}\\
+\bi{Alert budget}{误报预算}&$a_{jt}=\alpha/[m\,t(t+1)]$&\pageref{sec:104}\\
+\bottomrule\end{tabular*}\end{center}
+\endgroup

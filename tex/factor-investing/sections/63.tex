@@ -1,0 +1,11 @@
+\section{\bi{How inverse risk amplifies errors}{逆风险矩阵如何放大误差}}\label{sec:63}
+\bi{For true $V\succ0$ and symmetric error $E$, set $B=V^{-1/2}EV^{-1/2}$, $a=V^{-1/2}\alpha/\lambda$ with $\lambda>0$. In risk coordinates $z=V^{1/2}h$, the estimated first-order equation $\lambda(V+E)h=\alpha$ becomes}{给定真实矩阵 $V\succ0$ 和对称误差 $E$，令 $B=V^{-1/2}EV^{-1/2}$，$a=V^{-1/2}\alpha/\lambda$，$\lambda>0$。在风险坐标 $z=V^{1/2}h$ 下，估计的一阶方程 $\lambda(V+E)h=\alpha$ 化为}
+\begin{equation}
+(I+B)z=a,\qquad z-a=-(I+B)^{-1}Ba.
+\end{equation}
+\bi{If $b=\|B\|_2<1$, every eigenvalue of $I+B$ is at least $1-b$. Thus its inverse has norm at most $1/(1-b)$. Substitute $(I+B)^{-1}=I-(I+B)^{-1}B$ once to obtain}{若 $b=\|B\|_2<1$，$I+B$ 各特征值至少为 $1-b$，其逆的谱范数至多 $1/(1-b)$。代入一次 $(I+B)^{-1}=I-(I+B)^{-1}B$ 得}
+\begin{equation}
+z-a=-Ba+(I+B)^{-1}B^2a,\quad \|z-a+Ba\|\le\frac{b^2}{1-b}\|a\|.
+\end{equation}
+\bi{The leading term in original weights is $-V^{-1}EV^{-1}\alpha/\lambda$. The bound concerns relative risk error. A small absolute error on a quiet spread can violate it.}{还原到持仓，首项为 $-V^{-1}EV^{-1}\alpha/\lambda$。界限取决于相对风险误差。低波动价差上很小的绝对误差也可能越界。}
+\plotfig{25}{\bi{In one direction with relative variance error $u$, the exact position multiplier is $1/(1+u)$. Its tangent $1-u$ misses the steep rise near $-1$.}{某方向的相对方差误差为 $u$ 时，仓位倍数为 $1/(1+u)$。切线 $1-u$ 低估了接近 $-1$ 时的急升。}}
