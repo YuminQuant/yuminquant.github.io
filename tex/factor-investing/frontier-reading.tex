@@ -1,0 +1,31 @@
+\clearpage
+\section*{\bi{Selection and monitoring}{筛选与监测}}
+\bi{These readings support the methods in Parts XXVII and XXVIII. The trading examples, thresholds and costs are constructed.}{以下文献供查阅第二十七、二十八部分的方法。交易算例、门槛与成本均为构造值。}
+
+\subsection*{\bi{What was selected?}{筛选改变了什么？}}
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3325056/}{Efron, \emph{Tweedie's Formula and Selection Bias}}.
+\bi{Sections 153--154 separate selection at a fixed truth from posterior learning across a family. Compare the role of the full population of candidates.}{第 153 至 154 节区分真值固定下的筛选偏差与同族因子的后验学习。比较全部候选在两类问题中的作用。}
+
+\subsection*{\bi{Which uncertainty is being quantified?}{度量哪一种不确定性？}}
+\href{https://arxiv.org/abs/1608.00060}{Chernozhukov et al., \emph{Double/Debiased Machine Learning}}.
+\bi{Section 157 uses the partial linear model. Check the distinction between orthogonal scores and identification.}{第 157 节采用部分线性模型。注意正交矩与识别条件的区别。}
+
+\href{https://arxiv.org/abs/2107.07511}{Angelopoulos \bi{and}{与} Bates, \emph{A Gentle Introduction to Conformal Prediction}}.
+\bi{Compare the split calibration rank in Section 158 with conditional coverage.}{对照第 158 节的分割校准名次与条件覆盖率。}
+
+\href{https://arxiv.org/abs/1810.08240}{Howard et al., \emph{Time-uniform, nonparametric, nonasymptotic confidence sequences}}.
+\bi{Section 159 derives the normal mixture boundary for a fixed scale bound.}{第 159 节在已知尺度上界下推导正态混合边界。}
+
+\subsection*{\bi{What does the decision reveal?}{决策能揭示哪些反馈？}}
+\href{https://www.cs.cmu.edu/~maz/publications/techconvex.pdf}{Zinkevich, \emph{Online Convex Programming}}.
+\bi{Compare the fixed comparator in Section 160 with a moving benchmark.}{将第 160 节的固定参照与动态基准比较。}
+
+\href{https://aima.cs.berkeley.edu/~russell/classes/cs294/s11/readings/Auer\%2Bal\%3A2002.pdf}{Auer, Cesa-Bianchi \bi{and}{与} Fischer, \emph{Finite-time Analysis of the Multiarmed Bandit Problem}}.
+\bi{Section 161 uses a fixed-horizon union bound to motivate exploration.}{第 161 节用固定期限的并集界解释探索。}
+
+\href{https://arxiv.org/abs/1908.05659}{Rahimian \bi{and}{与} Mehrotra, \emph{Distributionally Robust Optimization}}.
+\bi{Section 163 limits the shift in scenario probabilities by total variation.}{第 163 节以总变差限制情景概率变化。}
+
+\subsection*{\bi{Has performance fallen?}{业绩是否下降？}}
+\href{https://arxiv.org/abs/1505.00829}{Pav, \emph{Inference on the Sharpe Ratio via the Upsilon Distribution}}.
+\bi{Section 165 uses an exact one-sample Gaussian calculation and a large-sample two-period comparison. Reproduce its table with \texttt{scripts/check\_frontiers.py}.}{第 165 节分别采用单样本正态模型下的精确计算和两期大样本比较。用 \texttt{scripts/check\_frontiers.py} 复算表格。}

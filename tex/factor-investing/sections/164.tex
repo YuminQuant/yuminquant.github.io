@@ -1,0 +1,15 @@
+\section{\bi{What is another block of research worth?}{再投入一批研究资源值多少}}\label{sec:164}
+\bi{Practice XXVI divides a fixed budget. Here even the total spend is a decision. Train the same pipeline on nested data sizes $n$ and evaluate frozen versions on common later dates. Express gains as annual cash after trading costs at fixed capital and risk. Reserve a final untouched period for the chosen size.}{练习二十六分配固定预算。这里连总投入也要决定。用逐步扩大的嵌套数据量 $n$ 训练同一流程，在共同的后续日期评价冻结版本。固定资本与风险，把扣除交易成本的收益折成年金额。为选定规模另留一段从未使用的检验期。}
+
+\bi{Suppose annual value before data fees follows $V(n)=V_\infty-A n^{-\beta}$ for $n\ge1$ blocks and $A,\beta>0$. This is a fitted hypothesis. For sizes 1, 2 and 4 the unknown ceiling cancels in differences.}{设计数据费前年价值为 $V(n)=V_\infty-A n^{-\beta}$，数据块数 $n\ge1$，$A,\beta>0$。这是待拟合的假设。取 1、2、4 块，作差可消去未知上限，}
+\begin{equation}
+\frac{V(4)-V(2)}{V(2)-V(1)}=\frac{A2^{-\beta}(1-2^{-\beta})}{A(1-2^{-\beta})}=2^{-\beta}.
+\end{equation}
+\bi{For gains of 12 then 6 thousand per year, $2^{-\beta}=1/2$, so $\beta=1$ and $A=12/(1-1/2)=24$ thousand. Three points illustrate identification but cannot validate the shape. Use more sizes and compare paired differences across date blocks.}{若两次年增益依次为 12 和 6 千元，则 $2^{-\beta}=1/2$，故 $\beta=1$，$A=12/(1-1/2)=24$ 千元。三点可说明如何识别参数，却无法验证曲线形状。应用更多规模并分日期块比较配对差值。}
+\subsection*{\bi{When to stop buying data}{什么时候停止购买数据}}
+\bi{At annual cost $c>0$ per block maximize $B(n)=V(n)-cn$. Differentiate twice.}{每块年成本为 $c>0$，最大化 $B(n)=V(n)-cn$。连续求两次导数，}
+\begin{equation}
+B'(n)=A\beta n^{-\beta-1}-c,\qquad B''(n)=-A\beta(\beta+1)n^{-\beta-2}<0 .
+\end{equation}
+\bi{At an interior maximum $n^{1+\beta}=A\beta/c$. For $c=1$ thousand this gives $\sqrt{24}\approx4.90$. Compare adjacent feasible integers. From four to five blocks the gain is $24(1/4-1/5)=1.2$ thousand. From five to six it is $24(1/5-1/6)=0.8$ thousand. Buy five if already committed to at least one. To decide whether to start, compare net value with the outside option as well.}{内点最优时 $n^{1+\beta}=A\beta/c$。若 $c=1$ 千元，得 $\sqrt{24}\approx4.90$。比较相邻可行整数。四块增至五块的增益为 $24(1/4-1/5)=1.2$ 千元，五块增至六块为 $24(1/5-1/6)=0.8$ 千元。若已决定至少买一块，应买五块。是否启动项目还需将净价值与外部选择比较。}
+\plotfig{51}{\bi{Annual gain from adding block $n+1$ in thousands, compared with its fee. At five blocks the next purchase no longer covers its cost.}{横轴为已有块数，纵轴为新增第 $n+1$ 块的年增益与年费，单位为千元。已有五块时再买一块已无法覆盖成本。}}

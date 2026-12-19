@@ -157,6 +157,19 @@ Physical PDF pages, including the cover. The links open each section’s shared 
 | [150 Who gets more weight in event time?](sections/150.tex) | 150 事件时钟给谁更大权重 | 241 | 229 |
 | [151 Bursts of orders and future activity](sections/151.tex) | 151 订单簇与未来活跃度 | 242 | 230 |
 | [152 How much alpha reaches the order?](sections/152.tex) | 152 多少预测收益能到达订单 | 242 | 230 |
+| [153 The winner's curse in a signal screen](sections/153.tex) | 153 因子筛选中的赢家诅咒 | 244 | 232 |
+| [154 A posterior for the true IC](sections/154.tex) | 154 真实 IC 的后验分布 | 245 | 233 |
+| [155 How many directions predict returns?](sections/155.tex) | 155 因子库里有几个预测方向 | 246 | 234 |
+| [156 What would change under intervention?](sections/156.tex) | 156 改变交易行为，结果会变吗 | 247 | 235 |
+| [157 Double machine learning for a partial slope](sections/157.tex) | 157 双重机器学习与增量斜率 | 248 | 236 |
+| [158 An interval for the next payoff](sections/158.tex) | 158 下一笔收益的预测区间 | 249 | 237 |
+| [159 A confidence sequence for live IC](sections/159.tex) | 159 可随时查看的实盘 IC 置信序列 | 251 | 239 |
+| [160 Updating weights with full feedback](sections/160.tex) | 160 能看到全部因子收益时怎样更新权重 | 253 | 241 |
+| [161 When only the chosen payoff is observed](sections/161.tex) | 161 只能观察所选行动的收益时 | 254 | 242 |
+| [162 Did the signal fade or did capital respond?](sections/162.tex) | 162 信号变弱，还是资金涌入 | 255 | 243 |
+| [163 Robustness to a shift in scenario weights](sections/163.tex) | 163 情景概率改变时的稳健性 | 256 | 244 |
+| [164 What is another block of research worth?](sections/164.tex) | 164 再投入一批研究资源值多少 | 257 | 245 |
+| [165 When has a strategy failed out of sample?](sections/165.tex) | 165 样本外夏普跌到多少算失效 | 258 | 246 |
 
 ## Figures / 图表
 
@@ -208,17 +221,27 @@ Physical PDF pages, including the cover. The links open each section’s shared 
 |44|235|223|
 |45|239|227|
 |46|243|231|
+|47|245|233|
+|48|249|237|
+|49|250|238|
+|50|252|240|
+|51|257|245|
+|52|259|247|
+|53|261|249|
+|54|262|250|
+|55|262|250|
 
 ## Front and back matter / 前后附录
 
 - Overview and reading guide / 导读与阅读指南 (2–3)
 - A trade in numbers / 从信号到对账 (4)
 - Contents / 目录 (EN 5–10, 中文 5–10)
-- Mathematical reading guide / 推导阅读指南 (EN 244–246, 中文 232–234)
-- Formula index (EN 247) / 公式索引 (中文 235)
-- Decision formulas / 投资决策公式 (EN 248, 中文 236)
-- Notation by context (EN 249) / 符号索引 (中文 237)
-- Reproducing the examples (EN 250) / 复现说明 (中文 238)
-- Further reading by question (EN 251) / 按问题查阅文献 (中文 239)
-- Decisions, trading and tail risk / 决策、交易与尾部风险 (EN 252, 中文 240)
-- Reading the evidence for a factor / 如何查证因子研究的结论 (EN 253, 中文 241)
+- Mathematical reading guide / 推导阅读指南 (EN 263–265, 中文 251–253)
+- Formula index (EN 266) / 公式索引 (中文 254)
+- Decision formulas / 投资决策公式 (EN 267, 中文 255)
+- Notation by context (EN 268) / 符号索引 (中文 256)
+- Reproducing the examples (EN 269) / 复现说明 (中文 257)
+- Further reading by question (EN 270) / 按问题查阅文献 (中文 258)
+- Decisions, trading and tail risk / 决策、交易与尾部风险 (EN 271, 中文 259)
+- Reading the evidence for a factor / 如何查证因子研究的结论 (EN 272, 中文 260)
+- Selection and monitoring / 筛选与监测 (EN 273, 中文 261)

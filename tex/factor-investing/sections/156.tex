@@ -1,0 +1,16 @@
+\section{\bi{What would change under intervention?}{改变交易行为，结果会变吗}}\label{sec:156}
+\bi{A score can forecast slippage because it tracks hidden urgency. To ask whether trading faster causes slippage, let $D$ be standardized aggressiveness and $Y$ cost in bp. Center all variables. Suppose the structural relation under a change in $D$ is $Y=\beta D+U$, with hidden demand in $U$. Multiplying by $D$ and taking expectations gives}{得分可能因为捕捉到隐含紧迫度而预测滑点。若要问加快交易是否导致滑点，令 $D$ 为标准化交易激进度，$Y$ 为以基点计的成本。所有变量均中心化。假设干预 $D$ 时结构关系为 $Y=\beta D+U$，隐含需求进入 $U$。两边同乘 $D$ 再取期望，}
+\begin{equation}
+\frac{\mathbb E[DY]}{\mathbb E[D^2]}=\beta+\frac{\mathbb E[DU]}{\mathbb E[D^2]}.
+\end{equation}
+\bi{Even with $\beta=0$, unit variance and $\mathbb E[DU]=0.8$ give a slope of 0.8 bp. More observations can pin down the wrong economic quantity more precisely.}{即使 $\beta=0$，若方差为一且 $\mathbb E[DU]=0.8$，斜率也有 0.8 基点。扩大样本只会让这个偏离经济目标的量估得更准。}
+\subsection*{\bi{An instrument and a way it can fail}{工具变量及其失效方式}}
+\bi{Randomly assign an encouragement $Z$ to trade faster among comparable orders. Require no spillovers, a stable common effect, no direct path to cost and assignment independent of the original disturbance. If the instruction moves behavior,}{在可比订单间随机分配加快执行的提示 $Z$。要求订单互不干扰，效应稳定且相同，提示没有直接影响成本的路径，分配独立于原有扰动。若提示确实改变行为，}
+\begin{equation}
+\mathbb E[ZY]=\beta\mathbb E[ZD]+\underbrace{\mathbb E[ZU]}_{0}\quad\Rightarrow\quad\beta=\frac{\mathbb E[ZY]}{\mathbb E[ZD]},\quad \mathbb E[ZD]\ne0.
+\end{equation}
+\bi{For binary assignment with probability $p$ before centering, the covariance with any outcome $W$ is $p\bar W_1-p[p\bar W_1+(1-p)\bar W_0]=p(1-p)\Delta W$, where bars are group expectations. Cancel the common factor. A 0.12 bp difference divided by 0.20 standard deviations gives 0.60 bp per unit.}{若中心化前为概率 $p$ 的二元分配，分配与任一结果 $W$ 的协方差为 $p\bar W_1-p[p\bar W_1+(1-p)\bar W_0]=p(1-p)\Delta W$，横线表示组内期望。约去公共因子。成本差 0.12 基点除以激进度差 0.20 个标准差，每单位为 0.60 基点。}
+
+\bi{If the message also reroutes orders and adds 0.04 bp directly, the behavioral effect is $(0.12-0.04)/0.20=0.40$. A small denominator magnifies even minor violations. A strong first stage cannot establish exclusion. A portfolio score need not itself be a manipulable treatment.}{若提示同时改了路由，直接增加 0.04 基点，则行为效应为 $(0.12-0.04)/0.20=0.40$。分母越小，轻微违规的影响越大。强第一阶段不能证明排除限制。组合得分本身也未必对应可施加的干预。}
+\subsection*{\bi{Read the denominator before the ratio}{先看分母，再看比率}}
+\bi{If the true effect is 0.40 bp and the instruction moves behavior by just 0.02, the same direct fee gives $\Delta Y=0.40(0.02)+0.04=0.048$ bp. Dividing by 0.02 now reports 2.40. Record the assignment effect on behavior, the assignment effect on cost and any channel that bypasses behavior before interpreting their ratio.}{若真实效应为 0.40 基点，而提示只让行为变化 0.02，同一笔直接费用使 $\Delta Y=0.40(0.02)+0.04=0.048$ 基点。除以 0.02 后竟得到 2.40。解释比率前，应同时列出分配对行为的影响、对成本的影响，以及绕过行为直接改变成本的渠道。}

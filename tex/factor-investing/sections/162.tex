@@ -1,0 +1,22 @@
+\section{\bi{Did the signal fade or did capital respond?}{信号变弱，还是资金涌入}}\label{sec:162}
+\bi{Section 97 measures overlap. Here ask what the same signal would have earned without competing capital. Let $a_t$ be the expected net edge in bp before rival impact, $q_t$ competing flow in standard units and $\kappa>0$ the loss per unit. A realized payoff satisfies}{第 97 节度量拥挤。这里问若无竞争资金，同一信号原本能赚多少。令 $a_t$ 为竞争冲击前的预期净优势，单位为基点，$q_t$ 为标准单位的竞争流量，$\kappa>0$ 为单位损耗。实现收益满足}
+\begin{equation}
+Y_t=a_t-\kappa q_t+\epsilon_t,\qquad \mathbb E[\epsilon_t\mid a_t,q_t]=0 .
+\end{equation}
+\bi{A fall in expected payoff from 4 to 2 bp fits both a 2 bp fall in $a_t$ at fixed flow and an increase of two flow units at $\kappa=1$ with unchanged edge. Even observing flow leaves a problem. For any $c$ with $\kappa+c>0$,}{预期收益从 4 降至 2 基点，可以是流量不变而 $a_t$ 降低 2 基点，也可以是优势不变、$\kappa=1$ 而流量增加两单位。即使观测到流量，仍有识别问题。对任意满足 $\kappa+c>0$ 的 $c$，}
+\begin{equation}
+(a_t+cq_t)-(\kappa+c)q_t=a_t-\kappa q_t .
+\end{equation}
+\bi{Thus the same tape admits different impact coefficients. Under Section 156 an external shock $Z$ with $\operatorname{Cov}(Z,a_t+\epsilon_t)=0$ and $\operatorname{Cov}(Z,q_t)\ne0$ gives $\kappa=-\operatorname{Cov}(Z,Y_t)/\operatorname{Cov}(Z,q_t)$ by taking covariances. A demand shock that also reveals fundamentals can violate this condition.}{因此同一份交易记录可对应不同冲击系数。按第 156 节，若外部冲击 $Z$ 满足 $\operatorname{Cov}(Z,a_t+\epsilon_t)=0$ 且 $\operatorname{Cov}(Z,q_t)\ne0$，两边取协方差得 $\kappa=-\operatorname{Cov}(Z,Y_t)/\operatorname{Cov}(Z,q_t)$。同时透露基本面信息的需求冲击可能违反该条件。}
+\subsection*{\bi{Delayed entry can look like model instability}{滞后进场也会导致收益振荡}}
+\bi{Hold $a_t=a$ fixed and suppose flow adjusts toward $b(a-\kappa q_t)$ with $b>0$ at speed $0<\lambda\le1$. In this local linear model,}{固定 $a_t=a$，设流量以速度 $0<\lambda\le1$ 向 $b(a-\kappa q_t)$ 调整，其中 $b>0$。在这个局部线性模型中，}
+\begin{equation}
+q_{t+1}=(1-\lambda)q_t+\lambda b(a-\kappa q_t),\qquad q_*=b(a-\kappa q_*)=\frac{ba}{1+b\kappa}.
+\end{equation}
+\bi{Subtract the fixed point. Then $q_{t+1}-q_*=[1-\lambda(1+b\kappa)](q_t-q_*)$. Disturbances shrink precisely when the multiplier has magnitude below one, or $0<\lambda(1+b\kappa)<2$. With $a=4,b=\kappa=1,\lambda=0.75$ the multiplier is $-0.5$. The edge alternates around 2 bp although the underlying opportunity stays fixed.}{减去固定点得 $q_{t+1}-q_*=[1-\lambda(1+b\kappa)](q_t-q_*)$。扰动收敛当且仅当乘数绝对值小于一，即 $0<\lambda(1+b\kappa)<2$。取 $a=4,b=\kappa=1,\lambda=0.75$，乘数为 $-0.5$。原始机会不变，净优势却围绕 2 基点交替波动。}
+\subsection*{\bi{What if the flow itself follows alpha?}{若资金本来就追逐机会呢？}}
+\bi{Regressing payoff on flow gives the following slope when flow varies. A positive relationship can conceal a real trading cost.}{流量存在变异时，将收益对流量回归得到如下斜率。正相关也可能掩盖真实的交易损耗。}
+\begin{equation}
+\frac{\operatorname{Cov}(q_t,Y_t)}{\operatorname{Var}(q_t)}=\frac{\operatorname{Cov}(q_t,a_t)}{\operatorname{Var}(q_t)}-\kappa .
+\end{equation}
+\bi{With flow variance one, covariance 1.4 and unit impact, the slope is positive 0.4 even though an extra unit of flow at a fixed opportunity costs one bp. The zero noise covariance follows by conditioning first on opportunity and flow.}{若流量方差为一、协方差为 1.4、冲击系数为一，则斜率为正的 0.4，尽管固定机会下多一单位流量要损失一基点。噪声与流量的协方差为零，可由先对机会和流量取条件期望得到。}

@@ -1,0 +1,20 @@
+\section{\bi{Updating weights with full feedback}{能看到全部因子收益时怎样更新权重}}\label{sec:160}
+\bi{Allocate across sleeves on the simplex $K=\{w\ge0:\sum_i w_i=1\}$. Choose $w_t$ before observing a convex loss $\ell_t$ and a subgradient $g_t$ there with $\|g_t\|\le G$. For example, seeing all sleeve returns $r_t$ allows $\ell_t(w)=-w^\top r_t$. Compare cumulative loss to any fixed $u\in K$ on the same realized losses.}{在单纯形 $K=\{w\ge0:\sum_i w_i=1\}$ 上分配子组合。先选 $w_t$，再观察凸损失 $\ell_t$ 及该点的次梯度 $g_t$，设 $\|g_t\|\le G$。例如能看到全部子组合收益 $r_t$ 时可取 $\ell_t(w)=-w^\top r_t$。在同一串已实现损失上，比较自身与任一固定 $u\in K$ 的累计损失。}
+
+\bi{For step size $\eta>0$ project $z=w_t-\eta g_t$ onto $K$, obtaining $p=w_{t+1}$. The squared distance $\|p+a(u-p)-z\|^2$ is minimized over $0\le a\le1$ at zero. Its right derivative gives $2(p-z)^\top(u-p)\ge0$. Thus}{用步长 $\eta>0$ 将 $z=w_t-\eta g_t$ 投影到 $K$ 得 $p=w_{t+1}$。距离平方 $\|p+a(u-p)-z\|^2$ 在 $0\le a\le1$ 内于零点最小。右导数给出 $2(p-z)^\top(u-p)\ge0$。因此}
+\begin{equation}
+\|z-u\|^2=\|z-p\|^2+\|p-u\|^2+2(z-p)^\top(p-u)\ge\|p-u\|^2 .
+\end{equation}
+\bi{Expand $\|w_t-u-\eta g_t\|^2$ and rearrange. The subgradient inequality supplies the first step.}{展开 $\|w_t-u-\eta g_t\|^2$ 后移项。第一步用次梯度不等式。}
+\begin{equation}
+\ell_t(w_t)-\ell_t(u)\le g_t^\top(w_t-u)\le\frac{\|w_t-u\|^2-\|w_{t+1}-u\|^2}{2\eta}+\frac{\eta G^2}{2}.
+\end{equation}
+\bi{Sum through $T$. Intermediate distances cancel. Drop the final negative term and bound $\|w_1-u\|\le D$. Equate the two terms for positive $D,G$ to minimize the bound.}{求和至 $T$，中间距离抵消。去掉末项负值，利用 $\|w_1-u\|\le D$。当 $D,G$ 为正时令两项相等，得到上界最小值。}
+\begin{equation}
+R_T=\sum_{t=1}^T[\ell_t(w_t)-\ell_t(u)]\le\frac{D^2}{2\eta}+\frac{\eta TG^2}{2}\quad\xrightarrow{\ \eta=D/(G\sqrt T)\ }\quad DG\sqrt T .
+\end{equation}
+\bi{With $D=\sqrt2,G=0.01,T=400$, average regret is bounded by $0.000707$, about 7.1 bp per step. This conservative bound can exceed expected alpha. It compares with a fixed mix and omits the cost of changing weights. A moving benchmark or path-dependent trading costs change the problem.}{取 $D=\sqrt2,G=0.01,T=400$，平均遗憾上界为 $0.000707$，每步约 7.1 基点。这个保守上界可能超过预期超额收益。对照是固定配比，未计调整权重的费用。动态基准或路径依赖的交易成本会改变问题。}
+\subsection*{\bi{One update by hand}{手算一次权重更新}}
+\bi{For $w_t=(0.5,0.5)$, $r_t=(0.006,-0.002)$ and $\eta=5$, the gradient is $-r_t$. The tentative weights are $(0.53,0.49)$. Their sum exceeds one by 0.02. Subtracting 0.01 from each component gives $(0.52,0.48)$. This is the closest feasible pair because the adjustment is perpendicular to the line of weights summing to one and both components remain positive.}{取 $w_t=(0.5,0.5)$，$r_t=(0.006,-0.002)$ 和 $\eta=5$，梯度为 $-r_t$。试算权重为 $(0.53,0.49)$，合计超出一共 0.02。各减 0.01 得 $(0.52,0.48)$。调整向量垂直于权重和为一的直线，且两项保持正值，因此这是最近的可行点。}
+
+\bi{For the bound above, $D=\sqrt2$ follows because $\|w-u\|^2=\|w\|^2+\|u\|^2-2w^\top u\le1+1$. Each squared weight is at most the weight itself and the cross-product is nonnegative. The two terms in the bound have constant product $D^2TG^2/4$, so their sum is minimized at equality.}{上述界取 $D=\sqrt2$ 是因为 $\|w-u\|^2=\|w\|^2+\|u\|^2-2w^\top u\le1+1$。各权重平方不超过自身，内积非负。上界两项的乘积恒为 $D^2TG^2/4$，故两项相等时和最小。}

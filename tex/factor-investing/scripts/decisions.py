@@ -1,9 +1,10 @@
-"""Vector figures 21–46. Math labels are shared by both editions."""
+"""Vector figures 21–55. Math labels are shared by both editions."""
 from pathlib import Path
 import matplotlib
 matplotlib.use('Agg')
 from matplotlib import pyplot as plt
 import numpy as np
+from scipy.stats import norm, nct
 
 out = Path(__file__).resolve().parents[1] / 'figures'
 sea, rust, ink, pale = '#006D69', '#B44D2A', '#172F45', '#D2E8E4'
@@ -234,3 +235,75 @@ a.plot(x, y-1, label='$g(t)-1$')
 a.axhline(0, color=ink, lw=.7)
 a.scatter(10*np.log2(1.5), 0, color=rust, zorder=4)
 save(a, 46, 2)
+
+r = np.linspace(-.04, .065, 200)
+a = axes('$r$', r'$\mathrm{med}(\rho\mid x)$', 1.74)
+for s in (.01, .02):
+    a.plot(r, np.tanh(.01+(.01**2/(s**2+.01**2))*(np.arctanh(r)-.01)), label=f'$s={s}$')
+a.plot(r, r, lw=1.2)
+save(a, 47, 2)
+
+i = np.arange(1,100)
+a = axes('$i$', '$R_{(i)}$ (bp)', 1.83)
+a.plot(i, 24*norm.ppf(.5+i/200)/norm.ppf(.95))
+a.plot([90,90,0],[0,24,24], lw=1.3)
+a.scatter(90,24,color=rust,zorder=4)
+a.set_xticks([1,25,50,75,90,99])
+a.set_yticks([0,12,24,36])
+save(a, 48)
+
+m = np.arange(1, 101)
+a = axes('$m$', '$P(M>0.03)$')
+for s in (.01, .008):
+    a.plot(m, -np.expm1(m*norm.logcdf(.02/s)), label=f'$s={s}$')
+a.axhline(.5, color=ink, lw=.7)
+a.scatter(31, 1-norm.cdf(2)**31, color=sea, zorder=4)
+a.set_ylim(0,1)
+save(a, 49, 2)
+
+t = np.arange(20, 505)
+a = axes('$t$', r'$|\overline{X}_t-\mu|$')
+a.plot(t, .06*np.sqrt(2*(t+20)*np.log(np.sqrt(1+t/20)/.05))/t, label=r'$\forall\,t$')
+a.plot(t, norm.ppf(.975)*.06/np.sqrt(t), label=r'$t=t_0$')
+a.set_xticks([20,126,252,378,504])
+save(a, 50, 2)
+
+k = np.arange(2, 11)
+a = axes('$n$', r'$V(n+1)-V(n)$', 1.96)
+a.bar(k, 24/(k*(k+1)), color=[sea if j<5 else pale for j in k])
+a.axhline(1, color=rust, label='$c=1$')
+a.set_xticks(k)
+save(a, 51, 1)
+
+n = np.arange(126, 2521, 7)
+years = n/252
+a = axes('$T=n/252$', r'$\widehat S_{\mathrm{crit}}$')
+for s in (1, 0):
+    a.plot(years, nct.ppf(.05,n-1,np.sqrt(years)*s)/np.sqrt(years), label=f'$S_0={s}$')
+a.scatter(3, .5, color=ink, zorder=4)
+a.annotate('$(3,0.5)$',(3,.5), xytext=(7,-3), textcoords='offset points', fontsize=8)
+a.set_xticks([1,3,5,7,10])
+a.set_ylim(-2.5,.92)
+save(a, 52, 2)
+
+years = np.linspace(.05,30,240)
+a = axes('$T$', r'$1-\beta$', 1.72)
+for gap in (1, .5):
+    a.plot(years,norm.cdf(gap*np.sqrt(years)-norm.ppf(.95)), label=f'$d={gap}$')
+a.axhline(.8,color=ink,lw=.7)
+a.set_yticks([0,.4,.8,1])
+save(a, 53, 2)
+
+t = np.arange(9)
+a = axes('$t$', r'$a-\kappa q_t$ (bp)', 1.79)
+for speed in (.25, .75):
+    a.plot(t, 2+2*(1-2*speed)**t, marker='.', label=rf'$\lambda={speed}$')
+a.set_xticks(t)
+save(a, 54, 2)
+
+eps = np.linspace(0,.08,81)
+a = axes(r'$\varepsilon$', r'$\min_q\ \mathrm{E}_q[g]$ (bp)', 1.79)
+a.plot(eps, 2-30*eps, label='A')
+a.plot(eps, 1.5-15*eps, label='B')
+a.scatter(1/30, 1, color=ink, zorder=4)
+save(a, 55, 2)

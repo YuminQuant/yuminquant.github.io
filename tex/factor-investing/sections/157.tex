@@ -1,0 +1,24 @@
+\section{\bi{Double machine learning for a partial slope}{双重机器学习与增量斜率}}\label{sec:157}
+\bi{What is one more unit of a score $D$ worth given nonlinear controls $X$? Suppose $Y=\beta D+g(X)+u$ with $\mathbb E[u\mid D,X]=0$. Set $m=\mathbb E[D\mid X]$, $\ell=\mathbb E[Y\mid X]=\beta m+g(X)$ and $V=D-m$. Subtract conditional means, multiply by $V$, and average. Since $\mathbb E[Vu]=0$,}{已有非线性控制变量 $X$ 后，得分 $D$ 多一单位值多少？设 $Y=\beta D+g(X)+u$，且 $\mathbb E[u\mid D,X]=0$。记 $m=\mathbb E[D\mid X]$，$\ell=\mathbb E[Y\mid X]=\beta m+g(X)$，$V=D-m$。扣除条件均值，同乘 $V$ 取期望。由 $\mathbb E[Vu]=0$ 得}
+\begin{equation}
+Y-\ell=\beta V+u,\qquad\beta=\frac{\mathbb E[V(Y-\ell)]}{\mathbb E[V^2]},\quad \mathbb E[V^2]>0.
+\end{equation}
+\subsection*{\bi{Why fit both functions on separate observations?}{为什么两个函数都要用别的样本训练}}
+\bi{Condition on an independent training set. Write $a=\hat m-m$ and $b=\hat\ell-\ell$. For a fresh observation the estimated moment at the true slope expands to}{给定独立训练集，记 $a=\hat m-m$，$b=\hat\ell-\ell$。新观测在真斜率处的估计矩展开为}
+\begin{equation}
+\begin{aligned}&(D-\hat m)[Y-\hat\ell-\beta(D-\hat m)]\\&=(V-a)(u-b+\beta a)=Vu+V(\beta a-b)-au+ab-\beta a^2 .\end{aligned}
+\end{equation}
+\bi{The first three terms have zero mean since $a,b$ depend only on $X$ given training and both $V,u$ have zero conditional means. The remaining bias is second order. With $\|a\|_2^2=\mathbb E[a^2]$, Cauchy--Schwarz gives}{给定训练集，$a,b$ 只是 $X$ 的函数，且 $V,u$ 的条件均值均为零，故前三项期望为零。剩余偏差为二阶。定义 $\|a\|_2^2=\mathbb E[a^2]$，由柯西不等式，}
+\begin{equation}
+|\mathbb E[ab-\beta a^2]|\le\|a\|_2\|b\|_2+|\beta|\|a\|_2^2 .
+\end{equation}
+\bi{For each held-out fold form $v_i=D_i-\hat m_i$ and $y_i=Y_i-\hat\ell_i$. Setting the pooled moment to zero gives $\hat\beta=\sum v_i y_i/\sum v_i^2$. If the sums are 36 bp and 120, the slope is 0.30 bp per unit. Tiny residual variation makes it fragile.}{每个留出折生成 $v_i=D_i-\hat m_i$ 与 $y_i=Y_i-\hat\ell_i$。令合并样本矩为零得 $\hat\beta=\sum v_i y_i/\sum v_i^2$。两项和分别为 36 基点与 120 时，每单位斜率为 0.30 基点。剩余变异过小会使估计脆弱。}
+
+\bi{For trading, train on earlier dates and purge overlapping labels. This limits leakage but does not prove independence. Inference still needs error rates, sufficient residual variation and a dependence model. The slope describes conditional prediction unless a causal design is justified as discussed in Section 156.}{实盘按时间向前滚动训练，剔除标签重叠的样本。这样能减少泄漏，不能证明独立。推断仍需误差收敛速度、足够的残差变异及依赖模型。若未像第 156 节那样论证因果识别条件，斜率只描述条件预测关系。}
+\subsection*{\bi{How accurate must the first stage be?}{第一阶段要多准？}}
+\bi{For $n$ independent observations with finite score variance, the reference sampling scale is $n^{-1/2}$. If both error norms are $o_p(n^{-1/4})$ and $\beta$ is fixed, each product above is $o_p(n^{-1/2})$. This controls the conditional mean error. Residual dispersion must still stay away from zero.}{对 $n$ 个独立观测，若矩函数方差有限，抽样波动尺度为 $n^{-1/2}$。若两项误差范数都是 $o_p(n^{-1/4})$ 且 $\beta$ 固定，上界中两项乘积均为 $o_p(n^{-1/2})$。这控制了条件均值误差，仍需剩余变异远离零。}
+
+\bi{Indeed, substitute $y_i=\beta v_i+(y_i-\beta v_i)$ into the estimator and divide both sums by sample size. A small denominator magnifies any remaining error.}{具体地，将 $y_i=\beta v_i+(y_i-\beta v_i)$ 代入估计式，并将两项和同时除以样本量。分母小会放大所有剩余误差。}
+\begin{equation}
+\hat\beta-\beta=\frac{n^{-1}\sum_i v_i(y_i-\beta v_i)}{n^{-1}\sum_i v_i^2}.
+\end{equation}

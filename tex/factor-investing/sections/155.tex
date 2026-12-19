@@ -1,0 +1,20 @@
+\section{\bi{How many directions predict returns?}{因子库里有几个预测方向}}\label{sec:155}
+\bi{Many independent features can forecast the same payoff. Let $X$ collect centered scores and $Y$ centered returns on several horizons. Assume positive definite within-block covariances. Whiten each block, then form the cross-covariance}{许多相互独立的特征可能只预测同一种收益。把中心化得分记为 $X$，多个期限的中心化收益记为 $Y$。假设两组各自的协方差正定。分别白化，再构造交叉协方差}
+\begin{equation}
+U=\Sigma_X^{-1/2}X,\quad V=\Sigma_Y^{-1/2}Y,\quad K=\mathbb E[UV^\top]=\Sigma_X^{-1/2}\Sigma_{XY}\Sigma_Y^{-1/2}.
+\end{equation}
+\bi{For instance $\mathbb E[UU^\top]=\Sigma_X^{-1/2}\Sigma_X\Sigma_X^{-1/2}=I$. Hence for unit vectors $a,b$ both projected variances equal one. By Cauchy--Schwarz,}{例如 $\mathbb E[UU^\top]=\Sigma_X^{-1/2}\Sigma_X\Sigma_X^{-1/2}=I$。故单位向量 $a,b$ 对应的两个投影方差都为一。由柯西不等式，}
+\begin{equation}
+\operatorname{Corr}(a^\top U,b^\top V)=a^\top Kb\le\|Kb\|,\qquad \|Kb\|^2=b^\top K^\top Kb .
+\end{equation}
+\bi{For $Kb\ne0$, set $a=Kb/\|Kb\|$. Expanding $b$ in orthonormal eigenvectors of $K^\top K$ makes the last expression a weighted average of eigenvalues with squared coordinates as weights. Put all weight on the largest, then repeat on its orthogonal complement. The square roots are canonical correlations $d_j$.}{当 $Kb\ne0$ 时取 $a=Kb/\|Kb\|$。把 $b$ 展开在 $K^\top K$ 的标准正交特征基上，末式就是用坐标平方加权的特征值平均。先把全部权重给最大值，再在其正交补上重复。所得平方根即典型相关系数 $d_j$。}
+\subsection*{\bi{Count the concentration of predictive strength}{衡量预测能力的集中度}}
+\bi{For a nonzero spectrum define shares $p_j=d_j^2/\sum_k d_k^2$. With $K=\operatorname{diag}(0.04,0.02)$ the squared strengths are in ratio four to one. The participation ratio is}{当谱不全为零，定义份额 $p_j=d_j^2/\sum_k d_k^2$。若 $K=\operatorname{diag}(0.04,0.02)$，平方强度之比为四比一。以参与率定义有效维数，}
+\begin{equation}
+D=\frac1{\sum_jp_j^2}=\frac1{0.8^2+0.2^2}\approx1.47 .
+\end{equation}
+\bi{One active direction gives one, while $k$ equal active directions give $k$. A scalar label permits at most one linear canonical pair. This statistic measures concentration, not independent bets or a significance count. Fit directions on training dates and test frozen projections on fresh dates. Remove null directions before whitening and regularize near-singular blocks.}{单一方向得一，$k$ 个等强方向得 $k$。标量标签至多产生一对线性典型变量。这个量衡量集中度，不能当作独立下注次数或显著因子数。在训练期拟合方向，冻结投影后用新日期检验。白化前去掉零空间，对近奇异的矩阵做正则化。}
+\subsection*{\bi{What changes if a factor is duplicated?}{复制一个因子会怎样？}}
+\bi{Duplicate the first coordinate of a whitened pair, giving $(U_1,U_1,U_2)$. The sum and difference coordinates have variance 2 and 0 after dividing by $\sqrt2$, since they equal $\sqrt2 U_1$ and zero. Remove the zero direction and divide the sum coordinate by $\sqrt2$ once more. This recovers $(U_1,U_2)$ exactly. The library has gained a column yet the predictive spectrum is unchanged.}{复制白化后的第一个坐标，得到 $(U_1,U_1,U_2)$。和、差分别除以 $\sqrt2$ 后为 $\sqrt2 U_1$ 和零，方差为 2 和 0。去掉零方向，再把和坐标除以 $\sqrt2$，恰好恢复 $(U_1,U_2)$。因子库多了一列，预测谱完全相同。}
+
+\bi{For $k$ positive shares, Cauchy--Schwarz gives $1=(\sum p_j)^2\le k\sum p_j^2$. Also $p_j^2\le p_j$, so $1\le D\le k$. If all correlations vanish the shares are undefined. Report no linear predictive direction in that population.}{若有 $k$ 个正份额，由柯西不等式 $1=(\sum p_j)^2\le k\sum p_j^2$。又有 $p_j^2\le p_j$，因此 $1\le D\le k$。相关系数全为零时份额无定义，应报告该总体无线性预测方向。}

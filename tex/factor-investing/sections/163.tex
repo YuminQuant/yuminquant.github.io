@@ -1,0 +1,18 @@
+\section{\bi{Robustness to a shift in scenario weights}{情景概率改变时的稳健性}}\label{sec:163}
+\bi{Hold each scenario's net payoff fixed and let the frequencies change. For candidate weights $w$ let $g_i(w)$ be net bp under scenario $i$ with reference probability $p_i$. For any alternative probability vector $q$, measure the shift by total variation}{固定每个情景中的净收益，允许出现频率变化。给定候选权重 $w$，情景 $i$ 的净基点收益为 $g_i(w)$，参考概率为 $p_i$。对任一备选概率向量 $q$，用总变差度量偏移，}
+\begin{equation}
+d(q,p)=\tfrac12\sum_i|q_i-p_i|=\sum_{q_i>p_i}(q_i-p_i).
+\end{equation}
+\bi{The equality holds because both vectors sum to one. Every unit added comes from a unit removed. Write $g_H,g_L$ for the largest and smallest payoffs at this $w$. With $d(q,p)\le\varepsilon$, additions earn at least $g_L$ and removals sacrifice at most $g_H$ per unit. Thus}{两向量之和各为一，所以增加总量等于减少总量，等式成立。记当前 $w$ 下最大和最小收益为 $g_H,g_L$。若 $d(q,p)\le\varepsilon$，每增加一单位概率至少赚 $g_L$，每移走一单位至多放弃 $g_H$。因此}
+\begin{equation}
+\sum_i q_i g_i\ge\sum_i p_i g_i+d(q,p)(g_L-g_H)\ge\sum_i p_i g_i-\varepsilon(g_H-g_L).
+\end{equation}
+\bi{Move $\varepsilon$ from the best state to the worst to attain equality if $p_H\ge\varepsilon$ and $1-p_L\ge\varepsilon$ for distinct extremes. Otherwise minimize under the actual mass constraints. Portfolio choice maximizes this inner minimum over feasible $w$.}{若最高和最低情景不同，且 $p_H\ge\varepsilon$、$1-p_L\ge\varepsilon$，从最高收益状态向最低收益状态转移 $\varepsilon$ 即取等。否则要按可用概率质量重新求最小值。组合在可行 $w$ 中最大化这个内层最小值。}
+\subsection*{\bi{Two competing sleeves}{两种候选子组合}}
+\bi{Let stress have probability 0.10. Sleeve A earns 5 bp normally and loses 25 bp in stress. B earns 3 and loses 12. At radius 0.05, stress can rise to 0.15. The worst expected payoffs are}{设压力概率为 0.10。子组合 A 在正常时赚 5 基点，压力时亏 25 基点。B 分别为赚 3、亏 12。半径为 0.05 时，压力概率可升至 0.15。最差期望收益为}
+\begin{equation}
+A:\ 5-30(0.15)=0.50,\qquad B:\ 3-15(0.15)=0.75 .
+\end{equation}
+\bi{Nominal means were 2 and 1.5 bp. The ranking reverses at $2-30\varepsilon=1.5-15\varepsilon$, or $\varepsilon=1/30$. This is a sensitivity threshold. Ground the radius in plausible shifts before comparing strategies. Reweighting these two states cannot describe a new type of crisis.}{原均值为 2 和 1.5 基点。排序反转点满足 $2-30\varepsilon=1.5-15\varepsilon$，即 $\varepsilon=1/30$。这是敏感度临界值。应在比较策略前根据合理的概率变化设置半径。重新赋予这两种状态权重不能描述新型危机。}
+\subsection*{\bi{Can a mixture beat both?}{混合会胜过两者吗？}}
+\bi{Let $x\in[0,1]$ be the fraction in A. With linear payoffs and no interaction both sleeves have the same worst stress probability. The inner minimization therefore uses 0.15 for every mix. Its value is $0.50x+0.75(1-x)=0.75-0.25x$, maximized at $x=0$. If the sleeves lose in different states, minimize the mixed payoff using a single common distribution. Separately penalizing each sleeve can exaggerate the joint loss.}{设 A 占比 $x\in[0,1]$。在线性收益且无相互作用时，两者的最坏压力概率相同。故每个混合方案的内层最小值都取压力概率 0.15。目标值为 $0.50x+0.75(1-x)=0.75-0.25x$，在 $x=0$ 时最大。若两者在不同状态亏损，应在同一分布下最小化混合收益。分别惩罚每个子组合可能夸大联合损失。}

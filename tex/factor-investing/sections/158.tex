@@ -1,0 +1,19 @@
+\section{\bi{An interval for the next payoff}{下一笔收益的预测区间}}\label{sec:158}
+\bi{Section 154 measures uncertainty about a parameter. Here the target includes the next return shock. Fit a forecast $f$ on a separate sample. Conditional on training, assume the $n$ calibration pairs and one future pair are exchangeable, meaning their joint law is unchanged by permutation.}{第 154 节度量的是参数的不确定性。这里的目标还包含下一次收益冲击。用独立样本训练预测函数 $f$。给定训练集，假设 $n$ 对校准样本与下一对样本可交换，即任意置换都不改变联合分布。}
+
+\bi{Compute $R_i=|Y_i-f(X_i)|$ and sort the calibration errors. For desired miss probability $0<\alpha<1$ take}{计算 $R_i=|Y_i-f(X_i)|$，把校准误差从小到大排序。给定容许漏覆率 $0<\alpha<1$，取}
+\begin{equation}
+k=\lceil(n+1)(1-\alpha)\rceil,\quad q=R_{(k)},\quad C(x)=[f(x)-q,f(x)+q],
+\end{equation}
+\bi{with $q=\infty$ if $k=n+1$. With no ties the future error has each of the $n+1$ combined ranks with equal probability by symmetry. It is at or below the calibration cutoff exactly when its rank is at most $k$. Thus}{若 $k=n+1$ 则取 $q=\infty$。无并列时，由对称性，未来误差在合并后的 $n+1$ 个名次上等可能。其名次至多为 $k$ 当且仅当误差不超过校准阈值。故}
+\begin{equation}
+P(Y_{n+1}\in C(X_{n+1}))=P(R_{n+1}\le q)=\frac{k}{n+1}\ge1-\alpha .
+\end{equation}
+\bi{Breaking ties randomly gives the same rank argument. Including all ties at the boundary can only raise coverage.}{随机打破并列仍有上述名次论证。把边界处的并列都计入只能提高覆盖率。}
+\subsection*{\bi{Is a positive forecast a safe trade?}{预测为正，交易就安全吗}}
+\bi{With 99 calibration days and 90\% coverage, $k=90$. Suppose the 90th absolute error of a daily spread is 24 bp. A forecast of 3 bp gives $[-21,27]$ bp. After a known 2 bp charge the interval becomes $[-23,25]$ bp. A profitable mean can coexist with a wide range of daily losses.}{99 个校准日、90\% 覆盖率对应 $k=90$。假设日价差组合的第 90 个绝对误差为 24 基点。预测 3 基点给出 $[-21,27]$ 基点。扣掉已知的 2 基点费用后为 $[-23,25]$ 基点。正的期望收益和很大的单日亏损空间可以并存。}
+
+\bi{Coverage averages over calibration and future pairs. It need not hold among trades selected for extreme forecasts. Overlapping returns and volatility shifts can invalidate exchangeability. Diagnose coverage and width by regime on later dates. Rolling the window alone restores no guarantee.}{覆盖率对校准样本和未来样本共同取平均。只挑极端预测交易时，未必仍有相同覆盖率。收益重叠、波动率切换都能破坏可交换性。应在后续日期按状态检查覆盖率和宽度，单纯滚动窗口不能恢复保证。}
+\subsection*{\bi{A small calibration set}{校准集太小时}}
+\bi{For nine calibration points the smallest attainable miss rate with the largest finite rank cutoff and no ties is $1/10$. A request for 95\% coverage yields $\lceil10(0.95)\rceil=10$. The infinite interval is a warning that more information is needed.}{若只有九个校准点且无并列，采用最大有限名次阈值时漏覆率仍有 $1/10$。要求 95\% 覆盖率得到 $\lceil10(0.95)\rceil=10$。无穷区间提示需要更多信息。}
+\plotfig{48}{\bi{Sorted absolute errors in bp in a constructed calibration set. At rank 90 the threshold is 24 bp.}{构造的校准集，横轴为排序名次，纵轴为绝对误差的基点数。第 90 名对应阈值 24 基点。}}

@@ -1,0 +1,29 @@
+\section{\bi{A confidence sequence for live IC}{可随时查看的实盘 IC 置信序列}}\label{sec:159}
+\bi{For daily IC $X_t$ assume constant conditional mean $\mu$ given past information $\mathcal F_{t-1}$. Specify a known scale $\sigma>0$ with the following bound for all real $\lambda$. This holds with equality for conditionally Gaussian noise of variance $\sigma^2$.}{设每日 IC 为 $X_t$，给定过去信息 $\mathcal F_{t-1}$ 的条件均值恒为 $\mu$。指定已知尺度 $\sigma>0$，使下式对任意实数 $\lambda$ 成立。条件高斯噪声方差为 $\sigma^2$ 时等号成立。}
+\begin{equation}
+\mathbb E[e^{\lambda(X_t-\mu)/\sigma}\mid\mathcal F_{t-1}]\le e^{\lambda^2/2}.
+\end{equation}
+\bi{Let $S_t=\sum_{i=1}^t(X_i-\mu)/\sigma$. Start $L_0=1$. Discount the exponential sum by its maximum conditional growth to get}{令 $S_t=\sum_{i=1}^t(X_i-\mu)/\sigma$，从 $L_0=1$ 出发。用条件增长上界对指数过程折现，}
+\begin{equation}
+L_t(\lambda)=e^{\lambda S_t-t\lambda^2/2},\quad\mathbb E[L_t\mid\mathcal F_{t-1}]\le L_{t-1}e^{-\lambda^2/2}e^{\lambda^2/2}=L_{t-1}.
+\end{equation}
+\bi{Mix over $\lambda\sim N(0,1/h)$ with $h>0$ fixed before launch. Integration preserves the inequality by nonnegativity. Completing the square gives}{上线前固定 $h>0$，按 $\lambda\sim N(0,1/h)$ 混合。由非负性，积分保留上述不等式。配方得}
+\begin{equation}
+\lambda S_t-(t+h)\lambda^2/2=-\frac{t+h}{2}\left(\lambda-\frac{S_t}{t+h}\right)^2+\frac{S_t^2}{2(t+h)}.
+\end{equation}
+\begin{equation}
+M_t=\int_{-\infty}^{\infty} L_t(\lambda)\sqrt{\frac h{2\pi}}\,e^{-h\lambda^2/2}\,d\lambda=\sqrt{\frac{h}{t+h}}\exp\!\left(\frac{S_t^2}{2(t+h)}\right).
+\end{equation}
+\bi{The squared term integrates to the Gaussian factor $\sqrt{2\pi/(t+h)}$. The mixture starts at one and remains a nonnegative supermartingale. Large deviations of either sign now increase the same statistic.}{平方项对应的指数积分给出高斯因子 $\sqrt{2\pi/(t+h)}$。混合过程从一出发，仍是非负超鞅。正负两个方向的大偏离都会推高同一个统计量。}
+\clearpage
+\subsection*{\bi{Why checking every day is allowed}{为什么可以每天检查}}
+\bi{Let $\tau$ be the first time $M_t\ge1/\alpha$, with $\tau=\infty$ if never reached and $0<\alpha<1$. Up to a fixed day $n$, sum increments only if no previous crossing occurred. The indicator is known before each increment, so}{令 $\tau$ 为首次满足 $M_t\ge1/\alpha$ 的时刻，从未达到则 $\tau=\infty$，其中 $0<\alpha<1$。截至固定日期 $n$，只在此前未越界时计入当期增量。指示量在增量发生前已知，故}
+\begin{equation}
+\frac{P(\tau\le n)}{\alpha}\le\mathbb E[M_{\min(\tau,n)}]=1+\sum_{t=1}^n\mathbb E[\mathbf1_{\{\tau\ge t\}}(M_t-M_{t-1})]\le1.
+\end{equation}
+\bi{Let $n$ increase without bound. The crossing probability is at most $\alpha$. On the no-crossing event take logs of $M_t<1/\alpha$ and use $S_t=t(\bar X_t-\mu)/\sigma$ to obtain, simultaneously for every $t\ge1$,}{让 $n$ 趋于无穷，曾经越界的概率至多为 $\alpha$。在未越界事件上对 $M_t<1/\alpha$ 取对数，代入 $S_t=t(\bar X_t-\mu)/\sigma$，对所有 $t\ge1$ 同时有}
+\begin{equation}
+\frac{S_t^2}{2(t+h)}<\log\!\frac{\sqrt{1+t/h}}{\alpha},\quad |\bar X_t-\mu|<\frac{\sigma}{t}\sqrt{2(t+h)\log\!\frac{\sqrt{1+t/h}}{\alpha}} .
+\end{equation}
+\plotfig{50}{\bi{Half-width in IC units with $\sigma=0.06,h=20,\alpha=0.05$. The narrower Gaussian interval is calibrated for one fixed date under independent normal noise.}{半宽以 IC 为单位，取 $\sigma=0.06,h=20,\alpha=0.05$。较窄的高斯区间是在独立正态噪声下为单一固定日期校准的。}}
+\bi{At day 252 the half-width is $0.06\times0.19194\approx0.0115$. A mean IC of 0.006 still admits zero. The example assumes the scale bound. Substituting realized volatility, changing the monitored strategy or scanning many signals requires a separate justification.}{到第 252 日，半宽为 $0.06\times0.19194\approx0.0115$。若平均 IC 为 0.006，仍不能排除零。例子假定尺度上界已知。代入实现波动率、更换监测策略或筛查大量信号都需另行论证。}

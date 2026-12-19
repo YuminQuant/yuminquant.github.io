@@ -1,0 +1,20 @@
+\section{\bi{The winner's curse in a signal screen}{因子筛选中的赢家诅咒}}\label{sec:153}
+\bi{Section 32 asks how often a search produces a false discovery. Here we ask how much even a genuine signal is overstated. Model an estimated mean daily IC locally as $X=\theta+sZ$, with fixed true mean $\theta$, known standard error $s>0$ and standard normal $Z$. This approximation ignores the distant IC bounds. Report only $X>c$.}{第 32 节问搜索多容易带来误报。这里问即使信号真实存在，报告值会高估多少。局部近似日 IC 均值估计为 $X=\theta+sZ$，真实均值 $\theta$ 固定，标准误 $s>0$ 已知，$Z$ 为标准正态。该近似忽略远处的 IC 边界。仅在 $X>c$ 时上报。}
+
+\bi{Put $a=(c-\theta)/s$. Write $\phi,\Phi$ for the normal density and distribution function. The gate is $Z>a$. Since $\phi'(z)=-z\phi(z)$,}{令 $a=(c-\theta)/s$，用 $\phi,\Phi$ 表示正态密度和分布函数。入选等价于 $Z>a$。由 $\phi'(z)=-z\phi(z)$ 得}
+\begin{equation}
+\mathbb E[X-\theta\mid X>c]=s\frac{\int_a^\infty z\phi(z)\,dz}{1-\Phi(a)}=s\frac{\phi(a)-0}{1-\Phi(a)}.
+\end{equation}
+\bi{With $\theta=0.01,s=0.01,c=0.03$, the gate is two standard errors away. The average passing estimate is $0.01+0.01(0.0540/0.02275)\approx0.0337$. An independent repeat has conditional mean 0.01. The process need not have deteriorated.}{取 $\theta=0.01,s=0.01,c=0.03$，门槛距真值两个标准误。入选估计平均为 $0.01+0.01(0.0540/0.02275)\approx0.0337$。独立复测的条件均值仍是 0.01。即使过程稳定，也能看到这样的回落。}
+\subsection*{\bi{Picking the best of a family}{一组候选中只取冠军}}
+\bi{For $m$ independent copies with the same truth, the maximum $M$ is at most $x$ only if every draw is. Multiply probabilities, then differentiate with $u=(x-\theta)/s$.}{若 $m$ 个独立候选真值相同，最大值 $M$ 不超过 $x$ 要求每个候选都不超过它。令 $u=(x-\theta)/s$，概率相乘再求导得到}
+\begin{equation}
+P(M\le x)=\Phi(u)^m,\qquad f_M(x)=m\Phi(u)^{m-1}\phi(u)/s.
+\end{equation}
+\bi{For $m=20$ the chance of clearing 0.03 rises to $1-\Phi(2)^{20}\approx0.369$. Identical copies give just 0.02275. Record the full search and preserve a fresh period. The first formula depends on the unknown truth, so subtracting 0.0237 from every winner is unjustified.}{当 $m=20$，越过 0.03 的概率增至 $1-\Phi(2)^{20}\approx0.369$。完全相同的副本则只有 0.02275。应保留全部搜索记录，另留一段新样本。第一式依赖未知真值，不能给每位赢家统一扣掉 0.0237。}
+
+\bi{For a direct measure of optimism integrate $x-\theta$ against $f_M$. Substituting $x=\theta+su$ and $dx=s\,du$ cancels the density scale. For 20 trials numerical integration gives}{直接度量冠军偏差时，将 $x-\theta$ 对 $f_M$ 积分。代入 $x=\theta+su$ 与 $dx=s\,du$ 后尺度因子抵消。20 次试验的数值积分给出}
+\begin{equation}
+\mathbb E[M-\theta]=s\int_{-\infty}^\infty u\,m\Phi(u)^{m-1}\phi(u)\,du\approx 1.8675s .
+\end{equation}
+\bi{The expected winner is therefore near 0.0287. Picking the best unconditionally differs from publishing only above a threshold.}{因此冠军的期望约为 0.0287。每次都选第一名，和只在超过门槛时发表，入选机制不同。}

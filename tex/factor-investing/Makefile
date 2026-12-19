@@ -9,6 +9,7 @@ verify:
 	python3 scripts/check.py
 	python3 scripts/check_decisions.py
 	python3 scripts/check_implementation.py
+	python3 scripts/check_frontiers.py
 figures:
 	python3 scripts/plots.py
 	python3 scripts/decisions.py
