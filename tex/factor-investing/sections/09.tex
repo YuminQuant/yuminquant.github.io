@@ -65,3 +65,5 @@
 \end{equation}
 \bi{Trading $u_W$ alone omits $W$ and can restore the exposures. Reranking, clipping or trading only the tails can do the same. Check $Z^\top w$ after the last portfolio transformation. Zero industry sums ensure zero market beta for every such portfolio only when the beta vector lies in the control space. Part VII revisits these industry means to explain identification and compares raw and residual labels in a larger cross-section.}
 {直接交易 $u_W$ 会漏掉 $W$，使敞口重新出现。重新排序、缩尾或只交易尾部也可能有同样后果。组合最后一步变换完成后，要重新检查 $Z^\top w$。只有当市场贝塔向量属于控制变量的列空间时，行业权重和为零才能保证所有这类组合的市场贝塔为零。第七部分将再次使用这里的行业均值解释识别问题，并在更大截面中比较原始标签和残差标签。}
+
+\bi{For a trading check, compute the exposure of the proposed holdings. Since $F=u_W+Zb$ for the fitted control coefficients $b$, we have $F^\top w_W=u_W^\top w_W+b^\top Z^\top w_W=1+0$. This fixes the slope's exposure unit. Rescaling to gross exposure one divides the payoff and the score exposure by the same $\sum_i|w_{W,i}|$.}{交易前可以检验这组持仓的单位。控制变量拟合系数为 $b$ 时，$F=u_W+Zb$，故 $F^\top w_W=u_W^\top w_W+b^\top Z^\top w_W=1+0$。这就是斜率对应的单位敞口。若把总绝对仓位归一，收益和得分敞口都要除以同一个 $\sum_i|w_{W,i}|$。}

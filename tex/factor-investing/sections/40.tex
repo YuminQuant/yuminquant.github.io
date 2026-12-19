@@ -84,4 +84,9 @@
 
 \bi{An error of \(0.001\) in either direction more than erases the theoretical gain. This experiment isolates one input. In practice \(a\), \(\rho\) and the risk exposures are also estimated. Compare the first score, an equal blend and a regularized blend as in Section 22 on common held-out dates using Section 33's time-ordered design. Report paired IC differences and changes in net returns under identical risk limits.}{估计值向任一方向偏离 \(0.001\) 就足以使组合表现低于原信号。该实验只改变一个输入。实际研究中，\(a\)、\(\rho\) 和风险暴露也需要估计。可按第 22 节构造正则化组合，与第一得分及等权组合一起，采用第 33 节的时间顺序设计在相同留出日期上比较。报告配对 IC 差异，以及相同风险限制下净收益的变化。}
 
+\bi{We can read the tolerable estimation error directly from the angles. Here $\phi>0$, so $|\hat\phi-\phi|<\phi$ is equivalent to $0<\hat\phi<2\phi$. Both endpoints lie within the increasing branch of the tangent. Since $\tan\hat\phi=d/a$ and $\tan\phi=\delta/a$,}{估计误差能有多大，可以直接从角度读出。本例 $\phi>0$，故 $|\hat\phi-\phi|<\phi$ 等价于 $0<\hat\phi<2\phi$。两个端点都在正切的递增区间内。由 $\tan\hat\phi=d/a$ 和 $\tan\phi=\delta/a$ 得}
+\[
+ 0<d<a\tan(2\phi)=\frac{2\delta}{1-(\delta/a)^2}.
+\]
+\bi{Multiply by $\sqrt{1-\rho^2}$ and add $\rho a$. The estimate must satisfy $0.0495<\hat b<0.050505\ldots$ for a strict improvement. This interval describes directions that improve IC under fixed true moments. It is not a confidence interval.}{同乘 $\sqrt{1-\rho^2}$，再加 $\rho a$。要严格提高 IC，估计值须满足 $0.0495<\hat b<0.050505\ldots$。这是给定真实矩时能改善 IC 的估计值范围，不是置信区间。}
 \bi{We began by asking how much an IC of \(0.05\) earns. The answer still requires a position. Here it also requires identifying which part of the second score survives hedging, how precisely that part can be estimated, and what it costs to trade the resulting difference.}{全书从一个问题开始：IC 为 \(0.05\) 能赚多少钱？回答仍然需要写出头寸。到了双因子组合，还要辨明对冲后第二个得分保留了什么、这部分信息的估计精度如何，以及交易两者差异需要支付多少成本。}

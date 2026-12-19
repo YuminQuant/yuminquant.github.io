@@ -1,5 +1,5 @@
 \section{\bi{A posterior for the true IC}{真实 IC 的后验分布}}\label{sec:154}
-\bi{Change the target to a population correlation $\rho$ for one stable universe. For an interior estimate $r$, use $x=\operatorname{atanh}(r)$ and $\theta=\operatorname{atanh}(\rho)$. Assume $x\mid\theta\sim N(\theta,s^2)$ and a family prior $\theta\sim N(m,\tau^2)$ with positive, fixed scales. Estimate $s$ on the transformed scale with date blocks that preserve dependence. The Gaussian likelihood is an approximation.}{把目标改为稳定股票池中的总体相关系数 $\rho$。对位于开区间内的估计 $r$，取 $x=\operatorname{atanh}(r)$ 与 $\theta=\operatorname{atanh}(\rho)$。设 $x\mid\theta\sim N(\theta,s^2)$，同族因子的先验为 $\theta\sim N(m,\tau^2)$，尺度固定且为正。按日期分块保留依赖关系，在变换后的尺度估计 $s$。正态似然是一种近似。}
+\bi{Section 153 averaged daily ICs. Here estimate one population correlation $\rho$ of a stable pair, which can differ from that average (Section 88). For $|r|<1$ set $x=\operatorname{atanh}(r)$ and $\theta=\operatorname{atanh}(\rho)$. Use $x\mid\theta\sim N(\theta,s^2)$ approximately and prior $\theta\sim N(m,\tau^2)$ with $s,\tau>0$. Estimate $s$ on this scale using dependence-aware blocks (Section 29), then hold it fixed.}{第 153 节对每日 IC 取平均。这里估计稳定变量对的总体相关系数 $\rho$，两者可以不同（第 88 节）。当 $|r|<1$，取 $x=\operatorname{atanh}(r)$ 与 $\theta=\operatorname{atanh}(\rho)$。近似设 $x\mid\theta\sim N(\theta,s^2)$，先验为 $\theta\sim N(m,\tau^2)$，$s,\tau>0$。按第 29 节保留依赖关系分块估计变换尺度的 $s$，再视其为固定值。}
 
 \bi{Multiply likelihood by prior. Dropping terms independent of $\theta$, minus twice the log posterior is}{将似然与先验相乘，去掉不含 $\theta$ 的常数，后验密度对数乘负二为}
 \begin{equation}
@@ -11,10 +11,10 @@ b=m+\frac{\tau^2}{s^2+\tau^2}(x-m),\qquad v=\frac{s^2\tau^2}{s^2+\tau^2}.
 \end{equation}
 \bi{Since $\tanh$ increases, transform quantiles directly. For $m=0.01,\tau=0.01,s=0.02,x=0.04$, the data weight is 0.2, $b=0.016$ and $\sqrt v=0.00894$. The posterior median IC is $\tanh(b)\approx0.016$, with central 95\% interval $\tanh(b\pm1.96\sqrt v)\approx[-0.0015,0.0335]$. The mean instead integrates $\tanh(\theta)$ against the posterior.}{由于 $\tanh$ 递增，可直接变换分位数。取 $m=0.01,\tau=0.01,s=0.02,x=0.04$，数据权重为 0.2，$b=0.016$，$\sqrt v=0.00894$。后验 IC 中位数为 $\tanh(b)\approx0.016$，中央 95\% 可信区间为 $\tanh(b\pm1.96\sqrt v)\approx[-0.0015,0.0335]$。求均值则要对后验分布积分 $\tanh(\theta)$。}
 \subsection*{\bi{Learning the family distribution}{从同族因子学习先验}}
-\bi{Under independent, exchangeable effects, $x_j$ has variance $\tau^2+s_j^2$ by adding independent estimation noise. With common $s$, subtract $s^2$ from the sample variance across all candidates and floor at zero for a plug-in estimate. A fully hierarchical model averages the conditional posterior over uncertainty in $m,\tau$. Using only winners distorts the family. Shared returns also require a joint noise model.}{若各因子的真实效应独立同分布，加上独立估计误差后，$x_j$ 的方差为 $\tau^2+s_j^2$。当 $s$ 相同，可从全部候选的样本方差扣除 $s^2$，负值截为零，得到代入估计。完整层次模型还会对 $m,\tau$ 的后验不确定性取平均。只拿赢家估先验会扭曲总体，共享收益引起的误差相关也要联合建模。}
+\bi{Under independent, exchangeable effects, $x_j$ has variance $\tau^2+s_j^2$ by adding independent estimation noise. With common $s$, subtract $s^2$ from the sample variance across all candidates and floor at zero for a plug-in estimate. Practice XXVII integrates over $m,\tau$. Using only winners distorts the family. Shared returns also require a joint noise model.}{若各因子的真实效应独立同分布，加上独立估计误差后，$x_j$ 的方差为 $\tau^2+s_j^2$。当 $s$ 相同，可从全部候选的样本方差扣除 $s^2$，负值截为零，得到代入估计。练习二十七对 $m,\tau$ 作后验积分。只拿赢家估先验会扭曲总体，共享收益引起的误差相关也要联合建模。}
 
-\bi{For a proposed IC floor $-1<r_0<1$, standardize the transformed floor to read off the probability of clearing it.}{给定 IC 门槛 $-1<r_0<1$，将变换后的门槛标准化即可求过线概率。}
+\bi{Standardize any floor $-1<r_0<1$. At zero we get $\Phi(0.016/\sqrt{0.00008})\approx0.963$.}{对任意门槛 $-1<r_0<1$ 作标准化。取零时过线概率为 $\Phi(0.016/\sqrt{0.00008})\approx0.963$。}
 \begin{equation}
-P(\rho>r_0\mid x)=1-\Phi\big((\operatorname{atanh}(r_0)-b)/\sqrt v\big).
+P(\rho>r_0\mid x)=P(\theta>\operatorname{atanh}(r_0)\mid x)=1-\Phi\big((\operatorname{atanh}(r_0)-b)/\sqrt v\big).
 \end{equation}
 \plotfig{47}{\bi{Posterior median IC against observed IC for two standard errors. The dotted identity shows the unadjusted estimate.}{横轴为观测 IC，纵轴为两种标准误下的后验中位数。点线表示不收缩时的估计。}}

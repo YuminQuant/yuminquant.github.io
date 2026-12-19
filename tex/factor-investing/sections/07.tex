@@ -119,5 +119,12 @@ Pearson IC&0.0439&0.0071&6.23\\
  \frac{\sum_t\sum_i(F_{i,t}-\bar F_t)(R_{i,t+1}-\bar R_{t+1})}{\sum_t Q_t}
  =\frac{\sum_t Q_t\hat b_t}{\sum_t Q_t}.
 \end{equation}
+\bi{Equivalently, write $\bar Q=T^{-1}\sum_tQ_t$. Subtract the equal-date mean $\bar b$ and use $\sum_t(\hat b_t-\bar b)=0$.}{也可记 $\bar Q=T^{-1}\sum_tQ_t$。减去等日期均值 $\bar b$，利用 $\sum_t(\hat b_t-\bar b)=0$，}
+\[
+ \hat b_{\rm pooled}-\bar b
+ =\frac{\sum_t (Q_t-\bar Q)(\hat b_t-\bar b)}{T\bar Q}
+ =\frac{\operatorname{Cov}_T(Q_t,\hat b_t)}{\bar Q}.
+\]
+\bi{With two dates, $Q=(500,1500)$ and slopes $(4,-2)$ bp, the date mean is 1 bp. Pooling gives $[500(4)-1500(2)]/2000=-0.5$ bp. The sign can flip when the larger universe coincides with the weaker signal.}{两期取 $Q=(500,1500)$、斜率 $(4,-2)$ 基点，日期均值为 1 基点，合并得 $[500(4)-1500(2)]/2000=-0.5$ 基点。股票池较大的日期恰逢信号较弱，符号就可能反转。}
 \bi{Daily standardization with divisor $n_t$ gives $Q_t=n_t$. A day with twice as many stocks receives twice the weight in the pooled fit. Equal $Q_t$ recovers the date average. Section~8 takes the next step by identifying the stock positions that earn each daily slope.}
 {按 $n_t$ 作分母逐日标准化后，$Q_t=n_t$。某日股票数翻倍，其合并回归权重也翻倍。各日 $Q_t$ 相等时便回到等权日期平均。第 8 节将进一步找到能够获得逐日回归斜率的股票仓位。}

@@ -7,6 +7,6 @@
 \begin{equation}
 R(S)=E[(x^\top\hat b-x^\top b)^2]=|S|\sigma^2/T+\sum_{j\notin S}b_j^2.
 \end{equation}
-\bi{Adding $j$ costs $\sigma^2/T$ and removes $b_j^2$. With $\sigma=100$ bp and $T=2500$ the break-even absolute slope is $100/50=2$ bp. Searching on estimated slopes changes the selected noise distribution. Use Section 32 before interpreting a discovered winner.}{增加 $j$ 多付 $\sigma^2/T$，少付 $b_j^2$。取 $\sigma=100$ 基点、$T=2500$，绝对斜率的临界值为 $100/50=2$ 基点。按估计斜率筛选会改变入选噪声分布，解释胜者前应使用第 32 节。}
+\bi{Adding $j$ costs $\sigma^2/T$ and removes $b_j^2$. With $\sigma=100$ bp and $T=2500$ the break-even absolute slope is $100/50=2$ bp. Searching on estimated slopes changes the selected noise distribution. Section 32 controls false discoveries. Section 153 quantifies winner bias.}{增加 $j$ 多付 $\sigma^2/T$，少付 $b_j^2$。取 $\sigma=100$ 基点、$T=2500$，绝对斜率的临界值为 $100/50=2$ 基点。按估计斜率筛选会改变入选噪声分布。第 32 节讲如何控制错误发现，第 153 节量化冠军偏差。}
 \plotfig{24}{\bi{For eight decreasing true slopes, omitted signal falls as estimation variance grows. Their sum is minimized after three inputs.}{八个真实斜率递减，遗漏信号减少而估计方差增加。两者之和在三个输入处最小。}}
 \bi{The plotted slopes are $(5,4,3,1.9,1.6,1.2,0.8,0.4)$ bp. For the fourth input the change is $4-1.9^2=0.39$ squared bp. Here risk refers to prediction error. To convert to investment utility the scalar curvature must be common across comparisons.}{图中斜率依次为 $(5,4,3,1.9,1.6,1.2,0.8,0.4)$ 基点。第四个输入的边际代价为 $4-1.9^2=0.39$ 平方基点。此处风险指预测误差，换算投资效用还需各方案共用相同标量曲率。}

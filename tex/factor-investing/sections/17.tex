@@ -113,6 +113,24 @@ $L\backslash h$&1&5&10&20\\
 \raggedright\color{slate}\textbf{\color{sea}\bi{Figure}{图} 6.\enspace}\bi{Darker cells mark larger values within each panel. Rows and columns are in bars.}{各图独立设色，越深表示数值越大。行列均以期数为单位。}\end{minipage}
 \end{center}
 
+\clearpage
+\subsection*{\bi{Which horizon pays for the capital it uses?}{哪个持有期更值得占用资金？}}
 \bi{At $L=5$, Pearson IC falls from $0.133$ at ten bars to $0.123$ at twenty. Forward dispersion rises enough that the centered payoff grows from $4.41$ to $5.85$ bp. Dividing by horizon gives about $0.44$ and $0.29$ bp per bar, respectively. Longer trades commit capital for longer, and successive labels overlap. The largest cell alone cannot choose a holding period. Section 28 adds costs to the choice of $L$.}{在 $L=5$ 时，皮尔逊 IC 从十期的 $0.133$ 降至二十期的 $0.123$。未来收益的离散度增大，使中心化仓位的收益反而从 $4.41$ 升至 $5.85$ bp。分别除以期限后，每期却约为 $0.44$ 和 $0.29$ bp。长周期占用资本更久，相邻标签也会重叠。仅凭最大的格子无法选定持有期。第 28 节将在选择 $L$ 时计入成本。}
 
-\bi{Rows of this grid use many of the same inputs. If we keep several lookbacks, how much do they add to each other? That is the same problem as combining signals from different research teams.}{这张表的多行使用了大量相同的输入。如果同时保留几个回看窗口，它们之间究竟能互补多少？这也正是组合不同团队研究出的信号时要回答的问题。}
+\bi{How much could costs change the ranking? Suppose each new cohort incurs the same expected round-trip drag $c$ bp per unit of committed capital, with equal capital split across $h$ cohorts as in Section 12. In steady state one cohort rolls each bar. The ten-bar advantage per bar is}{费用能否改变排序？设每批新开仓按该批占用资本计的预期往返损耗均为 $c$ 基点，按第 12 节把资金等分给 $h$ 批。稳态下每期滚动一批。十期方案每期的净优势为}
+\[
+ \frac{4.41-c}{10}-\frac{5.85-c}{20}
+ =\frac{2(4.41)-5.85-c}{20}
+ =\frac{2.97-c}{20}\quad\mathrm{bp}.
+\]
+\bi{Above 2.97 bp per cohort the longer horizon wins this comparison. The calculation uses the rounded gross proxies. Netting trades or changing position scales requires a new cost calculation on actual orders.}{按这一假设，每批费用超过 2.97 基点时，较长期限胜出。这里采用四舍五入后的毛收益代理。若允许订单轧差或改变仓位尺度，应按实际订单重新计费。}
+\bi{For example, $c=2$ gives net payoffs per bar of $2.41/10=0.241$ and $3.85/20=0.1925$ bp. At $c=4$, they become $0.41/10=0.041$ and $1.85/20=0.0925$ bp. These comparisons keep committed capital fixed. To compare at equal risk we would also need the covariance of the active cohorts.}{例如，若 $c=2$，两者每期净收益分别为 $2.41/10=0.241$ 和 $3.85/20=0.1925$ 基点。若 $c=4$，则分别为 $0.41/10=0.041$ 和 $1.85/20=0.0925$ 基点。以上固定的是占用资本。若要按同等风险比较，还需要各批持仓间的协方差。}
+
+\subsection*{\bi{Does a second window bring another forecast?}{另一个窗口会带来新预测吗？}}
+\bi{The population calculation above has the form $C_{Lh}=u_L v_h$. With positive entries, each column is a rescaling of the same vector. Therefore any two rows and columns satisfy}{前面的总体计算具有 $C_{Lh}=u_L v_h$ 的形式。元素均为正，每列都是同一向量的缩放。因此任取两行两列均有}
+\[
+ C_{Lh}C_{Jk}-C_{Lk}C_{Jh}
+ =u_Lv_hu_Jv_k-u_Lv_ku_Jv_h=0 .
+\]
+\bi{The rounded sample table need not satisfy this identity. Rank one for the population cross-correlations means one shared payoff direction in this linear model (Section 155). Two noisy measurements of that same direction can still improve the forecast when combined.}{经舍入的样本表未必满足此式。总体交叉相关矩阵秩为一，表示这个线性模型只有一个共同收益方向（第 155 节）。即便如此，合并这个方向的两次带噪测量仍可能改善预测。}
+\bi{To decide whether another lookback helps, we also need the correlation between the two scores. That is the missing input in the next section.}{要判断换一个回看窗口能否带来增益，还差两个得分之间的相关性。下一节补上这个量。}

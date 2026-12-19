@@ -1,7 +1,7 @@
 \section{\bi{The winner's curse in a signal screen}{因子筛选中的赢家诅咒}}\label{sec:153}
-\bi{Section 32 asks how often a search produces a false discovery. Here we ask how much even a genuine signal is overstated. Model an estimated mean daily IC locally as $X=\theta+sZ$, with fixed true mean $\theta$, known standard error $s>0$ and standard normal $Z$. This approximation ignores the distant IC bounds. Report only $X>c$.}{第 32 节问搜索多容易带来误报。这里问即使信号真实存在，报告值会高估多少。局部近似日 IC 均值估计为 $X=\theta+sZ$，真实均值 $\theta$ 固定，标准误 $s>0$ 已知，$Z$ 为标准正态。该近似忽略远处的 IC 边界。仅在 $X>c$ 时上报。}
+\bi{Section 32 counts false discoveries. Here even a real signal can be overstated. Approximate its estimated mean daily IC by $X=\theta+sZ$, with fixed true mean $\theta$, known standard error $s>0$ and standard normal $Z$. This local model ignores distant IC bounds. Report only $X>c$.}{第 32 节计算错误发现。即使信号真实存在，报告值也可能偏高。以 $X=\theta+sZ$ 近似日 IC 均值估计，真实均值 $\theta$ 固定，标准误 $s>0$ 已知，$Z$ 为标准正态。这一局部模型忽略远处的 IC 边界。只上报 $X>c$。}
 
-\bi{Put $a=(c-\theta)/s$. Write $\phi,\Phi$ for the normal density and distribution function. The gate is $Z>a$. Since $\phi'(z)=-z\phi(z)$,}{令 $a=(c-\theta)/s$，用 $\phi,\Phi$ 表示正态密度和分布函数。入选等价于 $Z>a$。由 $\phi'(z)=-z\phi(z)$ 得}
+\bi{Set $a=(c-\theta)/s$. Passing means $Z>a$. Section 6 integrated the normal tail for sorted stocks. Apply it now to estimation noise, using $\phi'(z)=-z\phi(z)$.}{令 $a=(c-\theta)/s$，入选即 $Z>a$。第 6 节为股票排序计算正态尾均值，这里对估计噪声使用同一方法，利用 $\phi'(z)=-z\phi(z)$ 得}
 \begin{equation}
 \mathbb E[X-\theta\mid X>c]=s\frac{\int_a^\infty z\phi(z)\,dz}{1-\Phi(a)}=s\frac{\phi(a)-0}{1-\Phi(a)}.
 \end{equation}
@@ -17,4 +17,4 @@ P(M\le x)=\Phi(u)^m,\qquad f_M(x)=m\Phi(u)^{m-1}\phi(u)/s.
 \begin{equation}
 \mathbb E[M-\theta]=s\int_{-\infty}^\infty u\,m\Phi(u)^{m-1}\phi(u)\,du\approx 1.8675s .
 \end{equation}
-\bi{The expected winner is therefore near 0.0287. Picking the best unconditionally differs from publishing only above a threshold.}{因此冠军的期望约为 0.0287。每次都选第一名，和只在超过门槛时发表，入选机制不同。}
+\bi{Thus $0.01+1.8675(0.01)\approx0.0287$ averages the best estimate even when none passes. The earlier 0.0337 averages one estimate conditional on passing. With unequal truths the winner can also be genuinely better. Section 154 separates signal from noise using peers.}{因此 $0.01+1.8675(0.01)\approx0.0287$ 是每次都取冠军的均值，包括无人过线时。前面的 0.0337 则是单个估计过线后的条件均值。真值不等时，冠军也可能确实更强。第 154 节借助同族因子区分信号与噪声。}

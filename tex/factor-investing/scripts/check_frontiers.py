@@ -3,7 +3,7 @@ from pathlib import Path
 import numpy as np
 from numpy.testing import assert_allclose as close
 from scipy.integrate import quad
-from scipy.optimize import linprog
+from scipy.optimize import brentq, linprog
 from scipy.stats import norm, chi2, nct
 
 # 153–154. Integrate the winning density and posterior independently.
@@ -94,4 +94,69 @@ for years, c, expected in [(1,1,-1.37),(3,1,-2.05),(3,.5,-.81)]:
     se = np.sqrt(252.125/(252*years)+c*c*254/1260)
     close((.5-2*c)/se, expected, atol=.005)
 close((norm.ppf(.95)+norm.ppf(.8))**2, 6.18, atol=.005)
+# Checks linking the earlier chapters to the selection and monitoring examples.
+# 1, 7, 9. Recover exposures and compare pooled and date-weighted slopes.
+weights = np.repeat([.1,.4,.5],2)/2
+score = np.repeat([-1.,0,1],2)
+y = np.repeat([0.,40,10],2)+np.tile([-100,100],3)
+f = score-weights@score
+f /= np.sqrt(weights@(f*f))
+w = weights*f
+close(w@y,-5.13,atol=.005)
+close(w@y/np.sqrt(weights@((y-weights@y)**2)),-.0506,atol=.00005)
+q = np.array([500,1500])
+slopes = np.array([4,-2])
+close(q@slopes/q.sum(),-.5)
+close(np.cov(q,slopes,ddof=0)[0,1]/q.mean(),-.5-slopes.mean())
+controls = np.array([[1,0],[1,0],[1,1],[1,1.]])
+x = np.array([0.,1,2,5])
+W = np.diag([.1,.2,.4,.3])
+u = x-controls@np.linalg.solve(controls.T@W@controls,controls.T@W@x)
+h = W@u/(u@W@u)
+close(controls.T@h,0,atol=1e-14)
+close(x@h,1)
+
+# 17–19 and 40. Check signs on either side of the break-even values.
+for cost, expected in [(2,.0485),(2.97,0),(4,-.0515)]:
+    close((4.41-cost)/10-(5.85-cost)/20, expected, atol=1e-14)
+p = 500
+rho_min = .25/499
+close((1+(p-1)*rho_min)/p,.05**2)
+close(np.ones(2)@np.array([[1,.5],[.5,1]])@np.ones(2), 3)
+a, rho = .05, .99
+resid = (a-rho*a)/np.sqrt(1-rho**2)
+def test_ic(b_hat):
+    estimate = (b_hat-rho*a)/np.sqrt(1-rho**2)
+    return (a*a+resid*estimate)/np.hypot(a,estimate)
+close([test_ic(.0495),test_ic(.05/.99)],[a,a])
+assert test_ic(.049)<a<test_ic(.05) and test_ic(.051)<a
+
+# 116. The inverse diagonal is the reciprocal of the squared residual length.
+design = np.array([[3.,1,0],[2,2,1],[1,0,1],[0,1,2],[1,1,1]])
+a1, others = design[:,0], design[:,1:]
+residual = a1-others@np.linalg.lstsq(others,a1,rcond=None)[0]
+close(np.linalg.inv(design.T@design)[0,0], 1/(residual@residual))
+# 148. End-point variance vs new-shock variance.
+close([(5*18+2)/25,(18+1)/25],[3.68,.76])
+# 154, 157 and 159. Integrate the posterior and check one-sided residualization.
+close(quad(post,0,.3)[0]/quad(post,-.3,.3)[0],.963,atol=.0005)
+m = np.array([1.,1.,-1.,-1.])
+raw = V+m
+close((raw@(beta*V))/(raw@raw),beta/2)
+assert .006 < limit*.06/t < .02-.006
+assert 1+2*np.log(80000)/.03**2 > 25000
+# 165. Invert the lower-tail test, then cross-check power by integration.
+upper = brentq(lambda s: tail(3,s,.5)-.05,0,3)
+close(upper,1.450,atol=.0005)
+assert tail(3,1,.5) > .05 > tail(3,2,.5)
+for years, truth, expected in [(7,0,.841),(25,.5,.803)]:
+    cutoff = nct.ppf(.05,252*years-1,np.sqrt(years))/np.sqrt(years)
+    close(tail(years,truth,cutoff),expected,atol=.0005)
+for c, expected in [(1,.020),(.5,.210)]:
+    se = np.sqrt(252.125/756+c*c*254/1260)
+    close(norm.cdf((.5-2*c)/se),expected,atol=.0005)
+# Long-run variance of the annualized Sharpe influence function under iid normality.
+for ratio in (0.,.5,2.):
+    integrand = lambda z: (np.sqrt(252)*z-ratio*(z*z-1)/2)**2*norm.pdf(z)
+    close(quad(integrand,-12,12)[0],252+ratio**2/2)
 print('Sections 153–165 and fixed-review Sharpe table verified.')

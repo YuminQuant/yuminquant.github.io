@@ -5,7 +5,11 @@
 \begin{equation}
 \|z-u\|^2=\|z-p\|^2+\|p-u\|^2+2(z-p)^\top(p-u)\ge\|p-u\|^2 .
 \end{equation}
-\bi{Expand $\|w_t-u-\eta g_t\|^2$ and rearrange. The subgradient inequality supplies the first step.}{展开 $\|w_t-u-\eta g_t\|^2$ 后移项。第一步用次梯度不等式。}
+\bi{Substitute $z$ into the distance bound and collect the cross term.}{将 $z$ 代入距离上界，分离交叉项。}
+\[
+ \|w_{t+1}-u\|^2\le\|w_t-u\|^2-2\eta g_t^\top(w_t-u)+\eta^2\|g_t\|^2 .
+\]
+\bi{Move the cross term to the left, divide by $2\eta$ and use the gradient bound. Convexity gives $\ell_t(u)\ge\ell_t(w_t)+g_t^\top(u-w_t)$, yielding}{交叉项移至左侧，除以 $2\eta$ 并代入梯度上界。凸性给出 $\ell_t(u)\ge\ell_t(w_t)+g_t^\top(u-w_t)$，故}
 \begin{equation}
 \ell_t(w_t)-\ell_t(u)\le g_t^\top(w_t-u)\le\frac{\|w_t-u\|^2-\|w_{t+1}-u\|^2}{2\eta}+\frac{\eta G^2}{2}.
 \end{equation}
@@ -13,7 +17,7 @@
 \begin{equation}
 R_T=\sum_{t=1}^T[\ell_t(w_t)-\ell_t(u)]\le\frac{D^2}{2\eta}+\frac{\eta TG^2}{2}\quad\xrightarrow{\ \eta=D/(G\sqrt T)\ }\quad DG\sqrt T .
 \end{equation}
-\bi{With $D=\sqrt2,G=0.01,T=400$, average regret is bounded by $0.000707$, about 7.1 bp per step. This conservative bound can exceed expected alpha. It compares with a fixed mix and omits the cost of changing weights. A moving benchmark or path-dependent trading costs change the problem.}{取 $D=\sqrt2,G=0.01,T=400$，平均遗憾上界为 $0.000707$，每步约 7.1 基点。这个保守上界可能超过预期超额收益。对照是固定配比，未计调整权重的费用。动态基准或路径依赖的交易成本会改变问题。}
+\bi{With $D=\sqrt2,G=0.01,T=400$, average regret is bounded by $0.000707$, about 7.1 bp per step. Since $R_T/T\le DG/\sqrt T$, this bound shrinks but can exceed alpha. It compares with a fixed mix and omits the cost of changing weights. A moving benchmark or path-dependent trading costs change the problem.}{取 $D=\sqrt2,G=0.01,T=400$，平均遗憾上界为 $0.000707$，每步约 7.1 基点。由 $R_T/T\le DG/\sqrt T$，上界逐步收紧，但可能超过预期超额收益。对照是固定配比，未计调整权重的费用。动态基准或路径依赖的交易成本会改变问题。}
 \subsection*{\bi{One update by hand}{手算一次权重更新}}
 \bi{For $w_t=(0.5,0.5)$, $r_t=(0.006,-0.002)$ and $\eta=5$, the gradient is $-r_t$. The tentative weights are $(0.53,0.49)$. Their sum exceeds one by 0.02. Subtracting 0.01 from each component gives $(0.52,0.48)$. This is the closest feasible pair because the adjustment is perpendicular to the line of weights summing to one and both components remain positive.}{取 $w_t=(0.5,0.5)$，$r_t=(0.006,-0.002)$ 和 $\eta=5$，梯度为 $-r_t$。试算权重为 $(0.53,0.49)$，合计超出一共 0.02。各减 0.01 得 $(0.52,0.48)$。调整向量垂直于权重和为一的直线，且两项保持正值，因此这是最近的可行点。}
 

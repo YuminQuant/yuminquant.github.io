@@ -50,3 +50,5 @@ $(F_1-F_2)/\sqrt2$&0.02&1\%&0.10\\
 \bi{Keeping $99\%$ of signal variance would erase the entire forecast. Yet the difference is fragile. An error in $v_j^\top c$ enters the coefficient divided by $\lambda_j$. The same absolute error is amplified $1.98/0.02=99$ times as much in the difference as in the sum. Section 22 examines the trade-off between losing real information and reducing estimation error.}{保留 $99\%$ 的信号方差会丢掉全部预测能力。但差方向也很脆弱，$v_j^\top c$ 的误差要除以 $\lambda_j$ 才进入系数。相同的绝对误差在差方向上的放大程度是和方向的 $1.98/0.02=99$ 倍。第 22 节讨论损失真实信息与降低估计误差之间的权衡。}
 
 \bi{For the predictive role of small components, see Jolliffe (1982), \emph{A Note on the Use of Principal Components in Regression}.}{关于小主成分的预测作用，参见 Jolliffe（1982），\emph{A Note on the Use of Principal Components in Regression}。}
+
+\bi{This decomposition has one target. If the library predicts several horizons, separate regressions can count the same information repeatedly. Section 155 whitens the target block too and asks how many distinct linear combinations of payoffs the library predicts.}{这个分解只有一个目标。若因子库同时预测多个期限，分别回归可能重复计算同一信息。第 155 节将收益也作白化，考察因子库能够预测多少种不同的收益线性组合。}

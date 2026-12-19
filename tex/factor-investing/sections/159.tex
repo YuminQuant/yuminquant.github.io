@@ -1,9 +1,13 @@
 \section{\bi{A confidence sequence for live IC}{可随时查看的实盘 IC 置信序列}}\label{sec:159}
-\bi{For daily IC $X_t$ assume constant conditional mean $\mu$ given past information $\mathcal F_{t-1}$. Specify a known scale $\sigma>0$ with the following bound for all real $\lambda$. This holds with equality for conditionally Gaussian noise of variance $\sigma^2$.}{设每日 IC 为 $X_t$，给定过去信息 $\mathcal F_{t-1}$ 的条件均值恒为 $\mu$。指定已知尺度 $\sigma>0$，使下式对任意实数 $\lambda$ 成立。条件高斯噪声方差为 $\sigma^2$ 时等号成立。}
+\bi{Section 104 spends a separate error budget at each review. Here we control the entire path of one diagnostic. For daily IC $X_t$ let $\mathcal F_{t-1}$ represent past information. Assume $\mathbb E[X_t\mid\mathcal F_{t-1}]=\mu$ is constant and a known scale $\sigma>0$ satisfies, for every real $\lambda$,}{第 104 节给每次检查分配错误预算。这里直接控制一个指标的整条路径。记每日 IC 为 $X_t$，过去信息为 $\mathcal F_{t-1}$。假设 $\mathbb E[X_t\mid\mathcal F_{t-1}]=\mu$ 恒定，并有已知尺度 $\sigma>0$ 使下式对任意实数 $\lambda$ 成立，}
 \begin{equation}
 \mathbb E[e^{\lambda(X_t-\mu)/\sigma}\mid\mathcal F_{t-1}]\le e^{\lambda^2/2}.
 \end{equation}
 \bi{Let $S_t=\sum_{i=1}^t(X_i-\mu)/\sigma$. Start $L_0=1$. Discount the exponential sum by its maximum conditional growth to get}{令 $S_t=\sum_{i=1}^t(X_i-\mu)/\sigma$，从 $L_0=1$ 出发。用条件增长上界对指数过程折现，}
+\[
+ L_t=L_{t-1}\exp\{\lambda(X_t-\mu)/\sigma-\lambda^2/2\}.
+\]
+\bi{The previous value is known at the start of the day. Pull it outside the conditional expectation and use the bound above.}{昨日数值在当日开始前已知，可提出条件期望，再应用上界。}
 \begin{equation}
 L_t(\lambda)=e^{\lambda S_t-t\lambda^2/2},\quad\mathbb E[L_t\mid\mathcal F_{t-1}]\le L_{t-1}e^{-\lambda^2/2}e^{\lambda^2/2}=L_{t-1}.
 \end{equation}
@@ -15,6 +19,7 @@ L_t(\lambda)=e^{\lambda S_t-t\lambda^2/2},\quad\mathbb E[L_t\mid\mathcal F_{t-1}
 M_t=\int_{-\infty}^{\infty} L_t(\lambda)\sqrt{\frac h{2\pi}}\,e^{-h\lambda^2/2}\,d\lambda=\sqrt{\frac{h}{t+h}}\exp\!\left(\frac{S_t^2}{2(t+h)}\right).
 \end{equation}
 \bi{The squared term integrates to the Gaussian factor $\sqrt{2\pi/(t+h)}$. The mixture starts at one and remains a nonnegative supermartingale. Large deviations of either sign now increase the same statistic.}{平方项对应的指数积分给出高斯因子 $\sqrt{2\pi/(t+h)}$。混合过程从一出发，仍是非负超鞅。正负两个方向的大偏离都会推高同一个统计量。}
+\bi{To see why the scale matters, apply the bounded-variable argument of Section 161 conditionally to $(X_t+1)/2\in[0,1]$. Replacing its exponent coefficient by $2\lambda$ gives $(2\lambda)^2/8=\lambda^2/2$, hence $\sigma=1$ is valid for any such IC under the mean assumption. A tighter scale such as 0.06 requires additional evidence. A small sample standard deviation alone cannot certify it.}{尺度如何影响保证？对 $(X_t+1)/2\in[0,1]$ 在给定过去的条件下应用第 161 节的有界变量论证。指数系数取 $2\lambda$ 时有 $(2\lambda)^2/8=\lambda^2/2$，所以在上述均值假设下，$\sigma=1$ 对任何这样的 IC 都成立。使用 0.06 等更紧的尺度需要额外依据，单凭样本标准差小还不够。}
 \clearpage
 \subsection*{\bi{Why checking every day is allowed}{为什么可以每天检查}}
 \bi{Let $\tau$ be the first time $M_t\ge1/\alpha$, with $\tau=\infty$ if never reached and $0<\alpha<1$. Up to a fixed day $n$, sum increments only if no previous crossing occurred. The indicator is known before each increment, so}{令 $\tau$ 为首次满足 $M_t\ge1/\alpha$ 的时刻，从未达到则 $\tau=\infty$，其中 $0<\alpha<1$。截至固定日期 $n$，只在此前未越界时计入当期增量。指示量在增量发生前已知，故}
@@ -25,5 +30,8 @@ M_t=\int_{-\infty}^{\infty} L_t(\lambda)\sqrt{\frac h{2\pi}}\,e^{-h\lambda^2/2}\
 \begin{equation}
 \frac{S_t^2}{2(t+h)}<\log\!\frac{\sqrt{1+t/h}}{\alpha},\quad |\bar X_t-\mu|<\frac{\sigma}{t}\sqrt{2(t+h)\log\!\frac{\sqrt{1+t/h}}{\alpha}} .
 \end{equation}
+\bi{In detail, $\log M_t=\tfrac12\log[h/(t+h)]+S_t^2/[2(t+h)]$. Move the log term to the right, multiply by $2(t+h)$ and take square roots. Because $\sigma>0$, multiplying by $\sigma/t$ preserves the inequality.}{具体地，$\log M_t=\tfrac12\log[h/(t+h)]+S_t^2/[2(t+h)]$。将对数项移到右侧，同乘 $2(t+h)$ 再开平方。由 $\sigma>0$，同乘 $\sigma/t$ 不改变不等号方向。}
 \plotfig{50}{\bi{Half-width in IC units with $\sigma=0.06,h=20,\alpha=0.05$. The narrower Gaussian interval is calibrated for one fixed date under independent normal noise.}{半宽以 IC 为单位，取 $\sigma=0.06,h=20,\alpha=0.05$。较窄的高斯区间是在独立正态噪声下为单一固定日期校准的。}}
 \bi{At day 252 the half-width is $0.06\times0.19194\approx0.0115$. A mean IC of 0.006 still admits zero. The example assumes the scale bound. Substituting realized volatility, changing the monitored strategy or scanning many signals requires a separate justification.}{到第 252 日，半宽为 $0.06\times0.19194\approx0.0115$。若平均 IC 为 0.006，仍不能排除零。例子假定尺度上界已知。代入实现波动率、更换监测策略或筛查大量信号都需另行论证。}
+
+\bi{For a required mean of 0.02, the upper endpoint $0.006+0.0115=0.0175$ lies below the hurdle even though zero lies inside. With only the generic scale bound, the half-width rises to 0.19194 and both zero and the hurdle are plausible. A confidence sequence for the common mean does not locate a break date (Section 92).}{若要求均值至少为 0.02，上端点 $0.006+0.0115=0.0175$ 已低于门槛，尽管区间仍含零。若只有通用尺度界，半宽增至 0.19194，既不能排除零，也不能排除达标。共同均值的置信序列无法定位突变日期（第 92 节）。}

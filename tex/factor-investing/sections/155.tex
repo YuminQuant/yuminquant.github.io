@@ -7,7 +7,11 @@ U=\Sigma_X^{-1/2}X,\quad V=\Sigma_Y^{-1/2}Y,\quad K=\mathbb E[UV^\top]=\Sigma_X^
 \begin{equation}
 \operatorname{Corr}(a^\top U,b^\top V)=a^\top Kb\le\|Kb\|,\qquad \|Kb\|^2=b^\top K^\top Kb .
 \end{equation}
-\bi{For $Kb\ne0$, set $a=Kb/\|Kb\|$. Expanding $b$ in orthonormal eigenvectors of $K^\top K$ makes the last expression a weighted average of eigenvalues with squared coordinates as weights. Put all weight on the largest, then repeat on its orthogonal complement. The square roots are canonical correlations $d_j$.}{当 $Kb\ne0$ 时取 $a=Kb/\|Kb\|$。把 $b$ 展开在 $K^\top K$ 的标准正交特征基上，末式就是用坐标平方加权的特征值平均。先把全部权重给最大值，再在其正交补上重复。所得平方根即典型相关系数 $d_j$。}
+\bi{For $Kb\ne0$ take $a=Kb/\|Kb\|$. Write $K^\top K b_j=d_j^2 b_j$ with orthonormal $b_j$ and decreasing $d_j\ge0$. For $b=\sum_j t_j b_j$ of unit length,}{若 $Kb\ne0$，取 $a=Kb/\|Kb\|$。令 $K^\top K b_j=d_j^2 b_j$，其中 $b_j$ 标准正交，$d_j\ge0$ 按降序排列。对单位向量 $b=\sum_j t_j b_j$，}
+\[
+ b^\top K^\top Kb=\sum_j t_j^2 d_j^2\le d_1^2\sum_jt_j^2=d_1^2 .
+\]
+\bi{Take $b=b_1$ for equality. For positive $d_j$, set $a_j=Kb_j/d_j$. Then $a_i^\top a_j=d_j^2 b_i^\top b_j/(d_i d_j)$, zero for distinct indices and one on the diagonal. Removing each selected axis on both sides leaves the next maximum $d_j$, the next canonical correlation.}{取 $b=b_1$ 达到上界。对正的 $d_j$，令 $a_j=Kb_j/d_j$。于是 $a_i^\top a_j=d_j^2 b_i^\top b_j/(d_i d_j)$，异下标为零，同下标为一。两边同时去掉已选坐标轴，剩下的最大值 $d_j$ 就是下一典型相关系数。}
 \subsection*{\bi{Count the concentration of predictive strength}{衡量预测能力的集中度}}
 \bi{For a nonzero spectrum define shares $p_j=d_j^2/\sum_k d_k^2$. With $K=\operatorname{diag}(0.04,0.02)$ the squared strengths are in ratio four to one. The participation ratio is}{当谱不全为零，定义份额 $p_j=d_j^2/\sum_k d_k^2$。若 $K=\operatorname{diag}(0.04,0.02)$，平方强度之比为四比一。以参与率定义有效维数，}
 \begin{equation}

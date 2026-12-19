@@ -5,13 +5,18 @@
 \begin{equation}
 r_s=\sqrt{\frac{\log(2KT/\delta)}{2s}},\qquad 1\le s\le T,\quad 0<\delta<1 .
 \end{equation}
-\bi{Try each route once. Then select the largest upper bound $\bar X_{i,s}+r_s$ using each route's own count. On the coverage event, if a suboptimal route is selected, its bound must beat or tie the best route's bound. Thus with gap $\Delta_i=\mu_*-\mu_i>0$,}{每条路由先试一次，之后用各自的观测数选择上界 $\bar X_{i,s}+r_s$ 最大者。在覆盖事件上，若选中次优路由，它的上界至少与最优路由的上界相等。因此对差距 $\Delta_i=\mu_*-\mu_i>0$，}
+\bi{Simultaneous coverage allows adaptive counts. Try each route once. Then select the largest upper bound $\bar X_{i,s}+r_s$ using each route's own count. On the coverage event, if a suboptimal route is selected, its bound must beat or tie the best route's bound. Thus with gap $\Delta_i=\mu_*-\mu_i>0$,}{因为界同时覆盖各个样本数，才可根据数据调整次数。每条路由先试一次，之后用各自的观测数选择上界 $\bar X_{i,s}+r_s$ 最大者。在覆盖事件上，若选中次优路由，它的上界至少与最优路由的上界相等。因此对差距 $\Delta_i=\mu_*-\mu_i>0$，}
 \begin{equation}
 \mu_*\le\bar X_{i,s}+r_s\le\mu_i+2r_s\Rightarrow\Delta_i^2\le\frac{2\log(2KT/\delta)}s\Rightarrow s\le\frac{2\log(2KT/\delta)}{\Delta_i^2}.
 \end{equation}
-\bi{Add one for the last pull. Multiplying each count by its gap and summing bounds cumulative pseudo-regret, the sum of mean opportunities forgone. The count bound grows fourfold in its variable term when the gap halves. This rule is conservative and need not be optimal for a given desk.}{最后一次选择再加一。每条路由次数上界乘以差距再求和，即得累计伪遗憾的上界，衡量放弃的期望收益。差距减半时次数上界中的可变项变为四倍。此规则偏保守，未必适合具体交易台。}
+\bi{Here $s$ counts observations before the pull. Add one for that pull and cap by $T$. On the same event, with $N_i$ the final counts, cumulative pseudo-regret satisfies}{这里 $s$ 是选择前的观测数。本次选择另加一，次数至多为 $T$。在同一事件上，记最终次数为 $N_i$，累计伪遗憾满足}
+\[
+ \sum_i \Delta_i N_i\le\sum_{i:\Delta_i>0}\Delta_i
+ \min\!\left\{T,1+\frac{2\log(2KT/\delta)}{\Delta_i^2}\right\},
+ \qquad \Delta_i=\mu_*-\mu_i.
+\]
 
-\bi{For $K=2,T=1000,\delta=0.05$, means 0.52 and 0.49 after 400 and 100 observations give upper bounds about 0.639 and 0.728. The less observed route wins this round. Changing queues or strategic responses break the fixed-stream model.}{取 $K=2,T=1000,\delta=0.05$，两条路由在 400 和 100 次观测后均值为 0.52 和 0.49，上界约为 0.639 和 0.728。本轮选择样本少的路由。队列变化或对手的策略反应会破坏固定序列假设。}
+\bi{For $K=2,T=1000,\delta=0.05$, means 0.52 and 0.49 after 400 and 100 observations give upper bounds about 0.639 and 0.728. The less observed route wins this round. If the true gap were 0.03, the count bound before capping would exceed 25,000. It gives no useful savings guarantee here. Changing queues may violate stationarity.}{取 $K=2,T=1000,\delta=0.05$，两条路由在 400 和 100 次观测后均值为 0.52 和 0.49，上界约为 0.639 和 0.728。本轮选择样本少的路由。若真实差距为 0.03，截断前的次数上界超过 25,000，本例中无法保证能节省多少费用。队列变化还可能破坏平稳性。}
 \subsection*{\bi{Where does the exponential bound come from?}{指数界从哪里来？}}
 \bi{For one reward $X$ set $f(\lambda)=\log\mathbb E e^{\lambda(X-\mu_i)}$. Twice differentiating the log gives a weighted second moment minus the squared weighted mean, with weights proportional to $e^{\lambda(X-\mu_i)}$. This variance is at most the weighted squared distance from $1/2$ for $X$, hence at most $1/4$. Since $f(0)=f'(0)=0$, integrating twice gives $f(\lambda)\le\lambda^2/8$.}{对一次奖励 $X$，令 $f(\lambda)=\log\mathbb E e^{\lambda(X-\mu_i)}$。对数求两次导数得到加权二阶矩减加权均值平方，权重与 $e^{\lambda(X-\mu_i)}$ 成正比。此方差不超过 $X$ 到 $1/2$ 的加权距离平方均值，故至多为 $1/4$。由 $f(0)=f'(0)=0$，积分两次得 $f(\lambda)\le\lambda^2/8$。}
 

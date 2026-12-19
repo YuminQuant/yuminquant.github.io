@@ -7,4 +7,8 @@ D_L=r/L+v(L-1)(2L-1)/(6L).
 \begin{equation}
 \begin{aligned}A_{t+1}-A_t&=(P_{t+1}-P_{t-L+1})/L,\\ \operatorname{Var}(A_{t+1}-A_t)&=(Lv+2r)/L^2 .\end{aligned}
 \end{equation}
-\bi{For a decision after print $t$, only one of the $L$ efficient increments is still ahead. In the latent model only $v+r$ of the numerator variance comes from the new price innovation and new observation error. In Section 147 with $L=5$, variance is $(90+2)/25=3.68$ squared ticks. Align both endpoints with the trading rule and report how much of the label was already known.}{若在第 $t$ 笔成交后决策，$L$ 个有效增量中只有一个尚未发生。在潜变量模型下，分子方差中仅有 $v+r$ 来自新价格冲击和新观测误差。沿用第 147 节，$L=5$ 时方差为 $(90+2)/25=3.68$ 平方跳。端点应对齐交易规则，报告标签中有多少已经可见。}
+\bi{In Section 147 with $L=5,v=18,r=1$, total variance is $(90+2)/25=3.68$ squared ticks. Given past prints $\mathcal F_t$, the outgoing print is known but $M_t$ can remain hidden. If future shocks are independent of the past and initial level,}{沿用第 147 节，取 $L=5,v=18,r=1$，总方差为 $(90+2)/25=3.68$ 平方跳。给定历史成交价 $\mathcal F_t$，移出的价格已知，$M_t$ 却可能不可见。若未来冲击独立于过去与初始价格，则}
+\[
+ L^2\operatorname{Var}_t(A_{t+1}-A_t)=\operatorname{Var}_t(M_t)+v+r .
+\]
+\bi{Indeed $P_{t+1}=M_t+\Delta M_{t+1}+e_{t+1}$. The new shocks contribute $19/25=0.76$, a floor on uncertainty at entry.}{因为 $P_{t+1}=M_t+\Delta M_{t+1}+e_{t+1}$，新冲击贡献 $19/25=0.76$，仅为入场时不确定性的下界。}

@@ -1,7 +1,7 @@
 \section{\bi{When has a strategy failed out of sample?}{样本外夏普跌到多少算失效}}\label{sec:165}
 \bi{An interview question gives a five-year backtest Sharpe of 2. The live Sharpe is 0.5. Should we retire the strategy? A 75\% drop describes the estimates. A decision needs the length of the live record, a definition of failure and a rule for when we look.}{一道面试题给出五年回测夏普 2，实盘夏普 0.5。策略该停用吗？下降 75\% 描述了两个估计值。要做判断，还需要实盘时长、失效的定义，以及何时检查的规则。}
 \subsection*{\bi{First fix an economic hurdle}{先固定经济门槛}}
-\bi{For a single prespecified review, let failure mean that the true annualized net Sharpe $S$ is below a fixed hurdle $S_0$. For example, at 8\% annual volatility a required 8\% annual arithmetic excess return implies $S_0=1$. For disappearance of positive expected excess return set $S_0=0$. The backtest estimate is not a known population hurdle.}{事先约定只检查一次。把失效定义为真实年化净夏普 $S$ 低于固定门槛 $S_0$。例如年波动率 8\%，要求年化算术超额收益 8\%，则 $S_0=1$。若检验正的预期超额收益是否消失，取 $S_0=0$。回测估计值不能当作已知的总体基准。}
+\bi{For a single prespecified review, define failure as a true annualized net Sharpe $S$ strictly below a fixed hurdle $S_0$. For example, at 8\% annual volatility a required 8\% annual arithmetic excess return implies $S_0=1$. To test for negative expected excess return set $S_0=0$. The backtest estimate is not a known population hurdle.}{事先约定只检查一次。把失效定义为真实年化净夏普 $S$ 低于固定门槛 $S_0$。例如年波动率 8\%，要求年化算术超额收益 8\%，则 $S_0=1$。若检验预期超额收益是否转负，取 $S_0=0$。回测估计值不能当作已知的总体基准。}
 
 \bi{Assume a frozen rule and $n>1$ independent daily net excess returns $R_i\sim N(\mu,\sigma^2)$ with $\sigma>0$. Use the same financing and cost convention throughout. Write $A=252$ and $T=n/A$ years. Define}{假设规则已冻结，$n>1$ 个日净超额收益独立且 $R_i\sim N(\mu,\sigma^2)$，$\sigma>0$。全程采用相同融资及费用口径。记 $A=252$，年数 $T=n/A$。定义}
 \begin{equation}
@@ -33,9 +33,15 @@ p=F_{\nu,\sqrt T S_0}(\sqrt T\,\hat S),\quad p<\alpha\ \Longleftrightarrow\ \hat
 \end{tabular}\end{center}
 \plotfig{52}{\bi{Annualized Sharpe rejection cutoffs by years observed. A value below the curve rejects that hurdle at a single planned review. Connecting the points does not authorize continuous monitoring.}{横轴为观测年数，纵轴为年化夏普临界值。单次预定检查时，落在曲线下方可拒绝达到相应门槛的原假设。连线并不授予连续检验的保证。}}
 \bi{At three years 0.5 exceeds 0.050. We lack evidence of falling below one. That does not establish viability either. To demonstrate viability reverse the hypotheses and use the upper tail. At the boundary its probability is $1-0.193=0.807$. Both conclusions can remain open.}{三年时 0.5 高于 0.050，证据不足以判定低于一，也不能据此确认达标。要证明达标需调转假设并看上尾，边界处概率为 $1-0.193=0.807$。两种判断都可能证据不足。}
+
+\bi{Equivalently, solve for the one-sided 95\% upper confidence limit $U$. With the observation fixed, the lower-tail probability decreases as the proposed Sharpe increases. Thus all hurdles above $U$ are rejected.}{等价地，可以反求单侧 95\% 置信上限 $U$。固定观测值，假设的夏普越大，左尾概率越小。因此高于 $U$ 的门槛都会被拒绝。}
+\[
+ F_{755,\sqrt3\,U}(\sqrt3/2)=0.05\quad\Longrightarrow\quad U\approx1.450 .
+\]
+\bi{The value 1 is still compatible with these data. A fixed 2 would be rejected, but the reported backtest 2 was itself estimated.}{数据仍与 1 相容。若事先固定门槛为 2 则会拒绝达标，但回测中的 2 本身也是估计值。}
 \clearpage
 \subsection*{\bi{Did it decay relative to the backtest?}{相对回测是否衰减}}
-\bi{Now both performance levels are unknown. For a rule fixed before both independent samples, test $S_O\ge c S_I$ against a smaller live value. Use $c=1$ for any decay and $c=0.5$ for losing more than half of a positive true backtest Sharpe. Derive a large-sample standard error separately for each period.}{现在两个时期的表现都未知。若策略在两段独立样本之前已固定，检验 $S_O\ge c S_I$，备择为实盘值更低。取 $c=1$ 检验有无衰减，取 $c=0.5$ 检验是否损失超过正的样本内真实夏普的一半。先分别推导两期的大样本标准误。}
+\bi{Write $S_I,S_O$ for the unknown in-sample and live population ratios. Assume independent periods, each Gaussian as above, with a rule fixed before both. Test $S_O-cS_I\ge0$ against a negative difference for prespecified $c>0$. Take $c=1$ for any decay or $c=0.5$ for losing more than half of a positive true backtest Sharpe.}{以 $S_I,S_O$ 表示未知的样本内和实盘总体夏普。假设两段样本独立，期内均满足前述高斯假设，且规则在两期之前已冻结。预先指定 $c>0$，检验 $S_O-cS_I\ge0$，备择为负差。取 $c=1$ 检验有无衰减，取 $c=0.5$ 检验是否损失超过正的样本内真实夏普的一半。}
 
 \bi{For $f(m,v)=\sqrt A\,m v^{-1/2}$ the derivatives at $(\mu,\sigma^2)$ are $\sqrt A/\sigma$ and $-S/(2\sigma^2)$. The first-order Taylor expansion gives}{令 $f(m,v)=\sqrt A\,m v^{-1/2}$。在 $(\mu,\sigma^2)$ 处两偏导为 $\sqrt A/\sigma$ 和 $-S/(2\sigma^2)$。一阶泰勒展开给出}
 \begin{equation}
@@ -45,7 +51,11 @@ p=F_{\nu,\sqrt T S_0}(\sqrt T\,\hat S),\quad p<\alpha\ \Longleftrightarrow\ \hat
 \begin{equation}
 \operatorname{Var}(\hat S)\approx\frac A{\sigma^2}\frac{\sigma^2}n+\frac{S^2}{4\sigma^4}\frac{2\sigma^4}{n-1}\approx\frac{A+S^2/2}n .
 \end{equation}
-\bi{Replace $n-1$ by $n$ in the last approximation and plug in each sample estimate, giving $v_I,v_O$. Independence removes the covariance term. At the null boundary,}{末步以 $n$ 近似 $n-1$，再分别代入样本估计，记为 $v_I,v_O$。独立性使协方差项为零。原假设边界处，}
+\bi{The last approximation replaces $n-1$ by $n$. Plug in the two estimates to get variance estimates $v_I,v_O$. Expanding the squared difference gives}{末步把 $n-1$ 近似为 $n$。分两期代入估计值得到方差估计 $v_I,v_O$。展开差的平方，得}
+\[
+ \operatorname{Var}(\hat S_O-c\hat S_I)=\operatorname{Var}(\hat S_O)+c^2\operatorname{Var}(\hat S_I)-2c\operatorname{Cov}(\hat S_O,\hat S_I).
+\]
+\bi{Independence cancels the last term. At the null boundary, as both sample sizes grow,}{独立性使末项为零。在原假设边界，随着两期样本量都增大，}
 \begin{equation}
 z_c=\frac{\hat S_O-c\hat S_I}{\sqrt{v_O+c^2v_I}}\ \overset{a}{\sim}\ N(0,1).
 \end{equation}
@@ -55,7 +65,7 @@ z_c=\frac{\hat S_O-c\hat S_I}{\sqrt{v_O+c^2v_I}}\ \overset{a}{\sim}\ N(0,1).
 
 \bi{The two tests using one as a reference ask different questions. A fixed one carries no estimation error. Half the true backtest Sharpe must be estimated, so its variance contributes $0.25v_I$. Choose the primary test before seeing the live results.}{两个以一为参照的检验问的是不同问题。固定的一没有估计误差。样本内真实夏普的一半需要估计，因此方差中还要加 $0.25v_I$。应在看到实盘结果之前确定主要检验。}
 
-\bi{The plug-in standard error for the half-retention test is $\sqrt{0.33350+0.25(0.20159)}=0.6196$ to four places. Using the full backtest variance here would overstate the uncertainty.}{保留一半的检验中，代入标准误为 $\sqrt{0.33350+0.25(0.20159)}=0.6196$，保留四位小数。若将样本内方差全部计入，会高估不确定性。}
+\bi{For example, the standard error when $c=0.5$ is $\sqrt{0.33350+0.25(0.20159)}\approx0.6196$. The one-sided probabilities for $c=1$ and $c=0.5$ are about 0.020 and 0.210. Each addresses a prespecified comparison.}{例如 $c=0.5$ 时，标准误为 $\sqrt{0.33350+0.25(0.20159)}\approx0.6196$。取 $c=1$ 和 $c=0.5$ 的单侧概率分别约为 0.020 和 0.210。每个结果针对各自预先指定的比较。}
 \clearpage
 \subsection*{\bi{How long would a decisive test take?}{要观察多久才有足够检验力}}
 \bi{For planning only, drop $S^2/(2n)$ relative to $A/n$ when $S^2\ll2A$. Then $\hat S$ has approximate standard error $1/\sqrt T$. Write $z_p=\Phi^{-1}(p)$ and suppose the true value is $S_0-d$ with $d>0$. The approximate rejection cutoff is $S_0-z_{1-\alpha}/\sqrt T$. Standardize it under the alternative to get power}{仅作规划，当 $S^2\ll2A$ 时，相对 $A/n$ 忽略 $S^2/(2n)$。此时 $\hat S$ 的标准误约为 $1/\sqrt T$。记 $z_p=\Phi^{-1}(p)$，设真值为 $S_0-d$，其中 $d>0$。近似拒绝临界值为 $S_0-z_{1-\alpha}/\sqrt T$。按备择分布标准化，得到检验力}
@@ -67,10 +77,28 @@ P(\text{\bi{reject}{拒绝}})\approx\Phi\!\left(\frac{S_0-z_{1-\alpha}/\sqrt T-(
 T\gtrsim\left(\frac{z_{1-\alpha}+z_{1-\beta}}d\right)^2 .
 \end{equation}
 \bi{With 5\% size and 80\% power a one-point shortfall takes roughly $(1.64485+0.84162)^2=6.18$ years. A half-point shortfall takes about 24.7. This is a planning approximation for a fixed hurdle. Such a long stable regime may be implausible.}{显著性水平 5\%、检验力 80\% 时，识别一个点的缺口约需 $(1.64485+0.84162)^2=6.18$ 年。半个点约需 24.7 年。这是固定门槛下的规划近似，市场状态未必能稳定这么久。}
-\subsection*{\bi{Before making a live decision}{实盘决策前再核对三件事}}
-\bi{\textbf{Selection.} If the 2 came from choosing the best backtest, Section 153 applies. Use an independent confirmation period or repeat the entire selection in validation. The two-sample calculation above assumes no such selection.}{\textbf{筛选。} 若 2 来自挑选最佳回测，须回到第 153 节。另留独立确认期或在验证中重做完整筛选。上述双样本计算假设没有这种筛选。}
-
-\bi{\textbf{Dependence.} Put $u_t=(R_t-\mu)/\sigma$. Since $n^{-1}\sum(R_t-\mu)^2=n^{-1}\sum(R_t-\bar R)^2+(\bar R-\mu)^2$, the first-order error is an average of $\sqrt A u_t-S(u_t^2-1)/2$. For weakly dependent stationary returns with suitable moments, estimate the long-run variance of this whole series as in Sections 29--31. This still targets a scaled daily ratio, which may differ from annual holding-period Sharpe.}{\textbf{依赖。} 记 $u_t=(R_t-\mu)/\sigma$。由 $n^{-1}\sum(R_t-\mu)^2=n^{-1}\sum(R_t-\bar R)^2+(\bar R-\mu)^2$，一阶误差是 $\sqrt A u_t-S(u_t^2-1)/2$ 的平均。对满足矩条件的弱依赖平稳收益，按第 29 至 31 节估计整条序列的长期方差。目标仍是缩放的日比率，可能不同于年度持有期夏普。}
-
-\bi{\textbf{Repeated reviews.} For $K$ planned looks, using valid tests at $\alpha/K$ each bounds the chance of any false rejection by $K(\alpha/K)=\alpha$. Section 159 covers a mean under its own conditions. Risk limits, broken data or excessive slippage can justify cutting exposure before statistical confirmation.}{\textbf{重复检查。} 预定检查 $K$ 次，每次采用水平 $\alpha/K$ 的有效检验，任一次误拒的概率至多为 $K(\alpha/K)=\alpha$。第 159 节只在其假设下覆盖均值。触发风险限额、数据损坏或滑点过大，都可能需要在统计确认之前减仓。}
 \plotfig{53}{\bi{Approximate power at one fixed review against elapsed years. A smaller true shortfall $d$ takes longer to detect.}{横轴为样本年数，纵轴为一次预定检查的近似检验力。真实缺口 $d$ 越小，识别所需时间越长。}}
+\subsection*{\bi{Check the planning approximation}{复核规划近似}}
+\bi{For a fixed horizon first compute the critical value $x_0$ in units of the test statistic under the hurdle. The rejection event stays the same under the alternative. Only the distribution changes. Thus the exact Gaussian power is}{给定检验时点，先在门槛下按检验统计量的单位求临界值 $x_0$。在备择下，拒绝事件不变，变化的只是分布。故高斯模型下的精确检验力为}
+\[
+ x_0=F^{-1}_{\nu,\sqrt T S_0}(\alpha),\qquad
+ P_{S_0-d}(\sqrt T\hat S<x_0)=F_{\nu,\sqrt T(S_0-d)}(x_0).
+\]
+\bi{With $S_0=1$, a true Sharpe of 0 and seven full years give power 0.841. If the true Sharpe is 0.5, even 25 years give only 0.803. These are probabilities of detecting specified shortfalls, not the probabilities a strategy has failed given its record.}{取 $S_0=1$，若真实夏普为 0，整七年的检验力为 0.841。真实夏普为 0.5 时，即使 25 年也只有 0.803。这些概率描述发现给定缺口的能力。由历史表现反推策略失效的概率是另一个问题。}
+\clearpage
+\subsection*{\bi{What changes in a live account?}{真实账户中哪些判断需要重算？}}
+\bi{\textbf{Selection.} The two-period test assumes an unselected rule. If 2 won a search, even a stable strategy may fall back toward its long-run mean (Section 153). Use an untouched confirmation period as the reference, or validate the entire search on successive forward splits. A future test against a separately fixed hurdle can still be valid conditional on the frozen rule if the future sample satisfies the assumed law.}{\textbf{筛选。} 两期比较假设策略未经挑选。若 2 来自回测冠军，即使策略稳定也可能向长期均值回落（第 153 节）。可用从未参与筛选的确认期作参照，或在依次向前的样本切分中验证整个搜索过程。若规则已冻结且未来样本满足分布假设，仍可对另行事先确定的门槛做条件检验。}
+\subsection*{\bi{Serial dependence affects the numerator and denominator}{收益依赖会同时影响分子和分母}}
+\bi{Write $u_t=(R_t-\mu)/\sigma$. Expanding the variance about the true mean gives}{令 $u_t=(R_t-\mu)/\sigma$。围绕真实均值展开样本方差，得到}
+\begin{equation}
+ \frac{s^2}{\sigma^2}=\frac n{n-1}\bigg(\frac1n\sum_t u_t^2-\bar u^2\bigg).
+\end{equation}
+\bi{Under the short-dependence and moment conditions of Section 29, $\bar u=O_p(n^{-1/2})$. Its square and the divisor correction are of order $1/n$. In the Taylor formula keep only the first-order terms. This recovers Section 32's per-period contribution after annual scaling.}{在第 29 节的短程依赖和矩条件下，$\bar u=O_p(n^{-1/2})$。它的平方和分母修正都只有 $1/n$ 量级。代入泰勒公式只留一阶项，就得到第 32 节单期贡献的年化形式。}
+\begin{equation}
+ \hat S-S=\frac1n\sum_t\psi_t+O_p(n^{-1}),\quad
+ \psi_t=\sqrt A\,u_t-\frac S2(u_t^2-1).
+\end{equation}
+\bi{Estimate the long-run variance of this whole series using Section 29 with sample moments in place of population values. Divide by $n$ to estimate the variance of $\hat S$. Include the cross-period covariance if dependence matters across samples. The target is still a scaled daily ratio. For the Sharpe of an annual sum use Section 24 and account for uncertainty in the estimated autocorrelations as well.}{用样本矩代替总体矩，按第 29 节估计整条序列的长期方差。再除以 $n$ 得 $\hat S$ 的方差估计。若两期之间的依赖不可忽略，还应计入跨期协方差。目标仍是缩放的日比率。若要计算年度合计收益的夏普，应使用第 24 节并计入自相关估计的不确定性。}
+\subsection*{\bi{When may we act?}{何时可以采取行动？}}
+\bi{For 12 planned reviews a total 5\% budget allows $0.05/12\approx0.00417$ per valid test by Section 104. The nominal 0.020 for the single decline test would miss this stricter cutoff. This adjustment cannot repair a biased backtest or an invalid per-look test. Section 159 protects a mean under its own assumptions.}{按第 104 节，预定检查 12 次，总预算为 5\%，则每次有效检验可分到 $0.05/12\approx0.00417$。单次衰减检验的名义概率 0.020 达不到这个更严的门槛。此修正无法消除回测偏差或补救无效的单次检验。第 159 节只在其假设下保护均值。}
+\bi{A risk limit may require immediate action. Reconcile costs and fills in Section 99 and check forecast errors on frozen exposures in Section 102. The decision to reduce risk depends on the costs of waiting and stopping (Section 92). A falling Sharpe alone cannot distinguish a weaker model from a more expensive trade.}{风险限额可能要求立即行动。先按第 99 节核对成交和成本，再按第 102 节用冻结的敞口检查预测误差。是否减仓取决于等待与停用的代价（第 92 节）。只看夏普下滑，无法区分模型变弱与交易变贵。}

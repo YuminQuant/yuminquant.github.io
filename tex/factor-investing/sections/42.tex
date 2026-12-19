@@ -28,3 +28,5 @@
 \bi{This is equality of solution sets. Sum the identity over dates with common nonnegative date weights \(q_t\). The difference is still the constant \(\sum_t q_t\|g_t\|_{W_t}^2\). The proof even covers nonlinear predictions \(M_t f_\theta(A_t)\) if the projection is inside the training loss.}{这里相等的是解集。用相同的非负日期权重 \(q_t\) 逐日加总，差值仍为常数 \(\sum_t q_t\|g_t\|_{W_t}^2\)。即使预测是非线性的 \(M_t f_\theta(A_t)\)，只要投影在训练损失内部，证明仍然成立。}
 
 \bi{The argument can fail with a different loss metric, daily label rescaling, rank losses or validation by IC. For example, replacing \(W\) by \(H\) in the loss introduces the term \(-2\beta^\top B^\top Hg\). Orthogonality under \(W\) does not eliminate it.}{换用其他损失权重、逐日缩放标签、使用排序损失或按 IC 选模型，都可能打破等价性。例如将损失权重由 \(W\) 改成 \(H\) 会产生 \(-2\beta^\top B^\top Hg\) 项。在 \(W\) 下正交并不能消去该项。}
+
+\bi{This identity uses the same projection and the same observations on both sides. Section 157 estimates the conditional means on other observations. There the sample cross terms need not vanish. What protects the estimate is a first-order cancellation in expectation.}{这里的恒等式要求两边使用同一个投影和同一批观测。第 157 节将在其他样本上拟合条件均值，样本交叉项未必为零，保护估计的是期望中一阶误差的抵消。}

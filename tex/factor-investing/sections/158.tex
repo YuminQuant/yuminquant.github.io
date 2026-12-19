@@ -9,11 +9,11 @@ k=\lceil(n+1)(1-\alpha)\rceil,\quad q=R_{(k)},\quad C(x)=[f(x)-q,f(x)+q],
 \begin{equation}
 P(Y_{n+1}\in C(X_{n+1}))=P(R_{n+1}\le q)=\frac{k}{n+1}\ge1-\alpha .
 \end{equation}
-\bi{Breaking ties randomly gives the same rank argument. Including all ties at the boundary can only raise coverage.}{随机打破并列仍有上述名次论证。把边界处的并列都计入只能提高覆盖率。}
+\bi{With ties, rank equal errors by independent random draws. An error ranked in the first $k$ still satisfies $R_{n+1}\le q$, while additional boundary ties can also pass. Thus coverage is at least $k/(n+1)$.}{若误差并列，独立抽签定序。前 $k$ 名仍满足 $R_{n+1}\le q$，还有其他边界并列值也可能入选，故覆盖率至少为 $k/(n+1)$。}
 \subsection*{\bi{Is a positive forecast a safe trade?}{预测为正，交易就安全吗}}
 \bi{With 99 calibration days and 90\% coverage, $k=90$. Suppose the 90th absolute error of a daily spread is 24 bp. A forecast of 3 bp gives $[-21,27]$ bp. After a known 2 bp charge the interval becomes $[-23,25]$ bp. A profitable mean can coexist with a wide range of daily losses.}{99 个校准日、90\% 覆盖率对应 $k=90$。假设日价差组合的第 90 个绝对误差为 24 基点。预测 3 基点给出 $[-21,27]$ 基点。扣掉已知的 2 基点费用后为 $[-23,25]$ 基点。正的期望收益和很大的单日亏损空间可以并存。}
 
-\bi{Coverage averages over calibration and future pairs. It need not hold among trades selected for extreme forecasts. Overlapping returns and volatility shifts can invalidate exchangeability. Diagnose coverage and width by regime on later dates. Rolling the window alone restores no guarantee.}{覆盖率对校准样本和未来样本共同取平均。只挑极端预测交易时，未必仍有相同覆盖率。收益重叠、波动率切换都能破坏可交换性。应在后续日期按状态检查覆盖率和宽度，单纯滚动窗口不能恢复保证。}
+\bi{Coverage averages over calibration and test points. Trades with extreme forecasts can have lower coverage. Overlap and regime shifts can break exchangeability. Check future coverage and width by regime even with rolling calibration.}{覆盖率对校准与测试样本共同取平均。极端预测交易的覆盖率可能较低。收益重叠、状态切换会破坏可交换性。即使用滚动校准，也要在后续样本分状态核查覆盖率和宽度。}
 \subsection*{\bi{A small calibration set}{校准集太小时}}
 \bi{For nine calibration points the smallest attainable miss rate with the largest finite rank cutoff and no ties is $1/10$. A request for 95\% coverage yields $\lceil10(0.95)\rceil=10$. The infinite interval is a warning that more information is needed.}{若只有九个校准点且无并列，采用最大有限名次阈值时漏覆率仍有 $1/10$。要求 95\% 覆盖率得到 $\lceil10(0.95)\rceil=10$。无穷区间提示需要更多信息。}
 \plotfig{48}{\bi{Sorted absolute errors in bp in a constructed calibration set. At rank 90 the threshold is 24 bp.}{构造的校准集，横轴为排序名次，纵轴为绝对误差的基点数。第 90 名对应阈值 24 基点。}}

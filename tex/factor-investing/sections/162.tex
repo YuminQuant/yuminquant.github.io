@@ -1,5 +1,5 @@
 \section{\bi{Did the signal fade or did capital respond?}{信号变弱，还是资金涌入}}\label{sec:162}
-\bi{Section 97 measures overlap. Here ask what the same signal would have earned without competing capital. Let $a_t$ be the expected net edge in bp before rival impact, $q_t$ competing flow in standard units and $\kappa>0$ the loss per unit. A realized payoff satisfies}{第 97 节度量拥挤。这里问若无竞争资金，同一信号原本能赚多少。令 $a_t$ 为竞争冲击前的预期净优势，单位为基点，$q_t$ 为标准单位的竞争流量，$\kappa>0$ 为单位损耗。实现收益满足}
+\bi{Section 97 measures overlap and Section 128 solves for simultaneous entry. Here ask what the same signal would have earned without competing capital. Let $a_t$ be the expected net edge in bp before rival impact, $q_t$ competing flow in standard units and $\kappa>0$ the loss per unit. A realized payoff satisfies}{第 97 节度量拥挤，第 128 节求同时进场的均衡。这里问若无竞争资金，同一信号原本能赚多少。令 $a_t$ 为竞争冲击前的预期净优势，单位为基点，$q_t$ 为标准单位的竞争流量，$\kappa>0$ 为单位损耗。实现收益满足}
 \begin{equation}
 Y_t=a_t-\kappa q_t+\epsilon_t,\qquad \mathbb E[\epsilon_t\mid a_t,q_t]=0 .
 \end{equation}
@@ -13,6 +13,7 @@ Y_t=a_t-\kappa q_t+\epsilon_t,\qquad \mathbb E[\epsilon_t\mid a_t,q_t]=0 .
 \begin{equation}
 q_{t+1}=(1-\lambda)q_t+\lambda b(a-\kappa q_t),\qquad q_*=b(a-\kappa q_*)=\frac{ba}{1+b\kappa}.
 \end{equation}
+\bi{For the fixed point set $q_{t+1}=q_t=q_*$, subtract $(1-\lambda)q_*$ and divide by $\lambda$. Collecting terms gives $(1+b\kappa)q_*=ba$ and equilibrium edge $a-\kappa q_*=a/(1+b\kappa)$.}{第二式令 $q_{t+1}=q_t=q_*$，减去 $(1-\lambda)q_*$ 再除以 $\lambda$。移项得 $(1+b\kappa)q_*=ba$，均衡优势为 $a-\kappa q_*=a/(1+b\kappa)$。}
 \bi{Subtract the fixed point. Then $q_{t+1}-q_*=[1-\lambda(1+b\kappa)](q_t-q_*)$. Disturbances shrink precisely when the multiplier has magnitude below one, or $0<\lambda(1+b\kappa)<2$. With $a=4,b=\kappa=1,\lambda=0.75$ the multiplier is $-0.5$. The edge alternates around 2 bp although the underlying opportunity stays fixed.}{减去固定点得 $q_{t+1}-q_*=[1-\lambda(1+b\kappa)](q_t-q_*)$。扰动收敛当且仅当乘数绝对值小于一，即 $0<\lambda(1+b\kappa)<2$。取 $a=4,b=\kappa=1,\lambda=0.75$，乘数为 $-0.5$。原始机会不变，净优势却围绕 2 基点交替波动。}
 \subsection*{\bi{What if the flow itself follows alpha?}{若资金本来就追逐机会呢？}}
 \bi{Regressing payoff on flow gives the following slope when flow varies. A positive relationship can conceal a real trading cost.}{流量存在变异时，将收益对流量回归得到如下斜率。正相关也可能掩盖真实的交易损耗。}

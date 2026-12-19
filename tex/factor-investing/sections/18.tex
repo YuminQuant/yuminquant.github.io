@@ -60,6 +60,24 @@
 \end{equation}
 \bi{At the lower endpoint the centered average has zero variance and vanishes almost surely, ruling out $c_0>0$.}{在下端点，中心化均值的方差为零，几乎必然等于零，与 $c_0>0$ 矛盾。}
 
+\clearpage
+\subsection*{\bi{Can all the claimed ICs hold at once?}{这些 IC 可以同时成立吗？}}
+\bi{The lower bound on $\rho$ just derived uses only the scores. Including the target can tighten it. Subtract from $Y$ its regression on $\bar F$. The residual must have nonnegative variance. Write $v=\operatorname{Var}(\bar F)>0$ and use $\operatorname{Cov}(Y,\bar F)=c_0$.}{上面的 $\rho$ 下界只考虑得分。加入目标收益后条件可能更紧。将 $Y$ 对 $\bar F$ 回归，残差方差不能为负。记 $v=\operatorname{Var}(\bar F)>0$，利用 $\operatorname{Cov}(Y,\bar F)=c_0$，}
+\begin{equation}
+\begin{aligned}
+ 0&\le\operatorname{Var}(Y-c_0\bar F/v)
+ =1-2c_0^2/v+c_0^2v/v^2=1-c_0^2/v,\\
+ p c_0^2&\le pv=1+(p-1)\rho
+ \quad\Rightarrow\quad \rho\ge\frac{p c_0^2-1}{p-1}.
+\end{aligned}
+\end{equation}
+\bi{This condition also suffices given the score model. Take a centered unit-variance shock $Z$ independent of all scores and form}{给定上述得分模型，这个条件也充分。取与全部得分独立、零均值且单位方差的冲击 $Z$，构造}
+\[
+ Y=\frac{c_0}{v}\bar F+\sqrt{1-c_0^2/v}\,Z .
+\]
+\bi{Independence gives variance $c_0^2/v+1-c_0^2/v=1$. Every score has covariance $[1+(p-1)\rho]/p=v$ with the average, so its IC is $(c_0/v)v=c_0$.}{由独立性，方差为 $c_0^2/v+1-c_0^2/v=1$。每个得分与均值的协方差均为 $[1+(p-1)\rho]/p=v$，所以各自 IC 都是 $(c_0/v)v=c_0$。}
+
+\bi{As a consistency check, take $p=500$ and $c_0=0.05$. Claiming zero pairwise correlations would require $500(0.05)^2=1.25$ units of explained variance from a target with total variance one. The lower bound is $0.25/499\approx0.00050$. A large library can make even tiny correlations consequential.}{例如 $p=500$ 且 $c_0=0.05$。若声称两两零相关，就要从总方差仅为一的目标中解释 $500(0.05)^2=1.25$ 单位的方差。相关性下界为 $0.25/499\approx0.00050$。当因子库很大时，微小的相关性也会影响判断。}
 \subsection*{\bi{When equal weighting dilutes a strong signal}{等权何时会稀释强信号}}
 
 \bi{Return to two scores with $c_1>0$, $\rho>-1$. Multiplying the comparison by the positive denominator gives}{回到两个信号，设 $c_1>0$、$\rho>-1$。在比较式两边乘以正分母，得到}

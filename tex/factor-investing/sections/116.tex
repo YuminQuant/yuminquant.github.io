@@ -10,7 +10,11 @@ E[\|\hat b\|^2\mid X]=\sigma^2\sum_{ij} B_{ij}^2
 =\sigma^2\operatorname{tr}(BB^\top)=\sigma^2\operatorname{tr}(B^\top B).
 \]
 \bi{Use the first trace for the tall design and the second for the wide one. In either case the middle matrix cancels one inverse.}{高矩阵用前一个迹，宽矩阵用后一个迹。两种情况都是中间的矩阵消掉一个逆。}
-\bi{Let $A$ have $d$ rows and $k$ columns. Regress column one on the others. Eliminating the other coordinates in $A^\top A v=e_1$ gives $v_1=1/\|r\|^2$ for residual $r$. Rotation leaves $d-k+1$ independent Gaussian coordinates. Practice XX integrates the reciprocal.}{令 $A$ 有 $d$ 行、$k$ 列。用其他列回归第一列。在 $A^\top A v=e_1$ 中消去其余坐标得 $v_1=1/\|r\|^2$，其中 $r$ 为该残差。旋转后剩下 $d-k+1$ 个独立高斯坐标。练习二十计算倒数期望。}
+\bi{Write $A=[a,C]$ with $d$ rows and $k$ columns. In $A^\top A v=e_1$ the lower rows give $C^\top C v_{-1}=-C^\top a v_1$. Substitute into the first row. For the projection $P_C$ onto the other columns this gives}{设 $A=[a,C]$ 有 $d$ 行、$k$ 列。方程 $A^\top A v=e_1$ 的后几行给出 $C^\top C v_{-1}=-C^\top a v_1$。代入首行，以 $P_C$ 表示向其余列的投影，得}
+\[
+ 1=a^\top(I-P_C)a v_1=\|(I-P_C)a\|^2 v_1 .
+\]
+\bi{Given $C$, the independent normal column $a$ has $d-k+1$ residual coordinates. Practice XX averages their reciprocal squared length.}{给定 $C$，独立标准正态列 $a$ 剩下 $d-k+1$ 个残差坐标。练习二十求长度平方倒数的期望。}
 \begin{equation}
 E\|\hat b\|^2=\sigma^2 k/(d-k-1),\qquad d>k+1 .
 \end{equation}

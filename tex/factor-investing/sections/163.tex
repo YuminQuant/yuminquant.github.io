@@ -1,9 +1,10 @@
 \section{\bi{Robustness to a shift in scenario weights}{情景概率改变时的稳健性}}\label{sec:163}
-\bi{Hold each scenario's net payoff fixed and let the frequencies change. For candidate weights $w$ let $g_i(w)$ be net bp under scenario $i$ with reference probability $p_i$. For any alternative probability vector $q$, measure the shift by total variation}{固定每个情景中的净收益，允许出现频率变化。给定候选权重 $w$，情景 $i$ 的净基点收益为 $g_i(w)$，参考概率为 $p_i$。对任一备选概率向量 $q$，用总变差度量偏移，}
+\bi{Section 68 perturbs a forecast vector. Here fix scenario payoffs and perturb probabilities on one finite scenario list. For candidate weights $w$ let $g_i(w)$ be net bp under scenario $i$ with reference probability $p_i$. For any alternative probability vector $q$, measure the shift by total variation}{第 68 节改变预测向量。这里固定有限个情景及其收益，只改变情景概率。给定候选权重 $w$，情景 $i$ 的净基点收益为 $g_i(w)$，参考概率为 $p_i$。对任一备选概率向量 $q$，用总变差度量偏移，}
 \begin{equation}
 d(q,p)=\tfrac12\sum_i|q_i-p_i|=\sum_{q_i>p_i}(q_i-p_i).
 \end{equation}
-\bi{The equality holds because both vectors sum to one. Every unit added comes from a unit removed. Write $g_H,g_L$ for the largest and smallest payoffs at this $w$. With $d(q,p)\le\varepsilon$, additions earn at least $g_L$ and removals sacrifice at most $g_H$ per unit. Thus}{两向量之和各为一，所以增加总量等于减少总量，等式成立。记当前 $w$ 下最大和最小收益为 $g_H,g_L$。若 $d(q,p)\le\varepsilon$，每增加一单位概率至少赚 $g_L$，每移走一单位至多放弃 $g_H$。因此}
+\bi{Write $u_i=(q_i-p_i)_+$ and $v_i=(p_i-q_i)_+$. Then $q_i-p_i=u_i-v_i$ and $|q_i-p_i|=u_i+v_i$. Since $\sum_i(q_i-p_i)=0$, both sums equal $d(q,p)$.}{写作 $u_i=(q_i-p_i)_+$，$v_i=(p_i-q_i)_+$。则 $q_i-p_i=u_i-v_i$，$|q_i-p_i|=u_i+v_i$。因为 $\sum_i(q_i-p_i)=0$，增减两项的总量各为 $d(q,p)$。}
+\bi{At fixed $w$, let the extreme payoffs be $g_H,g_L$. For radius $\varepsilon\ge0$, additions earn at least $g_L$ and removals cost at most $g_H$ per unit. For $d(q,p)\le\varepsilon$,}{固定 $w$，记最大、最小收益为 $g_H,g_L$。取半径 $\varepsilon\ge0$。增加的概率每单位至少得 $g_L$，移除的每单位至多放弃 $g_H$。若 $d(q,p)\le\varepsilon$，则}
 \begin{equation}
 \sum_i q_i g_i\ge\sum_i p_i g_i+d(q,p)(g_L-g_H)\ge\sum_i p_i g_i-\varepsilon(g_H-g_L).
 \end{equation}

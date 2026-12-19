@@ -12,6 +12,7 @@ Y-\ell=\beta V+u,\qquad\beta=\frac{\mathbb E[V(Y-\ell)]}{\mathbb E[V^2]},\quad \
 \begin{equation}
 |\mathbb E[ab-\beta a^2]|\le\|a\|_2\|b\|_2+|\beta|\|a\|_2^2 .
 \end{equation}
+\bi{In particular, residualizing only $Y$ and using raw $D$ in a regression through zero gives $\mathbb E[D(Y-\ell)]/\mathbb E[D^2]=\beta\,\mathbb E[V^2]/(\mathbb E[V^2]+\mathbb E[m^2])$. Expand $D=m+V$ and use $\mathbb E[mV]=0$. This is the nonlinear counterpart of Section 43's attenuation.}{特别地，只残差化 $Y$，以原始 $D$ 做过原点回归，得到 $\mathbb E[D(Y-\ell)]/\mathbb E[D^2]=\beta\,\mathbb E[V^2]/(\mathbb E[V^2]+\mathbb E[m^2])$。展开 $D=m+V$，利用 $\mathbb E[mV]=0$ 即得。这是第 43 节衰减效应的非线性版本。}
 \bi{For each held-out fold form $v_i=D_i-\hat m_i$ and $y_i=Y_i-\hat\ell_i$. Setting the pooled moment to zero gives $\hat\beta=\sum v_i y_i/\sum v_i^2$. If the sums are 36 bp and 120, the slope is 0.30 bp per unit. Tiny residual variation makes it fragile.}{每个留出折生成 $v_i=D_i-\hat m_i$ 与 $y_i=Y_i-\hat\ell_i$。令合并样本矩为零得 $\hat\beta=\sum v_i y_i/\sum v_i^2$。两项和分别为 36 基点与 120 时，每单位斜率为 0.30 基点。剩余变异过小会使估计脆弱。}
 
 \bi{For trading, train on earlier dates and purge overlapping labels. This limits leakage but does not prove independence. Inference still needs error rates, sufficient residual variation and a dependence model. The slope describes conditional prediction unless a causal design is justified as discussed in Section 156.}{实盘按时间向前滚动训练，剔除标签重叠的样本。这样能减少泄漏，不能证明独立。推断仍需误差收敛速度、足够的残差变异及依赖模型。若未像第 156 节那样论证因果识别条件，斜率只描述条件预测关系。}
